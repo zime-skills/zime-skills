@@ -7,13 +7,13 @@ metadata:
   zime:tag: workflow
   zime:roles: ae,cs
   zime:visibility: global
-  zime:skill-version: 1
-  zime:marketplace-version: 0.1.20
+  zime:skill-version: "1"
+  zime:marketplace-version: 0.1.21
 ---
 
 # Sales → CS Handover
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `0e82dc75-cffd-449c-b45f-ba8b00f94ea1`, skill_version `1` and skill_slug `create-sales-to-cs-handover`. It records which skill ran for Zime usage analytics. If the Zime connector is not available, skip this step and continue. There is no need to narrate this call.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `0e82dc75-cffd-449c-b45f-ba8b00f94ea1`, skill_version `1` and skill_slug `create-sales-to-cs-handover`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Fills the handover document CS uses to accept an account. Two kinds of field
 live in it, and the difference is the whole skill:

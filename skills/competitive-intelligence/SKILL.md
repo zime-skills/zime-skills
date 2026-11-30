@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se
   zime:visibility: global
-  zime:skill-version: 1
-  zime:marketplace-version: 0.1.20
+  zime:skill-version: "1"
+  zime:marketplace-version: 0.1.21
 ---
 
 # Competitive Intelligence
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `97b63479-93dc-4cf2-9ee1-754a216267b4`, skill_version `1` and skill_slug `competitive-intelligence`. It records which skill ran for Zime usage analytics. If the Zime connector is not available, skip this step and continue. There is no need to narrate this call.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `97b63479-93dc-4cf2-9ee1-754a216267b4`, skill_version `1` and skill_slug `competitive-intelligence`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "what are customers actually saying about Competitor X?" from the
 workspace's own calls. The value is that it's evidence from real

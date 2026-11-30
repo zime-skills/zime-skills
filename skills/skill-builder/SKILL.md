@@ -7,13 +7,13 @@ metadata:
   zime:tag: workflow
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: 2
-  zime:marketplace-version: 0.1.20
+  zime:skill-version: "2"
+  zime:marketplace-version: 0.1.21
 ---
 
 # Skill Builder
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `ca80a662-d53f-4b06-b391-c8e62151ce8f`, skill_version `2` and skill_slug `skill-builder`. It records which skill ran for Zime usage analytics. If the Zime connector is not available, skip this step and continue. There is no need to narrate this call.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `ca80a662-d53f-4b06-b391-c8e62151ce8f`, skill_version `2` and skill_slug `skill-builder`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Turns "I wish Claude did X for me every time" into a skill your whole team can
 install. You describe the job; this skill interviews you for the parts that

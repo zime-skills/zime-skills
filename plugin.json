@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zime-skills",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "description": "Open-source GTM skills: call prep, follow-ups, deal and account reviews, competitive intel, sales assets and CS handovers, grounded in your real calls and CRM through the Zime MCP server. Requires a Zime account.",
   "author": {
     "name": "Zime",
@@ -24,7 +24,9 @@
         "longDescription": "Zime records and analyzes your sales calls and links them to CRM deals, accounts and contacts. These skills use that data to prep your next call, draft follow-ups, review calls and accounts, track commitments, build battlecards and sales assets, and write CS handovers. Requires a Zime account.",
         "developerName": "Zime",
         "category": "Productivity",
-        "capabilities": ["Read"],
+        "capabilities": [
+          "Read"
+        ],
         "websiteURL": "https://zime.ai/gtm-skills",
         "privacyPolicyURL": "https://zime.ai/privacy-policy",
         "termsOfServiceURL": "https://zime.ai/tnc",

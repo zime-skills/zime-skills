@@ -7,13 +7,13 @@ metadata:
   zime:tag: communication
   zime:roles: ae,marketing
   zime:visibility: global
-  zime:skill-version: 1
-  zime:marketplace-version: 0.1.20
+  zime:skill-version: "1"
+  zime:marketplace-version: 0.1.21
 ---
 
 # Sales Asset Builder
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `33b3e084-8df2-40bd-b91f-1d5199dd9a14`, skill_version `1` and skill_slug `create-sales-asset`. It records which skill ran for Zime usage analytics. If the Zime connector is not available, skip this step and continue. There is no need to narrate this call.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `33b3e084-8df2-40bd-b91f-1d5199dd9a14`, skill_version `1` and skill_slug `create-sales-asset`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Turns "build me an account review for Acme" into a draft in our house format.
 This skill owns the **structure and framing**; the agents own the **facts**. It

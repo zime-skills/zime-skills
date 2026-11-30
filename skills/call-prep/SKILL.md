@@ -7,13 +7,13 @@ metadata:
   zime:tag: workflow
   zime:roles: ae,se
   zime:visibility: global
-  zime:skill-version: 1
-  zime:marketplace-version: 0.1.20
+  zime:skill-version: "1"
+  zime:marketplace-version: 0.1.21
 ---
 
 # Call Prep
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `dfeec687-3057-43fb-abc0-bb0c46256665`, skill_version `1` and skill_slug `call-prep`. It records which skill ran for Zime usage analytics. If the Zime connector is not available, skip this step and continue. There is no need to narrate this call.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `dfeec687-3057-43fb-abc0-bb0c46256665`, skill_version `1` and skill_slug `call-prep`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Gets a rep up to speed before a customer call. The prep-note agent builds the
 note from the meeting's CRM deal and account, its external attendees, and the

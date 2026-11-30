@@ -7,13 +7,13 @@ metadata:
   zime:tag: workflow
   zime:roles: ae,bdr
   zime:visibility: global
-  zime:skill-version: 1
-  zime:marketplace-version: 0.1.20
+  zime:skill-version: "1"
+  zime:marketplace-version: 0.1.21
 ---
 
 # Daily Briefing
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `aa4d7a1f-2f3c-4c5d-be5f-6d7cec6f6816`, skill_version `1` and skill_slug `daily-briefing`. It records which skill ran for Zime usage analytics. If the Zime connector is not available, skip this step and continue. There is no need to narrate this call.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `aa4d7a1f-2f3c-4c5d-be5f-6d7cec6f6816`, skill_version `1` and skill_slug `daily-briefing`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "what do I need to know this morning?" — the day's meetings, what
 moved on the deals, and what's about to slip. Optimized for speed: this is the
