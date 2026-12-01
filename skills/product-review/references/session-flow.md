@@ -107,7 +107,8 @@ Use the checks in [gate-checklists.md](gate-checklists.md) (Checks C and D).
 
 ## Gate 4. Design quality
 
-Checks, all as seen on screen:
+Checks, all as seen on screen. Gate 4 includes the brand check and the copy
+check. Report them in the Brand fixes and Copy fixes tables:
 - **Credits.** Where cost or credit use, or attribution, is shown. It must sit
   before and near the action, not hidden.
 - **English.** Correct spelling and grammar. Proper nouns spelled right. Short
@@ -118,10 +119,17 @@ Checks, all as seen on screen:
   whole page the same way.
 - **Columns.** Columns match what the user expects to see, in the order they
   think in, with the user's own words.
+- **Brand.** Zime Orange for the one main action, the light app background and
+  borders, Inter, and the same look as the rest of the Zime app. Standard:
+  [zime-brand-ui.md](zime-brand-ui.md).
+- **Copy.** Spelling, grammar, sentence case, verb-first buttons, no dashes, and
+  Zime's own terms. Write the replacement text. Standard:
+  [zime-copy.md](zime-copy.md).
 - **Consistency and states.** One format, one vocabulary, empty and error states
   that read well.
 
-Use [gate-checklists.md](gate-checklists.md) (Check E) and the patterns in
+Use [gate-checklists.md](gate-checklists.md) (Check E), the two standards above
+and the patterns in
 [feedback-patterns.md](feedback-patterns.md).
 
 ## How a gate is graded

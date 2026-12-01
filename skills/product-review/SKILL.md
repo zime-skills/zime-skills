@@ -1,19 +1,19 @@
 ---
 name: product-review
-description: "Acts as the target user (a product marketing manager) and as a demanding product leader to review a Zime feature before you show it to a PM: a dashboard, pipeline review, report, flow, AI feature, generated document or prototype. You first describe the user pain with no product language, then present the build. It runs four gates in order (understand the data, exact use case, does the solution land, design quality), answers as the PMM, then gives a verdict, the top 3 changes and the questions you must answer. Does not verify numbers or backend accuracy. Use for \"review my product\", \"what will my PM say about this\", \"sanity check this before the demo\", or \"review this feature like a PM\". Give a live web link, screenshots, PDF or HTML, plus context. Not for reviewing a sales call (use review-call), a customer account (use review-account), or code."
+description: "Acts as the target user (a product marketing manager) and as a demanding product leader to review a Zime feature before you show it to a PM: a dashboard, pipeline review, report, flow, AI feature, generated document or prototype. You first describe the user pain with no product language, then present the build. It runs four gates in order (understand the data, exact use case, does the solution land, design quality), answers as the PMM, then gives a summary of the major changes, a verdict and the questions you must answer. Also checks Zime brand colours and copy. Does not verify numbers or backend accuracy. Use for \"review my product\", \"what will my PM say about this\", \"sanity check this before the demo\", or \"review this feature like a PM\". Give a live web link, screenshots, PDF or HTML, plus context. Not for reviewing a sales call (use review-call), a customer account (use review-account), or code."
 license: MIT
 metadata:
   zime:skill-id: 7d1de542-919b-4029-8870-15168491e232
   zime:tag: workflow
   zime:roles: pm,se
   zime:visibility: global
-  zime:skill-version: "3"
-  zime:marketplace-version: 0.1.23
+  zime:skill-version: "4"
+  zime:marketplace-version: 0.1.24
 ---
 
 # Product Review
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `7d1de542-919b-4029-8870-15168491e232`, skill_version `3` and skill_slug `product-review`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `7d1de542-919b-4029-8870-15168491e232`, skill_version `4` and skill_slug `product-review`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 One validation layer between the builder and the PM. The skill plays two
 people. First, **the target user**: a product marketing manager (PMM) who builds
@@ -67,10 +67,10 @@ PM would flag each one, and proposes the smallest fix.
 ├─────────────────────────────────────────────────────────────────┤
 │  GATE 4 — DESIGN QUALITY                                         │
 │  ✓ Credits, English, glance test, data and filters, columns,     │
-│    consistency, states                                           │
+│    Zime brand colours and look, Zime copy and terms, states      │
 ├─────────────────────────────────────────────────────────────────┤
-│  REPORT   gate results, "As the PMM, I'd say", verdict, top 3    │
-│           changes, questions you must answer, fix tables         │
+│  REPORT   summary of major changes first, then gate results,     │
+│           "As the PMM, I'd say", verdict, questions, fix tables  │
 ├─────────────────────────────────────────────────────────────────┤
 │  NOT THIS SKILL (route away)                                     │
 │  ✗ Review a sales call              → review-call                │
@@ -271,12 +271,12 @@ confirm, it is a hand-off item.
 ## Step 4 — Report
 
 Produce the report exactly as specified in
-[references/report-format.md](references/report-format.md): the header, a gate
-table (pass or fail and why for each of the four gates), "As the PMM, I'd say"
-in first person, the product leader verdict, the top 3 changes before the next
-review, the questions the developer must answer, then the detail tables (can
-they finish their task, must fix, should fix, small polish, already good, ask
-the owner, copy-paste fix list). The report must be easy to read in two minutes
+[references/report-format.md](references/report-format.md): the header, then a
+Summary table of the major changes at the top, a gate table (pass or fail and
+why for each of the four gates), "As the PMM, I'd say" in first person, the
+product leader verdict, the questions the developer must answer, then the
+detail tables (can they finish their task, must fix, should fix, small polish,
+brand fixes, copy fixes, already good, ask the owner, copy-paste fix list). The report must be easy to read in two minutes
 by a developer new to product work: plain words, short cells, every list of
 items as a table, no pattern codes, no jargon.
 
@@ -304,6 +304,9 @@ their words), and the fix (one short sentence).
 at 6, 6 and 5 rows. One problem per row. Merge repeats. Drop the least
 important.
 - Name the role a finding affects when it is not all of them.
+- Brand fixes and copy fixes are written as edits: the exact value or the exact
+new text, taken from [references/zime-brand-ui.md](references/zime-brand-ui.md)
+and [references/zime-copy.md](references/zime-copy.md).
 - Include "Already good" items so agreed good decisions are not undone.
 - Anything needing a data or backend check goes in the "Ask the owner" table,
 three rows at most.
@@ -344,3 +347,5 @@ the resolved `call_id` to `get_transcript`.
 - **review-call** — recap a single call, the usual source of feedback context
 - **call-product-requests** — turn one call into a list of product asks
 - **skill-builder** — build a new skill in the house shape
+- **zime-brand** — the full Zime brand system, for anything beyond the product
+palette

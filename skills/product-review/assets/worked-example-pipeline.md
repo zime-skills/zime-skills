@@ -10,10 +10,18 @@ Product: a weekly pipeline review screen for sales managers.
 | | |
 |---|---|
 | **Gate reached** | Gate 4 of 4 |
+| **Found** | 4 must fix, 4 should fix, 1 brand fix, 2 copy fixes |
 | **Bottom line** | Not ready. 4 must-fix items. |
 | **Looked at** | main table, KPI strip, Owner filter |
 | **For roles** | sales managers |
 | **Not looked at** | rep view, export, small window |
+
+## Summary: what to change
+| # | Major change | Why it matters | Details in |
+|---|---|---|---|
+| 1 | Add a "Since last review" column: New, Moved, Slipped, Stalled | The manager's whole job on Monday is what moved | Must fix |
+| 2 | Use one total, or explain the difference | "Which one is right?" ends trust | Must fix |
+| 3 | Add a one-line reason under each risk label | "High because of what?" sends them back to the CRM | Must fix |
 
 ## Gate results
 | Gate | Result | Why |
@@ -40,13 +48,6 @@ Product: a weekly pipeline review screen for sales managers.
 It shows today's state and the manager's task is "what moved". That is the
 wrong first screen for a weekly review. Add the change view first. The rest is
 fixing words and order.
-
-## Top 3 changes before the next review
-| # | Change | Why it matters |
-|---|---|---|
-| 1 | Add a "Since last review" column: New, Moved, Slipped, Stalled | The manager's whole job on Monday is what moved |
-| 2 | Use one total, or explain the difference | "Which one is right?" ends trust |
-| 3 | Add a one-line reason under each risk label | "High because of what?" sends them back to the CRM |
 
 ## Questions you must answer
 | Question | Your answer |
@@ -85,10 +86,18 @@ fixing words and order.
 | 8 | Stage names "Eval", "Proposal-B" | A new manager does not know them | Add a short hover note per stage |
 
 ## Small polish
-| Where | Fix |
-|---|---|
-| Empty table | Show "No deals match. Clear filters." |
-| Button "Go" | Rename to "Apply filters" |
+None found. Wording items are in Copy fixes.
+
+## Brand fixes
+| Where | Now | Should be |
+|---|---|---|
+| Risk label "High" | Red text on a red-tinted pill, same pill as the Apply button area | Red only for the risk label. Keep the Apply button Zime Orange `#FE7F50` |
+
+## Copy fixes
+| Where (exact label) | Says now | Should say |
+|---|---|---|
+| Button "Go" | Go | Apply filters |
+| Empty table | No data | No deals match. Clear filters. |
 
 ## Already good (keep it)
 | What | Why it works |

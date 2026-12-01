@@ -149,6 +149,12 @@ Purpose: consistent, scannable, honest, correct, and sound at the edges.
    only approved content, for the intended audience?
 10. **Basics.** Contrast, keyboard path, narrow width, colour as the only signal.
 11. **Pre-flight.** Login, environment, export and links work for the demo.
+12. **Brand.** Compare colours, buttons, cards, fonts, spacing and states with
+    [zime-brand-ui.md](zime-brand-ui.md) and with an existing Zime page. List
+    each difference with the exact value it should have.
+13. **Zime copy.** Check every label against
+    [zime-copy.md](zime-copy.md): spelling, grammar, case, buttons, dashes,
+    Zime terms. Write the replacement text for each.
 
 Patterns: STA-1, STA-2, STA-4, UXC-1 to UXC-16, CPY-1 to CPY-6, DEM-5 to DEM-7.
 

@@ -11,10 +11,18 @@ compares it with call data and suggests edits.
 | | |
 |---|---|
 | **Gate reached** | Gate 4 of 4 |
+| **Found** | 4 must fix, 3 should fix, 2 brand fixes, 3 copy fixes |
 | **Bottom line** | Not ready. 4 must-fix items. |
 | **Looked at** | Overview, Objections and Messaging tabs |
 | **For roles** | product marketing managers |
 | **Not looked at** | export, the other competitors |
+
+## Summary: what to change
+| # | Major change | Why it matters | Details in |
+|---|---|---|---|
+| 1 | Show all 6 of the customer's objections word for word | The PMM thinks "that is not how I wrote it" and stops trusting it | Must fix |
+| 2 | Write badges in words: "Came up in 8 deals: lost 5, won 3" | "5 of 43" cannot be read without guessing | Must fix |
+| 3 | Replace per-row Approve, Reject, Edit with one "Add to battle card" per block, and show where it goes | The PMM does not know what an approval does | Must fix |
 
 ## Gate results
 | Gate | Result | Why |
@@ -41,13 +49,6 @@ compares it with call data and suggests edits.
 It is accurate and still hard to use. The PMM's own document is the product's
 anchor and it is not shown word for word, so trust breaks in the first minute.
 Fix the three changes below before anyone else sees it.
-
-## Top 3 changes before the next review
-| # | Change | Why it matters |
-|---|---|---|
-| 1 | Show all 6 of the customer's objections word for word | The PMM thinks "that is not how I wrote it" and stops trusting it |
-| 2 | Write badges in words: "Came up in 8 deals: lost 5, won 3" | "5 of 43" cannot be read without guessing |
-| 3 | Replace per-row Approve, Reject, Edit with one "Add to battle card" per block, and show where it goes | The PMM does not know what an approval does |
 
 ## Questions you must answer
 | Question | Your answer |
@@ -86,10 +87,20 @@ Fix the three changes below before anyone else sees it.
 | 7 | Row "Slow console" | Quote is about login, suggestion is about reporting | Remove the quote and link to the call |
 
 ## Small polish
-| Where | Fix |
-|---|---|
-| Button "Check new reports" | Rename to "Check latest report on web" |
-| Counter "28 user" | Change to "28 used" |
+None found. Wording items are in Copy fixes.
+
+## Brand fixes
+| Where | Now | Should be |
+|---|---|---|
+| Approve button on every row | Blue (by eye) | Zime Orange `#FE7F50`, and only one orange button per block |
+| Row highlight on "Found in calls" group | Pale blue (by eye) | Light Orange `#FFF3EF` |
+
+## Copy fixes
+| Where (exact label) | Says now | Should say |
+|---|---|---|
+| Button "Check new reports" | Check new reports | Check latest report on web |
+| Counter | 28 user | 28 used |
+| Tab heading | OBJECTIONS | Objections |
 
 ## Already good (keep it)
 | What | Why it works |

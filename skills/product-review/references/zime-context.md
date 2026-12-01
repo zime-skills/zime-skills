@@ -32,6 +32,8 @@ Ask for these. Each one raises the review's quality. Use what is given.
 | 4 | A PDF or export of what has been built so far | Gate 3 and 4 when there is no live link |
 | 5 | The transcript of the planning meeting where this skill was discussed | The standard the team wants |
 | 6 | Call transcripts from the last 3 to 4 weeks, including the product leader's past feedback to the developer | The style and standard of feedback expected |
+| 7 | Zime brand and app palette | Already in [zime-brand-ui.md](zime-brand-ui.md). Update it when the brand changes |
+| 8 | Zime copy rules and key terms | Already in [zime-copy.md](zime-copy.md). Add your team's product words there |
 
 If the Zime connector is connected, items 5 and 6 can be pulled with
 `list_meetings` and `get_transcript` (see SKILL.md). Never quote a call unless

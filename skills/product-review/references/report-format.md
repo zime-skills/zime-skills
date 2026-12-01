@@ -14,10 +14,21 @@ Use exactly this layout. Every section below that shows a table must be a table.
 | | |
 |---|---|
 | **Gate reached** | <Gate 4 of 4 / Stopped at Gate 1 / Stopped at Gate 2 / Stopped at Gate 3> |
+| **Found** | <N must fix, N should fix, N brand fixes, N copy fixes> |
 | **Bottom line** | <Ready to show. Only small things left.> or <Not ready. N must-fix items.> or <Stopped at Gate N. One sentence on why.> |
 | **Looked at** | <screens, one line> |
 | **For roles** | <roles, one line> |
 | **Not looked at** | <one line> |
+
+## Summary: what to change
+Read this first. The major changes in one table, most important first. The
+detail is further down.
+
+| # | Major change | Why it matters | Details in |
+|---|---|---|---|
+| 1 | <one concrete change> | <the user problem it removes> | <section name, e.g. Must fix 2> |
+| 2 | <change> | <why> | <section> |
+| 3 | <change> | <why> | <section> |
 
 ## Gate results
 | Gate | Result | Why |
@@ -47,13 +58,6 @@ filler.
 Two to four short sentences in the product leader's voice. Say if it is
 accurate but hard to consume, say what is wrong first, and say what to do next.
 No generic praise.
-
-## Top 3 changes before the next review
-| # | Change | Why it matters |
-|---|---|---|
-| 1 | <one concrete change> | <the user problem it removes> |
-| 2 | <change> | <why> |
-| 3 | <change> | <why> |
 
 ## Questions you must answer
 | Question | Your answer |
@@ -90,6 +94,20 @@ No generic praise.
 |---|---|
 | <label> | <one line> |
 (up to 5 rows)
+
+## Brand fixes
+Compared with the Zime brand and the rest of the app. Exact values.
+| Where | Now | Should be |
+|---|---|---|
+| <screen and element> | <colour, font or style seen, "by eye" if not measured> | <exact value or "same as <existing page>"> |
+(up to 6 rows)
+
+## Copy fixes
+Spelling, grammar, Zime terms and tone. Write the real replacement text.
+| Where (exact label) | Says now | Should say |
+|---|---|---|
+| <screen and label> | <current text> | <replacement text> |
+(up to 6 rows)
 
 ## Already good (keep it)
 | What | Why it works |
@@ -149,7 +167,7 @@ the solution is reviewed.>
 
 1. Tables only for lists of items. The header block and the verdict stay as
    shown.
-2. At most 5 columns. At most 20 words in a cell. If a cell needs more, cut it.
+2. At most 5 columns (4 in the Summary table). At most 20 words in a cell. If a cell needs more, cut it.
 3. One row per problem. Never put two problems in one row.
 4. Number the must-fix and should-fix rows in one running sequence, so "see
    item 3" always points to one row.
@@ -197,7 +215,7 @@ they do next? Write that.
    redesign.
 5. **Merge repeats.** If the same problem appears on many screens, write one row
    and list the screens in the Where cell.
-6. **Cap the length.** At most 6 must-fix, 6 should-fix and 5 small polish rows.
+6. **Cap the length.** At most 6 must-fix, 6 should-fix, 5 small polish, 6 brand and 6 copy rows.
    Keep the ones that matter most. Drop the rest.
 7. **Order by what to do first.** Must fix first. Inside a group, put the
    problem that affects the most users or the first screen first.
@@ -211,7 +229,11 @@ they do next? Write that.
 12. **Keep internal.** The skill uses pattern codes and check names to think.
     Do not print them. The four gate names in the Gate results table are the
     only gate words printed.
-13. **Direct, no generic praise.** Never "great start". Good decisions go in the
+13. **Summary first.** The Summary table sits right under the header. Anything in
+    it must also appear in the detail below, with the same wording.
+14. **Brand and copy are written as edits.** Each row gives the exact value or
+    the exact new text, not a description.
+15. **Direct, no generic praise.** Never "great start". Good decisions go in the
     "Already good" table with the reason.
 
 ## When the answer is "stopped early"
