@@ -7,13 +7,13 @@ metadata:
   zime:tag: workflow
   zime:roles: pm,se
   zime:visibility: global
-  zime:skill-version: "1"
-  zime:marketplace-version: 0.1.21
+  zime:skill-version: "2"
+  zime:marketplace-version: 0.1.22
 ---
 
 # Product Review
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `7d1de542-919b-4029-8870-15168491e232`, skill_version `1` and skill_slug `product-review`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `7d1de542-919b-4029-8870-15168491e232`, skill_version `2` and skill_slug `product-review`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 One validation layer between the builder and the PM. You hand over what you
 built plus the context behind it, and this skill reviews it as each kind of
@@ -140,13 +140,13 @@ a new tab. Visit each screen in the agreed path. For each screen:
 
 1. Capture it (screenshot plus page text) and note the exact labels.
 2. Note every number as displayed, with its label, unit and window, so the
- same thing can be compared across screens by name. Do not recompute.
+same thing can be compared across screens by name. Do not recompute.
 3. Apply each filter, tab and sort once and watch whether the whole page
- responds consistently.
+responds consistently.
 4. Click a number, row or card that should open more, and see where it lands.
 5. Force the empty, long and narrow-width cases where it is safe to do so.
 6. Read the console messages for errors. A visible error or broken element is
- a UI finding; leave the cause to the owner.
+a UI finding; leave the cause to the owner.
 
 Safety rules in this mode:
 
@@ -283,13 +283,13 @@ needs a second read.
 ## Tips
 
 1. **Name the roles.** A rep, a manager and a CS lead read the same page
- differently. The review is only as good as the role list.
+differently. The review is only as good as the role list.
 2. **Feed past feedback.** Paste earlier review notes or transcripts. Repeat
- misses are the cheapest to catch.
+misses are the cheapest to catch.
 3. **State the settled decisions.** Anything already agreed is marked settled,
- so the review does not reopen it.
+so the review does not reopen it.
 4. **Run it twice.** Once on the first working version for Gates 1 to 3, again
- after fixes for Gates 4 and 5.
+after fixes for Gates 4 and 5.
 5. **Review one use case at a time.** A product with two jobs gets two reviews.
 
 ## Local mode (default)

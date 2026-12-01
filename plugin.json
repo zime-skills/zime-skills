@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zime-skills",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "Open-source GTM skills: call prep, follow-ups, deal and account reviews, competitive intel, sales assets and CS handovers, grounded in your real calls and CRM through the Zime MCP server. Requires a Zime account.",
   "author": {
     "name": "Zime",
