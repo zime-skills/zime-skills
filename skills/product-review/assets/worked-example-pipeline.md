@@ -9,17 +9,21 @@ Product: a weekly pipeline review screen for sales managers.
 
 | | |
 |---|---|
-| **Bottom line** | Fix a few things first, then show. 4 must-fix items. |
+| **Gate reached** | Gate 4 of 4 |
+| **Bottom line** | Not ready. 4 must-fix items. |
 | **Looked at** | main table, KPI strip, Owner filter |
 | **For roles** | sales managers |
 | **Not looked at** | rep view, export, small window |
 
-## The 3 biggest problems
-1. A manager cannot see what changed since last week.
-2. Two different totals appear on the same page with no explanation.
-3. Deals marked "High risk" do not say why.
+## Gate results
+| Gate | Result | Why |
+|---|---|---|
+| 1. Understand the data | Pass | The manager, the Monday review and the CRM gap are all stated. |
+| 2. The exact use case | Pass | One trigger: Monday review. One pain: what moved since last week. |
+| 3. Does the solution land | Fail | No "what changed" view. A manager would still open the CRM. |
+| 4. Design quality | Fail | Two totals with no explanation, a risk label with no reason, default sort hides big deals. |
 
-## Through the user's eyes
+## As the sales manager, I'd say
 
 **As a sales manager**
 | Moment | What I think or do |
@@ -29,7 +33,33 @@ Product: a weekly pipeline review screen for sales managers.
 | I try to | Scan the table, sort by risk, open the biggest deals |
 | I get stuck at | "Risk: High" with no reason, and a total that does not match the header: "Which one is right?" |
 | I would want | What moved since last week |
+| What excites me | Nothing yet. It looks like my CRM list. |
 | Would I use it again? | Maybe. It saves a little time, but I would still check the CRM for changes. |
+
+## Verdict
+It shows today's state and the manager's task is "what moved". That is the
+wrong first screen for a weekly review. Add the change view first. The rest is
+fixing words and order.
+
+## Top 3 changes before the next review
+| # | Change | Why it matters |
+|---|---|---|
+| 1 | Add a "Since last review" column: New, Moved, Slipped, Stalled | The manager's whole job on Monday is what moved |
+| 2 | Use one total, or explain the difference | "Which one is right?" ends trust |
+| 3 | Add a one-line reason under each risk label | "High because of what?" sends them back to the CRM |
+
+## Questions you must answer
+| Question | Your answer |
+|---|---|
+| What changed since last week? | Fix first: see item 1 |
+| Why are the two totals different? | Fix first: see item 2 |
+| Why is this deal High risk? | Fix first: see item 3 |
+| Is this for reps or managers? | Ready: managers. Rep view comes later (already agreed). |
+
+## Check it with real users
+| Who to show | What to ask | It worked if |
+|---|---|---|
+| A sales manager before their Monday review | "Pick the deals you would discuss" | They pick in under a minute without opening the CRM |
 
 ## Can they finish their task?
 | Task (in the user's words) | Can they finish? | Where it breaks |
@@ -59,14 +89,6 @@ Product: a weekly pipeline review screen for sales managers.
 |---|---|
 | Empty table | Show "No deals match. Clear filters." |
 | Button "Go" | Rename to "Apply filters" |
-
-## Questions your PM will ask
-| Question | Your answer |
-|---|---|
-| What changed since last week? | Fix first: see item 1 |
-| Why are the two totals different? | Fix first: see item 2 |
-| Why is this deal High risk? | Fix first: see item 3 |
-| Is this for reps or managers? | Ready: managers. Rep view comes later (already agreed). |
 
 ## Already good (keep it)
 | What | Why it works |

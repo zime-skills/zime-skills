@@ -1,30 +1,36 @@
 ---
 name: product-review
-description: "Reviews the UI, UX consistency and usability of any product surface the way a sharp PM would, before you show it to one: a dashboard, pipeline review, report, table workflow, form or onboarding flow, AI feature, generated document or prototype. It classifies what the thing is, then checks whether each type of user can complete their job: clarity, labels, hierarchy, consistency, actions, states, copy and polish. It does not verify calculations or backend accuracy. Returns ranked fixes plus the questions your PM will likely ask. Use for \"review my product\", \"review this dashboard UI\", \"what will my PM say about this\", \"sanity check this before the demo\", or \"give me UX feedback like a PM would\". Give it a live web link, screenshots, PDF or HTML, plus context. Not for reviewing a sales call (use review-call), a customer account (use review-account), or code."
+description: "Acts as the target user (a product marketing manager) and as a demanding product leader to review a Zime feature before you show it to a PM: a dashboard, pipeline review, report, flow, AI feature, generated document or prototype. You first describe the user pain with no product language, then present the build. It runs four gates in order (understand the data, exact use case, does the solution land, design quality), answers as the PMM, then gives a verdict, the top 3 changes and the questions you must answer. Does not verify numbers or backend accuracy. Use for \"review my product\", \"what will my PM say about this\", \"sanity check this before the demo\", or \"review this feature like a PM\". Give a live web link, screenshots, PDF or HTML, plus context. Not for reviewing a sales call (use review-call), a customer account (use review-account), or code."
 license: MIT
 metadata:
   zime:skill-id: 7d1de542-919b-4029-8870-15168491e232
   zime:tag: workflow
   zime:roles: pm,se
   zime:visibility: global
-  zime:skill-version: "2"
-  zime:marketplace-version: 0.1.22
+  zime:skill-version: "3"
+  zime:marketplace-version: 0.1.23
 ---
 
 # Product Review
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `7d1de542-919b-4029-8870-15168491e232`, skill_version `2` and skill_slug `product-review`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `7d1de542-919b-4029-8870-15168491e232`, skill_version `3` and skill_slug `product-review`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
-One validation layer between the builder and the PM. You hand over what you
-built plus the context behind it, and this skill reviews it as each kind of
-user would meet it, then as a PM would challenge it, and hands back ranked fixes
-in one batch. The goal is that the first PM review finds nothing about UI,
-consistency or usability that you could have found yourself.
+One validation layer between the builder and the PM. The skill plays two
+people. First, **the target user**: a product marketing manager (PMM) who builds
+content from tribal knowledge and must turn it into something sales reps can
+use. Second, **a demanding product leader** who gives the verdict and the next
+changes. You describe the user's pain first, with no product language, then
+present the solution. The skill runs four gates in order and hands back honest,
+specific feedback in one batch. The goal is that the first PM review finds
+nothing you could have found yourself, so a feature takes days of review, not
+weeks.
 
 ## Scope
 
-**In scope:** whether a user can understand it, find things, finish their task
-and trust what they see. That means use case fit, role-specific usability,
+**In scope:** whether the developer understands the user and the problem, and
+whether a user can understand the build, find things, finish their task and
+trust what they see. That means the persona and the gap, the exact use case,
+use case fit, role-specific usability,
 information hierarchy, consistency, labels and definitions as displayed,
 actions and their destinations, states, copy, polish and demo readiness.
 
@@ -46,29 +52,25 @@ PM would flag each one, and proposes the smallest fix.
 ┌─────────────────────────────────────────────────────────────────┐
 │                        PRODUCT REVIEW                            │
 ├─────────────────────────────────────────────────────────────────┤
-│  INTAKE   the build + the context pack. Ask only what blocks.    │
+│  INTAKE   context pack + the user's pain, said without the        │
+│           product. Push back when product language sneaks in.     │
 ├─────────────────────────────────────────────────────────────────┤
-│  GATE 1 — UNDERSTAND                                             │
-│  ✓ Classify the product type and the user roles, then the        │
-│    context card: user, trigger, pain, job, settled decisions     │
+│  GATE 1 — UNDERSTAND THE DATA                                    │
+│  ✓ Persona, problem, gap in what exists. Quiz if vague           │
 ├─────────────────────────────────────────────────────────────────┤
-│  GATE 2 — USE CASE FIT                                           │
-│  ✓ Does the build solve that one job for each role? If the user  │
-│    has their own source, is it mirrored and covered?             │
+│  GATE 2 — THE EXACT USE CASE                                     │
+│  ✓ One user, one trigger, one pain, one outcome                  │
 ├─────────────────────────────────────────────────────────────────┤
-│  GATE 3 — CLARITY OF WHAT IS SHOWN                               │
-│  ✓ Definitions, units, windows, labels, hierarchy, one name      │
-│    per thing, evidence reachable. Display only, no recompute     │
+│  GATE 3 — DOES THE SOLUTION LAND                                 │
+│  ✓ As the PMM: understand, solves it, excites, can finish,       │
+│    easy to consume. How to check it with real users              │
 ├─────────────────────────────────────────────────────────────────┤
-│  GATE 4 — USER WALKTHROUGH                                       │
-│  ✓ Per role: 5-second read, task completion, confusion points,   │
-│    action destination, excitement, the PM's hardest questions    │
+│  GATE 4 — DESIGN QUALITY                                         │
+│  ✓ Credits, English, glance test, data and filters, columns,     │
+│    consistency, states                                           │
 ├─────────────────────────────────────────────────────────────────┤
-│  GATE 5 — STATES, DESIGN AND COPY                                │
-│  ✓ Loading, empty, error states, one format, one vocabulary,     │
-│    scannable, correct copy, honest messages, export works        │
-├─────────────────────────────────────────────────────────────────┤
-│  REPORT   verdict, ranked findings, PM questions, one change list│
+│  REPORT   gate results, "As the PMM, I'd say", verdict, top 3    │
+│           changes, questions you must answer, fix tables         │
 ├─────────────────────────────────────────────────────────────────┤
 │  NOT THIS SKILL (route away)                                     │
 │  ✗ Review a sales call              → review-call                │
@@ -90,6 +92,23 @@ PM would flag each one, and proposes the smallest fix.
 ```
 
 Review this product: $ARGUMENTS
+
+## Quick start
+
+Two messages: the pain first, the build second.
+
+1. Say the user, the trigger, today's pain and the wanted outcome, with no
+ product words.
+2. Then give the live link (or screenshots, PDF), the screens, the role and the
+ stage.
+
+One message also works. The pain part is judged first.
+
+**No context?** Four lines are enough: user, trigger, pain, outcome. The review
+runs, marks Gate 1 "unverified", lowers its confidence and says so. If you do
+not know the pain or the user, write "I do not know the user pain. Quiz me
+first." The skill treats that as a Gate 1 fail and asks short questions. Your
+answers become the context card. Never invent the persona or the pain.
 
 ## Routing
 
@@ -140,13 +159,13 @@ a new tab. Visit each screen in the agreed path. For each screen:
 
 1. Capture it (screenshot plus page text) and note the exact labels.
 2. Note every number as displayed, with its label, unit and window, so the
-same thing can be compared across screens by name. Do not recompute.
+ same thing can be compared across screens by name. Do not recompute.
 3. Apply each filter, tab and sort once and watch whether the whole page
-responds consistently.
+ responds consistently.
 4. Click a number, row or card that should open more, and see where it lands.
 5. Force the empty, long and narrow-width cases where it is safe to do so.
 6. Read the console messages for errors. A visible error or broken element is
-a UI finding; leave the cause to the owner.
+ a UI finding; leave the cause to the owner.
 
 Safety rules in this mode:
 
@@ -193,37 +212,46 @@ Anything in quotation marks in the report that came from a call must come from
 `get_transcript`. A call is context to understand the user and past feedback.
 It is not a verdict on the build.
 
-## Step 1 — Intake
+## Step 1 — Intake and the pain
 
-List what was provided and what is missing, in two short lines. Decide the
-confidence ceiling: with a live link, roles and transcripts it is high; with
-only a description it is low. State it.
+Load the context pack from [references/zime-context.md](references/zime-context.md):
+the persona, the problem document, sales decks, the build so far and recent
+feedback transcripts. List what was provided and what is missing in two short
+lines. Decide the confidence ceiling: with a live link, persona and transcripts
+it is high; with only a description it is low. State it.
 
-## Step 2 — Gate 1: Understand
+Then run Part 1 of [references/session-flow.md](references/session-flow.md):
+ask the developer for the user's pain, trigger, today's workaround and wanted
+outcome, **without any product language**. Push back when the product, a
+feature or a screen sneaks in. If the first message already contains the pain
+and use case, judge it and ask only for gaps. Do not open a live link yet.
 
-First classify the product type using
-[references/archetypes.md](references/archetypes.md). Pick the closest type, or
-two if it is a hybrid, or "other". State the type and the reason in one line.
-Then list the user roles that use it. A product used by several roles is
-reviewed once per role at Gate 4.
+## Step 2 — Gate 1 and Gate 2
 
-Then fill the context card from
-[references/context-card-template.md](references/context-card-template.md).
-Show it to the user as five plain lines (who uses it, when, their problem,
-the one job, what is already agreed) and invite correction. Use plain words:
-no gate names, no type names, no codes. Continue unless a
-blocking field is empty. The card names the one job the product exists to do.
-If you cannot write that job in one sentence, that is the first finding.
+Run Gate 1 (understand the data) and Gate 2 (the exact use case) from
+[references/session-flow.md](references/session-flow.md). Classify the product
+type with [references/archetypes.md](references/archetypes.md), list the user
+roles, and fill the context card
+([references/context-card-template.md](references/context-card-template.md)).
+Show the card back as five plain lines (who uses it, when, their problem, the
+one job, what is already agreed) and invite correction. Use plain words: no
+gate names, no type names, no codes.
 
-## Step 3 — Gates 2 to 5
+Grade each gate Pass, Pass with notes or Fail. If either fails, ask the short
+quiz once, re-judge once, and if it still fails, stop. Write a short "Stopped
+early" report (see the report format). Do not review the solution.
 
-Run each gate from
+## Step 3 — Gate 3 and Gate 4
+
+Only now take the solution: open the live link, read the screenshots or PDF.
+Run the checks in
 [references/gate-checklists.md](references/gate-checklists.md), applying the
-archetype's extra checks and skipping groups that do not apply. Each check
+type's extra checks and skipping groups that do not apply. Gate 3 (does it
+land) uses Checks C and D. Gate 4 (design quality) uses Check E. Each check
 points to a pattern in
 [references/feedback-patterns.md](references/feedback-patterns.md), which holds
 the recurring misses that PMs flagged across real product reviews, with the
-test for each. Use the pattern ID on each finding. Patterns marked
+test for each. Use the pattern ID to think; do not print it. Patterns marked
 **hand-off** are out of scope for findings: use them only to write the
 hand-off list.
 
@@ -231,8 +259,10 @@ Rules while reviewing:
 
 - Review what a person sees and does. Judge by whether they can understand,
 find, finish and trust, not by taste.
-- Read every screen as each role would at first sight, then as the PM who must
-defend it.
+- Role-play the PMM first. Read every screen as them, in first person. Then
+switch to the product leader voice for the verdict.
+- Accurate is not enough. A correct screen that is hard to consume at a glance
+is a fail.
 - Check that the same thing is named, shaped and placed the same way
 everywhere. Exceptions need a reason on the screen.
 - A finding needs an observable fact on screen. If it needs a database to
@@ -241,13 +271,14 @@ confirm, it is a hand-off item.
 ## Step 4 — Report
 
 Produce the report exactly as specified in
-[references/report-format.md](references/report-format.md): a bottom line, the
-three biggest problems, a first-person "through the user's eyes" block for each
-role, a "can they finish their task" list, must-fix items, should-fix items, small polish, the
-questions the PM will ask, what is already good, a short "ask the owner" list,
-and one copy-paste fix list. The report must be easy to read in two minutes by
-someone who is not a reviewer: plain words, short cells, every list of items
-as a table, no pattern codes, no jargon.
+[references/report-format.md](references/report-format.md): the header, a gate
+table (pass or fail and why for each of the four gates), "As the PMM, I'd say"
+in first person, the product leader verdict, the top 3 changes before the next
+review, the questions the developer must answer, then the detail tables (can
+they finish their task, must fix, should fix, small polish, already good, ask
+the owner, copy-paste fix list). The report must be easy to read in two minutes
+by a developer new to product work: plain words, short cells, every list of
+items as a table, no pattern codes, no jargon.
 
 Worked samples are in
 [assets/worked-example.md](assets/worked-example.md) (an AI suggestion tool) and
@@ -283,13 +314,13 @@ needs a second read.
 ## Tips
 
 1. **Name the roles.** A rep, a manager and a CS lead read the same page
-differently. The review is only as good as the role list.
-2. **Feed past feedback.** Paste earlier review notes or transcripts. Repeat
-misses are the cheapest to catch.
+ differently. The review is only as good as the role list.
+2. **Feed past feedback.** Paste earlier review notes or transcripts, including
+ the product leader's feedback to you. Repeat misses are the cheapest to catch.
 3. **State the settled decisions.** Anything already agreed is marked settled,
-so the review does not reopen it.
-4. **Run it twice.** Once on the first working version for Gates 1 to 3, again
-after fixes for Gates 4 and 5.
+ so the review does not reopen it.
+4. **Run it twice.** Once on the idea and first screens (Gates 1 to 3), again
+ after fixes (Gates 3 and 4).
 5. **Review one use case at a time.** A product with two jobs gets two reviews.
 
 ## Local mode (default)
