@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "2"
-  zime:marketplace-version: 0.1.25
+  zime:skill-version: "3"
+  zime:marketplace-version: 0.1.26
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `2` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `3` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 # Battle card
 
@@ -57,39 +57,46 @@ Date range: pass `start_date` and `end_date` (YYYY-MM-DD, deal close dates)
 only when the user gave a range; turn "last 6 months" or "this quarter" into
 dates. With no range, send neither: Zime uses the last 12 months.
 
+Product: when the user names one of the company's own products ("a Palo Alto
+battle card for ZTNA"), pass it as `product`. The card then uses only the calls
+where that product was discussed beside the competitor, and counts only their
+deals. If the answer is `no_match`, show the listed products and ask which one.
+Never present a card built without `product` as a card for one product. With
+no product named, send none: the card covers all products.
+
 ## Steps
 
 1. **Competitor.** Call `battle_card_build` with `competitor` set to the name
-the user gave. If the answer is `multiple_matches` or `no_match`, show the
-candidates with their closed won and lost counts and ask which one; then
-use its `competitor_id`. If the user asks what is available, call
-`battle_card_competitors`.
+ the user gave. If the answer is `multiple_matches` or `no_match`, show the
+ candidates with their closed won and lost counts and ask which one; then
+ use its `competitor_id`. If the user asks what is available, call
+ `battle_card_competitors`.
 2. **Card file.**
    - `upload`: read the whole attached document and pass its text as
-   `card_text`, and the file's name as `card_file_name`. Keep headings, list
-   items and table rows as plain text lines; do not summarise or reorder.
-   The limit is 60,000 characters: if the document is longer, tell the user
-   and ask which part is the battle card.
+    `card_text`, and the file's name as `card_file_name`. Keep headings, list
+    items and table rows as plain text lines; do not summarise or reorder.
+    The limit is 60,000 characters: if the document is longer, tell the user
+    and ask which part is the battle card.
    - `redline`: send no file. If the answer lists several card files, ask the
-    user to pick one and send its `document_id`. If Zime says there is no
-    card file, offer `upload` (attach the card) or `build`.
+   user to pick one and send its `document_id`. If Zime says there is no
+   card file, offer `upload` (attach the card) or `build`.
    - `build`: nothing to send.
 3. **Cost.** The first `battle_card_build` call (no `confirm`) starts nothing.
-It returns `cost.credits` and `closed_deals`. Tell the user, in one short
-message: the competitor, the mode, the date range, closed deals (won and
-lost), and the credits. If `low_data` is true, say the card will be thin.
-Ask to confirm.
+ It returns `cost.credits` and `closed_deals`. Tell the user, in one short
+ message: the competitor, the mode, the date range, closed deals (won and
+ lost), and the credits. If `low_data` is true, say the card will be thin.
+ Ask to confirm.
 4. **Start.** Only after a clear yes, call `battle_card_build` again with the
-same arguments, `confirm: true`, and the `document_id` from step 3 (do not
-send `card_text` again). Keep the `version_id`. If `already_running` is
-true, say a build was already in progress and you are following that one.
+ same arguments, `confirm: true`, and the `document_id` from step 3 (do not
+ send `card_text` again). Keep the `version_id`. If `already_running` is
+ true, say a build was already in progress and you are following that one.
 5. **Wait.** Call `battle_card_status` with the `version_id` about once a
-minute. Tell the user the step when it changes. Stop when `status` is
-`completed`, `partial`, `failed` or `cancelled`. A build takes a few
-minutes. On `failed` or `cancelled`, give the `error` text and stop. On
-`partial`, say some sections did not finish.
+ minute. Tell the user the step when it changes. Stop when `status` is
+ `completed`, `partial`, `failed` or `cancelled`. A build takes a few
+ minutes. On `failed` or `cancelled`, give the `error` text and stop. On
+ `partial`, say some sections did not finish.
 6. **Read.** Call `battle_card_get` with the `competitor_id` and the
-`version_id`.
+ `version_id`.
 
 To only read a card that already exists ("show me our Gong battle card"),
 skip to step 6 with no `version_id`. If `version` is null, no card has been
@@ -127,10 +134,27 @@ in yourself.
 - Use the numbers exactly as returned. Do not add them up differently, and do
 not compute a win rate.
 
-Close with: the card is a draft; approving or rejecting suggestions, the
-quotes and deal lists behind each count, public sources, and publishing are in
-Zime under Winbook, Battle card (`dashboard_path`). If
-`unsupportedFilters` is not empty, say those filters were not applied.
+Close with: the card is a draft, and the user can tell you which suggestions
+to approve or reject and then ask you to publish. The quotes and deal lists
+behind each count, and public sources, are in Zime under Winbook, Battle card
+(`dashboard_path`). If `unsupportedFilters` is not empty, say those filters
+were not applied.
+
+## Approve, reject and publish
+
+Everything here is saved in Zime, so the dashboard shows the same state.
+
+1. **Approve or reject.** When the user names suggestions, call
+ `battle_card_review` with `decisions`: one entry per suggestion, with the
+ suggestion's `id` from `battle_card_get` and `approve`, `reject` or `undo`.
+ If they changed the wording, send it as `edited_text`. Use
+ `all_pending` only when the user said all. Never decide a suggestion the
+ user did not name.
+2. **Publish.** When the user asks to publish, call `battle_card_publish`
+ without `confirm`. Show the approved, pending and rejected counts and say
+ that publishing shows the card to reps with the approved suggestions added.
+ After a clear yes, call again with `confirm: true`.
+3. After either step, update the artifact so its statuses match.
 
 ## Routing
 
