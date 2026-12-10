@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "3"
-  zime:marketplace-version: 0.1.26
+  zime:skill-version: "4"
+  zime:marketplace-version: 0.1.27
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `3` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `4` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 # Battle card
 
@@ -104,47 +104,46 @@ built: offer to build one.
 
 ## Show the card
 
-Show the card as an artifact, not as chat text. Create one self-contained
-HTML artifact titled "&lt;our company&gt; vs &lt;competitor&gt; battle card", and keep the
-chat reply to two or three lines (what was built, deal counts, credits used).
-Only if artifacts are not available, show the same content in the chat as
-tables.
+Show the card as an artifact, not as chat text, and keep the chat reply to two
+or three lines (what was built, deal counts, credits used). If artifacts are
+not available, show the same content in the chat as tables.
 
-In the artifact, lead with a header: competitor, the close date range, closed
-deals (total, won, lost) as three count tiles, and how many suggestions are
-pending.
+`battle_card_get` returns a `present` field with an HTML template that looks
+and works like the Battle card page in Zime: a section list on the left, three
+count tiles, one table per block (In your battle card | What customers say |
+How reps respond | What Zime suggests), Won and Lost rows with deal counts,
+the three follow-through boxes (Followed, Partially followed, Not followed),
+suggestion boxes with Approve and Reject, and a "New, not in your card" badge.
+Build the artifact from that template:
 
-Then one table per block, in the order returned, with these columns:
+- Copy the template exactly. Replace the token `__CARD__` with the JSON of the
+answer's `data` (every section, block, row and suggestion, word for word),
+leaving out only `present` and `dashboard_path` and adding
+`"companyName": "<our company>"`. Replace `BATTLE_CARD_TITLE` with
+"&lt;our company&gt; vs &lt;competitor&gt; battle card".
+- Change nothing else: no restyling, no extra scripts, fonts or images, no
+summaries, no reordering, no findings of your own.
+- A side with no data shows `N/A`. Never fill it in yourself. Use the numbers
+exactly as returned. Do not compute a win rate.
+- The artifact's buttons work on their own: the section list jumps to a
+section, the tiles filter rows by won or lost, block headers collapse, "Needs
+review" hides finished rows, long text expands, and Approve, Reject, Undo and
+Approve all mark suggestions. "Copy my decisions for Claude" gives the user a
+line to paste back.
 
-
-| In your battle card | What customers say | How reps respond | What Zime suggests |
-| ------------------- | ------------------ | ---------------- | ------------------ |
-
-
-- **In your battle card:** the row's `line`. Mark rows with `source: new` as
-"New, not in your card".
-- **What customers say:** for won and for lost, the deal count and
-`customersSay`. Example: "Won (2 deals): … / Lost (5 deals): …".
-- **How reps respond:** for won and for lost, `repsRespond`, with the
-followed, partly and not followed counts when present.
-- **What Zime suggests:** each suggestion's `action` and `text`, with its
-status when it is not pending.
-- A side with no data, or a row with no suggestion, shows `N/A`. Never fill it
-in yourself.
-- Use the numbers exactly as returned. Do not add them up differently, and do
-not compute a win rate.
-
-Close with: the card is a draft, and the user can tell you which suggestions
-to approve or reject and then ask you to publish. The quotes and deal lists
-behind each count, and public sources, are in Zime under Winbook, Battle card
-(`dashboard_path`). If `unsupportedFilters` is not empty, say those filters
-were not applied.
+Close with: the card is a draft, and the user can approve or reject
+suggestions in the artifact, paste the decisions back, and then ask you to
+publish. The quotes and deal lists behind each count, and public sources, are
+in Zime under Winbook, Battle card (`dashboard_path`). If `unsupportedFilters`
+is not empty, say those filters were not applied.
 
 ## Approve, reject and publish
 
 Everything here is saved in Zime, so the dashboard shows the same state.
 
-1. **Approve or reject.** When the user names suggestions, call
+1. **Approve or reject.** When the user names suggestions, or pastes the
+ decisions line from the artifact ("Approve these battle card suggestions:
+ ..."), call
  `battle_card_review` with `decisions`: one entry per suggestion, with the
  suggestion's `id` from `battle_card_get` and `approve`, `reject` or `undo`.
  If they changed the wording, send it as `edited_text`. Use
