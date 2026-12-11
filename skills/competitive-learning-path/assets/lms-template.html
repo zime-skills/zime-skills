@@ -165,7 +165,7 @@ const link = (id) => { const q = Q[id], c = C[q[0]]; return c[4] + '?t=' + q[1];
 function quote(id) {
   const q = Q[id], c = C[q[0]], f = el('figure', null, 'q' + (q[4] === 'rep' ? ' rep' : q[4] === 'coach' ? ' coach' : ''));
   f.append(el('span', q[4] === 'buyer' ? 'Buyer' : q[4] === 'rep' ? 'Our rep' : 'Coaching', 'lab'), el('blockquote', '"' + q[5] + '"'));
-  const by = el('figcaption', null, 'by'); const nm = q[3].replace(', ' + c[2], '').replace(' (Superna call)', ''); by.append(el('span', nm + ' · ' + c[2] + ' · ' + fmt(c[0])));
+  const by = el('figcaption', null, 'by'); const nm = q[3].replace(', ' + c[2], ''); by.append(el('span', nm + ' · ' + c[2] + ' · ' + fmt(c[0])));
   if (c[3] === 'won' || c[3] === 'lost') by.append(el('span', c[3] === 'won' ? 'Won' : 'Lost', 'tag ' + c[3]));
   const a = el('a', 'Hear it at ' + q[2]); a.href = link(id); a.target = '_blank'; a.rel = 'noopener'; by.append(a);
   f.append(by); return f;

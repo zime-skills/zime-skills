@@ -1,7 +1,7 @@
 # Learning path data file
 
 One JSON file holds everything the page shows. `scripts/build_path.py` checks it and builds the page.
-`example-gong.json` is a complete, real example: copy its shape.
+`example.json` is a complete, made up sample: copy its shape, never its content.
 
 ## Evidence (from Zime, never invented)
 
