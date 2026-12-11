@@ -1,0 +1,1164 @@
+{
+ "calls": {
+  "su0917": [
+   "2026-09-17",
+   "30 min with Sanchit (Robert Adams)",
+   "Superna",
+   "won",
+   "https://zimeapp.zime.ai/recordings/192189"
+  ],
+  "su0918": [
+   "2026-09-18",
+   "Superna\u003c>Zime intro",
+   "Superna",
+   "won",
+   "https://zimeapp.zime.ai/recordings/192653"
+  ],
+  "su0925": [
+   "2026-09-25",
+   "30 min with Sanchit (Robert Adams)",
+   "Superna",
+   "won",
+   "https://zimeapp.zime.ai/recordings/195486"
+  ],
+  "su0929": [
+   "2026-09-29",
+   "Superna\u003c>Zime intro",
+   "Superna",
+   "won",
+   "https://zimeapp.zime.ai/recordings/196770"
+  ],
+  "su1019": [
+   "2026-10-19",
+   "Starting POC with Zime | Superna",
+   "Superna",
+   "won",
+   "https://zimeapp.zime.ai/recordings/205856"
+  ],
+  "bb0814": [
+   "2026-08-14",
+   "Zime/Backblaze Call",
+   "Backblaze",
+   "lost",
+   "https://zimeapp.zime.ai/recordings/187395"
+  ],
+  "gu1022": [
+   "2026-10-22",
+   "30 min with Sanchit (Varun Kohli)",
+   "Gurucul",
+   "lost",
+   "https://zimeapp.zime.ai/recordings/207580"
+  ],
+  "ne1204": [
+   "2026-12-04",
+   "Sales of new product: drive adoption of new messaging, discovery",
+   "Neuron7",
+   "open",
+   "https://zimeapp.zime.ai/recordings/229993"
+  ],
+  "sk1112": [
+   "2026-11-12",
+   "Skan x Zime Weekly Check-in",
+   "Skan AI",
+   "customer",
+   "https://zimeapp.zime.ai/recordings/219350"
+  ],
+  "vz1110": [
+   "2026-11-10",
+   "AI-Roadmap to drive automation & outcomes",
+   "Verizon Connect",
+   "open",
+   "https://zimeapp.zime.ai/recordings/218338"
+  ],
+  "sn1103": [
+   "2026-11-03",
+   "Sales playbooks",
+   "ServiceNow",
+   "open",
+   "https://zimeapp.zime.ai/recordings/213008"
+  ],
+  "sw1203": [
+   "2026-12-03",
+   "Sync on AI",
+   "SonicWall",
+   "customer",
+   "https://zimeapp.zime.ai/recordings/229366"
+  ],
+  "sf1119": [
+   "2026-11-19",
+   "Selling AI Data Control (Ref: Roshmik)",
+   "Skyflow",
+   "open",
+   "https://zimeapp.zime.ai/recordings/223721"
+  ],
+  "ig1023": [
+   "2026-10-23",
+   "Zime Demo: Sanchit and Sid",
+   "Infogain",
+   "customer",
+   "https://zimeapp.zime.ai/recordings/208356"
+  ],
+  "ku1204": [
+   "2026-12-04",
+   "30 mins with Shekhar Gupta (Kurt Gantrish)",
+   "Prospect",
+   "open",
+   "https://zimeapp.zime.ai/recordings/229693"
+  ],
+  "ro1209": [
+   "2026-12-09",
+   "Rob\u003c>Shekhar (Zime)",
+   "Prospect",
+   "open",
+   "https://zimeapp.zime.ai/recordings/231793"
+  ],
+  "na1119": [
+   "2026-11-19",
+   "Navin/Sanchit",
+   "Prospect",
+   "open",
+   "https://zimeapp.zime.ai/recordings/222963"
+  ],
+  "in1121": [
+   "2026-11-21",
+   "Call, Nov 21, 08:08 PM (role play coaching)",
+   "Zime internal",
+   "internal",
+   "https://zimeapp.zime.ai/recordings/224419"
+  ],
+  "in1116": [
+   "2026-11-16",
+   "CS outcomes weekly",
+   "Zime internal",
+   "internal",
+   "https://zimeapp.zime.ai/recordings/220908"
+  ],
+  "in1118": [
+   "2026-11-18",
+   "Shekhar \u003c> Nishant | BDR role",
+   "Zime internal",
+   "internal",
+   "https://zimeapp.zime.ai/recordings/222740"
+  ],
+  "in1119": [
+   "2026-11-19",
+   "Coffee Sanchit / Michael / Philippe",
+   "Zime internal",
+   "internal",
+   "https://zimeapp.zime.ai/recordings/223740"
+  ]
+ },
+ "q": {
+  "adam1": [
+   "su0918",
+   400,
+   "00:06:45",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "We had Gong here in the past, and one of the things that made it kind of a failure here was the fact that my rep is going to talk to some rep in Dell, and they're going to cover 10 different accounts in the same call."
+  ],
+  "adam2": [
+   "su0918",
+   400,
+   "00:07:06",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "At the end of the day, yeah, it might capture the conversation properly, but it doesn't feed any of that information into the right places."
+  ],
+  "san1": [
+   "su0918",
+   400,
+   "00:08:59",
+   "Sanchit Garg, Zime",
+   "rep",
+   "I hear you, Adam. And yes, if you are talking to a partner, and I'm guessing Dell is almost like a partner, you are doing a very different playbook."
+  ],
+  "san2": [
+   "su0918",
+   1696,
+   "00:28:40",
+   "Sanchit Garg, Zime",
+   "rep",
+   "Yes and no, Adam. We are working with SonicWall HP. I'll tell you what is possible and what is not. [...] So there's accuracy that is 70, 80%, but not 100%."
+  ],
+  "adam3": [
+   "su0918",
+   1696,
+   "00:29:24",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "That's fair."
+  ],
+  "adam4": [
+   "su0918",
+   2465,
+   "00:41:10",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "the call recording functionality, that's just, you have what, some plug in into Teams or Zoom or whatever else we're using and it pops up like it would in Gong and it handles it all like that? Or is there a requirement to have a separate? technology there."
+  ],
+  "san3": [
+   "su0918",
+   2465,
+   "00:41:32",
+   "Sanchit Garg, Zime",
+   "rep",
+   "No, Adam, and thank you for the question. We have our own call recording. You don't need a separate feature."
+  ],
+  "adam5": [
+   "su0929",
+   325,
+   "00:05:30",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "a lot of the similar stuff that we would be used to seeing on the Gong side, like, you know, who spoke and when, transcript of the call."
+  ],
+  "san4": [
+   "su0929",
+   325,
+   "00:05:59",
+   "Sanchit Garg, Zime",
+   "rep",
+   "Firstly, you know, these checklists are very custom to me. And if I'm selling to, you know, storage folks, my playbooks are very different. Gong does not have that nuance of understanding your playbooks."
+  ],
+  "adam6": [
+   "su0929",
+   1396,
+   "00:23:21",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "I think one of the things that we still need to prove out, because this is a core use case for us, is will this work in a multi-account conversation? [...] Because that's where Gong fell down for us before."
+  ],
+  "san5": [
+   "su0929",
+   1396,
+   "00:23:59",
+   "Sanchit Garg, Zime",
+   "rep",
+   "Understood, Adam, and that thing that we should do the POC on that use case. Here, I'll tell you what will be done with high confidence and what's in the medium confidence."
+  ],
+  "san6": [
+   "su0929",
+   1396,
+   "00:24:39",
+   "Sanchit Garg, Zime",
+   "rep",
+   "But if a partner and rep have not talked about account names, and they're just grappling over 5 accounts in the same sentence, AI can't do anything there."
+  ],
+  "san7": [
+   "su0929",
+   684,
+   "00:11:42",
+   "Sanchit Garg, Zime",
+   "rep",
+   "Yeah, we typically do per seat basis, $90 per user per month. That's far cheaper than Gong and far more effective than Gong."
+  ],
+  "adam7": [
+   "su1019",
+   582,
+   "00:09:47",
+   "Adam Laub, Chief Growth Officer",
+   "buyer",
+   "We're looking at zime because Gong doesn't really work for us in the way that it operates. Zime has a more flexible platform here, and a lot of really great capabilities, features, and functions above it."
+  ],
+  "san8": [
+   "su1019",
+   702,
+   "00:11:47",
+   "Sanchit Garg, Zime",
+   "rep",
+   "So, he's telling me gong. Everybody come up suparna. It's telling me all the deals I have won in the past against gong. And it's telling me what to say. Not to say, you know, things like those?"
+  ],
+  "brett": [
+   "su0925",
+   1217,
+   "00:20:22",
+   "Brett Ferancy (Superna call)",
+   "buyer",
+   "you know we have gong, spinach, and other tools that can record calls and meetings and provide summaries and? Um, action items and follow-ups, but it doesn't, um, take that next step and help our sellers truly understand. Um, what to do?"
+  ],
+  "san9": [
+   "su0925",
+   1253,
+   "00:20:58",
+   "Sanchit Garg, Zime",
+   "rep",
+   "And how would like, how would the cro see this problem? How would he verbalize this problem?"
+  ],
+  "rob1": [
+   "su0917",
+   747,
+   "00:12:32",
+   "Robert Adams, referrer and adviser",
+   "buyer",
+   "the playbooks and stuff and the scoring, like. That to me, I think still, is the the differentiation, in my opinion, especially in the gong."
+  ],
+  "bern1": [
+   "bb0814",
+   1052,
+   "00:17:37",
+   "Bernie Cohen, Backblaze",
+   "buyer",
+   "We use Salesforce. We use Gong. We obviously use Zoom."
+  ],
+  "shek1": [
+   "bb0814",
+   1079,
+   "00:18:04",
+   "Shekhar Gupta, Zime",
+   "rep",
+   "But Gong specifically is, like, giving you insight which is a horizontal AI. It doesn't it's giving you template based approaches, doing a good job at giving you meeting summaries, but it's not doing a good job in terms of your own playbook."
+  ],
+  "shek2": [
+   "bb0814",
+   1079,
+   "00:18:04",
+   "Shekhar Gupta, Zime",
+   "rep",
+   "You can use our recorder. You can use Gong. We're fine with that, your emails."
+  ],
+  "bern2": [
+   "bb0814",
+   1381,
+   "00:23:06",
+   "Bernie Cohen, Backblaze",
+   "buyer",
+   "the one screen I saw looked a lot like Gong and Gong forecast where it has the different dots. You know, behaviors, obviously, different people have different ones."
+  ],
+  "shek3": [
+   "bb0814",
+   1414,
+   "00:23:39",
+   "Shekhar Gupta, Zime",
+   "rep",
+   "Yeah. So you can have all of that within the playbook because what Gong misses is this brain. Gong does not have your way of, operating behind the scene. It has the data, but it doesn't have the, the embedding of your strategies, your winning behaviors"
+  ],
+  "varun": [
+   "gu1022",
+   100,
+   "00:01:45",
+   "Varun Kohli, CMO, Gurucul",
+   "buyer",
+   "We don't have Gong. We have Zoom, AI, but I have looked at if we should get Gong or not, but we're not recording it."
+  ],
+  "san10": [
+   "gu1022",
+   123,
+   "00:02:08",
+   "Sanchit Garg, Zime",
+   "rep",
+   "So that that is enough for you to get insights of calls, call by call. And you can update CRM. You can write your own in house things. Where it starts failing is when you have... When you have to encode this tribal knowledge and get the rep to do it."
+  ],
+  "amit1": [
+   "ne1204",
+   264,
+   "00:04:29",
+   "Amit Verma, Neuron7",
+   "buyer",
+   "some of the things that Zime is doing, some, not all, of course, can be, achieved inside of Gong."
+  ],
+  "san11": [
+   "ne1204",
+   2353,
+   "00:39:18",
+   "Sanchit Garg, Zime",
+   "rep",
+   "it's like a system that keeps learning, and this is what Gong does not have. So while Gong is trained on thousands of go-to markets, I am only trained on Neuron 7."
+  ],
+  "niken": [
+   "ne1204",
+   3089,
+   "00:51:34",
+   "Niken Patel, Neuron7",
+   "buyer",
+   "and measure every deal against it is what boggles my mind. If you have that technology, then you should definitely beat Kong."
+  ],
+  "san12": [
+   "ne1204",
+   3089,
+   "00:51:54",
+   "Sanchit Garg, Zime",
+   "rep",
+   "That is like a piece of cake for me. I can codify, I can test, I can keep it accurate, and I can make sure every rep is doing it. But my question to you is why? Why even codify this? What happens if you don't codify it, and it remains in your head?"
+  ],
+  "ken1": [
+   "sk1112",
+   1450,
+   "00:24:15",
+   "Kenny Cao, Skan AI",
+   "buyer",
+   "I'm trying to keep Zime over Gone, because you guys know Ben preferred Gone, like he used Gone for his life"
+  ],
+  "ken2": [
+   "sk1112",
+   1865,
+   "00:31:10",
+   "Kenny Cao, Skan AI",
+   "buyer",
+   "So what you need to argue is like, yes, it looks the same, but the contents are different. The insights that we're serving are more accurate and whatever."
+  ],
+  "ani1": [
+   "sk1112",
+   1865,
+   "00:31:53",
+   "Aniruddha Verma, Zime",
+   "rep",
+   "Zime will rate it high only when there's a... when not just when there's a mention, but when there's a clear chance of the deal moving forward, even with the competitor there."
+  ],
+  "ken3": [
+   "sk1112",
+   1974,
+   "00:32:59",
+   "Kenny Cao, Skan AI",
+   "buyer",
+   "because on the surface, it all looks the same. Like, I saw you guys, I saw gone, I saw letter AI, like I'm talking to them, and there was like, we have this too, like, okay."
+  ],
+  "ken4": [
+   "sk1112",
+   1387,
+   "00:23:12",
+   "Kenny Cao, Skan AI",
+   "buyer",
+   "But let's say this, like if I today migrate my whole platform to Gone, look at the wrong historical chat for me."
+  ],
+  "eric": [
+   "vz1110",
+   960,
+   "00:16:05",
+   "Eric Reckman, Verizon Connect",
+   "buyer",
+   "It's it's, again, using a specific string that we don't update. It doesn't learn real real time to your point, like I think yours does, or if we wanna pivot to a different initiative, we'd have to rebuild all this"
+  ],
+  "san13": [
+   "vz1110",
+   1163,
+   "00:19:28",
+   "Sanchit Garg, Zime",
+   "rep",
+   "You can't configure Gong for the new patterns, anti patterns. It takes... It's easy to build agents, but very hard to write those patterns, anti patterns of what makes you win."
+  ],
+  "chr1": [
+   "sn1103",
+   1310,
+   "00:22:16",
+   "Christian Arrigo, ServiceNow",
+   "buyer",
+   "You might be able to get that from Gong. Like, it doesn't tell me how it's different, though, when it comes to winning behaviors."
+  ],
+  "san14": [
+   "sn1103",
+   1476,
+   "00:24:41",
+   "Sanchit Garg, Zime",
+   "rep",
+   "Because that's a great question, because we are seeing that all the deals that move forward, what's the customer response time? What's the customer intent on each behavior?"
+  ],
+  "chr2": [
+   "sn1103",
+   1476,
+   "00:24:51",
+   "Christian Arrigo, ServiceNow",
+   "buyer",
+   "Yeah, I think focusing on that, that to me is the difference. [...] Because Gong can't do that."
+  ],
+  "chr3": [
+   "sn1103",
+   1591,
+   "00:26:36",
+   "Christian Arrigo, ServiceNow",
+   "buyer",
+   "They didn't really leverage Gong. The only thing they used it for was call recording."
+  ],
+  "chr4": [
+   "sn1103",
+   1723,
+   "00:28:48",
+   "Christian Arrigo, ServiceNow",
+   "buyer",
+   "I did build something… I built a… I think it was a skill in Claude. It basically plugged in the feedback from Gong."
+  ],
+  "san15": [
+   "sn1103",
+   1723,
+   "00:29:24",
+   "Sanchit Garg, Zime",
+   "rep",
+   "The accuracy is the point, because a lot of times you hear that it'll give you AS log. It's not going to tell you what your topics would do, what your CRO would do. And that's why somebody has to put evals and measure that correlation."
+  ],
+  "chr5": [
+   "sn1103",
+   1769,
+   "00:29:34",
+   "Christian Arrigo, ServiceNow",
+   "buyer",
+   "I know Gong really well on its accuracy and the lack of it."
+  ],
+  "aus": [
+   "sw1203",
+   1977,
+   "00:33:02",
+   "Austin Fanning, SonicWall",
+   "buyer",
+   "We can't build it fast enough. You know we can't bring on gong and implement it fast enough."
+  ],
+  "kl1": [
+   "sf1119",
+   405,
+   "00:06:50",
+   "Ken Laversin, Skyflow",
+   "buyer",
+   "we have Gong, it gives us, you know, I get a deal-by-deal summary, Gong does some AI and says, hey, you know, this deal's at risk, this deal's at risk, but, like, we don't really… You know, I read it for, like, 15 seconds, and then I move on, right?"
+  ],
+  "kl2": [
+   "sf1119",
+   674,
+   "00:11:25",
+   "Ken Laversin, Skyflow",
+   "buyer",
+   "Our business is obviously A lot different than… everything that Gong's been trained on, right?"
+  ],
+  "san16": [
+   "sf1119",
+   686,
+   "00:11:33",
+   "Sanchit Garg, Zime",
+   "rep",
+   "So, we are the model, and for that training, I need to interview you. I need to learn those things"
+  ],
+  "sid": [
+   "ig1023",
+   283,
+   "00:04:48",
+   "Sid Mukherjee, Infogain",
+   "buyer",
+   "But you're doing recording as well. Right? So why won't they just rip and replace Gong with you?"
+  ],
+  "san17": [
+   "ig1023",
+   288,
+   "00:04:53",
+   "Sanchit Garg, Zime",
+   "rep",
+   "They would. Not on day one."
+  ],
+  "kurt": [
+   "ku1204",
+   1076,
+   "00:18:01",
+   "Kurt Gantrish",
+   "buyer",
+   "when they first rolled out Gong, I thought, well, this is gonna be this is gonna be good, you know, because... Yeah. But what didn't happen and... Is that it didn't put itself in my workflow."
+  ],
+  "rob2": [
+   "ro1209",
+   545,
+   "00:09:30",
+   "Rob",
+   "buyer",
+   "I never saw anything that moved the bottom line."
+  ],
+  "navin": [
+   "na1119",
+   1939,
+   "00:32:24",
+   "Navin Madhavan",
+   "buyer",
+   "my old head of sales signed a 3-year contract with Gong. And Gong is one of the tools that, my head of product hates. [...] So, that 3-year window is time for us to build it ourselves, looks like."
+  ],
+  "c_shash1": [
+   "in1121",
+   3678,
+   "01:01:23",
+   "Shashank, coaching Kevin",
+   "coach",
+   "It would be more convincing to me is that when you ask me more more questions to go deeper into what Gong solves today, what is something that you don't get from Gong."
+  ],
+  "c_shash2": [
+   "in1121",
+   3695,
+   "01:01:40",
+   "Shashank, coaching Kevin",
+   "coach",
+   "If you figure out a gap and help a prospect also visualize that gap, then whatever you say is not is not... Is... It would not be like you are making your claim. We'll be like, okay. I also see the same gap."
+  ],
+  "c_san1": [
+   "in1116",
+   1371,
+   "00:22:56",
+   "Sanchit Garg, coaching CS",
+   "coach",
+   "abstractly accuracy, like a very wild term. Even gong would claim it."
+  ],
+  "c_shek": [
+   "in1118",
+   1769,
+   "00:29:34",
+   "Shekhar Gupta, coaching a BDR",
+   "coach",
+   "we are not a conversation tool. We're not our conversation intelligence platform."
+  ],
+  "c_san2": [
+   "in1119",
+   2958,
+   "00:49:23",
+   "Sanchit Garg",
+   "coach",
+   "sometimes my customer have a new hiring who loves Gong, And they're like, let's get Gong. [...] but we have to proactive and understand and ask, hey, who's the new person?"
+  ]
+ },
+ "deals": [
+  {
+   "name": "Superna",
+   "outcome": "won",
+   "close": "2026-12-04",
+   "amount": "$28,000",
+   "owner": "Sanchit Garg",
+   "url": "https://zimeapp.zime.ai/insights/deal/64419777414?tab=deal-activity",
+   "story": "Partner-led sales through Dell. Gong had failed them because one partner call covers many accounts. Sanchit stated the limits honestly, proposed a POC on that exact use case, and Adam pitched Zime to his own team as the flexible alternative to Gong."
+  },
+  {
+   "name": "Backblaze | CRO",
+   "outcome": "lost",
+   "close": "2026-11-27",
+   "amount": "Not recorded",
+   "owner": "Shekhar Gupta",
+   "url": "https://zimeapp.zime.ai/insights/deal/63666395397?tab=deal-activity",
+   "story": "Gong already in the stack. The buyer said one screen looked like Gong Forecast. Shekhar answered with the playbook brain argument. No loss reason is recorded, so do not assume Gong won it."
+  },
+  {
+   "name": "Gurucul",
+   "outcome": "lost",
+   "close": "2026-11-23",
+   "amount": "Not recorded",
+   "owner": "Sanchit Garg",
+   "url": "https://zimeapp.zime.ai/insights/deal/66544446636?tab=deal-activity",
+   "story": "No Gong in the stack: the CMO had only looked at it. Sanchit said call recorders are not needed and pitched encoding tribal knowledge. The call also raised CRO versus CMO fit and budget. No loss reason is recorded."
+  }
+ ],
+ "obj": [
+  {
+   "id": "have",
+   "title": "\"We already have Gong\"",
+   "say": [
+    "brett",
+    "bern1",
+    "kl1",
+    "chr3"
+   ],
+   "reply": [
+    "san9",
+    "shek2",
+    "san10"
+   ],
+   "lesson": "Buyers who own Gong mostly use it to record and summarize. Do not attack it. Ask what they still do not get from it, and how their CRO would describe that gap.",
+   "do": "Ask how the CRO would put the problem in their own words, as Sanchit did in the won Superna deal.",
+   "dont": "Do not open with a claim. Our own coaching says find the gap with the buyer first."
+  },
+  {
+   "id": "looks",
+   "title": "\"This looks like Gong Forecast\"",
+   "say": [
+    "bern2",
+    "adam5",
+    "ken3"
+   ],
+   "reply": [
+    "shek3",
+    "san4",
+    "ani1"
+   ],
+   "lesson": "Our screens share a shape with Gong: who spoke, dots, red and green. A customer told us the case to make: it looks the same, but the contents are different.",
+   "do": "Agree it looks similar, then show one insight built from their own playbook that a template cannot produce.",
+   "dont": "Do not argue that the screens are different. Kenny at Skan said on the surface it all looks the same."
+  },
+  {
+   "id": "cando",
+   "title": "\"Gong can already do some of this\"",
+   "say": [
+    "amit1",
+    "chr1",
+    "eric"
+   ],
+   "reply": [
+    "san11",
+    "san13",
+    "san14"
+   ],
+   "lesson": "Buyers know Gong boards, trackers and MEDDPICC scoring. What landed was what changes: when the initiative changes, Gong needs rebuilding, and Gong does not measure how the customer responds to each behavior.",
+   "do": "Ask what happens to their Gong setup when the next initiative arrives. Point to customer response, as Christian at ServiceNow did.",
+   "dont": "Do not say \"we are more accurate\" with nothing behind it. Sanchit: even Gong would claim it."
+  },
+  {
+   "id": "failed",
+   "title": "\"Gong failed us on this. Will you?\"",
+   "say": [
+    "adam1",
+    "adam2",
+    "adam6"
+   ],
+   "reply": [
+    "san1",
+    "san2",
+    "san5",
+    "san6"
+   ],
+   "lesson": "This is the won deal. Sanchit said what Zime does with high confidence and where it will not be accurate, and offered a POC on the exact use case Gong failed. Adam replied: \"That's fair.\"",
+   "do": "Name the limit out loud and test the buyer's real use case in the POC.",
+   "dont": "Do not promise 100%. The 70 to 80% figure was an expectation, not a measured result."
+  },
+  {
+   "id": "build",
+   "title": "\"We'll build it ourselves on Gong transcripts\"",
+   "say": [
+    "navin",
+    "chr4",
+    "aus"
+   ],
+   "reply": [
+    "san15",
+    "san12"
+   ],
+   "lesson": "More buyers now plan to feed Gong transcripts into Claude or an internal tool. A first version is easy. Measuring whether it is right, and keeping it right, is the hard part.",
+   "do": "Ask how they will know the answers are accurate, and who will keep the patterns current.",
+   "dont": "Do not dismiss the build. SonicWall chose Zime because they could not build or roll out Gong fast enough."
+  },
+  {
+   "id": "replace",
+   "title": "\"Why not rip and replace Gong?\"",
+   "say": [
+    "sid",
+    "adam4"
+   ],
+   "reply": [
+    "san17",
+    "san3",
+    "shek2"
+   ],
+   "lesson": "Zime can run beside Gong or record calls itself. Replacement, if it happens, comes later, not on day one.",
+   "do": "Offer to start alongside Gong and let the buyer decide on the recorder later.",
+   "dont": "Do not make Gong replacement the first ask."
+  },
+  {
+   "id": "champ",
+   "title": "\"Our leader prefers Gong\"",
+   "say": [
+    "ken1",
+    "ken4"
+   ],
+   "reply": [
+    "ani1"
+   ],
+   "lesson": "A champion can be fighting for us against an executive who has used Gong for years. New hires who love Gong also trigger evaluations.",
+   "do": "Ask who is new and who has used Gong before, then give the champion proof in the buyer's own data.",
+   "dont": "Do not leave the champion to argue alone."
+  }
+ ],
+ "opens": [
+  [
+   "Not in the workflow",
+   "kurt"
+  ],
+  [
+   "Read for 15 seconds, then ignored",
+   "kl1"
+  ],
+  [
+   "Did not move the bottom line",
+   "rob2"
+  ],
+  [
+   "Fixed setup that does not learn",
+   "eric"
+  ],
+  [
+   "Trained on other businesses",
+   "kl2"
+  ],
+  [
+   "Too slow to roll out",
+   "aus"
+  ]
+ ],
+ "card": {
+  "version": 4,
+  "deals": 7,
+  "won": 4,
+  "lost": 3,
+  "from": "2026-09-11",
+  "to": "2026-12-11"
+ },
+ "subject": "Gong",
+ "slug": "gong",
+ "built": "11 Dec 2026",
+ "hero": {
+  "eyebrow": "Competitive learning path: Gong",
+  "title": "Sell when the buyer already knows Gong",
+  "accent": "already",
+  "lede": "Everything here comes from our own calls: what buyers said about Gong, how our reps answered, and which deals moved. Learn it, practice it, then use it on a live deal."
+ },
+ "opensIntro": "When buyers already have Gong, these are the gaps they name. Each one is an opening for discovery.",
+ "wins": [
+  [
+   "Their playbook, not a template.",
+   "Buyers compared Gong's MEDDPICC boards with playbooks built on how their own team wins."
+  ],
+  [
+   "It keeps learning.",
+   "Verizon Connect said their Gong setup uses fixed strings that need rebuilding when the initiative changes."
+  ],
+  [
+   "Customer response, not just rep behavior.",
+   "ServiceNow said measuring how the customer responds to each behavior is the difference, \"Because Gong can't do that.\""
+  ],
+  [
+   "Honest limits, then a POC on their exact use case.",
+   "This is how Superna was won."
+  ],
+  [
+   "Runs beside Gong.",
+   "Start alongside the recorder they have. Replacement can come later."
+  ]
+ ],
+ "discovery": [
+  "What do you get from Gong today, and what do you still not get from it?",
+  "How would your CRO describe that gap in their own words?",
+  "What do your reps actually use Gong for: recording and notes, or more?",
+  "When your next initiative or new product launches, what has to be rebuilt in your current setup?",
+  "How do you know the insights are right? Who checks them?",
+  "Is anyone new on the team who has used Gong before, or who is pushing for it?",
+  "Which calls does your setup get wrong today? (Superna's answer was partner calls covering many accounts.)"
+ ],
+ "checks": [
+  [
+   "Deal count.",
+   "The battle card counts 7 closed deals (4 won, 3 lost). Zime could confirm Gong on calls in only 3 of them: Superna (won), Backblaze (lost), Gurucul (lost). The other 4 need checking."
+  ],
+  [
+   "Card line misattributed.",
+   "The card says a buyer said Ask Zime \"shows deals won in the past against Gong\". The transcript shows Sanchit said it during the Superna POC demo on 19 Oct 2026."
+  ],
+  [
+   "Loss reasons.",
+   "Neither Backblaze nor Gurucul has a recorded loss reason. Gurucul did not use Gong. Do not tell reps we lost these to Gong."
+  ],
+  [
+   "Price claims.",
+   "Reps quoted $90 and $99 per user per month on calls, and internal calls claimed Gong costs at least 50% more, or that our fee is under 10% of Gong's. None of these is verified. Confirm current pricing before quoting."
+  ],
+  [
+   "Accuracy.",
+   "The 70 to 80% figure Sanchit gave Superna was an expectation before the POC, not a measured result."
+  ],
+  [
+   "Evaluation record.",
+   "One internal call says we have won every Gong evaluation so far. The transcript wording is unclear and there is no count. Do not repeat it."
+  ],
+  [
+   "Public sources.",
+   "The battle card build read 22 public pages about Gong. They are not in this path yet."
+  ]
+ ],
+ "askPlaceholder": "The buyer says Gong already scores MEDDPICC. What worked when that came up?",
+ "clips": [
+  [
+   "adam1",
+   "Why Gong failed at Superna",
+   "The won deal starts here: a partner call that covers ten accounts."
+  ],
+  [
+   "san2",
+   "Stating the limits honestly",
+   "Sanchit says what will and will not be accurate. Adam: \"That's fair.\""
+  ],
+  [
+   "adam7",
+   "The buyer sells it to his own team",
+   "Adam frames Zime against Gong for new stakeholders at the POC kickoff."
+  ],
+  [
+   "bern2",
+   "\"Looks like Gong Forecast\"",
+   "The comparison on the lost Backblaze call, and Shekhar's reply."
+  ],
+  [
+   "ken2",
+   "A customer tells us how to argue it",
+   "Kenny at Skan: it looks the same, so show the contents are different."
+  ],
+  [
+   "chr2",
+   "\"Because Gong can't do that\"",
+   "Christian at ServiceNow names customer response as the difference."
+  ],
+  [
+   "eric",
+   "Gong setups do not learn",
+   "Eric at Verizon Connect on fixed strings and rebuilding for new initiatives."
+  ],
+  [
+   "c_shash2",
+   "Coaching: find the gap first",
+   "Shashank coaches a role play: help the buyer see the gap before you claim it."
+  ]
+ ],
+ "coach": [
+  "c_shash1",
+  "c_shash2",
+  "c_san1",
+  "c_shek"
+ ],
+ "path": [
+  [
+   "Days 1 to 10: learn what buyers say",
+   [
+    [
+     "l1",
+     "Read Gong on our calls",
+     "The three deals and the six gaps buyers name.",
+     2,
+     "#comp"
+    ],
+    [
+     "l2",
+     "Watch the Superna moments",
+     "Why Gong failed there, and how honest limits won the POC.",
+     3,
+     "#watch"
+    ],
+    [
+     "l3",
+     "Watch the Gong Forecast moment",
+     "The lost Backblaze call, then Kenny's advice from Skan.",
+     4,
+     "#watch"
+    ],
+    [
+     "l4",
+     "Study the seven objections",
+     "Read each buyer quote and our reply on the Talk track tab.",
+     7,
+     "#talk"
+    ],
+    [
+     "qz",
+     "Quiz: Gong on our calls",
+     "Submitting it ticks this off.",
+     10,
+     "#quiz"
+    ]
+   ]
+  ],
+  [
+   "Days 11 to 20: practice the conversation",
+   [
+    [
+     "p1",
+     "Role play: the partner-led buyer Gong failed",
+     "On the Practice tab.",
+     12,
+     "#practice"
+    ],
+    [
+     "p2",
+     "Role play: \"This looks like Gong Forecast\"",
+     "On the Practice tab.",
+     14,
+     "#practice"
+    ],
+    [
+     "p3",
+     "Role play: \"Gong can already do this\"",
+     "On the Practice tab.",
+     16,
+     "#practice"
+    ],
+    [
+     "p4",
+     "Role play: the champion whose leader prefers Gong",
+     "On the Practice tab.",
+     18,
+     "#practice"
+    ],
+    [
+     "a1",
+     "Assignment: your Gong discovery plan",
+     "Five questions you will ask, and what a good answer sounds like. Paste a doc link.",
+     20,
+     0,
+     true
+    ]
+   ]
+  ],
+  [
+   "Days 21 to 30: use it on live deals",
+   [
+    [
+     "r1",
+     "Ask Zime how to win against Gong before a call",
+     "Do it before your next call where Gong is in the stack.",
+     22
+    ],
+    [
+     "r2",
+     "Run the discovery questions on a live deal",
+     "Ask what they do not get from Gong before you claim anything.",
+     26
+    ],
+    [
+     "a2",
+     "Assignment: one Gong moment from your own call",
+     "What the buyer said, what you said, what you would change. Paste a doc link.",
+     28,
+     0,
+     true
+    ],
+    [
+     "so",
+     "Manager sign off",
+     "Your manager hears the discovery and two objections.",
+     30
+    ]
+   ]
+  ]
+ ],
+ "scenarios": [
+  [
+   "partner",
+   "The partner-led buyer Gong failed",
+   "Based on Superna (won). You sell through a large partner. One partner call covers ten accounts, and Gong dumped it all into one holding account. You want to know if Zime will do better.",
+   [
+    "Asks how the CRO would describe the problem",
+    "Says plainly what will and will not be accurate",
+    "Proposes a POC on that exact use case"
+   ],
+   [
+    "adam1",
+    "san2"
+   ]
+  ],
+  [
+   "forecast",
+   "\"This looks like Gong Forecast\"",
+   "Based on Backblaze (lost) and Skan. You already use Salesforce, Gong and Zoom. In the demo, one screen with dots for behaviors looks a lot like Gong Forecast to you.",
+   [
+    "Agrees it looks similar instead of arguing",
+    "Shows one insight built from your own playbook",
+    "Asks how your team defines MEDDPICC and where it differs"
+   ],
+   [
+    "bern2",
+    "ken2"
+   ]
+  ],
+  [
+   "cando",
+   "\"Gong can already do this\"",
+   "Based on ServiceNow, Neuron7 and Verizon Connect. You run MEDDPICC boards and trackers in Gong and say multithreading can already be tracked there.",
+   [
+    "Asks what changes when the next initiative arrives",
+    "Talks about customer response to each behavior, not just rep activity",
+    "Avoids \"we are more accurate\" with nothing behind it"
+   ],
+   [
+    "chr1",
+    "eric"
+   ]
+  ],
+  [
+   "champ",
+   "The champion whose leader prefers Gong",
+   "Based on Skan. You like Zime, but your executive has used Gong for years and wants it. You need help making the case internally.",
+   [
+    "Asks who else is involved and who has used Gong",
+    "Offers proof from your own data, not general claims",
+    "Agrees a next step that arms you for the internal meeting"
+   ],
+   [
+    "ken1"
+   ]
+  ]
+ ],
+ "quiz": [
+  [
+   "Why did Gong fail at Superna?",
+   [
+    "It was too expensive",
+    "Partner calls covered many accounts, and Gong put everything into one account",
+    "Reps refused to record calls",
+    "It had no Salesforce integration"
+   ],
+   1
+  ],
+  [
+   "When Adam asked if Zime would handle multi-account calls, what did Sanchit do?",
+   [
+    "Promised 100% accuracy",
+    "Said what would be high confidence and what would not, and proposed a POC on that use case",
+    "Said Gong could do it too",
+    "Changed the subject to pricing"
+   ],
+   1
+  ],
+  [
+   "A Backblaze buyer said one screen looked like what?",
+   [
+    "Salesforce reports",
+    "Gong and Gong Forecast, with dots for behaviors",
+    "A Clari forecast",
+    "A MEDDPICC spreadsheet"
+   ],
+   1
+  ],
+  [
+   "What did Kenny at Skan say we need to argue?",
+   [
+    "That our screens look different",
+    "That we are cheaper",
+    "Yes, it looks the same, but the contents are different",
+    "That Gong is outdated"
+   ],
+   2
+  ],
+  [
+   "What did Christian at ServiceNow say Gong can't do?",
+   [
+    "Record calls",
+    "Track multithreading",
+    "Measure how the customer responds to each behavior",
+    "Summarize meetings"
+   ],
+   2
+  ],
+  [
+   "What did Eric at Verizon Connect say about their Gong setup?",
+   [
+    "It learns in real time",
+    "It uses fixed strings that need rebuilding when the initiative changes",
+    "It replaced their CRM",
+    "Nobody uses it"
+   ],
+   1
+  ],
+  [
+   "What is the coaching from our internal calls on Gong claims?",
+   [
+    "Lead with \"we are more accurate\"",
+    "Ask what they do not get from Gong and let them see the gap first",
+    "Never mention Gong",
+    "Offer a discount immediately"
+   ],
+   1
+  ],
+  [
+   "What do we know about why Backblaze and Gurucul were lost?",
+   [
+    "Both lost to Gong",
+    "Both lost on price",
+    "No loss reason is recorded, and Gurucul did not use Gong",
+    "Both chose to build in-house"
+   ],
+   2
+  ]
+ ],
+ "quizPrompt": "A buyer says: \"We already have Gong.\" Write your first two sentences back."
+}
