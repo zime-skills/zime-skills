@@ -6,17 +6,17 @@ In every question, replace `<product>`, `<from>` and `<to>`. End every question 
 
 | # | `key` | `tab` | `title` | Filled from |
 |---|---|---|---|---|
-| 1 | `buyers` | Who buys | Who buys it | Calls |
-| 2 | `pains` | Pains | Pains and triggers | Calls |
+| 1 | `buyers` | Who buys | Who buys it | Calls, then public pages |
+| 2 | `pains` | Pains | Pains and triggers | Calls, then public pages |
 | 3 | `value` | Value | Value points and positioning | Public pages, then calls |
 | 4 | `discovery` | Discovery | Discovery questions | Calls |
 | 5 | `objections` | Objections | Objections and answers | Calls |
 | 6 | `proof` | Proof | Proof | Public pages, then calls |
-| 7 | `competitors` | Competitors | Competitors that show up | Calls |
-| 8 | `pricing` | Pricing | Pricing and packaging talk | Calls |
+| 7 | `competitors` | Competitors | Competitors that show up | Calls, then competitor pages |
+| 8 | `pricing` | Pricing | Pricing and packaging talk | Calls, then public pricing page |
 | 9 | `process` | Process | Sales process by stage | Calls and deals |
 
-The product's one line (hero text, `product.oneLine`) comes from the company's own website, quoted, or from the document.
+What the product is (`product.about`, shown on Overview) comes from the company's own product page, with its link. The page shows no tagline.
 
 ## Ask Zime questions per section
 

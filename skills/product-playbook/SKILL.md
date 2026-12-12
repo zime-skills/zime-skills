@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "2"
-  zime:marketplace-version: 0.1.35
+  zime:skill-version: "3"
+  zime:marketplace-version: 0.1.36
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `2` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `3` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -76,6 +76,7 @@ The product. A playbook or positioning document helps but is not required. Every
 - Every call quote comes from a Zime tool answer in this session, verbatim, with its deal. Never from memory.
 - Every public line comes from a page opened in this session, with its link.
 - Suggestions and plays rest on a quote or note shown in the same row.
+- Public page content sits beside call evidence in each section, tagged Public web, each with its link.
 - Never state a win rate, and never say why a deal was lost unless Zime recorded the reason.
 - Unknown is a finding. A section with no evidence stays empty and is named in `checks`.
 - Credits are spent only after the user has seen the plan and clicked Yes.
@@ -143,7 +144,22 @@ Each point calls show that the document lacks becomes a row with `origin: calls`
 - An empty section needs `emptyNote`: what was asked, including the second pass, and that nothing was found.
 - Aim for 5 to 8 rows per section. Fewer is right only when the calls hold no more.
 
-**Public pages, with web search:** the product's one line and value points from the company's own site, and proof (case studies, numbers) from its customer pages. One row per finding, `origin: web`, with the page link. At most one short quote per page. No web search tool here → add no web rows and say so.
+**Public pages, with web search. Do this for every run, not only when calls are thin.** Search and read, in this order:
+
+1. The company's own product page, pricing page, customer stories and help or docs pages for this product.
+2. Review sites and analyst pages that name the product (for example G2, Gartner Peer Insights, TrustRadius).
+3. The public product and pricing pages of each competitor buyers named on calls.
+
+Use what you find in two ways:
+
+- **A row of its own** (`origin: web`) for a point the calls did not raise: who the site says the product is for (`buyers`), the problems it says it solves (`pains`), each value claim (`value`), each case study or number (`proof`), each competitor's own public claim (`competitors`), and public price or packaging (`pricing`). Give `text` in our words, the page link, and a `play` when the rep can use it.
+- **`publicNote` on a calls or document row** when a public page speaks to the same point: one sentence on what the page says, with the page in `links`. Say plainly when the page and the calls disagree, and add it to `checks`.
+
+Also set `product.about`: two or three sentences on what the product is, from the company's own product page, with its link. Do not set a tagline; the page shows none.
+
+Rules for public content: our words, at most one short quote per page, every row carries its link, nothing from memory. A review-site complaint is a public objection, never proof of what our buyers said. Aim for at least 2 public rows or notes in each of buyers, pains, value, proof, competitors and pricing. If no public page covers a section, say so in `checks`. No web search tool here → add no web rows, say so in `checks` and in the reply.
+
+**Before building, read the draft once as a new rep.** For each section ask: could I run a call from this? If a row only restates a quote, sharpen its `play`. If two rows say the same thing, merge them and add the deal counts. Order rows by `deals`, most first.
 
 **Page level:**
 

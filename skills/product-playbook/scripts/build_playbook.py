@@ -143,7 +143,9 @@ def main(src, out):
                     err.append(where + ": every link needs a url that starts with https://")
             if "deals" in r and not isinstance(r["deals"], int):
                 err.append(where + ": deals must be a whole number, or left out")
-            for k in ("title", "suggestion", "text", "play", "repNote", "buyerNote"):
+            if r.get("publicNote") and not r.get("links"):
+                err.append(where + ": publicNote needs the link of the page it came from")
+            for k in ("title", "suggestion", "text", "play", "repNote", "buyerNote", "publicNote"):
                 if o != "doc" and DASH.search(str(r.get(k, ""))):
                     err.append(where + ": %s has an em or en dash. Rewrite the sentence" % k)
     if err:
@@ -161,6 +163,12 @@ def main(src, out):
     for s in d["sections"]:
         print("  %-14s %3d lines" % (s["key"], len(s["rows"])))
     print("Lines by source: " + ", ".join("%s %d (%d%%)" % (k, v, round(v * 100 / total)) for k, v in count.items()))
+    WEB_KEYS = ("buyers", "pains", "value", "proof", "competitors", "pricing")
+    noweb = [s["title"] for s in d["sections"] if s["key"] in WEB_KEYS and not any(r.get("origin") == "web" or r.get("publicNote") for r in s["rows"])]
+    if noweb:
+        print("No public page content in: " + "; ".join(noweb) + ". Run the public research in SKILL.md Step 4 for these, or name them in checks as 'no public page found'.")
+    if not (d.get("product") or {}).get("about"):
+        print("product.about is missing: add what the product is, from the company's own product page, with its link.")
     thin = [s["title"] for s in d["sections"] if 0 < len(s["rows"]) < 4]
     if thin:
         print("Thin sections (under 4 lines): " + "; ".join(thin) + ". Run the second pass in SKILL.md Step 3 for these before publishing.")

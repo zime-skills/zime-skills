@@ -2,7 +2,15 @@
  "company": "Northwind",
  "product": {
   "name": "Secure Access",
-  "oneLine": "Sample playbook. Every company, person, quote, number and link here is made up."
+  "about": {
+   "text": "Sample playbook. Every company, person, quote, number and link here is made up. Secure Access gives staff and contractors access to single apps instead of the whole network.",
+   "links": [
+    {
+     "label": "example.com/secure-access",
+     "url": "https://example.com/secure-access"
+    }
+   ]
+  }
  },
  "mode": "document",
  "document": {
@@ -272,7 +280,14 @@
       }
      ],
      "suggestion": "Add this objection with the contractor-first answer. That answer was used on a won deal.",
-     "play": "Offer a contractor-only start and leave staff on the VPN until renewal."
+     "play": "Offer a contractor-only start and leave staff on the VPN until renewal.",
+     "publicNote": "The product page says Secure Access runs beside an existing VPN.",
+     "links": [
+      {
+       "label": "example.com/secure-access",
+       "url": "https://example.com/secure-access"
+      }
+     ]
     },
     {
      "origin": "doc",
@@ -349,7 +364,21 @@
      "suggestion": "Add a competitors section. Gatewall came up on 5 deals. Build its battle card.",
      "play": "Ask what Gatewall covers today before comparing. Then build the Gatewall battle card.",
      "repNote": "No rep reply found on these calls."
+    },
+    {
+     "origin": "web",
+     "title": "Gatewall leads with firewall bundle",
+     "text": "Gatewall's product page sells remote access as part of its firewall bundle.",
+     "links": [
+      {
+       "label": "example.com/gatewall",
+       "url": "https://example.com/gatewall"
+      }
+     ]
     }
+   ],
+   "takeaways": [
+    "Gatewall is in most deals, usually as an existing firewall vendor."
    ]
   },
   {
@@ -384,7 +413,22 @@
      ],
      "reps": [],
      "suggestion": "Change the line. Buyers with seasonal staff pushed back on per-user pricing on 2 deals."
+    },
+    {
+     "origin": "web",
+     "title": "Public price is per user",
+     "text": "The pricing page lists one per-user plan with no contractor tier.",
+     "links": [
+      {
+       "label": "example.com/pricing",
+       "url": "https://example.com/pricing"
+      }
+     ],
+     "play": "Raise contractor pricing before the buyer does."
     }
+   ],
+   "takeaways": [
+    "Per-user pricing breaks on contractor headcount. The public page has no contractor tier."
    ]
   },
   {

@@ -8,7 +8,7 @@ metadata:
   zime:roles: ae,cs
   zime:visibility: global
   zime:skill-version: "1"
-  zime:marketplace-version: 0.1.35
+  zime:marketplace-version: 0.1.36
 ---
 
 # Sales → CS Handover

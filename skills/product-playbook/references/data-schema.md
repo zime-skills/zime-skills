@@ -5,7 +5,7 @@
 ```json
 {
   "company": "Northwind",
-  "product": {"name": "Secure Access", "oneLine": "One sentence, quoted from the document or the company's site."},
+  "product": {"name": "Secure Access", "about": {"text": "Two or three sentences on what the product is, from the company's product page.", "links": [{"label": "example.com/secure-access", "url": "https://example.com/secure-access"}]}},
   "mode": "document",
   "document": {"name": "Secure Access playbook v3"},
   "range": {"from": "2025-12-12", "to": "2026-12-12"},
@@ -55,6 +55,7 @@
 - A `calls` row also needs `play` (one or two sentences on what the rep should do or say, from this row's evidence) and either a rep quote or `repNote` (Ask Zime's description of what reps did, or "No rep reply found on these calls.").
 - `buyerNote` is optional: Ask Zime's own sentence about what buyers said, shown above the buyer quotes.
 - `play` is optional on `doc` and `web` rows.
+- `publicNote` is optional on `calls` and `doc` rows: one sentence on what a public page says about the same point. It needs that page in `links`.
 - `confirmed` and `contradicted` need the call quote that shows it. `missing` and `contradicted` need a `suggestion`.
 - A quote needs `quote` and `deal`. `who` is the speaker's role. `outcome` is `won`, `lost` or `open`. `date` is YYYY-MM-DD. `url` is the recording link and starts with `https://`.
 - Quotes are verbatim, in quotation marks. Keep transcription errors. Mark cuts with `[...]`.
