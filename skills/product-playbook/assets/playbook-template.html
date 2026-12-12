@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A product sales playbook for one product: who buys it, pains, value points, discovery questions, objections, proof, competitors, pricing talk and sales process. Each line shows where it came from (the team's document, real sales calls or public pages), what buyers said, how reps answered and what to add or change. Dark header, tab per section, white content.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* LOOK the Zime learning path page: dark header and hero, sticky tab bar, white content, one square accent, hairline rows. */
+:root{color-scheme:light;--bg:#FFFFFF;--s1:#F6F4F0;--s2:#E7EBE5;--bd:rgba(22,23,20,.14);--tx:#161714;--body:#4A4B44;--mu:#6C6C66;--ac:#FE7F50;--act:#B8431A;--red:#B42318;--grn:#1F6B3A;--amb:#8A5A00;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.dark{color-scheme:dark;--bg:#161714;--s1:#252622;--bd:rgba(255,255,255,.18);--tx:#FFFFFF;--body:#C3C6BB;--mu:#C3C6BB;--act:#FE7F50;background:var(--bg);color:var(--tx)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}@media(max-width:700px){.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:24px;letter-spacing:-.02em;margin:36px 0 6px}h3{font-size:16px;font-weight:600}
+p{color:var(--body);margin:0}.note{font-size:13.5px;color:var(--mu)}
+a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}button{font:inherit;color:var(--tx);cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--bd);border-radius:6px;padding:8px 14px;font-weight:500;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--s1)}.btn.pri{background:var(--tx);border-color:var(--tx);color:var(--bg)}.btn.pri:hover{opacity:.88}.btn.sm{padding:3px 10px;font-size:12.5px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:4px}header .logo svg{height:28px;width:auto;display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.hero{padding-top:36px;padding-bottom:24px}.hero p{font-size:17px;max-width:72ch;margin-top:12px}
+.eyebrow{display:flex;gap:12px;align-items:center;text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600;margin:0 0 16px;color:var(--tx)}
+.eyebrow::before,nav a[aria-current=page]::before{content:"";width:8px;height:8px;background:var(--ac);display:inline-block;flex:none}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.facts span{font-size:13.5px;color:var(--body);border:1px solid var(--bd);border-radius:6px;padding:5px 12px;white-space:nowrap}
+.msg{min-height:20px;font-size:13.5px;color:var(--body);margin-top:14px}.msg.err{color:#FFB4A8}.msg.ok{color:#B9E6C6}
+nav{position:sticky;top:env(safe-area-inset-top,0);border-bottom:1px solid var(--bd);z-index:5}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{display:flex;gap:9px;align-items:center;flex:none;white-space:nowrap;text-decoration:none;padding:7px 13px;border-radius:6px;color:var(--body);font-weight:500;font-size:14.5px}
+nav a:hover{color:var(--tx)}nav a[aria-current=page]{background:#fff;color:#161714}nav a .n{font-size:12px;opacity:.7}
+main{padding-bottom:80px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.tile{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
+.tile .k{display:block;font-size:12.5px;color:var(--mu)}.tile .v{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mix{margin-top:22px;padding:14px 16px;border:1px solid var(--bd);border-radius:8px}
+.mix .track{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--s2);margin:10px 0}
+.mix .track i{display:block;height:100%}.mix .track .doc{background:var(--tx)}.mix .track .calls{background:var(--ac)}.mix .track .web{background:#9AA39A}
+.mix .lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--body)}.mix .lg span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--tx)}
+.mix .lg .calls::before{background:var(--ac)}.mix .lg .web::before{background:#9AA39A}
+.list{border-top:1px solid var(--bd);list-style:none;margin:14px 0 0;padding:0}.list li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--bd);color:var(--body)}
+.list li b{color:var(--tx);font-weight:600;flex:0 0 260px}.list li .r{margin-left:auto;font-size:13px;color:var(--mu)}
+.blk{border:1px solid var(--bd);border-radius:8px;margin-top:16px;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.hd{background:var(--s1);border-bottom:1px solid var(--bd)}.hd span{padding:10px 16px;font:600 12px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}.hd span+span{border-left:1px solid var(--bd)}
+.row{border-bottom:1px solid var(--bd)}.row:last-child{border-bottom:0}.row>div{padding:14px 16px}.row>div+div{border-left:1px solid var(--bd)}
+.row>.wide{grid-column:2/5}
+.ft{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--tx)}.txt{margin:6px 0 0;font-size:14px;color:var(--body);overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+.tag.won,.tag.confirmed{color:var(--grn);border-color:var(--grn)}.tag.lost,.tag.contradicted{color:var(--red);border-color:var(--red)}.tag.open,.tag.missing{color:var(--act);border-color:var(--act)}.tag.unused{color:var(--amb);border-color:var(--amb)}
+.tag.src{text-transform:none;letter-spacing:0;font-weight:500}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.q{margin:0 0 12px;padding:0 0 0 12px;border-left:2px solid var(--bd)}.q:last-child{margin-bottom:0}.q p{font-size:14px;color:var(--tx);overflow-wrap:anywhere}
+.q .by{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12.5px;color:var(--mu)}.q .by a{color:var(--mu)}
+.na{color:var(--mu);font-size:13.5px}
+.sg{border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:6px;padding:10px 12px}
+.lb{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}.sg p{font-size:14px}
+.links{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.empty{padding:28px 16px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:8px;margin-top:16px}
+.modal{position:fixed;inset:0;background:rgba(22,23,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px;z-index:20}.modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:8px;max-width:520px;width:100%;padding:22px}.mbox h3{font-size:18px;margin-bottom:8px}.mbox .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.mbox pre{white-space:pre-wrap;background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0 0}
+@media(max-width:900px){.hd{display:none}.grid{display:block}.row>div{border-left:0!important;border-bottom:1px solid var(--bd)}.row>div:last-child{border-bottom:0}.list li b{flex-basis:100%}}
+@media print{nav,.tools,.msg,.modal{display:none!important}.dark{background:#fff;color:#161714;--tx:#161714;--body:#4A4B44;--bd:rgba(22,23,20,.14)}.row{break-inside:avoid}}
+</style></head><body>
+<div class="dark"><header class="wrap"><span class="logo" aria-label="Zime">__LOGO__</span>
+<div class="tools"><button class="btn" id="b-export">Export</button><button class="btn pri" id="b-next">Next steps</button></div></header>
+<div class="hero wrap"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1><p id="lede"></p><div class="facts" id="facts"></div><p class="msg" id="msg" role="status"></p></div></div>
+<nav class="dark" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mh"><div class="mbox" id="mbox"></div></div>
+<script>
+const P = __DATA__;
+const $ = (s) => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; };
+let tab = 'overview', dl = null;
+const SRC = { doc: 'Your document', calls: 'Calls', web: 'Public web' };
+const FLAG = { confirmed: 'Confirmed by calls', missing: 'Missing from document', contradicted: 'Calls disagree', unused: 'Not heard on calls' };
+const FLAG_HEAD = { missing: 'Add: calls show it, the document does not', contradicted: 'Change: calls disagree with the document', unused: 'Review: in the document, not heard on calls' };
+const withDoc = P.mode === 'document';
+const fmt = (d) => { const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? String(d || '') : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const safe = (u) => /^https:\/\//.test(u || '');
+const allRows = () => P.sections.flatMap((s) => s.rows.map((r) => ({ s, r })));
+const changes = () => allRows().filter((x) => x.r.flag && x.r.flag !== 'confirmed');
+function say(t, kind) { const m = $('#msg'); m.textContent = t || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+function quote(x) {
+  const f = el('figure', 'q'); f.append(el('p', '', x.quote)); const by = el('div', 'by');
+  if (x.outcome) by.append(el('span', 'tag ' + x.outcome, x.outcome));
+  by.append(el('span', '', [x.who, x.deal, x.date ? fmt(x.date) : ''].filter(Boolean).join(' · ')));
+  if (safe(x.url)) { const a = el('a', '', 'Open call'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; by.append(a); }
+  f.append(by); return f;
+}
+function quotes(list) { const c = el('div'); if (!list || !list.length) { c.append(el('span', 'na', 'N/A')); return c; } list.forEach((x) => c.append(quote(x))); return c; }
+function links(r) { const l = (r.links || []).filter((x) => safe(x.url)); if (!l.length) return null; const d = el('div', 'links'); l.forEach((x) => { const a = el('a', '', x.label || x.url.replace(/^https:\/\//, '').split('/')[0]); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }); return d; }
+function rowEl(r) {
+  const e = el('div', 'grid row'), c1 = el('div'), tags = el('div', 'tags');
+  tags.append(el('span', 'tag src', SRC[r.origin] || r.origin)); if (r.flag) tags.append(el('span', 'tag ' + r.flag, FLAG[r.flag]));
+  c1.append(tags, el('p', 'ft', r.title)); if (r.docLine) c1.append(el('p', 'txt', r.docLine)); if (typeof r.deals === 'number') c1.append(el('p', 'note', 'Heard on ' + plural(r.deals, 'deal')));
+  e.append(c1);
+  const hasQ = (r.buyers || []).length || (r.reps || []).length;
+  if (!hasQ && !r.suggestion) { const w = el('div', 'wide'); if (r.text) w.append(el('p', 'txt', r.text)); const l = links(r); if (l) w.append(l); if (!r.text && !l) w.append(el('span', 'na', 'N/A')); e.append(w); return e; }
+  const b = quotes(r.buyers), p = quotes(r.reps), s = el('div');
+  if (r.text) b.prepend(el('p', 'txt', r.text)); const l = links(r); if (l) b.append(l);
+  if (r.suggestion) { const g = el('div', 'sg'); g.append(el('span', 'lb', r.flag === 'missing' ? 'Add to playbook' : r.flag === 'contradicted' ? 'Change in playbook' : 'Suggested'), el('p', '', r.suggestion)); s.append(g); } else s.append(el('span', 'na', 'N/A'));
+  e.append(b, p, s); return e;
+}
+function table(rows) {
+  const blk = el('div', 'blk'), hd = el('div', 'grid hd');
+  [withDoc ? 'Playbook line' : 'Playbook line', 'What buyers said', 'How our reps answered', 'What to add or change'].forEach((x) => hd.append(el('span', '', x)));
+  blk.append(hd); rows.forEach((r) => blk.append(rowEl(r))); return blk;
+}
+function sectionView(s) {
+  const f = document.createDocumentFragment(); f.append(el('h2', '', s.title));
+  const o = {}; s.rows.forEach((r) => { o[r.origin] = (o[r.origin] || 0) + 1; });
+  f.append(el('p', 'note', Object.keys(o).map((k) => plural(o[k], 'line') + ' from ' + SRC[k].toLowerCase()).join(' · ') + (withDoc && s.inDocument === false ? ' · This section is not in your document.' : '')));
+  if (s.intro) { const p = el('p', '', s.intro); p.style.marginTop = '10px'; f.append(p); }
+  if (s.rows.length) f.append(table(s.rows)); else f.append(el('div', 'empty', 'No evidence found for this section.'));
+  return f;
+}
+function overview() {
+  const f = document.createDocumentFragment(), t = el('div', 'tiles'), d = P.deals || {};
+  [['Deals with this product', (d.won || 0) + (d.lost || 0) + (d.open || 0)], ['Won', d.won], ['Lost', d.lost], ['Calls read', P.calls]].forEach((x) => { const b = el('div', 'tile'); b.append(el('span', 'k', x[0]), el('span', 'v', String(x[1] == null ? 'N/A' : x[1]))); t.append(b); });
+  f.append(t);
+  const n = { doc: 0, calls: 0, web: 0 }; allRows().forEach((x) => { n[x.r.origin] = (n[x.r.origin] || 0) + 1; }); const tot = n.doc + n.calls + n.web || 1;
+  const mix = el('div', 'mix'); mix.append(el('b', '', 'Where the ' + plural(tot, 'line') + ' come from')); const tr = el('div', 'track'), lg = el('div', 'lg');
+  ['doc', 'calls', 'web'].forEach((k) => { if (!n[k]) return; const i = el('i', k); i.style.width = (n[k] / tot * 100) + '%'; tr.append(i); lg.append(el('span', k, SRC[k] + ': ' + n[k] + ' (' + Math.round(n[k] / tot * 100) + '%)')); });
+  mix.append(tr, lg); f.append(mix);
+  if (P.summary) { f.append(el('h2', '', 'In short')); f.append(el('p', '', P.summary)); }
+  const ch = changes(); if (ch.length) { f.append(el('h2', '', 'What to add or change')); const p = el('p', ''); const a = el('a', '', plural(ch.length, 'line') + ' flagged'); a.href = '#changes'; p.append(a, document.createTextNode(' after checking the document against calls.')); f.append(p); }
+  f.append(el('h2', '', 'What is in this playbook'));
+  const ul = el('ul', 'list'); P.sections.forEach((s) => { const li = el('li'), a = el('a', '', s.title), b = el('b'); a.href = '#' + s.key; b.append(a); const fl = s.rows.filter((r) => r.flag && r.flag !== 'confirmed').length; li.append(b, el('span', '', plural(s.rows.length, 'line')), el('span', 'r', [withDoc && s.inDocument === false ? 'Not in your document' : '', fl ? fl + ' flagged' : ''].filter(Boolean).join(' · '))); ul.append(li); }); f.append(ul);
+  return f;
+}
+function changesView() {
+  const f = document.createDocumentFragment(); f.append(el('h2', '', 'What to add or change'), el('p', 'note', 'Each line of ' + (P.document && P.document.name ? P.document.name : 'your document') + ' checked against calls.'));
+  ['missing', 'contradicted', 'unused'].forEach((k) => { const rows = changes().filter((x) => x.r.flag === k); if (!rows.length) return; const h = el('h3', '', FLAG_HEAD[k] + ' (' + rows.length + ')'); h.style.marginTop = '28px'; f.append(h); f.append(table(rows.map((x) => x.r))); });
+  return f;
+}
+function sources() {
+  const f = document.createDocumentFragment(); f.append(el('h2', '', 'Where each line comes from'));
+  const ul = el('ul', 'list'), add = (k, t, r) => { const li = el('li'); li.append(el('b', '', k), el('span', '', t)); if (r) li.append(el('span', 'r', r)); ul.append(li); };
+  if (withDoc) add(SRC.doc, 'Lines copied word for word from the document you gave.', P.document && P.document.name);
+  add(SRC.calls, 'What buyers and reps said on recorded calls where this product came up, from Zime.', P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '');
+  add(SRC.web, 'Public pages, each with its link.', 'Read ' + fmt(P.builtAt)); f.append(ul);
+  if ((P.asked || []).length) { f.append(el('h2', '', 'Questions asked to Ask Zime')); const q = el('ul', 'list'); P.asked.forEach((a) => { const li = el('li'); li.append(el('span', '', a)); q.append(li); }); f.append(q); }
+  const l = []; allRows().forEach((x) => (x.r.links || []).forEach((y) => { if (safe(y.url) && !l.some((z) => z.url === y.url)) l.push(y); }));
+  if (l.length) { f.append(el('h2', '', 'Public pages linked')); const q = el('ul', 'list'); l.forEach((y) => { const li = el('li'), a = el('a', '', y.label || y.url); a.href = y.url; a.target = '_blank'; a.rel = 'noopener'; li.append(a, el('span', 'r', y.url.replace(/^https:\/\//, '').split('/')[0])); q.append(li); }); f.append(q); }
+  if ((P.checks || []).length) { f.append(el('h2', '', 'Check before reps use this')); const q = el('ul', 'list'); P.checks.forEach((c) => { const li = el('li'); li.append(el('span', '', c)); q.append(li); }); f.append(q); }
+  return f;
+}
+function head() {
+  document.title = P.company + ' ' + P.product.name + ' playbook';
+  $('#eyebrow').textContent = 'Product playbook' + (withDoc ? ' · checked against calls' : ' · built from calls');
+  $('#h1').textContent = P.company + ': ' + P.product.name; $('#lede').textContent = P.product.oneLine || '';
+  const fx = $('#facts'); fx.textContent = '';
+  [P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : 'No document given: default structure', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
+}
+function render() {
+  head(); const nav = $('#nav'); nav.textContent = '';
+  const tabs = [['overview', 'Overview', null]].concat(P.sections.map((s) => [s.key, s.tab || s.title, s.rows.length]));
+  if (changes().length) tabs.push(['changes', 'Add or change', changes().length]); tabs.push(['sources', 'Sources', null]);
+  if (!tabs.some((t) => t[0] === tab)) tab = 'overview';
+  tabs.forEach((t) => { const a = el('a', '', t[1]); a.href = '#' + t[0]; if (t[0] === tab) a.setAttribute('aria-current', 'page'); if (t[2] !== null) a.append(el('span', 'n', String(t[2]))); nav.append(a); });
+  const m = $('#main'); m.textContent = '';
+  m.append(tab === 'overview' ? overview() : tab === 'sources' ? sources() : tab === 'changes' ? changesView() : sectionView(P.sections.find((s) => s.key === tab)));
+}
+function route() { const h = (location.hash || '').slice(1); if (h) tab = h; render(); window.scrollTo(0, 0); }
+window.addEventListener('hashchange', route);
+function modal(build) { const m = $('#modal'), b = $('#mbox'); b.textContent = ''; build(b); m.hidden = false; const f = b.querySelector('button'); if (f) f.focus(); }
+function closeModal() { $('#modal').hidden = true; }
+$('#modal').onclick = (e) => { if (e.target === $('#modal')) closeModal(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+function copyLine(b, label, text) { const w = el('div'); w.style.marginTop = '14px'; w.append(el('span', 'lb', label), el('pre', '', text)); const c = el('button', 'btn sm', 'Copy'); c.style.marginTop = '8px'; c.onclick = async () => { try { await navigator.clipboard.writeText(text); c.textContent = 'Copied'; } catch (e) { c.textContent = 'Select the text and copy it'; } }; w.append(c); b.append(w); }
+function nextSteps() {
+  modal((b) => { const h = el('h3', '', 'Next steps'); h.id = 'mh'; b.append(h, el('p', '', 'Paste a line to Claude in the chat that built this playbook.'));
+    (P.competitors || []).slice(0, 3).forEach((c) => copyLine(b, 'Battle card against ' + c, 'Build a battle card for ' + c + ' for ' + P.product.name + '.'));
+    copyLine(b, 'Refresh this playbook', 'Rebuild the product playbook for ' + P.product.name + (P.range ? ', deals ' + P.range.from + ' to ' + P.range.to : '') + '.');
+    const a = el('div', 'act'), x = el('button', 'btn', 'Close'); x.onclick = closeModal; a.append(x); b.append(a); });
+}
+/* Export: a text PDF and a CSV of every line, made in the page. */
+function csv() {
+  const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', j = (l) => (l || []).map((x) => x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')').join(' | ');
+  const L = [['Section', 'Source', 'Check', 'Line', 'Document text', 'Detail', 'Deals', 'What buyers said', 'How reps answered', 'Add or change', 'Links'].map(q).join(',')];
+  allRows().forEach(({ s, r }) => L.push([s.title, SRC[r.origin], r.flag ? FLAG[r.flag] : '', r.title, r.docLine, r.text, r.deals, j(r.buyers), j(r.reps), r.suggestion, (r.links || []).map((x) => x.url).join(' ')].map(q).join(',')));
+  return L.join('\r\n');
+}
+function pdfLines() {
+  const L = [], add = (t, o) => L.push(Object.assign({ t: String(t == null ? '' : t), s: 10, b: false, i: 0 }, o || {}));
+  add(P.company + ': ' + P.product.name + ' playbook', { s: 18, b: true }); add((P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) + ' · ' : '') + 'built ' + fmt(P.builtAt), { s: 9 }); if (P.summary) add(P.summary, { gap: 6 });
+  P.sections.forEach((s) => { add(s.title, { s: 14, b: true, gap: 14 });
+    s.rows.forEach((r) => { add(r.title + '  [' + SRC[r.origin] + (r.flag ? ', ' + FLAG[r.flag] : '') + ']', { b: true, i: 8, gap: 5 }); if (r.docLine) add(r.docLine, { i: 8 }); if (r.text) add(r.text, { i: 8 });
+      (r.buyers || []).forEach((x) => add('Buyer: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')', { i: 18, s: 9 }));
+      (r.reps || []).forEach((x) => add('Rep: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')', { i: 18, s: 9 }));
+      if (r.suggestion) add('Add or change: ' + r.suggestion, { i: 18 }); (r.links || []).forEach((x) => add(x.url, { i: 18, s: 8 })); }); });
+  return L;
+}
+function makePdf() {
+  const W = 595, H = 842, M = 48, pages = []; let ops = [], y = H - M;
+  const esc = (t) => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/[^\x20-\x7E\xA0-\xFF]/g, '?').replace(/([\\()])/g, '\\$1');
+  pdfLines().forEach((l) => { const lead = l.s * 1.35, max = Math.max(10, Math.floor((W - 2 * M - l.i) / (l.s * (l.b ? 0.56 : 0.5)))), out = []; let cur = '';
+    l.t.split(/\s+/).forEach((w) => { while (w.length > max) { if (cur) { out.push(cur); cur = ''; } out.push(w.slice(0, max)); w = w.slice(max); } if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+    out.push(cur); if (l.gap) y -= l.gap;
+    out.forEach((t) => { if (y - lead < M) { pages.push(ops); ops = []; y = H - M; } y -= lead; if (t) ops.push('0.1 0.1 0.1 rg BT /' + (l.b ? 'F2' : 'F1') + ' ' + l.s + ' Tf 1 0 0 1 ' + (M + l.i) + ' ' + y.toFixed(1) + ' Tm (' + esc(t) + ') Tj ET'); }); });
+  pages.push(ops); const objs = [], kids = [];
+  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>'; objs[2] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'; objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  pages.forEach((p, i) => { const pn = 5 + i * 2, cn = pn + 1; kids.push(pn + ' 0 R'); p.push('0.45 0.45 0.45 rg BT /F1 8 Tf 1 0 0 1 ' + (W - M - 50) + ' 24 Tm (Page ' + (i + 1) + ' of ' + pages.length + ') Tj ET'); const s = p.join('\n');
+    objs[pn - 1] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cn + ' 0 R >>'; objs[cn - 1] = '<< /Length ' + s.length + ' >>\nstream\n' + s + '\nendstream'; });
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pages.length + ' >>';
+  let out = '%PDF-1.4\n'; const off = []; objs.forEach((o, i) => { off[i] = out.length; out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  const x = out.length; out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + off.map((n) => String(n).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF';
+  const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255; return bytes;
+}
+const fileBase = () => (P.company + ' ' + P.product.name + ' playbook').replace(/[^A-Za-z0-9 ._-]/g, '');
+async function save(name, data, type) {
+  if (!dl) { say('Export is not available in this view. Ask Claude to export the playbook, or open the page from its own link and try again.', 'err'); return; }
+  try { await dl.save({ filename: name, data: new Blob([data], { type }) }); say('Saved ' + name + '.', 'ok'); } catch (e) { say('The file was not saved. If you declined the save, press Export again.', 'err'); }
+}
+function exportOpen() {
+  modal((b) => { const h = el('h3', '', 'Export this playbook'); h.id = 'mh'; b.append(h, el('p', '', 'A PDF of every section, or a spreadsheet with one line per row.'));
+    const a = el('div', 'act'), p = el('button', 'btn pri', 'PDF'), c = el('button', 'btn', 'Spreadsheet (CSV)'), x = el('button', 'btn', 'Close');
+    p.onclick = () => { closeModal(); let bytes; try { bytes = makePdf(); } catch (e) { say('The PDF could not be made. Export the spreadsheet instead.', 'err'); return; } save(fileBase() + '.pdf', bytes, 'application/pdf'); };
+    c.onclick = () => { closeModal(); save(fileBase() + '.csv', csv(), 'text/csv'); }; x.onclick = closeModal; a.append(p, c, x); b.append(a); });
+}
+$('#b-export').onclick = exportOpen; $('#b-next').onclick = nextSteps;
+(async () => { try { const c = window.claude; if (c && c.use) dl = await c.use('downloads'); } catch (e) { dl = null; } })();
+route();
+</script>
+</body></html>

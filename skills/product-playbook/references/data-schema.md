@@ -1,0 +1,59 @@
+# Data file for the playbook page
+
+`scripts/build_playbook.py` takes one file, `playbook.json`.
+
+```json
+{
+  "company": "Northwind",
+  "product": {"name": "Secure Access", "oneLine": "One sentence, quoted from the document or the company's site."},
+  "mode": "document",
+  "document": {"name": "Secure Access playbook v3"},
+  "range": {"from": "2025-12-12", "to": "2026-12-12"},
+  "builtAt": "2026-12-12",
+  "deals": {"won": 7, "lost": 5, "open": 4},
+  "calls": 31,
+  "competitors": ["Gatewall", "Perimeta"],
+  "summary": "Two sentences, only from rows in the page.",
+  "asked": ["Each Ask Zime question, as sent."],
+  "checks": ["One sentence per thing the user must verify."],
+  "sections": [
+    {"key": "pains", "tab": "Pains", "title": "Pains and triggers", "inDocument": true, "rows": []}
+  ]
+}
+```
+
+- `mode`: `document` when the user gave a document, else `default`. In `default` mode leave out `document`, never use `origin: doc`, and never set a `flag`.
+- `deals` and `calls`: from the first Ask Zime answer. Leave a count out when Zime did not give it.
+- `sections`: in the order of `references/default-structure.md`. Keys are lowercase letters, digits and hyphens. `overview`, `changes` and `sources` are taken. `rows: []` is right when nothing was found.
+- `inDocument`: `false` for a default section the document lacks. Only used in `document` mode.
+
+## A row
+
+```json
+{
+  "origin": "doc",
+  "flag": "contradicted",
+  "title": "Per-user pricing is simple",
+  "docLine": "Per-user pricing is easy for buyers to budget.",
+  "deals": 2,
+  "buyers": [{"quote": "\"Per user does not work for us.\"", "who": "Finance Lead", "deal": "Tessel Retail", "outcome": "won", "date": "2026-10-20", "url": "https://..."}],
+  "reps": [],
+  "suggestion": "Change the line. Buyers with seasonal staff pushed back on 2 deals.",
+  "text": "Optional plain note.",
+  "links": [{"label": "example.com", "url": "https://..."}]
+}
+```
+
+| `origin` | Means | Needs | `flag` in document mode |
+|---|---|---|---|
+| `doc` | A line of the user's document | `docLine`, word for word | `confirmed`, `contradicted` or `unused` |
+| `calls` | A point from Ask Zime | at least one entry in `buyers` or `reps` | `missing` |
+| `web` | A finding from a public page | `text` and at least one link; no quotes | none |
+
+- `confirmed` and `contradicted` need the call quote that shows it. `missing` and `contradicted` need a `suggestion`.
+- A quote needs `quote` and `deal`. `who` is the speaker's role. `outcome` is `won`, `lost` or `open`. `date` is YYYY-MM-DD. `url` is the recording link and starts with `https://`.
+- Quotes are verbatim, in quotation marks. Keep transcription errors. Mark cuts with `[...]`.
+- `deals` is a whole number, and only when the answer lets you count distinct deals.
+- `title`, `suggestion`, `text` and `summary` are our words: short, plain, no em or en dashes.
+
+`references/example.json` is a complete, made up sample in document mode: copy its shape, never its content.
