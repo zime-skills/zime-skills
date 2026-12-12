@@ -185,9 +185,9 @@ function sources() {
 function head() {
   const ST = P.stage && (P.stage.label || short(P.stage.name)); document.title = P.product.name + (ST ? ' ' + ST : '') + ' playbook';
   $('#eyebrow').textContent = withDoc ? 'Your playbook, checked against Zime calls and public pages' : 'Built from Zime calls and public pages';
-  $('#h1').textContent = P.product.name + (ST ? ' ' + ST : '') + ' playbook'; $('#lede').hidden = true;
+  $('#h1').textContent = (ST || 'Product') + ' playbook'; $('#lede').hidden = true;
   const fx = $('#facts'); fx.textContent = '';
-  [P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : '', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
+  ['Product: ' + P.product.name, P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : '', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
 }
 function render() {
   head(); const nav = $('#nav'); nav.textContent = '';

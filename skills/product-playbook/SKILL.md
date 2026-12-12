@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "5"
-  zime:marketplace-version: 0.1.38
+  zime:skill-version: "6"
+  zime:marketplace-version: 0.1.39
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `5` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `6` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -121,7 +121,7 @@ Depth matters more than speed here. A thin playbook is a failed run.
 - "Which buyer roles joined &lt;stage&gt; calls?"
 - "For deals that moved from &lt;stage&gt; to the next stage, what had the buyer said or done on the last &lt;stage&gt; call? For deals that stalled or were lost at &lt;stage&gt;, what was different?"
 
-Set `stage.name` to the stage exactly as the CRM spells it and `stage.label` to the short everyday name the user would say: "05. PoC (we have 3 calls/ integration)" becomes "PoC". The page shows only the label; the full name appears once, on Sources. Never put the company name, stage numbers or bracketed notes in a heading.
+Set `stage.name` to the stage exactly as the CRM spells it and `stage.label` to the short everyday name the user would say: "05. PoC (we have 3 calls/ integration)" becomes "PoC". The page shows only the label; the full name appears once, on Sources. Never put the company name, stage numbers or bracketed notes in a heading. The page heading is "&lt;stage label&gt; playbook" (for example "PoC playbook"), or "Product playbook" when all stages are covered; the product name sits in a chip under it, not in the heading. In the Process section, row titles use the short stage label too ("MQL", not "00. MQL").
 
 Use the answers for `stage.brief`: `goal`, `joins`, `exit` (what was true on deals that moved on) and `nextStep`. In document mode, take these from the document when it has them and check them against the calls. Sections that do not apply at this stage (often pricing and process at an early stage) stay, with an `emptyNote` that says nothing was heard at this stage. Never fill a stage playbook with quotes from other stages. If one helps, keep it, say which stage it came from in `text`, and name it in `checks`.
 
