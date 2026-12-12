@@ -2,7 +2,7 @@
 
 Used as the whole structure when the user gives no document, and as the checklist of sections when they do. The sections follow what published sales playbook guides agree on: who buys, pains, messaging, discovery, objections with proof, competitors, pricing and process.
 
-In every question, replace `<product>`, `<from>` and `<to>`. End every question with: "Give up to 8 distinct points, each with up to 3 exact quotes, the speaker's role, the deal or account, won, lost or open, the call date and the recording link. Say plainly if nothing was found."
+In every question, replace `<product>`, `<from>` and `<to>`, and ask for the deal stage at the time of each call. For a one-stage playbook, limit every question to calls held in that stage (see SKILL.md Step 3). End every question with: "Give up to 8 distinct points, each with up to 3 exact quotes, the speaker's role, the deal or account, won, lost or open, the call date and the recording link. Say plainly if nothing was found."
 
 | # | `key` | `tab` | `title` | Filled from |
 |---|---|---|---|---|

@@ -19,6 +19,9 @@ DASH = re.compile("[\u2013\u2014]")
 KEY = re.compile(r"[a-z][a-z0-9-]{1,30}")
 
 
+STAGE = None
+
+
 def fail(err):
     print("The data has problems:")
     for e in err:
@@ -37,6 +40,8 @@ def check_quotes(lst, where, side, err):
             err.append("%s: a %s quote needs the deal or account it came from" % (where, side))
         if q.get("outcome") and q["outcome"] not in OUTCOMES:
             err.append("%s: outcome must be won, lost or open" % where)
+        if STAGE and not str(q.get("stage", "")).strip():
+            err.append("%s: this is a %s stage playbook, so each quote needs stage, the deal stage when the call was held" % (where, STAGE))
         if q.get("date") and not DATE.fullmatch(str(q["date"])):
             err.append("%s: quote date must be YYYY-MM-DD" % where)
         if q.get("url") and not str(q["url"]).startswith("https://"):
@@ -61,6 +66,21 @@ def main(src, out):
         err.append("mode must be document or default")
     if d["mode"] == "document" and not (isinstance(d.get("document"), dict) and str(d["document"].get("name", "")).strip()):
         err.append("mode is document, so document.name is needed")
+    global STAGE
+    stg = d.get("stage")
+    STAGE = stg.get("name") if isinstance(stg, dict) else None
+    if stg is not None:
+        if not isinstance(stg, dict) or not str(stg.get("name", "")).strip():
+            err.append("stage must be an object with name, the deal stage as the company spells it")
+        else:
+            br = stg.get("brief")
+            if not isinstance(br, dict) or not str(br.get("goal", "")).strip():
+                err.append("stage.brief.goal is needed for a stage playbook: one sentence from the document or the calls")
+            for k in ("exit", "joins"):
+                if isinstance(br, dict) and k in br and not isinstance(br[k], list):
+                    err.append("stage.brief.%s must be a list" % k)
+    if "stages" in d and not (isinstance(d["stages"], list) and all(isinstance(i, str) and i.strip() for i in d["stages"])):
+        err.append("stages must be a list of stage names, in pipeline order")
     rng = d.get("range")
     if rng and not (DATE.fullmatch(str(rng.get("from", ""))) and DATE.fullmatch(str(rng.get("to", "")))):
         err.append("range.from and range.to must be YYYY-MM-DD")
@@ -77,8 +97,8 @@ def main(src, out):
         return fail(err)
     for s in d["sections"]:
         key = str(s.get("key", ""))
-        if not KEY.fullmatch(key) or key in ("overview", "changes", "sources"):
-            err.append("section key '%s' must be lowercase letters, digits or hyphens, and not overview, changes or sources" % key)
+        if not KEY.fullmatch(key) or key in ("overview", "changes", "sources", "stages"):
+            err.append("section key '%s' must be lowercase letters, digits or hyphens, and not overview, changes, stages or sources" % key)
         if key in seen:
             err.append("section key '%s' is used twice" % key)
         seen.add(key)
@@ -169,6 +189,10 @@ def main(src, out):
         print("No public page content in: " + "; ".join(noweb) + ". Run the public research in SKILL.md Step 4 for these, or name them in checks as 'no public page found'.")
     if not (d.get("product") or {}).get("about"):
         print("product.about is missing: add what the product is, from the company's own product page, with its link.")
+    if STAGE:
+        off = sorted({q.get("stage") for s in d["sections"] for r in s["rows"] for q in (r.get("buyers") or []) + (r.get("reps") or []) if q.get("stage") and q.get("stage") != STAGE})
+        if off:
+            print("Quotes from other stages in a %s playbook: %s. Keep them only where the row says so in text, and name it in checks." % (STAGE, ", ".join(off)))
     thin = [s["title"] for s in d["sections"] if 0 < len(s["rows"]) < 4]
     if thin:
         print("Thin sections (under 4 lines): " + "; ".join(thin) + ". Run the second pass in SKILL.md Step 3 for these before publishing.")

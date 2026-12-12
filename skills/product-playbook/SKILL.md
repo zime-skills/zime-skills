@@ -1,19 +1,19 @@
 ---
 name: product-playbook
-description: "Builds a product sales playbook for one of your products as one page: who buys it, pains, value points, discovery questions, objections and answers, proof, competitors, pricing talk and sales process. Give it your existing playbook or positioning document and it keeps your lines word for word, checks each against real sales calls in Zime, and flags what to add or change. Give it no document and it builds the default playbook from your calls, closed deals and public pages. Every line says where it came from. Use for \"build a product playbook for X\", \"playbook for our X product\", \"check our X playbook against calls\", \"what should we add to the X playbook\" or \"/product-playbook X\". Not for a competitor battle card (use battle-card), not for a rep course (use competitive-learning-path), and not for the stage checklists in Zime's Playbooks page."
+description: "Builds a product sales playbook for one of your products as one page: who buys it, pains, value points, discovery questions, objections and answers, proof, competitors, pricing talk and sales process. Covers all deal stages or one stage (for example MQL or PoC). Give it your existing playbook or positioning document and it keeps your lines word for word, checks each against real sales calls in Zime, and flags what to add or change. Give it no document and it builds the default playbook from your calls, closed deals and public pages. Every line says where it came from. Use for \"build a product playbook for X\", \"playbook for our X product\", \"check our X playbook against calls\", \"what should we add to the X playbook\" or \"/product-playbook X\". Not for a competitor battle card (use battle-card), not for a rep course (use competitive-learning-path), and not for the stage checklists in Zime's Playbooks page."
 license: MIT
 metadata:
   zime:skill-id: c2e59546-43e6-4a23-92f3-d12107ced07b
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "3"
-  zime:marketplace-version: 0.1.36
+  zime:skill-version: "4"
+  zime:marketplace-version: 0.1.37
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `3` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `4` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -59,6 +59,8 @@ This is not Zime's Playbooks page. That page holds stage checklists that Zime sc
 
 Playbook request: $ARGUMENTS
 
+One stage only: `/product-playbook ZTNA MQL stage`, or "playbook for MQL stage deals for SD-WAN and ZTNA" (one playbook per product).
+
 ## Routing
 
 - One named competitor, head to head → `battle-card`.
@@ -85,14 +87,20 @@ The product. A playbook or positioning document helps but is not required. Every
 
 **Required tools:** `ask_zime`. Also used: `list_deals`, `get_transcript`, a web search tool, and the artifact tools.
 
-### Step 1: ask with click choices
+### Step 1: scope, with click choices
 
-Use the question tool of this surface, the one that shows choices the user clicks (for example AskUserQuestion). Type the question in chat only when no such tool exists. Ask one at a time and skip what the request already answered.
+**Read the request first.** Pull out every product named, any deal stage named ("MQL stage", "for discovery", "at PoC", "renewal deals"), and any date range. "Playbook for MQL stage deals for SD-WAN or ZTNA" means two products and one stage.
 
-1. **Product.** If none was named, ask `ask_zime`: "Which of our own products come up on our sales calls? List each with the number of deals in the last 12 months." Show the list as click choices.
-2. **Base.** Only when no document is attached or pasted: "Do you have a playbook or positioning document for &lt;product&gt;?" Choices: "I will attach it" and "No, build the default playbook".
-3. **Deal dates.** Last 3 months, Last 6 months, Last 12 months, or a custom range. Turn it into `from` and `to` (YYYY-MM-DD).
-4. **Go.** State the product, the base (document name or default), the date range, and that it asks Ask Zime about 20 to 30 questions, each of which uses credits, and takes about 10 minutes. Choices: "Yes, build it" and "Cancel".
+Then use the question tool of this surface, the one that shows choices the user clicks (for example AskUserQuestion). Type the question in chat only when no such tool exists. Ask one at a time and skip what the request already answered.
+
+1. **Product.** If none was named, ask `ask_zime`: "Which of our own products come up on our sales calls? List each with the number of deals in the last 12 months." Show the list as click choices. If the request named several products, ask: "One playbook per product" (default) or "One combined playbook". Per product means this whole flow runs once per product, with one Go for all.
+2. **Stage.** Ask `ask_zime` once: "What are our deal stage names, in pipeline order, and how many deals with &lt;product&gt; discussed had a call in each stage between &lt;from&gt; and &lt;to&gt;?" Keep the ordered names as `stages`.
+   - The request named a stage → match it to one of those names (MQL may be spelled "Marketing Qualified" or sit before the first deal stage as leads with no deal yet). One clear match: use it. No match or several: show the stage list as click choices.
+   - The request named no stage → ask: "All stages" (default) or one stage from the list.
+   - A stage with fewer than 3 deals: say so and offer "Build it anyway", "Add the next stage too" or "All stages".
+3. **Base.** Only when no document is attached or pasted: "Do you have a playbook or positioning document for &lt;product&gt;?" Choices: "I will attach it" and "No, build the default playbook".
+4. **Deal dates.** Last 3 months, Last 6 months, Last 12 months, or a custom range. Turn it into `from` and `to` (YYYY-MM-DD).
+5. **Go.** State the product or products, the stage (or "all stages"), the base (document name or default), the date range, and that each playbook asks Ask Zime about 20 to 30 questions, each of which uses credits, and takes about 10 minutes. Choices: "Yes, build it" and "Cancel".
 
 ### Step 2: the base
 
@@ -105,9 +113,19 @@ Depth matters more than speed here. A thin playbook is a failed run.
 
 **First question, before the sections:** "Which deals with a close date or last call between &lt;from&gt; and &lt;to&gt; had &lt;product&gt; discussed on a call? Include won, lost and open deals. Give a table: deal, account, won, lost or open, and the number of calls." Use it for the deal counts and the call count. If it returns fewer than 3 deals, tell the user the playbook will be thin and ask whether to go on.
 
+**Stage on every quote.** Every question also asks for "the deal stage at the time of the call". Put it in each quote's `stage`, spelled as in `stages`. In an all-stages playbook this fills the By stage tab.
+
+**One-stage playbook.** When a stage was chosen, every question is limited to it: replace "On deals between &lt;from&gt; and &lt;to&gt; where &lt;product&gt; was discussed" with "On calls held while the deal was in the &lt;stage&gt; stage, between &lt;from&gt; and &lt;to&gt;, where &lt;product&gt; was discussed". For a stage before any deal exists (for example MQL), say "on first calls with leads that had no deal yet or were in &lt;stage&gt;". Also ask three stage questions:
+
+- "What did our reps try to get done on &lt;stage&gt; calls for &lt;product&gt;, and what did the buyer agree to next?"
+- "Which buyer roles joined &lt;stage&gt; calls?"
+- "For deals that moved from &lt;stage&gt; to the next stage, what had the buyer said or done on the last &lt;stage&gt; call? For deals that stalled or were lost at &lt;stage&gt;, what was different?"
+
+Use the answers for `stage.brief`: `goal`, `joins`, `exit` (what was true on deals that moved on) and `nextStep`. In document mode, take these from the document when it has them and check them against the calls. Sections that do not apply at this stage (often pricing and process at an early stage) stay, with an `emptyNote` that says nothing was heard at this stage. Never fill a stage playbook with quotes from other stages. If one helps, keep it, say which stage it came from in `text`, and name it in `checks`.
+
 **Two questions per section**, from `references/default-structure.md`: the buyer question and the rep question. Send independent questions in parallel. Every question names the product and the date range, asks for up to 8 distinct points with up to 3 exact quotes each, the speaker's role, the deal or account, won, lost or open, the call date and the recording link.
 
-**Second pass, for every section that comes back with under 4 points:** ask again, wider. Drop the won or lost filter, include open deals and customer calls after the sale, and widen the dates by 12 months. Say in `checks` that the section used the wider range.
+**Second pass, for every section that comes back with under 4 points:** ask again, wider. Drop the won or lost filter, include open deals and customer calls after the sale, and widen the dates by 12 months. In a one-stage playbook widen the dates only, never the stage. Say in `checks` that the section used the wider range.
 
 **Lost deals.** If the first answer names no lost deal, ask once: "Which deals where &lt;product&gt; was discussed were closed lost or went quiet, and what did the buyer say last?" Use what it finds in Objections and Competitors.
 
@@ -170,7 +188,7 @@ Rules for public content: our words, at most one short quote per page, every row
 ### Step 5: build and publish
 
 1. Write `playbook.json` and run `python scripts/build_playbook.py playbook.json out.html`. Fix every problem it lists in the data and run it again. It prints lines per section and the split by source.
-2. Publish `out.html` with the artifact tool: title "&lt;company&gt; &lt;product&gt; playbook", icon `book`. If this chat already published this playbook, republish to the same artifact so the link stays.
+2. Publish `out.html` with the artifact tool: title "&lt;company&gt; &lt;product&gt; playbook" ("&lt;company&gt; &lt;product&gt; &lt;stage&gt; stage playbook" for one stage), icon `book`. If this chat already published this playbook, republish to the same artifact so the link stays.
 3. Declare the artifact's capabilities so Export works: `{"downloads": true}`. If capabilities cannot be declared here, skip this and say in the reply that Export will not work.
 
 Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), `__TITLE__` with the title, and `__LOGO__` with the text of `assets/zime-logo-for-dark-bg.svg`. Change nothing else, and say the page was assembled by hand.

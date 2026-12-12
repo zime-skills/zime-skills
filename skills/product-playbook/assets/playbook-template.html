@@ -94,7 +94,7 @@ function say(t, kind) { const m = $('#msg'); m.textContent = t || ''; m.classNam
 function quote(x) {
   const f = el('figure', 'q'); f.append(el('p', '', x.quote)); const by = el('div', 'by');
   if (x.outcome) by.append(el('span', 'tag ' + x.outcome, x.outcome));
-  by.append(el('span', '', [x.who, x.deal, x.date ? fmt(x.date) : ''].filter(Boolean).join(' · ')));
+  by.append(el('span', '', [x.who, x.deal, x.stage ? x.stage + ' stage' : '', x.date ? fmt(x.date) : ''].filter(Boolean).join(' · ')));
   if (safe(x.url)) { const a = el('a', '', 'Open call'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; by.append(a); }
   f.append(by); return f;
 }
@@ -132,12 +132,13 @@ function sectionView(s) {
 }
 function overview() {
   const f = document.createDocumentFragment(), t = el('div', 'tiles'), d = P.deals || {};
-  [['Deals with this product', (d.won || 0) + (d.lost || 0) + (d.open || 0)], ['Won', d.won], ['Lost', d.lost], ['Calls read', P.calls]].forEach((x) => { const b = el('div', 'tile'); b.append(el('span', 'k', x[0]), el('span', 'v', String(x[1] == null ? 'N/A' : x[1]))); t.append(b); });
+  [[(P.stage && P.stage.name ? 'Deals with calls at this stage' : 'Deals with this product'), (d.won || 0) + (d.lost || 0) + (d.open || 0)], ['Won', d.won], ['Lost', d.lost], ['Calls read', P.calls]].forEach((x) => { const b = el('div', 'tile'); b.append(el('span', 'k', x[0]), el('span', 'v', String(x[1] == null ? 'N/A' : x[1]))); t.append(b); });
   f.append(t);
   const n = { doc: 0, calls: 0, web: 0 }; allRows().forEach((x) => { n[x.r.origin] = (n[x.r.origin] || 0) + 1; }); const tot = n.doc + n.calls + n.web || 1;
   const mix = el('div', 'mix'); mix.append(el('b', '', 'Where the ' + plural(tot, 'line') + ' come from')); const tr = el('div', 'track'), lg = el('div', 'lg');
   ['doc', 'calls', 'web'].forEach((k) => { if (!n[k]) return; const i = el('i', k); i.style.width = (n[k] / tot * 100) + '%'; tr.append(i); lg.append(el('span', k, SRC[k] + ': ' + n[k] + ' (' + Math.round(n[k] / tot * 100) + '%)')); });
   mix.append(tr, lg); f.append(mix);
+  const bb = briefBox(); if (bb) { f.append(el('h2', '', 'The ' + P.stage.name + ' stage in short')); f.append(bb); }
   const ab = P.product.about;
   if (ab && ab.text) { f.append(el('h2', '', 'What ' + P.product.name + ' is')); const d = el('div', 'take'); const tg = el('div', 'tags'); tg.append(el('span', 'tag src', SRC.web)); d.append(tg, el('p', '', ab.text)); const l = links(ab); if (l) d.append(l); f.append(d); }
   if (P.summary) { f.append(el('h2', '', 'In short')); f.append(el('p', '', P.summary)); }
@@ -147,6 +148,19 @@ function overview() {
   f.append(el('h2', '', 'What is in this playbook'));
   const ul = el('ul', 'list'); P.sections.forEach((s) => { const li = el('li'), a = el('a', '', s.title), b = el('b'); a.href = '#' + s.key; b.append(a); const fl = s.rows.filter((r) => r.flag && r.flag !== 'confirmed').length; li.append(b, el('span', '', plural(s.rows.length, 'line')), el('span', 'r', [withDoc && s.inDocument === false ? 'Not in your document' : '', fl ? fl + ' flagged' : ''].filter(Boolean).join(' · '))); ul.append(li); }); f.append(ul);
   return f;
+}
+const rowStages = (r) => [...new Set((r.buyers || []).concat(r.reps || []).map((q) => q.stage).filter(Boolean))];
+function byStage() { if (P.stage || !(P.stages || []).length) return []; return P.stages.map((n) => ({ n, rows: allRows().filter((x) => rowStages(x.r).includes(n)) })).filter((g) => g.rows.length); }
+function stagesView() {
+  const f = document.createDocumentFragment(); f.append(el('h2', '', 'By stage'));
+  f.append(el('p', 'note', 'The same lines, grouped by the deal stage of the call they were heard on. Stages with no call evidence are left out.'));
+  byStage().forEach((g) => { const h = el('h3', '', g.n + ' · ' + plural(g.rows.length, 'line')); h.style.margin = '28px 0 0'; f.append(h); const ol = el('ol', 'top'); g.rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b); if (x.r.play) li.append(el('p', '', x.r.play)); li.append(el('span', 'r', x.s.tab || x.s.title)); ol.append(li); }); f.append(ol); });
+  return f;
+}
+function briefBox() {
+  const b = P.stage && P.stage.brief; if (!b) return null; const d = el('div', 'take');
+  const add = (k, v) => { if (!v || (Array.isArray(v) && !v.length)) return; d.append(el('span', 'lb', k)); if (Array.isArray(v)) { const ul = el('ul'); v.forEach((x) => ul.append(el('li', '', x))); ul.style.marginBottom = '12px'; d.append(ul); } else { const p = el('p', '', v); p.style.marginBottom = '12px'; d.append(p); } };
+  add('Goal of this stage', b.goal); add('Who joins from the buyer', b.joins); add('What must be true to move on', b.exit); add('Next step to ask for', b.nextStep); return d;
 }
 function changesView() {
   const f = document.createDocumentFragment(); f.append(el('h2', '', 'What to add or change'), el('p', 'note', 'Each line of ' + (P.document && P.document.name ? P.document.name : 'your document') + ' checked against calls.'));
@@ -166,20 +180,21 @@ function sources() {
   return f;
 }
 function head() {
-  document.title = P.company + ' ' + P.product.name + ' playbook';
-  $('#eyebrow').textContent = 'Product playbook' + (withDoc ? ' · checked against calls' : ' · built from calls');
-  $('#h1').textContent = P.company + ': ' + P.product.name; $('#lede').hidden = true;
+  const ST = P.stage && P.stage.name; document.title = P.company + ' ' + P.product.name + (ST ? ' ' + ST + ' stage' : '') + ' playbook';
+  $('#eyebrow').textContent = (ST ? 'Stage playbook · ' + ST : 'Product playbook') + (withDoc ? ' · checked against calls' : ' · built from calls');
+  $('#h1').textContent = P.company + ': ' + P.product.name + (ST ? ', ' + ST + ' stage' : ''); $('#lede').hidden = true;
   const fx = $('#facts'); fx.textContent = '';
-  [P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : 'No document given: default structure', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
+  [ST ? 'Stage: ' + ST : (P.stages || []).length ? 'All stages' : '', P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : 'No document given: default structure', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
 }
 function render() {
   head(); const nav = $('#nav'); nav.textContent = '';
   const tabs = [['overview', 'Overview', null]].concat(P.sections.map((s) => [s.key, s.tab || s.title, s.rows.length]));
+  if (byStage().length) tabs.push(['stages', 'By stage', null]);
   if (changes().length) tabs.push(['changes', 'Add or change', changes().length]); tabs.push(['sources', 'Sources', null]);
   if (!tabs.some((t) => t[0] === tab)) tab = 'overview';
   tabs.forEach((t) => { const a = el('a', '', t[1]); a.href = '#' + t[0]; if (t[0] === tab) a.setAttribute('aria-current', 'page'); if (t[2] !== null) a.append(el('span', 'n', String(t[2]))); nav.append(a); });
   const m = $('#main'); m.textContent = '';
-  m.append(tab === 'overview' ? overview() : tab === 'sources' ? sources() : tab === 'changes' ? changesView() : sectionView(P.sections.find((s) => s.key === tab)));
+  m.append(tab === 'overview' ? overview() : tab === 'sources' ? sources() : tab === 'changes' ? changesView() : tab === 'stages' ? stagesView() : sectionView(P.sections.find((s) => s.key === tab)));
 }
 function route() { const h = (location.hash || '').slice(1); if (h) tab = h; render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', route);

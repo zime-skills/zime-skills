@@ -60,7 +60,8 @@
        "deal": "Harborvale Software",
        "outcome": "won",
        "date": "2026-09-18",
-       "url": "https://example.com/recording/sample-1"
+       "url": "https://example.com/recording/sample-1",
+       "stage": "Discovery"
       }
      ],
      "reps": []
@@ -77,7 +78,8 @@
        "deal": "Bluepeak Health",
        "outcome": "won",
        "date": "2026-10-02",
-       "url": "https://example.com/recording/sample-2"
+       "url": "https://example.com/recording/sample-2",
+       "stage": "Proof of concept"
       }
      ],
      "reps": [
@@ -87,7 +89,8 @@
        "deal": "Bluepeak Health",
        "outcome": "won",
        "date": "2026-10-02",
-       "url": "https://example.com/recording/sample-2"
+       "url": "https://example.com/recording/sample-2",
+       "stage": "Discovery"
       }
      ],
      "suggestion": "Add the network operations manager as a second persona. This role joined calls on 3 deals.",
@@ -117,7 +120,8 @@
        "deal": "Calder Freight",
        "outcome": "won",
        "date": "2026-08-11",
-       "url": "https://example.com/recording/sample-3"
+       "url": "https://example.com/recording/sample-3",
+       "stage": "Negotiation"
       },
       {
        "quote": "\"People just turn it off, which is worse.\"",
@@ -125,7 +129,8 @@
        "deal": "Orrin Labs",
        "outcome": "lost",
        "date": "2026-07-22",
-       "url": "https://example.com/recording/sample-4"
+       "url": "https://example.com/recording/sample-4",
+       "stage": "Discovery"
       }
      ],
      "reps": []
@@ -172,7 +177,8 @@
        "deal": "Harborvale Software",
        "outcome": "won",
        "date": "2026-09-18",
-       "url": "https://example.com/recording/sample-1"
+       "url": "https://example.com/recording/sample-1",
+       "stage": "Proof of concept"
       }
      ],
      "reps": [
@@ -182,7 +188,8 @@
        "deal": "Harborvale Software",
        "outcome": "won",
        "date": "2026-09-18",
-       "url": "https://example.com/recording/sample-1"
+       "url": "https://example.com/recording/sample-1",
+       "stage": "Discovery"
       }
      ],
      "play": "Say it as a contractor example: the contractor laptop cannot see the finance server."
@@ -211,7 +218,8 @@
        "deal": "Calder Freight",
        "outcome": "won",
        "date": "2026-08-11",
-       "url": "https://example.com/recording/sample-3"
+       "url": "https://example.com/recording/sample-3",
+       "stage": "Negotiation"
       }
      ]
     },
@@ -227,7 +235,8 @@
        "deal": "Calder Freight",
        "outcome": "won",
        "date": "2026-08-11",
-       "url": "https://example.com/recording/sample-3"
+       "url": "https://example.com/recording/sample-3",
+       "stage": "Discovery"
       }
      ],
      "reps": [
@@ -237,7 +246,8 @@
        "deal": "Calder Freight",
        "outcome": "won",
        "date": "2026-08-11",
-       "url": "https://example.com/recording/sample-3"
+       "url": "https://example.com/recording/sample-3",
+       "stage": "Proof of concept"
       }
      ],
      "suggestion": "Add this question. It surfaced a business cost on 2 won deals.",
@@ -266,7 +276,8 @@
        "deal": "Orrin Labs",
        "outcome": "lost",
        "date": "2026-07-22",
-       "url": "https://example.com/recording/sample-4"
+       "url": "https://example.com/recording/sample-4",
+       "stage": "Discovery"
       }
      ],
      "reps": [
@@ -276,7 +287,8 @@
        "deal": "Tessel Retail",
        "outcome": "won",
        "date": "2026-10-20",
-       "url": "https://example.com/recording/sample-5"
+       "url": "https://example.com/recording/sample-5",
+       "stage": "Negotiation"
       }
      ],
      "suggestion": "Add this objection with the contractor-first answer. That answer was used on a won deal.",
@@ -301,7 +313,8 @@
        "deal": "Bluepeak Health",
        "outcome": "won",
        "date": "2026-10-02",
-       "url": "https://example.com/recording/sample-2"
+       "url": "https://example.com/recording/sample-2",
+       "stage": "Discovery"
       }
      ],
      "reps": [
@@ -311,7 +324,8 @@
        "deal": "Bluepeak Health",
        "outcome": "won",
        "date": "2026-10-02",
-       "url": "https://example.com/recording/sample-2"
+       "url": "https://example.com/recording/sample-2",
+       "stage": "Proof of concept"
       }
      ]
     }
@@ -357,7 +371,8 @@
        "deal": "Orrin Labs",
        "outcome": "lost",
        "date": "2026-07-22",
-       "url": "https://example.com/recording/sample-4"
+       "url": "https://example.com/recording/sample-4",
+       "stage": "Discovery"
       }
      ],
      "reps": [],
@@ -400,7 +415,8 @@
        "deal": "Tessel Retail",
        "outcome": "won",
        "date": "2026-10-20",
-       "url": "https://example.com/recording/sample-5"
+       "url": "https://example.com/recording/sample-5",
+       "stage": "Negotiation"
       },
       {
        "quote": "\"We cannot predict headcount, so we cannot sign per user.\"",
@@ -408,7 +424,8 @@
        "deal": "Orrin Labs",
        "outcome": "lost",
        "date": "2026-07-22",
-       "url": "https://example.com/recording/sample-4"
+       "url": "https://example.com/recording/sample-4",
+       "stage": "Discovery"
       }
      ],
      "reps": [],
@@ -439,5 +456,11 @@
    "rows": [],
    "emptyNote": "Ask Zime was asked what happened at each deal stage on won deals and found no stage-level detail in this sample."
   }
+ ],
+ "stages": [
+  "MQL",
+  "Discovery",
+  "Proof of concept",
+  "Negotiation"
  ]
 }
