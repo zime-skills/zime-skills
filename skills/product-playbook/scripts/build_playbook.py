@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Check the playbook data and build the page.
 
@@ -73,6 +74,9 @@ def main(src, out):
         if not isinstance(stg, dict) or not str(stg.get("name", "")).strip():
             err.append("stage must be an object with name, the deal stage as the company spells it")
         else:
+            lab = str(stg.get("label", "")).strip()
+            if not lab or len(lab) > 24 or re.search(r"[()\d/]", lab):
+                err.append("stage.label is needed: the short everyday stage name for headings, such as PoC or MQL, with no numbers or brackets")
             br = stg.get("brief")
             if not isinstance(br, dict) or not str(br.get("goal", "")).strip():
                 err.append("stage.brief.goal is needed for a stage playbook: one sentence from the document or the calls")
@@ -171,7 +175,8 @@ def main(src, out):
     if err:
         return fail(err)
 
-    title = "%s %s playbook" % (d["company"], d["product"]["name"])
+    lab = (d.get("stage") or {}).get("label")
+    title = "%s %splaybook" % (d["product"]["name"], lab + " " if lab else "")
     logo = re.sub(r"<\?xml[^>]*\?>", "", LOGO.read_text()).strip()
     page = TEMPLATE.read_text()
     page = page.replace("__TITLE__", title.replace("&", "&amp;").replace("<", "&lt;"))

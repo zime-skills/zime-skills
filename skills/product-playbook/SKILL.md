@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "4"
-  zime:marketplace-version: 0.1.37
+  zime:skill-version: "5"
+  zime:marketplace-version: 0.1.38
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `4` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `5` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -121,6 +121,8 @@ Depth matters more than speed here. A thin playbook is a failed run.
 - "Which buyer roles joined &lt;stage&gt; calls?"
 - "For deals that moved from &lt;stage&gt; to the next stage, what had the buyer said or done on the last &lt;stage&gt; call? For deals that stalled or were lost at &lt;stage&gt;, what was different?"
 
+Set `stage.name` to the stage exactly as the CRM spells it and `stage.label` to the short everyday name the user would say: "05. PoC (we have 3 calls/ integration)" becomes "PoC". The page shows only the label; the full name appears once, on Sources. Never put the company name, stage numbers or bracketed notes in a heading.
+
 Use the answers for `stage.brief`: `goal`, `joins`, `exit` (what was true on deals that moved on) and `nextStep`. In document mode, take these from the document when it has them and check them against the calls. Sections that do not apply at this stage (often pricing and process at an early stage) stay, with an `emptyNote` that says nothing was heard at this stage. Never fill a stage playbook with quotes from other stages. If one helps, keep it, say which stage it came from in `text`, and name it in `checks`.
 
 **Two questions per section**, from `references/default-structure.md`: the buyer question and the rep question. Send independent questions in parallel. Every question names the product and the date range, asks for up to 8 distinct points with up to 3 exact quotes each, the speaker's role, the deal or account, won, lost or open, the call date and the recording link.
@@ -188,7 +190,7 @@ Rules for public content: our words, at most one short quote per page, every row
 ### Step 5: build and publish
 
 1. Write `playbook.json` and run `python scripts/build_playbook.py playbook.json out.html`. Fix every problem it lists in the data and run it again. It prints lines per section and the split by source.
-2. Publish `out.html` with the artifact tool: title "&lt;company&gt; &lt;product&gt; playbook" ("&lt;company&gt; &lt;product&gt; &lt;stage&gt; stage playbook" for one stage), icon `book`. If this chat already published this playbook, republish to the same artifact so the link stays.
+2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook" ("&lt;product&gt; &lt;stage label&gt; playbook" for one stage, for example "ZTNA MQL playbook"), icon `book`. If this chat already published this playbook, republish to the same artifact so the link stays.
 3. Declare the artifact's capabilities so Export works: `{"downloads": true}`. If capabilities cannot be declared here, skip this and say in the reply that Export will not work.
 
 Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), `__TITLE__` with the title, and `__LOGO__` with the text of `assets/zime-logo-for-dark-bg.svg`. Change nothing else, and say the page was assembled by hand.

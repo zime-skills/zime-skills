@@ -88,13 +88,14 @@ const lab = (c, i) => { c.prepend(el('span', 'cl', COLS[i])); return c; };
 const fmt = (d) => { const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? String(d || '') : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const safe = (u) => /^https:\/\//.test(u || '');
+const short = (n) => String(n || '').replace(/^\s*\d+\s*[.):-]\s*/, '').replace(/\s*\(.*\)\s*$/, '').trim() || String(n || '');
 const allRows = () => P.sections.flatMap((s) => s.rows.map((r) => ({ s, r })));
 const changes = () => allRows().filter((x) => x.r.flag && x.r.flag !== 'confirmed');
 function say(t, kind) { const m = $('#msg'); m.textContent = t || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
 function quote(x) {
   const f = el('figure', 'q'); f.append(el('p', '', x.quote)); const by = el('div', 'by');
   if (x.outcome) by.append(el('span', 'tag ' + x.outcome, x.outcome));
-  by.append(el('span', '', [x.who, x.deal, x.stage ? x.stage + ' stage' : '', x.date ? fmt(x.date) : ''].filter(Boolean).join(' · ')));
+  by.append(el('span', '', [x.who, x.deal, x.stage && !P.stage ? short(x.stage) + ' stage' : '', x.date ? fmt(x.date) : ''].filter(Boolean).join(' · ')));
   if (safe(x.url)) { const a = el('a', '', 'Open call'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; by.append(a); }
   f.append(by); return f;
 }
@@ -138,7 +139,7 @@ function overview() {
   const mix = el('div', 'mix'); mix.append(el('b', '', 'Where the ' + plural(tot, 'line') + ' come from')); const tr = el('div', 'track'), lg = el('div', 'lg');
   ['doc', 'calls', 'web'].forEach((k) => { if (!n[k]) return; const i = el('i', k); i.style.width = (n[k] / tot * 100) + '%'; tr.append(i); lg.append(el('span', k, SRC[k] + ': ' + n[k] + ' (' + Math.round(n[k] / tot * 100) + '%)')); });
   mix.append(tr, lg); f.append(mix);
-  const bb = briefBox(); if (bb) { f.append(el('h2', '', 'The ' + P.stage.name + ' stage in short')); f.append(bb); }
+  const bb = briefBox(); if (bb) { f.append(el('h2', '', 'The ' + (P.stage.label || short(P.stage.name)) + ' stage in short')); f.append(bb); }
   const ab = P.product.about;
   if (ab && ab.text) { f.append(el('h2', '', 'What ' + P.product.name + ' is')); const d = el('div', 'take'); const tg = el('div', 'tags'); tg.append(el('span', 'tag src', SRC.web)); d.append(tg, el('p', '', ab.text)); const l = links(ab); if (l) d.append(l); f.append(d); }
   if (P.summary) { f.append(el('h2', '', 'In short')); f.append(el('p', '', P.summary)); }
@@ -154,7 +155,7 @@ function byStage() { if (P.stage || !(P.stages || []).length) return []; return 
 function stagesView() {
   const f = document.createDocumentFragment(); f.append(el('h2', '', 'By stage'));
   f.append(el('p', 'note', 'The same lines, grouped by the deal stage of the call they were heard on. Stages with no call evidence are left out.'));
-  byStage().forEach((g) => { const h = el('h3', '', g.n + ' · ' + plural(g.rows.length, 'line')); h.style.margin = '28px 0 0'; f.append(h); const ol = el('ol', 'top'); g.rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b); if (x.r.play) li.append(el('p', '', x.r.play)); li.append(el('span', 'r', x.s.tab || x.s.title)); ol.append(li); }); f.append(ol); });
+  byStage().forEach((g) => { const h = el('h3', '', short(g.n) + ' · ' + plural(g.rows.length, 'line')); h.style.margin = '28px 0 0'; f.append(h); const ol = el('ol', 'top'); g.rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b); if (x.r.play) li.append(el('p', '', x.r.play)); li.append(el('span', 'r', x.s.tab || x.s.title)); ol.append(li); }); f.append(ol); });
   return f;
 }
 function briefBox() {
@@ -170,6 +171,8 @@ function changesView() {
 function sources() {
   const f = document.createDocumentFragment(); f.append(el('h2', '', 'Where each line comes from'));
   const ul = el('ul', 'list'), add = (k, t, r) => { const li = el('li'); li.append(el('b', '', k), el('span', '', t)); if (r) li.append(el('span', 'r', r)); ul.append(li); };
+  if (P.stage) add('Deal stage', 'Only calls held while the deal was in this stage, as named in your CRM.', P.stage.name);
+  if (!withDoc) add('Structure', 'No document was given, so the default playbook sections were used.', '');
   if (withDoc) add(SRC.doc, 'Lines copied word for word from the document you gave.', P.document && P.document.name);
   add(SRC.calls, 'What buyers and reps said on recorded calls where this product came up, from Zime.', P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '');
   add(SRC.web, 'Public pages, each with its link.', 'Read ' + fmt(P.builtAt)); f.append(ul);
@@ -180,11 +183,11 @@ function sources() {
   return f;
 }
 function head() {
-  const ST = P.stage && P.stage.name; document.title = P.company + ' ' + P.product.name + (ST ? ' ' + ST + ' stage' : '') + ' playbook';
-  $('#eyebrow').textContent = (ST ? 'Stage playbook · ' + ST : 'Product playbook') + (withDoc ? ' · checked against calls' : ' · built from calls');
-  $('#h1').textContent = P.company + ': ' + P.product.name + (ST ? ', ' + ST + ' stage' : ''); $('#lede').hidden = true;
+  const ST = P.stage && (P.stage.label || short(P.stage.name)); document.title = P.product.name + (ST ? ' ' + ST : '') + ' playbook';
+  $('#eyebrow').textContent = withDoc ? 'Your playbook, checked against Zime calls and public pages' : 'Built from Zime calls and public pages';
+  $('#h1').textContent = P.product.name + (ST ? ' ' + ST : '') + ' playbook'; $('#lede').hidden = true;
   const fx = $('#facts'); fx.textContent = '';
-  [ST ? 'Stage: ' + ST : (P.stages || []).length ? 'All stages' : '', P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : 'No document given: default structure', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
+  [P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : '', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
 }
 function render() {
   head(); const nav = $('#nav'); nav.textContent = '';
