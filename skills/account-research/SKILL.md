@@ -8,7 +8,7 @@ metadata:
   zime:roles: ae,bdr
   zime:visibility: global
   zime:skill-version: "1"
-  zime:marketplace-version: 0.1.31
+  zime:marketplace-version: 0.1.32
 ---
 
 # Account Research

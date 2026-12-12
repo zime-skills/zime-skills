@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "1"
-  zime:marketplace-version: 0.1.31
+  zime:skill-version: "2"
+  zime:marketplace-version: 0.1.32
 ---
 
 # Battle card v2
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `34a37f0b-c6b1-4e6b-95c6-10d33f417f39`, skill_version `1` and skill_slug `battle-card-v2`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `34a37f0b-c6b1-4e6b-95c6-10d33f417f39`, skill_version `2` and skill_slug `battle-card-v2`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "give me the whole battle card for this competitor, in one page I can act on". Zime's battle card tools build the card from closed deals and call transcripts. This skill then adds what those tools do not return: differentiators, why us and product issues from Ask Zime, and the analyst and customer view from public pages. It builds one page from a template file, so the page never has to be written by hand.
 

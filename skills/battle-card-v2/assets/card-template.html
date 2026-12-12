@@ -217,8 +217,7 @@ function overview() {
   const f = document.createDocumentFragment(), cd = D.closedDeals || {}, t = el('div', 'tiles');
   const tiles = cd.basis === 'open' ? [['Open early-stage deals', cd.open, null]] : [['Closed deals', cd.total, null], ['Won', cd.won, 'won'], ['Lost', cd.lost, 'lost']];
   tiles.forEach((x) => { const b = el(x[2] ? 'button' : 'div', 'tile' + (side && side === x[2] ? ' on' : '')); b.append(el('span', 'k', x[0]), el('span', 'v', String(x[1] == null ? 'N/A' : x[1]))); if (x[2]) { b.title = 'Show only rows with ' + x[2] + ' deals. Click again to clear.'; b.onclick = () => { side = side === x[2] ? null : x[2]; render(); }; } t.append(b); });
-  const rows = SECS.reduce((a, s) => a + s.blocks.reduce((c, b) => c + b.rows.length, 0), 0);
-  const r = el('div', 'tile'); r.append(el('span', 'k', 'Rows in this card'), el('span', 'v', String(rows))); t.append(r); f.append(t);
+  f.append(t);
   const n = sugs.length, done = sugs.filter((g) => !pending(g)).length, bar = el('div', 'bar'), track = el('div', 'track'), i = el('i'); i.style.width = (n ? Math.round(done / n * 100) : 0) + '%'; track.append(i);
   bar.append(el('b', '', done + ' of ' + n + ' suggestions reviewed'), track);
   const nb = el('button', 'btn sm', needs ? 'Showing rows that need review' : 'Show only rows that need review'); nb.onclick = () => { needs = !needs; render(); }; bar.append(nb);
