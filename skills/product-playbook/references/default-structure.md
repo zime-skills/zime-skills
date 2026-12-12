@@ -2,7 +2,7 @@
 
 Used as the whole structure when the user gives no document, and as the checklist of sections when they do. The sections follow what published sales playbook guides agree on: who buys, pains, messaging, discovery, objections with proof, competitors, pricing and process.
 
-In every question, replace `<product>`, `<from>` and `<to>`. End every question with: "Give exact words with the speaker's role, the deal or account, won, lost or open, the call date and the recording link. Say plainly if nothing was found."
+In every question, replace `<product>`, `<from>` and `<to>`. End every question with: "Give up to 8 distinct points, each with up to 3 exact quotes, the speaker's role, the deal or account, won, lost or open, the call date and the recording link. Say plainly if nothing was found."
 
 | # | `key` | `tab` | `title` | Filled from |
 |---|---|---|---|---|
@@ -18,17 +18,19 @@ In every question, replace `<product>`, `<from>` and `<to>`. End every question 
 
 The product's one line (hero text, `product.oneLine`) comes from the company's own website, quoted, or from the document.
 
-## Ask Zime question per section
+## Ask Zime questions per section
 
-1. **buyers.** "On deals between <from> and <to> where <product> was discussed, which buyer roles joined the calls, and what did each role care about? Count the deals per role."
-2. **pains.** "On those deals, which problems or events did buyers say made them look at <product>? Group the same pain together and count the deals."
-3. **value.** "On those deals, which benefits of <product> did buyers repeat back or react well to, and which lines did our reps use to describe it?"
-4. **discovery.** "On won deals among those, which questions did our reps ask early that got the buyer to describe a real problem or cost? Give the question and the buyer's answer."
-5. **objections.** "On those deals, which objections did buyers raise about <product>, and how did our reps answer? Group the same objection together, count the deals, and show a won and a lost example where both exist."
-6. **proof.** "On those deals, which customer stories, numbers or references did our reps use for <product>, and how did buyers react?"
-7. **competitors.** "On those deals, which competitors or in-house alternatives did buyers name beside <product>, and what did they say about each? Count the deals per competitor."
-8. **pricing.** "On those deals, what did buyers say about the price or packaging of <product>, and how did our reps respond?"
-9. **process.** "For won deals among those, what happened at each deal stage: who joined, what was shown, and what the buyer asked for next? Use our stage names."
+Each section has a buyer question (a) and a rep question (b). Ask both.
+
+1. **buyers.** (a) "On deals between <from> and <to> where <product> was discussed, which buyer roles joined the calls, and what did each role say they care about? Count the deals per role." (b) "For each of those roles, how did our reps tailor what they showed or said?"
+2. **pains.** (a) "On those deals, which problems or events did buyers say made them look at <product>? Group the same pain together and count the deals." (b) "When buyers named those pains, what did our reps say or show in reply?"
+3. **value.** (a) "On those deals, which benefits of <product> did buyers repeat back or react well to?" (b) "Which lines or demos did our reps use to describe <product>, and which got a positive reaction?"
+4. **discovery.** (a) "On those deals, which questions did our reps ask in the first or second call about the buyer's current process, tools, team or goals? List the questions as asked, even where the answer was short." (b) "Which of those questions got the buyer to describe a real problem or cost? Give the buyer's answer."
+5. **objections.** (a) "On those deals, which objections, doubts or complaints did buyers raise about <product>? Group the same objection together and count the deals, won and lost." (b) "For each of those objections, what exactly did our rep say or do in reply, and what happened next on the deal?"
+6. **proof.** (a) "On those deals, which customer stories, numbers or references did our reps use for <product>?" (b) "How did buyers react to each, and which results did existing customers report on calls?"
+7. **competitors.** (a) "On those deals, which competitors or in-house alternatives did buyers name beside <product>, and what did they say about each? Count the deals per competitor." (b) "How did our reps position <product> against each?"
+8. **pricing.** (a) "On those deals, what did buyers say or ask about the price, packaging or limits of <product>?" (b) "How did our reps explain or defend the price?"
+9. **process.** (a) "For won deals among those, what happened at each deal stage: who joined, what was shown, and what the buyer asked for next? Use our stage names." (b) "What did our reps do to move the deal from each stage to the next?"
 
 ## Row shape per section
 

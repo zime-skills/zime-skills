@@ -82,8 +82,12 @@
        "url": "https://example.com/recording/sample-2"
       }
      ],
-     "suggestion": "Add the network operations manager as a second persona. This role joined calls on 3 deals."
+     "suggestion": "Add the network operations manager as a second persona. This role joined calls on 3 deals.",
+     "play": "Invite the network operations manager to the pilot kickoff. This role lives with the product daily."
     }
+   ],
+   "takeaways": [
+    "The security lead signs. The network operations manager decides if it sticks."
    ]
   },
   {
@@ -125,6 +129,9 @@
      "docLine": "Auditors flag shared contractor accounts.",
      "text": "No buyer raised this on the calls read."
     }
+   ],
+   "takeaways": [
+    "Slow VPN for remote staff is the pain buyers raise first."
    ]
   },
   {
@@ -169,8 +176,12 @@
        "date": "2026-09-18",
        "url": "https://example.com/recording/sample-1"
       }
-     ]
+     ],
+     "play": "Say it as a contractor example: the contractor laptop cannot see the finance server."
     }
+   ],
+   "takeaways": [
+    "Per-app access is the line buyers repeat back."
    ]
   },
   {
@@ -221,8 +232,12 @@
        "url": "https://example.com/recording/sample-3"
       }
      ],
-     "suggestion": "Add this question. It surfaced a business cost on 2 won deals."
+     "suggestion": "Add this question. It surfaced a business cost on 2 won deals.",
+     "play": "Ask this in the first call, then stay quiet. It turns a technical pain into a business cost."
     }
+   ],
+   "takeaways": [
+    "Ask about the cost of VPN downtime early."
    ]
   },
   {
@@ -256,7 +271,8 @@
        "url": "https://example.com/recording/sample-5"
       }
      ],
-     "suggestion": "Add this objection with the contractor-first answer. That answer was used on a won deal."
+     "suggestion": "Add this objection with the contractor-first answer. That answer was used on a won deal.",
+     "play": "Offer a contractor-only start and leave staff on the VPN until renewal."
     },
     {
      "origin": "doc",
@@ -284,6 +300,9 @@
       }
      ]
     }
+   ],
+   "takeaways": [
+    "A fresh VPN renewal is the top blocker. Start with contractors."
    ]
   },
   {
@@ -327,7 +346,9 @@
       }
      ],
      "reps": [],
-     "suggestion": "Add a competitors section. Gatewall came up on 5 deals. Build its battle card."
+     "suggestion": "Add a competitors section. Gatewall came up on 5 deals. Build its battle card.",
+     "play": "Ask what Gatewall covers today before comparing. Then build the Gatewall battle card.",
+     "repNote": "No rep reply found on these calls."
     }
    ]
   },
@@ -371,7 +392,8 @@
    "tab": "Process",
    "title": "Sales process by stage",
    "inDocument": false,
-   "rows": []
+   "rows": [],
+   "emptyNote": "Ask Zime was asked what happened at each deal stage on won deals and found no stage-level detail in this sample."
   }
  ]
 }

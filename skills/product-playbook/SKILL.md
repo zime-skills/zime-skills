@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "1"
-  zime:marketplace-version: 0.1.34
+  zime:skill-version: "2"
+  zime:marketplace-version: 0.1.35
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `1` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `2` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -75,7 +75,7 @@ The product. A playbook or positioning document helps but is not required. Every
 - Document lines are copied word for word. Never reword, merge or drop one.
 - Every call quote comes from a Zime tool answer in this session, verbatim, with its deal. Never from memory.
 - Every public line comes from a page opened in this session, with its link.
-- Suggestions are one sentence and rest on a quote shown in the same row.
+- Suggestions and plays rest on a quote or note shown in the same row.
 - Never state a win rate, and never say why a deal was lost unless Zime recorded the reason.
 - Unknown is a finding. A section with no evidence stays empty and is named in `checks`.
 - Credits are spent only after the user has seen the plan and clicked Yes.
@@ -91,7 +91,7 @@ Use the question tool of this surface, the one that shows choices the user click
 1. **Product.** If none was named, ask `ask_zime`: "Which of our own products come up on our sales calls? List each with the number of deals in the last 12 months." Show the list as click choices.
 2. **Base.** Only when no document is attached or pasted: "Do you have a playbook or positioning document for &lt;product&gt;?" Choices: "I will attach it" and "No, build the default playbook".
 3. **Deal dates.** Last 3 months, Last 6 months, Last 12 months, or a custom range. Turn it into `from` and `to` (YYYY-MM-DD).
-4. **Go.** State the product, the base (document name or default), the date range, and that it asks Ask Zime about 8 to 12 questions, each of which uses credits. Choices: "Yes, build it" and "Cancel".
+4. **Go.** State the product, the base (document name or default), the date range, and that it asks Ask Zime about 20 to 30 questions, each of which uses credits, and takes about 10 minutes. Choices: "Yes, build it" and "Cancel".
 
 ### Step 2: the base
 
@@ -100,13 +100,19 @@ Use the question tool of this surface, the one that shows choices the user click
 
 ### Step 3: call evidence
 
-Ask `ask_zime` one question per section, using the question for that section in `references/default-structure.md`. Send independent questions in parallel. Every question names the product, the date range, and asks for exact words with speaker role, the deal or account, won, lost or open, the call date and the recording link.
+Depth matters more than speed here. A thin playbook is a failed run.
 
-First question, before the sections: "Which deals with a close date or last call between &lt;from&gt; and &lt;to&gt; had &lt;product&gt; discussed on a call? Give a table: deal, account, won, lost or open, and the number of calls." Use it for the deal counts and the call count. If it returns fewer than 3 deals, tell the user the playbook will be thin and ask whether to go on.
+**First question, before the sections:** "Which deals with a close date or last call between &lt;from&gt; and &lt;to&gt; had &lt;product&gt; discussed on a call? Include won, lost and open deals. Give a table: deal, account, won, lost or open, and the number of calls." Use it for the deal counts and the call count. If it returns fewer than 3 deals, tell the user the playbook will be thin and ask whether to go on.
+
+**Two questions per section**, from `references/default-structure.md`: the buyer question and the rep question. Send independent questions in parallel. Every question names the product and the date range, asks for up to 8 distinct points with up to 3 exact quotes each, the speaker's role, the deal or account, won, lost or open, the call date and the recording link.
+
+**Second pass, for every section that comes back with under 4 points:** ask again, wider. Drop the won or lost filter, include open deals and customer calls after the sale, and widen the dates by 12 months. Say in `checks` that the section used the wider range.
+
+**Lost deals.** If the first answer names no lost deal, ask once: "Which deals where &lt;product&gt; was discussed were closed lost or went quiet, and what did the buyer say last?" Use what it finds in Objections and Competitors.
+
+**Discovery never stays empty without a transcript check.** If Ask Zime finds no discovery questions, take the earliest recorded call of up to 3 won deals from the first answer, read each with `get_transcript`, and pull the questions our rep asked in the first third of the call, with the buyer's answer when there is one.
 
 In document mode, add one question per section for the document's lines: "For each of these lines from our playbook, did a buyer or rep say something on a call that confirms it or disagrees with it? Give exact words, the deal and outcome. Lines: ...". Batch up to 8 lines per question.
-
-Use `get_transcript` only to settle a quote whose speaker or wording is unclear.
 
 ### Step 4: check and fill
 
@@ -116,20 +122,34 @@ Build the rows (see `references/data-schema.md`).
 
 - `confirmed`: a call quote backs it. Show the quote.
 - `contradicted`: a call quote disagrees with it. Show the quote and a one-sentence suggestion.
-- `unused`: no call in the range touched it. Say so in `text`. This is not a fault in the line.
+- `unused`: no call in the range touched it. This is not a fault in the line.
 
 Each point calls show that the document lacks becomes a row with `origin: calls`, flag `missing`, its quotes, and a one-sentence suggestion.
 
-**Default mode.** Each distinct point from the Ask Zime answers becomes a row with `origin: calls` and no flag. A suggestion is optional.
+**Default mode.** Each distinct point from the Ask Zime answers becomes a row with `origin: calls` and no flag.
 
-**Both modes.**
+**Every calls row, both modes:**
 
-- One row per distinct point. Title in eight words or fewer.
-- `deals` only when the answer lets you count distinct deals.
-- Public pages, with web search: the product's one line and value points from the company's own site, and proof (case studies, numbers) from its customer pages. One row per finding, `origin: web`, with the page link. At most one short quote per page. No web search tool here → add no web rows and say so.
+- **Title:** the point, in eight words or fewer.
+- **Buyers:** up to 3 verbatim quotes. Prefer one won and one lost where both exist.
+- **Reps:** the verbatim rep reply when Ask Zime gave one. When it gave only a description of what the rep did, put that description in `repNote`. When it found no reply, `repNote` is "No rep reply found on these calls." The rep column is never left blank.
+- **Play:** `play` is required. One or two sentences telling the rep what to do or say next time, built only from this row's evidence: the reply that worked on a won deal, or the gap the buyer named. Start with a verb. No claim that is not in the quotes.
+- **Deals:** `deals` whenever the answer lets you count distinct deals.
+- A note that explains context (for example "raised after the sale") goes in `text`.
+
+**Every section:**
+
+- `takeaways`: 2 to 4 sentences, each drawn from rows of that section. Required when the section has 2 or more rows.
+- An empty section needs `emptyNote`: what was asked, including the second pass, and that nothing was found.
+- Aim for 5 to 8 rows per section. Fewer is right only when the calls hold no more.
+
+**Public pages, with web search:** the product's one line and value points from the company's own site, and proof (case studies, numbers) from its customer pages. One row per finding, `origin: web`, with the page link. At most one short quote per page. No web search tool here → add no web rows and say so.
+
+**Page level:**
+
 - `competitors`: the competitor names buyers raised, most frequent first.
-- `summary`: two sentences, only from rows in the page.
-- `checks`: thin sections, a flag resting on one deal, a section left empty, a document line you could not place.
+- `summary`: two or three sentences, only from rows in the page.
+- `checks`: thin sections, a point resting on one deal, a section left empty, a document line you could not place, evidence that leans on calls after the sale.
 
 ### Step 5: build and publish
 
@@ -155,7 +175,8 @@ The page, built from `assets/playbook-template.html`:
 - Dark header with the Zime logo, Export (PDF and CSV) and Next steps (lines to paste for a battle card per competitor, or a rebuild).
 - Tabs: Overview, one per section, "Add or change" when lines are flagged, and Sources.
 - Overview: deal and call counts, a bar showing how many lines come from the document, calls and public pages, the summary and the section list.
-- Each section: a table with four columns: playbook line, what buyers said, how our reps answered, what to add or change. Each line carries a source tag and, in document mode, its check.
+- Each section: key points, then a table with four columns: playbook line, what buyers said, how our reps answered, what to do. Each line carries a source tag and, in document mode, its check and what to change.
+- Overview also lists the top plays: the lines heard on the most deals, with what to do about each.
 
 The chat reply is four lines at most:
 

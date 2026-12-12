@@ -84,6 +84,13 @@ def main(src, out):
         seen.add(key)
         if not str(s.get("title", "")).strip():
             err.append("section %s has no title" % key)
+        tk = s.get("takeaways", [])
+        if not isinstance(tk, list) or not all(isinstance(i, str) and i.strip() for i in tk):
+            err.append("section %s: takeaways must be a list of sentences" % key)
+        if isinstance(s.get("rows"), list) and len(s["rows"]) >= 2 and not tk:
+            err.append("section %s: add 2 to 4 takeaways, each drawn from rows of this section" % key)
+        if isinstance(s.get("rows"), list) and not s["rows"] and not str(s.get("emptyNote", "")).strip():
+            err.append("section %s: rows is empty, so emptyNote is needed: what was asked and that nothing was found" % key)
         if not isinstance(s.get("rows"), list):
             err.append("section %s: rows must be a list (use [] when nothing was found)" % key)
             continue
@@ -111,6 +118,10 @@ def main(src, out):
             if o == "calls":
                 if not (r.get("buyers") or r.get("reps")):
                     err.append(where + ": a calls row needs at least one buyer or rep quote")
+                if not str(r.get("play", "")).strip():
+                    err.append(where + ": a calls row needs play, one or two sentences on what the rep should do or say")
+                if not r.get("reps") and not str(r.get("repNote", "")).strip():
+                    err.append(where + ": no rep quote, so repNote is needed: what Ask Zime said reps did, or 'No rep reply found on these calls.'")
                 if d["mode"] == "document" and flag != "missing":
                     err.append(where + ": a calls row in document mode is something the document lacks, so flag must be missing")
             if o == "web":
@@ -132,7 +143,7 @@ def main(src, out):
                     err.append(where + ": every link needs a url that starts with https://")
             if "deals" in r and not isinstance(r["deals"], int):
                 err.append(where + ": deals must be a whole number, or left out")
-            for k in ("title", "suggestion", "text"):
+            for k in ("title", "suggestion", "text", "play", "repNote", "buyerNote"):
                 if o != "doc" and DASH.search(str(r.get(k, ""))):
                     err.append(where + ": %s has an em or en dash. Rewrite the sentence" % k)
     if err:
@@ -150,6 +161,9 @@ def main(src, out):
     for s in d["sections"]:
         print("  %-14s %3d lines" % (s["key"], len(s["rows"])))
     print("Lines by source: " + ", ".join("%s %d (%d%%)" % (k, v, round(v * 100 / total)) for k, v in count.items()))
+    thin = [s["title"] for s in d["sections"] if 0 < len(s["rows"]) < 4]
+    if thin:
+        print("Thin sections (under 4 lines): " + "; ".join(thin) + ". Run the second pass in SKILL.md Step 3 for these before publishing.")
     empty = [s["title"] for s in d["sections"] if not s["rows"]]
     if empty:
         print("No lines for: " + "; ".join(empty) + ". Name these in checks and in the reply.")

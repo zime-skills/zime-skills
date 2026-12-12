@@ -26,6 +26,8 @@
 - `deals` and `calls`: from the first Ask Zime answer. Leave a count out when Zime did not give it.
 - `sections`: in the order of `references/default-structure.md`. Keys are lowercase letters, digits and hyphens. `overview`, `changes` and `sources` are taken. `rows: []` is right when nothing was found.
 - `inDocument`: `false` for a default section the document lacks. Only used in `document` mode.
+- `takeaways`: 2 to 4 sentences drawn from the section's rows. Required when the section has 2 or more rows.
+- `emptyNote`: required when `rows` is empty. What was asked and that nothing was found.
 
 ## A row
 
@@ -50,6 +52,9 @@
 | `calls` | A point from Ask Zime | at least one entry in `buyers` or `reps` | `missing` |
 | `web` | A finding from a public page | `text` and at least one link; no quotes | none |
 
+- A `calls` row also needs `play` (one or two sentences on what the rep should do or say, from this row's evidence) and either a rep quote or `repNote` (Ask Zime's description of what reps did, or "No rep reply found on these calls.").
+- `buyerNote` is optional: Ask Zime's own sentence about what buyers said, shown above the buyer quotes.
+- `play` is optional on `doc` and `web` rows.
 - `confirmed` and `contradicted` need the call quote that shows it. `missing` and `contradicted` need a `suggestion`.
 - A quote needs `quote` and `deal`. `who` is the speaker's role. `outcome` is `won`, `lost` or `open`. `date` is YYYY-MM-DD. `url` is the recording link and starts with `https://`.
 - Quotes are verbatim, in quotation marks. Keep transcription errors. Mark cuts with `[...]`.
