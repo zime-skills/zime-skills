@@ -1,0 +1,177 @@
+{
+ "builtAt": "2026-12-12",
+ "summary": "Sample card. Every company, person, number and link here is made up. Callwise wins on speed and brand. Northwind wins when the buyer admits nobody reads call summaries.",
+ "asked": [
+  "Where did buyers say Northwind is different from Callwise, on closed won and closed lost deals from 2025-12-12 to 2026-12-12? Give the buyer's words, the rep's reply and the deal for each.",
+  "Which Callwise product gaps or features did buyers raise on those deals, and how did our reps answer?"
+ ],
+ "checks": [
+  "Sample data: do not use any line of this card with a customer.",
+  "Zime wrote 5 rows from 14 closed deals. Rows tagged Ask Zime were added by this page and are not saved in Zime."
+ ],
+ "sections": [
+  {
+   "key": "diff",
+   "title": "Differentiators and why Northwind",
+   "blocks": [
+    {
+     "id": "diff",
+     "title": "Where Northwind differentiates",
+     "rows": [
+      {
+       "origin": "ask",
+       "title": "Two actions per rep, not a summary per call",
+       "sub": "Named by buyers on 3 won deals.",
+       "won": {
+        "customerDeals": 3,
+        "customersSay": "\"I do not need another summary. I need to know what to tell Priya on Monday.\" Buyer, Harborvale Software.",
+        "repsRespond": "Showed the weekly action list for one rep and how it is built from that rep's own calls."
+       },
+       "links": [
+        {
+         "label": "Harborvale demo, 00:18:40",
+         "url": "https://example.com/recording/sample-1"
+        }
+       ],
+       "suggestions": [
+        {
+         "action": "Suggested",
+         "text": "Use the buyer's Monday line in the first call."
+        }
+       ]
+      },
+      {
+       "origin": "ask",
+       "title": "Reads the calls you already record",
+       "sub": "Came up on 2 won and 1 lost deal.",
+       "won": {
+        "customerDeals": 2,
+        "customersSay": "Buyers asked if they had to switch recorders.",
+        "repsRespond": "Said no: Northwind reads Callwise recordings."
+       },
+       "lost": {
+        "customerDeals": 1,
+        "customersSay": "A buyer assumed a full switch and stopped the evaluation.",
+        "repsRespond": "The rep did not correct it on the call."
+       }
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "title": "Why Northwind",
+     "rows": [
+      {
+       "origin": "ask",
+       "title": "Behavior change shown in four weeks",
+       "text": "On Bluepeak Health (won), the buyer said the pilot showed discovery questions going from 3 to 7 per call in four weeks. Ask Zime found this on one deal only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "feat",
+   "title": "Product issues and features",
+   "blocks": [
+    {
+     "id": "issues",
+     "title": "Product issues and features",
+     "rows": [
+      {
+       "origin": "ask",
+       "title": "No mobile app",
+       "sub": "Raised on 2 lost deals.",
+       "lost": {
+        "customerDeals": 2,
+        "customersSay": "Field teams asked for a phone app to review calls between visits.",
+        "repsRespond": "Said it is on the roadmap, with no date."
+       },
+       "suggestions": [
+        {
+         "action": "Suggested",
+         "text": "Give product a count: 2 lost deals asked for mobile."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "analyst",
+   "title": "Analyst perspective",
+   "blocks": [
+    {
+     "id": "web_analyst",
+     "title": "Analyst reports on Callwise",
+     "rows": [
+      {
+       "origin": "web",
+       "title": "Sample analyst report 2026: Leader",
+       "sub": "Placed as a leader for the second year.",
+       "text": "\"Callwise leads on recording quality and CRM sync.\" Sample quote, not a real report.",
+       "links": [
+        {
+         "label": "example.com report",
+         "url": "https://example.com/analyst/sample-report"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cust",
+   "title": "Customer perspective",
+   "blocks": [
+    {
+     "id": "web_ratings",
+     "title": "Customer ratings",
+     "rows": [
+      {
+       "origin": "web",
+       "title": "Sample review site: 4.3 out of 5",
+       "sub": "About 410 reviews, read 12 Dec 2026.",
+       "links": [
+        {
+         "label": "example.com reviews",
+         "url": "https://example.com/reviews/callwise"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "web_reviews",
+     "title": "Customer reviews",
+     "rows": [
+      {
+       "origin": "web",
+       "title": "Praised: easy recording",
+       "text": "\"Set up in an afternoon.\" Sample quote.",
+       "links": [
+        {
+         "label": "example.com reviews",
+         "url": "https://example.com/reviews/callwise"
+        }
+       ]
+      },
+      {
+       "origin": "web",
+       "title": "Complaint: too many alerts",
+       "text": "\"My reps muted it in a week.\" Sample quote.",
+       "links": [
+        {
+         "label": "example.com reviews",
+         "url": "https://example.com/reviews/callwise?page=2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
