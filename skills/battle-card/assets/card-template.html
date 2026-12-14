@@ -73,7 +73,7 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 <div class="app">
 <nav class="rail" id="rail"></nav>
 <main>
-<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="refresh">Refresh</button><button class="btn" id="pdf">Export PDF</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="publish">Publish</button><button class="btn pri" id="copy">Copy my decisions for Claude</button></div></div>
+<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="refresh">Refresh</button><button class="btn" id="pdf">Export PDF</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="publish">Publish</button></div></div>
 <div class="stats" id="stats"></div>
 <div class="prog" id="prog"></div>
 <div id="secs"></div>
@@ -291,7 +291,6 @@ function paste(txt, head) {
   out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 const cardRef = 'the ' + comp + ' battle card' + (D.competitor && D.competitor.entityId ? ' (competitor_id ' + D.competitor.entityId + ')' : '');
-$('#copy').onclick = () => paste(decisions() || 'No new decisions yet. Approve or reject suggestions above first.');
 $('#refresh').onclick = () => { const d = decisions(); paste((d ? d + ' Then read ' : 'Read ') + cardRef + ' from Zime again and update this page.'); };
 $('#publish').onclick = () => {
   const left = sugs.filter(pending).length, ver = D.version && D.version.number ? ', version ' + D.version.number : '';
