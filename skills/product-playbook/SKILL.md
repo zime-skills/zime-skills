@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "6"
-  zime:marketplace-version: 0.1.40
+  zime:skill-version: "7"
+  zime:marketplace-version: 0.1.41
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `6` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `7` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -131,6 +131,8 @@ Use the answers for `stage.brief`: `goal`, `joins`, `exit` (what was true on dea
 
 **Lost deals.** If the first answer names no lost deal, ask once: "Which deals where &lt;product&gt; was discussed were closed lost or went quiet, and what did the buyer say last?" Use what it finds in Objections and Competitors.
 
+**One deal list, one set of counts.** The count tiles and the rows must agree. Keep one list of deals for the whole run: start with the first answer, and add every deal a later answer quotes, with its outcome. `deals.won`, `deals.lost` and `deals.open` count that final list, so a deal quoted as won on any row is counted as won. Never leave a tile at 0 while a row quotes a deal with that outcome. A row's `deals` counts only deals on that list that the row's own answer named; never copy a larger number from an answer (for example "128 deals" from a wider question), and leave `deals` out when you cannot name the deals. When Ask Zime says its list is partial, say in `checks` that the counts are a minimum. The build script refuses a page whose rows quote more won, lost or open deals than the tiles count, or a row with more deals than the playbook.
+
 **Discovery never stays empty without a transcript check.** If Ask Zime finds no discovery questions, take the earliest recorded call of up to 3 won deals from the first answer, read each with `get_transcript`, and pull the questions our rep asked in the first third of the call, with the buyer's answer when there is one.
 
 In document mode, add one question per section for the document's lines: "For each of these lines from our playbook, did a buyer or rep say something on a call that confirms it or disagrees with it? Give exact words, the deal and outcome. Lines: ...". Batch up to 8 lines per question.
@@ -155,7 +157,7 @@ Each point calls show that the document lacks becomes a row with `origin: calls`
 - **Buyers:** up to 3 verbatim quotes. Prefer one won and one lost where both exist.
 - **Reps:** the verbatim rep reply when Ask Zime gave one. When it gave only a description of what the rep did, put that description in `repNote`. When it found no reply, `repNote` is "No rep reply found on these calls." The rep column is never left blank.
 - **Play:** `play` is required. One or two sentences telling the rep what to do or say next time, built only from this row's evidence: the reply that worked on a won deal, or the gap the buyer named. Start with a verb. No claim that is not in the quotes.
-- **Deals:** `deals` whenever the answer lets you count distinct deals.
+- **Deals:** `deals` whenever the answer names the distinct deals, counted from the playbook's own deal list and never more than its total.
 - A note that explains context (for example "raised after the sale") goes in `text`.
 
 **Every section:**

@@ -23,7 +23,7 @@
 ```
 
 - `mode`: `document` when the user gave a document, else `default`. In `default` mode leave out `document`, never use `origin: doc`, and never set a `flag`.
-- `deals` and `calls`: from the first Ask Zime answer. Leave a count out when Zime did not give it.
+- `deals` and `calls`: counted from the run's one deal list: the first Ask Zime answer plus every deal a later answer quotes. A deal quoted as won, lost or open on any row is counted under that outcome. Leave a count out when Zime did not give it.
 - `sections`: in the order of `references/default-structure.md`. Keys are lowercase letters, digits and hyphens. `overview`, `changes` and `sources` are taken. `rows: []` is right when nothing was found.
 - `inDocument`: `false` for a default section the document lacks. Only used in `document` mode.
 - `stages`: the company's deal stage names in pipeline order, from Ask Zime. With it, and a `stage` on quotes, the page shows a By stage tab.
@@ -62,7 +62,7 @@
 - `confirmed` and `contradicted` need the call quote that shows it. `missing` and `contradicted` need a `suggestion`.
 - A quote needs `quote` and `deal`. `who` is the speaker's role. `outcome` is `won`, `lost` or `open`. `date` is YYYY-MM-DD. `url` is the recording link and starts with `https://`.
 - Quotes are verbatim, in quotation marks. Keep transcription errors. Mark cuts with `[...]`.
-- `deals` is a whole number, and only when the answer lets you count distinct deals.
+- `deals` is a whole number, only when the answer names the distinct deals, and never more than the playbook's total deals.
 - `title`, `suggestion`, `text` and `summary` are our words: short, plain, no em or en dashes.
 
 `references/example.json` is a complete, made up sample in document mode: copy its shape, never its content.

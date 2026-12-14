@@ -8,7 +8,7 @@ metadata:
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
   zime:skill-version: "5"
-  zime:marketplace-version: 0.1.40
+  zime:marketplace-version: 0.1.41
 ---
 
 # Battle-card

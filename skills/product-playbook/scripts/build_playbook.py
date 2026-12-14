@@ -172,6 +172,23 @@ def main(src, out):
             for k in ("title", "suggestion", "text", "play", "repNote", "buyerNote", "publicNote"):
                 if o != "doc" and DASH.search(str(r.get(k, ""))):
                     err.append(where + ": %s has an em or en dash. Rewrite the sentence" % k)
+    # The count tiles and the rows must tell one story.
+    top = d.get("deals") if isinstance(d.get("deals"), dict) else {}
+    quoted = {o: set() for o in OUTCOMES}
+    for s in d["sections"]:
+        for r in s["rows"]:
+            for q in (r.get("buyers") or []) + (r.get("reps") or []):
+                if q.get("outcome") in quoted and str(q.get("deal", "")).strip():
+                    quoted[q["outcome"]].add(str(q["deal"]).strip().lower())
+    for o in OUTCOMES:
+        if o in top and isinstance(top[o], int) and len(quoted[o]) > top[o]:
+            err.append("deals.%s is %d, but the rows quote %d %s deals (%s). Count every deal the page quotes: raise deals.%s, or correct the outcome on those quotes" % (o, top[o], len(quoted[o]), o, ", ".join(sorted(quoted[o])[:6]), o))
+    total_deals = sum(v for v in top.values() if isinstance(v, int))
+    if total_deals:
+        for s in d["sections"]:
+            for r in s["rows"]:
+                if isinstance(r.get("deals"), int) and r["deals"] > total_deals:
+                    err.append("%s / '%s': deals is %d, more than the %d deals the playbook counts. Use only deals from the playbook's own deal list, or leave deals out" % (s["key"], r.get("title", "?"), r["deals"], total_deals))
     if err:
         return fail(err)
 
