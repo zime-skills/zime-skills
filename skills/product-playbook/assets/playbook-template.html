@@ -69,7 +69,7 @@ details.fold{margin-top:14px;border:1px solid var(--bd);border-radius:8px;paddin
 @media print{nav,.tools,.msg,.modal,.rv,.rbar .btn{display:none!important}.dark{background:#fff;color:#161714;--tx:#161714;--body:#4A4B44;--bd:rgba(22,23,20,.14)}.row{break-inside:avoid}}
 </style></head><body>
 <div class="dark"><header class="wrap"><span class="logo" aria-label="Zime">__LOGO__</span>
-<div class="tools"><button class="btn" id="b-review">Copy my review</button><button class="btn" id="b-export">Export</button><button class="btn pri" id="b-next">Next steps</button></div></header>
+<div class="tools"><button class="btn" id="b-export">Export</button><button class="btn pri" id="b-next">Next steps</button></div></header>
 <div class="hero wrap"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1><p id="lede"></p><div class="facts" id="facts"></div><p class="msg" id="msg" role="status"></p></div></div>
 <nav class="dark" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
@@ -239,6 +239,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 function copyLine(b, label, text) { const w = el('div'); w.style.marginTop = '14px'; w.append(el('span', 'lb', label), el('pre', '', text)); const c = el('button', 'btn sm', 'Copy'); c.style.marginTop = '8px'; c.onclick = async () => { try { await navigator.clipboard.writeText(text); c.textContent = 'Copied'; } catch (e) { c.textContent = 'Select the text and copy it'; } }; w.append(c); b.append(w); }
 function nextSteps() {
   modal((b) => { const h = el('h3', '', 'Next steps'); h.id = 'mh'; b.append(h, el('p', '', 'Paste a line to Claude in the chat that built this playbook.'));
+    const dline = decisionLine(); if (dline) copyLine(b, 'Save my approvals and rejections', dline);
     (P.competitors || []).slice(0, 3).forEach((c) => copyLine(b, 'Battle card against ' + c, 'Build a battle card for ' + c + ' for ' + P.product.name + '.'));
     copyLine(b, 'Refresh this playbook', 'Rebuild the product playbook for ' + P.product.name + (P.range ? ', deals ' + P.range.from + ' to ' + P.range.to : '') + '.');
     const a = el('div', 'act'), x = el('button', 'btn', 'Close'); x.onclick = closeModal; a.append(x); b.append(a); });
@@ -287,13 +288,7 @@ function exportOpen() {
     p.onclick = () => { closeModal(); let bytes; try { bytes = makePdf(); } catch (e) { say('The PDF could not be made. Export the spreadsheet instead.', 'err'); return; } save(fileBase() + '.pdf', bytes, 'application/pdf'); };
     c.onclick = () => { closeModal(); save(fileBase() + '.csv', csv(), 'text/csv'); }; x.onclick = closeModal; a.append(p, c, x); b.append(a); });
 }
-function reviewOpen() {
-  modal((b) => { const h = el('h3', '', 'Copy my review'); h.id = 'mh'; const line = decisionLine(), done = items.filter((x) => !isPending(x.id)).length;
-    b.append(h, el('p', '', line ? 'Your approvals and rejections are kept in this browser only. Paste this line to Claude in the chat that built this playbook, so the page keeps them for everyone.' : (items.length ? 'No new decisions yet. Approve or reject a "What to do" or an add or change line first. ' + done + ' of ' + items.length + ' reviewed.' : 'This playbook has no lines to review.')));
-    if (line) copyLine(b, 'Line to paste', line);
-    const a = el('div', 'act'), x = el('button', 'btn', 'Close'); x.onclick = closeModal; a.append(x); b.append(a); });
-}
-$('#b-export').onclick = exportOpen; $('#b-next').onclick = nextSteps; $('#b-review').onclick = reviewOpen;
+$('#b-export').onclick = exportOpen; $('#b-next').onclick = nextSteps;
 (async () => { try { const c = window.claude; if (c && c.use) dl = await c.use('downloads'); } catch (e) { dl = null; } })();
 route();
 </script>

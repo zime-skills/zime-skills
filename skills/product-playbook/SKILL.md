@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "8"
-  zime:marketplace-version: 0.1.44
+  zime:skill-version: "9"
+  zime:marketplace-version: 0.1.45
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `8` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `9` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -199,7 +199,7 @@ Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA_
 
 ### Step 6: record a review
 
-Every "What to do" and every add or change line on the page has Approve and Reject. The page keeps the choices in the reviewer's browser and writes one line to paste:
+Every "What to do" and every add or change line on the page has Approve and Reject. The page keeps the choices in the reviewer's browser, and Next steps writes one line to paste:
 
 `Record my review in the <product> playbook and update this page. Approved: <ids>. Rejected: <ids>.`
 
@@ -226,7 +226,7 @@ Never mark a line approved or rejected yourself.
 
 The page, built from `assets/playbook-template.html`:
 
-- Dark header with the Zime logo, Copy my review, Export (PDF and CSV) and Next steps (lines to paste for a battle card per competitor, or a rebuild).
+- Dark header with the Zime logo, Export (PDF and CSV) and Next steps (lines to paste: the reviewer's approvals and rejections when there are any, a battle card per competitor, or a rebuild).
 - Approve and Reject on every "What to do" and every add or change line, a reviewed counter with "Approve all" and a "needs review" filter on Overview, each section and "Add or change". The export carries each line's review state.
 - Tabs: Overview, one per section, "Add or change" when lines are flagged, and Sources.
 - Overview: deal and call counts, a bar showing how many lines come from the document, calls and public pages, the summary and the section list.
