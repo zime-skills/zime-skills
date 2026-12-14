@@ -69,7 +69,7 @@ details.fold{margin-top:14px;border:1px solid var(--bd);border-radius:8px;paddin
 @media print{nav,.tools,.msg,.modal,.rv,.rbar .btn{display:none!important}.dark{background:#fff;color:#161714;--tx:#161714;--body:#4A4B44;--bd:rgba(22,23,20,.14)}.row{break-inside:avoid}}
 </style></head><body>
 <div class="dark"><header class="wrap"><span class="logo" aria-label="Zime">__LOGO__</span>
-<div class="tools"><button class="btn" id="b-export">Export</button><button class="btn pri" id="b-next">Next steps</button></div></header>
+<div class="tools"><button class="btn pri" id="b-export">Export</button></div></header>
 <div class="hero wrap"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1><p id="lede"></p><div class="facts" id="facts"></div><p class="msg" id="msg" role="status"></p></div></div>
 <nav class="dark" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
@@ -91,14 +91,21 @@ const safe = (u) => /^https:\/\//.test(u || '');
 const short = (n) => String(n || '').replace(/^\s*\d+\s*[.):-]\s*/, '').replace(/\s*\(.*\)\s*$/, '').trim() || String(n || '');
 const allRows = () => P.sections.flatMap((s) => s.rows.map((r) => ({ s, r })));
 const changes = () => allRows().filter((x) => x.r.flag && x.r.flag !== 'confirmed');
-/* Review: approve or reject each "What to do" and each add or change line. Kept in this browser; the copy line sends it to Claude. */
+/* Review: approve or reject each "What to do" and each add or change line. Saved with the page when it has a database, else kept in this browser. */
 const KINDS = ['play', 'suggestion'], items = [], state = {}; let only = false;
 const SKEY = 'pp-review:' + P.company + ':' + P.product.name + ':' + P.builtAt;
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { saved = {}; }
-P.sections.forEach((s) => s.rows.forEach((r, i) => { r._k = s.key + ':' + i; KINDS.forEach((k) => { if (!r[k]) return; const id = r._k + ':' + k, base = (r.review && r.review[k]) || 'pending'; items.push({ id, r, s, k, base }); state[id] = saved[id] || base; }); }));
+P.sections.forEach((s) => s.rows.forEach((r, i) => { r._k = s.key + ':' + i; KINDS.forEach((k) => { if (!r[k]) return; const id = r._k + ':' + k, base = 'pending'; items.push({ id, r, s, k, base }); state[id] = saved[id] || base; }); }));
 const isPending = (id) => state[id] === 'pending';
 const rowPending = (r) => KINDS.some((k) => r[k] && isPending(r._k + ':' + k));
-function setState(ids, to) { ids.forEach((id) => { state[id] = to; }); try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch (e) { /* kept for this visit only */ } render(); }
+let rdb = null; const dkey = (id) => 'reviews/' + id.replace(/[^A-Za-z0-9_-]/g, '_');
+function keep() { try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch (e) { /* kept for this visit only */ } }
+function setState(ids, to) {
+  ids.forEach((id) => { state[id] = to; }); keep(); render();
+  if (!rdb) return;
+  Promise.all(ids.map((id) => { const d = rdb.doc(dkey(id)); return to === 'pending' ? d.delete() : d.set({ id, state: to, at: Date.now() }); }))
+    .catch(() => say('Your choice is kept in this browser only. Saving for everyone needs edit access to this page.', 'err'));
+}
 function sgBox(r, k, label, cls) {
   const id = r._k + ':' + k, s = state[id], g = el('div', cls + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : '')), a = el('div', 'rv');
   g.append(el('span', 'lb', label), el('p', '', r[k]));
@@ -112,11 +119,6 @@ function reviewBar(list, scope) {
   const f = el('button', 'btn sm' + (only ? ' on' : ''), only ? 'Showing: needs review' : 'Show only needs review'); f.onclick = () => { only = !only; render(); }; d.append(f);
   if (open.length) { const ap = el('button', 'btn sm', 'Approve all ' + open.length); ap.onclick = () => setState(open.map((x) => x.id), 'approved'); d.append(ap); }
   return d;
-}
-function decisionLine() {
-  const ch = items.filter((x) => state[x.id] !== x.base), ok = ch.filter((x) => state[x.id] === 'approved'), no = ch.filter((x) => state[x.id] === 'rejected'), un = ch.filter((x) => state[x.id] === 'pending');
-  if (!ch.length) return '';
-  return 'Record my review in the ' + P.product.name + ' playbook and update this page. Approved: ' + (ok.map((x) => x.id).join(', ') || 'none') + '. Rejected: ' + (no.map((x) => x.id).join(', ') || 'none') + '.' + (un.length ? ' Back to not reviewed: ' + un.map((x) => x.id).join(', ') + '.' : '');
 }
 function say(t, kind) { const m = $('#msg'); m.textContent = t || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
 function quote(x) {
@@ -236,14 +238,6 @@ function modal(build) { const m = $('#modal'), b = $('#mbox'); b.textContent = '
 function closeModal() { $('#modal').hidden = true; }
 $('#modal').onclick = (e) => { if (e.target === $('#modal')) closeModal(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-function copyLine(b, label, text) { const w = el('div'); w.style.marginTop = '14px'; w.append(el('span', 'lb', label), el('pre', '', text)); const c = el('button', 'btn sm', 'Copy'); c.style.marginTop = '8px'; c.onclick = async () => { try { await navigator.clipboard.writeText(text); c.textContent = 'Copied'; } catch (e) { c.textContent = 'Select the text and copy it'; } }; w.append(c); b.append(w); }
-function nextSteps() {
-  modal((b) => { const h = el('h3', '', 'Next steps'); h.id = 'mh'; b.append(h, el('p', '', 'Paste a line to Claude in the chat that built this playbook.'));
-    const dline = decisionLine(); if (dline) copyLine(b, 'Save my approvals and rejections', dline);
-    (P.competitors || []).slice(0, 3).forEach((c) => copyLine(b, 'Battle card against ' + c, 'Build a battle card for ' + c + ' for ' + P.product.name + '.'));
-    copyLine(b, 'Refresh this playbook', 'Rebuild the product playbook for ' + P.product.name + (P.range ? ', deals ' + P.range.from + ' to ' + P.range.to : '') + '.');
-    const a = el('div', 'act'), x = el('button', 'btn', 'Close'); x.onclick = closeModal; a.append(x); b.append(a); });
-}
 /* Export: a text PDF and a CSV of every line, made in the page. */
 function csv() {
   const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', j = (l) => (l || []).map((x) => x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')').join(' | ');
@@ -289,8 +283,21 @@ function exportOpen() {
     p.onclick = () => { closeModal(); let bytes; try { bytes = makePdf(); } catch (e) { say('The PDF could not be made. Export the spreadsheet instead.', 'err'); return; } save(fileBase() + '.pdf', bytes, 'application/pdf'); };
     c.onclick = () => { closeModal(); save(fileBase() + '.csv', csv(), 'text/csv'); }; x.onclick = closeModal; a.append(p, c, x); b.append(a); });
 }
-$('#b-export').onclick = exportOpen; $('#b-next').onclick = nextSteps;
+$('#b-export').onclick = exportOpen;
 (async () => { try { const c = window.claude; if (c && c.use) dl = await c.use('downloads'); } catch (e) { dl = null; } })();
+/* Reviews saved with the page: everyone who opens it sees the same choices. Without the page database the choices stay in this browser. */
+(async () => {
+  try {
+    const c = window.claude; if (!(c && c.use)) return; const db = await c.use('db'); if (!db) return;
+    const known = new Set(items.map((x) => x.id));
+    db.collection('reviews').onSnapshot((snap) => {
+      if (snap.metadata && snap.metadata.fromCache) return;
+      const next = {}; snap.docs.forEach((d) => { const v = d.data() || {}; if (known.has(v.id) && (v.state === 'approved' || v.state === 'rejected')) next[v.id] = v.state; });
+      let changed = false; items.forEach((x) => { const to = next[x.id] || x.base; if (state[x.id] !== to) { state[x.id] = to; changed = true; } });
+      rdb = db; keep(); if (changed) render();
+    }, () => { rdb = null; });
+  } catch (e) { rdb = null; }
+})();
 route();
 </script>
 </body></html>
