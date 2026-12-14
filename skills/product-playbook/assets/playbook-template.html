@@ -253,7 +253,7 @@ function csv() {
 }
 function pdfLines() {
   const L = [], add = (t, o) => L.push(Object.assign({ t: String(t == null ? '' : t), s: 10, b: false, i: 0 }, o || {}));
-  add(P.company + ': ' + P.product.name + ' playbook', { s: 18, b: true }); add((P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) + ' · ' : '') + 'built ' + fmt(P.builtAt), { s: 9 }); if (P.summary) add(P.summary, { gap: 6 });
+  add(P.company + ': ' + P.product.name + stageName() + ' playbook', { s: 18, b: true }); add((P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) + ' · ' : '') + 'built ' + fmt(P.builtAt), { s: 9 }); if (P.summary) add(P.summary, { gap: 6 });
   P.sections.forEach((s) => { add(s.title, { s: 14, b: true, gap: 14 }); (s.takeaways || []).forEach((x) => add('- ' + x, { i: 8 }));
     s.rows.forEach((r) => { add(r.title + '  [' + SRC[r.origin] + (r.flag ? ', ' + FLAG[r.flag] : '') + ']', { b: true, i: 8, gap: 5 }); if (r.docLine) add(r.docLine, { i: 8 }); if (r.text) add(r.text, { i: 8 });
       (r.buyers || []).forEach((x) => add('Buyer: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')', { i: 18, s: 9 }));
@@ -277,7 +277,8 @@ function makePdf() {
   const x = out.length; out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + off.map((n) => String(n).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF';
   const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255; return bytes;
 }
-const fileBase = () => (P.company + ' ' + P.product.name + ' playbook').replace(/[^A-Za-z0-9 ._-]/g, '');
+const stageName = () => { const s = P.stage && (P.stage.label || short(P.stage.name)); return s ? ' ' + s : ''; };
+const fileBase = () => (P.company + ' ' + P.product.name + stageName() + ' playbook').replace(/[^A-Za-z0-9 ._-]/g, '');
 async function save(name, data, type) {
   if (!dl) { say('Export is not available in this view. Ask Claude to export the playbook, or open the page from its own link and try again.', 'err'); return; }
   try { await dl.save({ filename: name, data: new Blob([data], { type }) }); say('Saved ' + name + '.', 'ok'); } catch (e) { say('The file was not saved. If you declined the save, press Export again.', 'err'); }
