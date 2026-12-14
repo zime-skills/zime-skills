@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "7"
-  zime:marketplace-version: 0.1.42
+  zime:skill-version: "8"
+  zime:marketplace-version: 0.1.43
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `7` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `8` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -197,6 +197,22 @@ Rules for public content: our words, at most one short quote per page, every row
 
 Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), `__TITLE__` with the title, and `__LOGO__` with the text of `assets/zime-logo-for-dark-bg.svg`. Change nothing else, and say the page was assembled by hand.
 
+### Step 6: record a review
+
+Every "What to do" and every add or change line on the page has Approve and Reject. The page keeps the choices in the reviewer's browser and writes one line to paste:
+
+`Record my review in the <product> playbook and update this page. Approved: <ids>. Rejected: <ids>.`
+
+An id is `<section key>:<row number, from 0>:<play or suggestion>`, for example `objections:0:play`.
+
+When the user pastes that line:
+
+1. In `playbook.json`, set `review` on each named row: `"review": {"play": "approved", "suggestion": "rejected"}`. Remove a kind listed under "Back to not reviewed". Change no other field and delete no line.
+2. Run the build script again and republish to the same artifact.
+3. Reply in one line: how many approved, how many rejected, how many still not reviewed.
+
+Never mark a line approved or rejected yourself.
+
 ### Outcomes
 
 - Product not found on calls → show the products Ask Zime does find as click choices. Never substitute a similar product.
@@ -210,7 +226,8 @@ Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA_
 
 The page, built from `assets/playbook-template.html`:
 
-- Dark header with the Zime logo, Export (PDF and CSV) and Next steps (lines to paste for a battle card per competitor, or a rebuild).
+- Dark header with the Zime logo, Copy my review, Export (PDF and CSV) and Next steps (lines to paste for a battle card per competitor, or a rebuild).
+- Approve and Reject on every "What to do" and every add or change line, a reviewed counter with "Approve all" and a "needs review" filter on Overview, each section and "Add or change". The export carries each line's review state.
 - Tabs: Overview, one per section, "Add or change" when lines are flagged, and Sources.
 - Overview: deal and call counts, a bar showing how many lines come from the document, calls and public pages, the summary and the section list.
 - Each section: key points, then a table with four columns: playbook line, what buyers said, how our reps answered, what to do. Each line carries a source tag and, in document mode, its check and what to change.

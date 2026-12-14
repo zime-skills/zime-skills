@@ -169,6 +169,10 @@ def main(src, out):
                 err.append(where + ": deals must be a whole number, or left out")
             if r.get("publicNote") and not r.get("links"):
                 err.append(where + ": publicNote needs the link of the page it came from")
+            rv = r.get("review")
+            if rv is not None:
+                if not isinstance(rv, dict) or any(k not in ("play", "suggestion") or v not in ("approved", "rejected") for k, v in rv.items()):
+                    err.append(where + ': review must be like {"play": "approved", "suggestion": "rejected"}')
             for k in ("title", "suggestion", "text", "play", "repNote", "buyerNote", "publicNote"):
                 if o != "doc" and DASH.search(str(r.get(k, ""))):
                     err.append(where + ": %s has an em or en dash. Rewrite the sentence" % k)
