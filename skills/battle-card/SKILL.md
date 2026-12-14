@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "7"
-  zime:marketplace-version: 0.1.47
+  zime:skill-version: "8"
+  zime:marketplace-version: 0.1.48
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `7` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `8` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -142,8 +142,8 @@ Build the page with the script. Never type the page yourself:
  chat, update that page instead of making a new one.
 4. Let the page save files: declare its capabilities as
  `{"downloads": true}` (the artifact tool that declares capabilities).
- Without it Export PDF and Export CSV cannot save inside Claude. If no
- such tool exists here, say that the two export buttons will not work.
+ Without it Export PDF cannot save inside Claude. If no
+ such tool exists here, say that Export PDF will not work.
 
 `references/sample-card.json` is a made-up card that shows the shape.
 
@@ -161,11 +161,11 @@ respond | What Zime suggests), Won and Lost rows with deal counts, the
 three follow-through boxes, and suggestion boxes with Approve and Reject.
 - Analyst perspective and Customer perspective: what analysts say, ratings
 on review sites and public review quotes, each with its source links.
-- Buttons: Refresh, Export PDF, Export CSV and Publish. Export PDF saves a designed PDF of the whole card (cover,
-counts, every section as tables, page numbers); Export CSV saves every
-row. The viewer confirms each save.
-Refresh and Publish write a line for the user to paste here. That line
-starts with the approvals and rejections made on the page.
+- One button: Export PDF. It saves a designed PDF of the whole card (cover,
+counts, every section as tables, page numbers).
+- When the user approves or rejects suggestions on the page, the page shows
+one line to paste here ("Approve these battle card suggestions: ...").
+To refresh or publish, the user asks here in chat.
 
 Rules:
 
@@ -188,8 +188,8 @@ When the user pastes a line from the page:
 publishes by itself.
 
 Close with: the card is a draft, and the user can approve or reject
-suggestions in the artifact, press Refresh or Publish there, and paste the
-line it writes back here. The call quotes and deal lists behind each count are in Zime under
+suggestions in the artifact, paste the line it shows back here, and then
+ask you to publish. The call quotes and deal lists behind each count are in Zime under
 Winbook, Battle card (`dashboard_path`). If `unsupportedFilters` is not
 empty, say those filters were not applied.
 

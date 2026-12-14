@@ -53,7 +53,7 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 .lb{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d);margin-bottom:4px}
 .sg p{margin:0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.sg .act{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--line2);color:var(--muted)}.tag.approved{background:var(--win-bg);color:var(--win)}.tag.rejected{background:var(--loss-bg);color:var(--loss)}
-.out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px}.out pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:12.5px;margin:8px 0}
+.out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0 20px}.out pre{margin:8px 0}.out pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:12.5px;margin:8px 0}
 .empty{padding:24px;text-align:center;color:var(--muted)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .prof{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 12px}.prof p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--body)}
@@ -73,11 +73,11 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 <div class="app">
 <nav class="rail" id="rail"></nav>
 <main>
-<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="refresh">Refresh</button><button class="btn" id="pdf">Export PDF</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="publish">Publish</button></div></div>
+<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="pdf">Export PDF</button></div></div>
 <div class="stats" id="stats"></div>
 <div class="prog" id="prog"></div>
-<div id="secs"></div>
 <div class="out" id="out" hidden></div>
+<div id="secs"></div>
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -247,7 +247,7 @@ function show(r) {
   return true;
 }
 function render() {
-  tiles(); prog();
+  tiles(); prog(); showDecisions();
   const host = $('#secs'), rail = $('#rail'); host.textContent = ''; rail.textContent = '';
   rail.append(el('h1', '', 'Battle card'), el('p', 'sub', comp));
   let shown = 0;
@@ -285,19 +285,13 @@ function decisions() {
   const ok = sugs.filter((g) => state[g.id] === 'approved' && g.status !== 'approved'), no = sugs.filter((g) => state[g.id] === 'rejected' && g.status !== 'rejected');
   return ok.length || no.length ? 'Approve these battle card suggestions: ' + (ok.map((g) => g.id).join(', ') || 'none') + '. Reject these: ' + (no.map((g) => g.id).join(', ') || 'none') + '.' : '';
 }
-function paste(txt, head) {
-  const out = $('#out'); out.hidden = false; out.textContent = ''; out.append(el('b', '', head || 'Paste this to Claude'), el('pre', '', txt));
-  try { navigator.clipboard.writeText(txt).then(() => { out.append(el('span', 'na', 'Copied.')); }, () => { out.append(el('span', 'na', 'Select the text above and copy it.')); }); } catch (e) { out.append(el('span', 'na', 'Select the text above and copy it.')); }
-  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function showDecisions() {
+  const d = decisions(), out = $('#out'); if (!d) { out.hidden = true; out.textContent = ''; return; }
+  const txt = d + ' Then read ' + cardRef + ' from Zime again and update this page.';
+  out.hidden = false; out.textContent = ''; out.append(el('b', '', 'To save your decisions in Zime, paste this to Claude'), el('pre', '', txt));
+  const c = el('button', 'btn sm', 'Copy'); c.onclick = () => { try { navigator.clipboard.writeText(txt).then(() => { c.textContent = 'Copied'; }, () => { c.textContent = 'Select the text and copy it'; }); } catch (e) { c.textContent = 'Select the text and copy it'; } }; out.append(c);
 }
 const cardRef = 'the ' + comp + ' battle card' + (D.competitor && D.competitor.entityId ? ' (competitor_id ' + D.competitor.entityId + ')' : '');
-$('#refresh').onclick = () => { const d = decisions(); paste((d ? d + ' Then read ' : 'Read ') + cardRef + ' from Zime again and update this page.'); };
-$('#publish').onclick = () => {
-  const left = sugs.filter(pending).length, ver = D.version && D.version.number ? ', version ' + D.version.number : '';
-  if (D.version && D.version.state === 'published') { paste('This version is already published. Build or refresh the card to get a new draft.', 'Nothing to publish'); return; }
-  const d = decisions();
-  paste((d ? d + ' Then publish ' : 'Publish ') + cardRef + ver + '.' + (left ? ' ' + left + (left === 1 ? ' suggestion is' : ' suggestions are') + ' still not reviewed: publish without ' + (left === 1 ? 'it' : 'them') + '.' : ''));
-};
 let DL = null;
 const dlReady = (() => { try { return window.claude && window.claude.use ? window.claude.use('downloads').then((x) => { DL = x; return x; }, () => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } })();
 const fileBase = () => ((D.companyName ? D.companyName + ' vs ' : '') + comp).replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') + '-battle-card';
@@ -458,24 +452,6 @@ $('#pdf').onclick = async () => {
   try { await saveFile(fileBase() + '.pdf', buildPdf(), 'application/pdf'); }
   catch (e) { note('Could not build the PDF', 'Reload the page and try again.'); }
   b.disabled = false; b.textContent = 'Export PDF';
-};
-function csvRows() {
-  const rows = [['Section', 'Block', 'Line', 'Deals', 'Customer deals', 'What customers say', 'How reps respond', 'Followed', 'Partially followed', 'Not followed', 'What Zime suggests', 'Sources']];
-  const sug = (r) => (r.suggestions || []).map((g) => g.action + ': ' + g.text + ' [' + state[g.id] + ']').join(' | ');
-  D.sections.forEach((s) => s.blocks.forEach((b) => b.rows.forEach((r) => {
-    const line = [r.title, r.sub, r.text, r.line].filter(Boolean).join(' - ');
-    const head = [sectionLabel(s), blockLabel(b), line];
-    if (b.layout) { rows.push(head.concat(['', '', (r.lines || []).concat(r.ratings ? [me + ': ' + r.ratings.ours.join(', '), short + ': ' + r.ratings.theirs.join(', ')] : []).join(' | '), '', '', '', '', '', (r.links || []).map((l) => l.url).join(' ')])); return; }
-    const sides = ['won', 'lost', 'open'].filter((k) => r[k]);
-    if (!sides.length) { rows.push(head.concat(['', '', '', '', '', '', '', sug(r) || (r.keep ? 'Keep as is' : ''), ''])); return; }
-    sides.forEach((k, i) => { const x = r[k], f = x.followed || {}; rows.push(head.concat([SIDE_TITLE[k], x.customerDeals, x.customersSay || '', x.repsRespond || '', f.followed || 0, f.partly || 0, f.notFollowed || 0, i === 0 ? sug(r) || (r.keep ? 'Keep as is' : '') : '', ''])); });
-  })));
-  return rows;
-}
-$('#csv').onclick = () => {
-  const cell = (v) => { let x = String(v === undefined || v === null ? '' : v); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
-  const txt = csvRows().map((r) => r.map(cell).join(',')).join('\r\n');
-  saveFile(fileBase() + '.csv', '\ufeff' + txt, 'text/csv');
 };
 render();
 </script>
