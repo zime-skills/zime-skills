@@ -8,7 +8,7 @@ metadata:
   zime:roles: ae,cs
   zime:visibility: global
   zime:skill-version: "1"
-  zime:marketplace-version: 0.1.51
+  zime:marketplace-version: 0.1.52
 ---
 
 # Actions & Commitments
