@@ -7,15 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "4"
-  zime:marketplace-version: 0.1.39
+  zime:skill-version: "5"
+  zime:marketplace-version: 0.1.40
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `4` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
-
-# Battle card
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `5` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -40,6 +38,20 @@ cost and said yes.
 - If the Zime connector is not connected, or a tool answers `FORBIDDEN` (the
 tools are for company admins), say so and stop. Do not write a card by hand.
 
+## How to ask
+
+Ask every question as a choice the user can click, when the client offers a
+question tool with options. Ask in plain chat text only when it does not.
+One question at a time, with the most likely answer first:
+
+- Mode, when the request does not make it clear: "Build a new card from
+calls", "Check the card in Zime Documents", "Check a card I attach".
+- Date range, when none was given: "Last 6 months", "Last 12 months",
+"This quarter", plus the user's own dates.
+- Competitor or product, when Zime answers with candidates: one option per
+candidate, with its won and lost counts.
+- Cost: "Yes, build it" and "No, stop", after the cost message in step 3.
+
 ## Pick the mode
 
 
@@ -55,7 +67,7 @@ attached, the mode is `upload`.
 
 Date range: pass `start_date` and `end_date` (YYYY-MM-DD, deal close dates)
 only when the user gave a range; turn "last 6 months" or "this quarter" into
-dates. With no range, send neither: Zime uses the last 12 months.
+dates. With no range, send neither: Zime uses the last 6 months.
 
 Product: when the user names one of the company's own products ("a Palo Alto
 battle card for ZTNA"), pass it as `product`. The card then uses only the calls
@@ -85,6 +97,15 @@ no product named, send none: the card covers all products.
  It returns `cost.credits` and `closed_deals`. Tell the user, in one short
  message: the competitor, the mode, the date range, closed deals (won and
  lost), and the credits. If `low_data` is true, say the card will be thin.
+ If `closed_deals.basis` is `open`, there are no closed deals: say the card
+ is built from calls on `open_deals` open early-stage deals plus public
+ sources, shows what buyers say now, and is not proof of what wins or
+ loses. Otherwise, if `closed_deals.total` is 0, say the card will be built
+ from public sources only, with no win or loss counts or call quotes.
+ If `read_all_dates` is true, no closed deals closed in the date range, so
+ say the card reads closed deals of every date. `deals_on_each_basis` has
+ the deals on each basis whatever the range. Send `deals` (`closed` or
+ `open`) only when the user asks to read one of them; the default is Auto.
  Ask to confirm.
 4. **Start.** Only after a clear yes, call `battle_card_build` again with the
  same arguments, `confirm: true`, and the `document_id` from step 3 (do not
@@ -108,34 +129,64 @@ Show the card as an artifact, not as chat text, and keep the chat reply to two
 or three lines (what was built, deal counts, credits used). If artifacts are
 not available, show the same content in the chat as tables.
 
-`battle_card_get` returns a `present` field with an HTML template that looks
-and works like the Battle card page in Zime: a section list on the left, three
-count tiles, one table per block (In your battle card | What customers say |
-How reps respond | What Zime suggests), Won and Lost rows with deal counts,
-the three follow-through boxes (Followed, Partially followed, Not followed),
-suggestion boxes with Approve and Reject, and a "New, not in your card" badge.
-Build the artifact from that template:
+Build the page with the script. Never type the page yourself:
 
-- Copy the template exactly. Replace the token `__CARD__` with the JSON of the
-answer's `data` (every section, block, row and suggestion, word for word),
-leaving out only `present` and `dashboard_path` and adding
-`"companyName": "<our company>"`. Replace `BATTLE_CARD_TITLE` with
-"&lt;our company&gt; vs &lt;competitor&gt; battle card".
-- Change nothing else: no restyling, no extra scripts, fonts or images, no
-summaries, no reordering, no findings of your own.
-- A side with no data shows `N/A`. Never fill it in yourself. Use the numbers
-exactly as returned. Do not compute a win rate.
-- The artifact's buttons work on their own: the section list jumps to a
-section, the tiles filter rows by won or lost, block headers collapse, "Needs
-review" hides finished rows, long text expands, and Approve, Reject, Undo and
-Approve all mark suggestions. "Copy my decisions for Claude" gives the user a
-line to paste back.
+1. Save the `data` object of the `battle_card_get` answer to `card.json`,
+ exactly as it came: every section, block, row and suggestion, word for
+ word. Add `"companyName": "<our company>"` only when the data has none.
+2. Run `python scripts/build_card.py card.json out.html`. It checks the data,
+ fills `assets/card-template.html` and writes the page. If it lists
+ problems, fix `card.json` from the tool answer and run it again.
+3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
+ battle card". When a page for this competitor already exists in this
+ chat, update that page instead of making a new one.
+
+`references/sample-card.json` is a made-up card that shows the shape.
+
+If you cannot run code, show the same content in the chat as tables with
+the four columns below. Do not type the page by hand.
+
+What the page shows, all of it from the data:
+
+- A section list on the left, and three count tiles that filter rows by won
+or lost.
+- "About &lt;competitor&gt;": the company profile from public pages, when the
+build read any.
+- One table per block (In your battle card | What customers say | How reps
+respond | What Zime suggests), Won and Lost rows with deal counts, the
+three follow-through boxes, and suggestion boxes with Approve and Reject.
+- Analyst perspective and Customer perspective: what analysts say, ratings
+on review sites and public review quotes, each with its source links.
+- Buttons: Refresh, Export PDF, Export CSV, Publish, and "Copy my decisions
+for Claude". Export PDF opens the print dialog; Export CSV saves every row.
+Refresh, Publish and Copy write a line for the user to paste here.
+
+Rules:
+
+- A side with no data shows `N/A`. Never fill it in yourself. Use the
+numbers exactly as returned. Do not compute a win rate.
+- A section with no rows is not in the answer. Do not add it and do not
+fill it from `ask_zime`, the web or your own knowledge. Say which
+sections the card has, and that a new build reads the calls again.
+- The competitor list (`battle_card_competitors`) counts only deals closed
+in the last 6 months with a call moment that names the competitor in its
+own text. A card counts every closed deal tagged with the competitor in
+its own date range, so its counts can be higher. When the two differ, say
+this; the card's counts are the ones to use.
+
+When the user pastes a line from the page:
+
+- "Read the ... battle card from Zime again and update this page": call
+`battle_card_get` again and rebuild the same artifact.
+- "Approve these battle card suggestions: ...": follow the next section.
+- "Publish the ... battle card": follow the next section. The page never
+publishes by itself.
 
 Close with: the card is a draft, and the user can approve or reject
 suggestions in the artifact, paste the decisions back, and then ask you to
-publish. The quotes and deal lists behind each count, and public sources, are
-in Zime under Winbook, Battle card (`dashboard_path`). If `unsupportedFilters`
-is not empty, say those filters were not applied.
+publish. The call quotes and deal lists behind each count are in Zime under
+Winbook, Battle card (`dashboard_path`). If `unsupportedFilters` is not
+empty, say those filters were not applied.
 
 ## Approve, reject and publish
 
@@ -152,8 +203,10 @@ Everything here is saved in Zime, so the dashboard shows the same state.
 2. **Publish.** When the user asks to publish, call `battle_card_publish`
  without `confirm`. Show the approved, pending and rejected counts and say
  that publishing shows the card to reps with the approved suggestions added.
- After a clear yes, call again with `confirm: true`.
-3. After either step, update the artifact so its statuses match.
+ Ask "Publish it" or "Not yet" as a choice. After a clear yes, call again
+ with `confirm: true`.
+3. After either step, call `battle_card_get` again and rebuild the same
+ artifact with the script, so its statuses match.
 
 ## Routing
 

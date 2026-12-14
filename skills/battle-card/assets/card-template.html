@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BATTLE_CARD_TITLE</title>
+<meta name="claude:search" content="A competitor battle card built from closed won and lost deals and call transcripts. Shows deal counts, what customers say, how reps respond and suggested changes, with approve and reject buttons. Laid out as a table with a section list on the left, like a sales battle card or competitive analysis sheet.">
+<style>
+:root{--bg:#f9fafb;--ink:#333;--body:#4b5563;--muted:#6b7280;--line:#e5e7eb;--line2:#f3f4f6;--grid:#d1d5db;--teal:#459493;--teal-d:#397978;--orange:#fe7f50;--orange-bg:#fff7ed;--orange-fg:#c2410c;--win:#15803d;--win-bg:#dcfce7;--won:#22c55e;--loss:#b91c1c;--loss-bg:#fef2f2;--lost:#ef4444;--warn:#a16207;--partial:#e8a100;--r:8px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:20px 12px}
+.rail h1{font-size:14px;margin:0 8px 2px}.rail .sub{font-size:12px;color:var(--muted);margin:0 8px 16px}
+.rail a{display:block;padding:8px 10px;border-radius:6px;color:var(--body);text-decoration:none;font-size:13px;cursor:pointer}
+.rail a:hover{background:var(--line2)}.rail a.on{background:var(--orange-bg);color:var(--orange-fg);font-weight:600}
+main{padding:24px 28px 60px;min-width:0;max-width:1240px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+.top h2{margin:0;font-size:22px}.top p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 12px;font-size:12.5px;color:var(--ink)}
+.btn:hover{background:var(--line2)}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--teal-d)}
+.btn.sm{padding:2px 9px;font-size:12px}.btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.no.on{background:var(--loss);border-color:var(--loss)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stat.t{border-left:3px solid var(--orange)}.stat.w{border-left:3px solid var(--won)}.stat.l{border-left:3px solid var(--lost)}
+.stat.on{outline:2px solid var(--teal)}.stat .k{display:block;font-size:12px;color:var(--body)}.stat .v{font-size:26px;font-weight:700;line-height:1.2}
+.prog{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prog .bar{flex:1;min-width:160px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--teal)}
+.sec{margin-bottom:28px;scroll-margin-top:12px}.sec>h3{font-size:18px;margin:0 0 12px}
+.blk{background:#fff;border:1px solid var(--grid);border-radius:10px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.bh{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}.bh h4{margin:0;font-size:14px;flex:1}.bh .cnt{font-size:12px;color:var(--muted)}
+.chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}.blk.closed .chev{transform:rotate(-45deg)}.blk.closed .tbl{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+.hd{background:var(--bg);border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}.hd span{padding:10px 16px;font-size:12px;font-weight:600;color:#111827}.hd span+span{border-left:1px solid var(--grid)}
+.row{border-bottom:1px solid var(--grid)}.row:last-child{border-bottom:0}.row>div{padding:14px 16px;min-width:0}
+.row .c1{grid-column:1;grid-row:1/3}.row .c4{grid-column:4;grid-row:1/3}.row .w2{grid-column:2;grid-row:1}.row .w3{grid-column:3;grid-row:1}.row .l2{grid-column:2;grid-row:2}.row .l3{grid-column:3;grid-row:2}
+.row .na{grid-column:2/4;grid-row:1/3}.row>.na.all{grid-column:2/5}
+.row>.w2,.row>.w3,.row>.l2,.row>.l3,.row>.c4,.row>.na{border-left:1px solid var(--grid)}.row:not(.onlyl):not(.onlyw) .l2,.row:not(.onlyl):not(.onlyw) .l3{border-top:1px solid var(--grid)}.row.onlyw .w2,.row.onlyw .w3,.row.onlyl .l2,.row.onlyl .l3{grid-row:1/3}
+.ft{margin:0 0 4px;font-size:13.5px;font-weight:600;color:#111827}.fsub{margin:0 0 4px;font-size:12.5px;color:var(--muted)}.lh{display:block;font-size:11px;font-weight:700;margin:0 0 6px}.lh.w{color:var(--win)}.lh.l{color:var(--loss)}.lw+.lw{margin-top:12px;padding-top:12px;border-top:1px solid var(--grid)}.stp{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:10px;border-radius:99px;font-size:11.5px;font-weight:600;vertical-align:middle;background:var(--line2);color:var(--body)}.stp.published{background:var(--win-bg);color:var(--win)}.keep{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--muted);font-size:13px}.newb{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:99px;background:var(--orange-bg);color:var(--orange-fg);border:1px solid #fed7aa;font-size:11px;font-weight:700;margin-bottom:6px}
+.ln b{font-weight:600}.ln{font-size:13px}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:600}.pill.won{background:var(--win-bg);color:var(--win)}.pill.open{background:var(--orange-bg);color:var(--orange-fg)}.pill.lost{background:var(--loss-bg);color:var(--loss)}
+.dl{display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--body);margin-left:6px}
+.txt{margin:8px 0 0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.na{color:var(--muted);font-size:13px}
+.more{border:0;background:none;color:#2563eb;padding:0;margin-top:4px;font-size:12px}
+.fol{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:4px 10px;border:1px solid var(--line);border-left-width:3px;border-radius:6px;background:#fff;font-size:12px}
+.fol b{margin-right:auto;font-weight:600}.fol.F{border-left-color:var(--won)}.fol.P{border-left-color:var(--partial)}.fol.N{border-left-color:var(--lost)}
+.fol.F span{color:var(--win)}.fol.P span{color:var(--warn)}.fol.N span{color:var(--loss)}
+.fol.zero{background:var(--bg);border-left-color:var(--line);color:var(--muted);opacity:.8}.fol.zero b,.fol.zero span{font-weight:400;color:var(--muted)}
+.sg{background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 10px}
+.sg.ok{border-left-color:var(--win);background:#f6fef8}.sg.rej{border-left-color:var(--muted);background:#fafafa;color:var(--muted)}
+.lb{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d);margin-bottom:4px}
+.sg p{margin:0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.sg .act{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--line2);color:var(--muted)}.tag.approved{background:var(--win-bg);color:var(--win)}.tag.rejected{background:var(--loss-bg);color:var(--loss)}
+.out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px}.out pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:12.5px;margin:8px 0}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.prof{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 12px}.prof p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--body)}
+.facts{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:13px;margin:0}.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
+.prof a{color:var(--teal-d)}.prof .lb{margin-top:14px}.news{margin:4px 0 8px;padding:0 0 0 18px;font-size:13px;line-height:1.6}.news span{color:var(--muted);margin-right:6px}
+.pub{padding:12px 14px;border-bottom:1px solid var(--grid)}.pub:last-child{border-bottom:0}.pub h5{margin:0 0 6px;font-size:13.5px}
+.pub p,.pub li{margin:0 0 4px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.pub ul{margin:0;padding-left:18px}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rate b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.src{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:6px;font-size:12px}.src a{color:var(--teal-d)}
+@media print{.rail,.tools,.prog,.out,.act,.mor,.chev{display:none!important}.app{display:block}main{padding:0}.blk.closed .tbl{display:block!important}
+.txt{display:block!important;overflow:visible!important}.blk,.prof,.pub,.row{break-inside:avoid}body{background:#fff}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:1fr}
+.hd{display:none}.grid{display:block}.row>div{border-left:0!important;border-top:0!important;border-bottom:1px solid var(--grid)}.row>div:last-child{border-bottom:0}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="rail" id="rail"></nav>
+<main>
+<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="refresh">Refresh</button><button class="btn" id="pdf">Export PDF</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="publish">Publish</button><button class="btn pri" id="copy">Copy my decisions for Claude</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="prog" id="prog"></div>
+<div id="secs"></div>
+<div class="out" id="out" hidden></div>
+</main>
+</div>
+<script>
+// Replace the next line's object with the exact "data" of the battle_card_get answer. Change nothing else.
+const CARD = __CARD__;
+const D = CARD;
+const $ = (s) => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const state = {}, closed = {}; let filter = 'all', side = null;
+const comp = (D.competitor && D.competitor.name) || 'Competitor';
+const sugs = [];
+D.sections.forEach((s) => s.blocks.forEach((b) => b.rows.forEach((r) => (r.suggestions || []).forEach((g) => { sugs.push(g); state[g.id] = g.status || 'pending'; }))));
+const pending = (g) => state[g.id] === 'pending';
+function fmt(d) { try { return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } }
+const short = (D.competitor && D.competitor.short) || comp;
+const me = ((D.companyName || 'us').trim().split(/\s+/)[0]) || 'us';
+const withFile = D.sections.some((s) => s.blocks.some((b) => b.rows.some((r) => r.source === 'card')));
+const lowerFirst = (v) => v.charAt(0).toLowerCase() + v.slice(1);
+const SIDE_TITLE = { won: 'Won deals', lost: 'Lost deals', open: 'Open deals' };
+function sectionLabel(s) {
+  switch (s.key) {
+    case 'sw': return short + ' strengths and weaknesses';
+    case 'obj': return 'Objections';
+    case 'msg': return 'Messaging';
+    case 'diff': return 'Differentiators and why ' + me;
+    case 'feat': return 'Product issues and features';
+    case 'analyst': return 'Analyst perspective';
+    case 'cust': return 'Customer perspective';
+    default: return s.title;
+  }
+}
+function blockLabel(b) {
+  const mine = withFile
+    ? { strengths: 'Strengths in your battle card', weaknesses: 'Weaknesses in your battle card', strengths_new: 'Strengths to add to your battle card', weaknesses_new: 'Weaknesses to add to your battle card', objections: 'Objections in your battle card', objections_new: 'Objections to add to your battle card', cust_quotes: 'Customer quotes in your battle card' }
+    : { strengths: short + ' strengths', weaknesses: short + ' weaknesses', strengths_new: short + ' strengths', weaknesses_new: short + ' weaknesses', objections: 'Objections', objections_new: 'Objections', cust_quotes: 'Customer quotes' };
+  const rest = { offense: 'Messaging in offense', defense: 'Messaging in defense', diff: 'Where ' + me + ' differentiates', why: 'Why ' + me, issues: 'Product issues and features', analyst_reports: 'Analyst reports on ' + short, analyst_scores: 'Analyst scorecards', cust_ratings: 'Customer ratings', web_analyst: 'What analysts say about ' + short, web_ratings: 'Ratings on public review sites', web_reviews: 'What customers say in public reviews' };
+  return mine[b.id] || rest[b.id] || b.title;
+}
+const isNewBlock = (b) => /_new$/.test(b.id || '') || /(not in|to add to) your battle card/i.test(b.title || '');
+function colLabels(b, s, side) {
+  const fresh = withFile ? 'New from your calls' : 'Found in calls';
+  const tail = ['What customers say', 'How reps respond', 'What Zime suggests'];
+  if (s.key === 'obj' && side) return [isNewBlock(b) ? fresh : 'In your battle card'].concat(tail);
+  if (b.columnLabels && b.columnLabels.length === 4) return b.columnLabels;
+  const noDoc = !b.rows.some((r) => r.source === 'card');
+  let first = 'In your battle card';
+  if (isNewBlock(b)) first = fresh; else if (noDoc && (s.key === 'analyst' || s.key === 'cust')) first = 'From public sources'; else if (noDoc) first = 'Found in calls';
+  return [first].concat(tail);
+}
+const partOf = (g) => g.part || String(g.id).split(':').pop();
+const STATE = { published: 'Published', draft: 'Draft', generating: 'Building', archived: 'Archived' };
+$('#ttl').textContent = (D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp;
+if (D.version && D.version.state) { const p = el('span', 'stp ' + D.version.state, STATE[D.version.state] || D.version.state); $('#ttl').append(p); }
+$('#sub').textContent = 'Version ' + ((D.version && D.version.number) || '') + ' (' + ((D.version && D.version.state) || 'draft') + ') · deals closed ' + fmt(D.closedDeals.closeFrom) + ' to ' + fmt(D.closedDeals.closeTo) + (D.closedDeals.products && D.closedDeals.products.length ? ' · Product: ' + D.closedDeals.products.join(', ') : '');
+if (D.closedDeals.basis === 'open') $('#sub').textContent += ' · Built from open early-stage deals: no closed deals with calls name this competitor. Not proof of what wins or loses';
+else if (!D.closedDeals.total) $('#sub').textContent += ' · Built from public sources only: no closed deals with calls name this competitor';
+document.title = ((D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp) + ' battle card';
+function tiles() {
+  const t = $('#stats'); t.textContent = '';
+  (D.closedDeals.basis === 'open' ? [['t', 'Open early-stage deals', D.closedDeals.open, null]] : [['t', 'Total closed deals', D.closedDeals.total, null], ['w', 'Won', D.closedDeals.won, 'won'], ['l', 'Lost', D.closedDeals.lost, 'lost']]).forEach((x) => {
+    const b = el('button', 'stat ' + x[0] + (side && side === x[3] ? ' on' : ''));
+    b.append(el('span', 'k', x[1]), el('span', 'v', String(x[2])));
+    b.title = x[3] ? 'Show only rows with ' + x[3] + ' deals. Click again to clear.' : 'Show all rows';
+    b.onclick = () => { side = x[3] && side !== x[3] ? x[3] : null; render(); };
+    t.append(b);
+  });
+}
+function prog() {
+  const n = sugs.length, done = sugs.filter((g) => !pending(g)).length, p = $('#prog'); p.textContent = '';
+  const bar = el('div', 'bar'); const i = el('i'); i.style.width = (n ? Math.round(done / n * 100) : 0) + '%'; bar.append(i);
+  p.append(el('b', '', done + ' of ' + n + ' suggestions reviewed'), bar);
+  [['needs', 'Needs review (' + (n - done) + ')'], ['all', 'All rows']].forEach((f) => { const b = el('button', 'btn sm' + (filter === (f[0] === 'needs' ? 'needs' : 'all') ? ' on' : ''), f[1]); b.onclick = () => { filter = f[0]; render(); }; p.append(b); });
+}
+function lead(line) { const m = /^([^:]{2,70}:)\s+([\s\S]*)$/.exec(line); const d = el('div', 'ln'); if (m) { d.append(el('b', '', m[1]), document.createTextNode(' ' + m[2])); } else d.textContent = line; return d; }
+const expanded = {};
+function clamp(text) { const w = el('div'); const p = el('p', 'txt', text); w.append(p); if (text.length > 260) { const set = (on) => { p.style.cssText = on ? '' : 'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden'; m.textContent = on ? 'Show less' : 'Show more'; }; const m = el('button', 'more', 'Show more'); set(!!expanded[text]); m.onclick = () => { expanded[text] = !expanded[text]; set(expanded[text]); }; w.append(m); } return w; }
+function who(r, k) { const x = r[k]; const c = el('div'); c.append(el('span', 'pill ' + k, k === 'won' ? 'Won' : k === 'lost' ? 'Lost' : 'Open')); c.append(el('span', 'dl', x.customerDeals + (x.customerDeals === 1 ? ' deal' : ' deals'))); c.append(clamp(x.customersSay || 'N/A')); return c; }
+function reps(r, k) {
+  const x = r[k], c = el('div'), f = x.followed || { followed: 0, partly: 0, notFollowed: 0 };
+  [['F', 'Followed', f.followed], ['P', 'Partially followed', f.partly], ['N', 'Not followed', f.notFollowed]].forEach((y) => { const d = el('div', 'fol ' + y[0] + (y[2] ? '' : ' zero')); d.append(el('b', '', y[1]), el('span', '', y[2] + (y[2] === 1 ? ' deal' : ' deals'))); c.append(d); });
+  c.append(clamp(x.repsRespond || 'N/A')); return c;
+}
+function suggest(g) {
+  const s = state[g.id], b = el('div', 'sg' + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : ''));
+  const part = partOf(g); b.append(el('span', 'lb', part === 'addWon' || part === 'addLost' ? 'Add to battle card' : g.action), el('p', '', g.text));
+  const a = el('div', 'act');
+  if (s !== 'pending') a.append(el('span', 'tag ' + s, s === 'approved' ? 'Approved' : 'Rejected'));
+  const mk = (label, to, cls) => { const x = el('button', 'btn sm ' + (cls || ''), label); x.onclick = () => { state[g.id] = to; render(); }; return x; };
+  if (s === 'pending') a.append(mk('Approve', 'approved'), mk('Reject', 'rejected', 'no')); else a.append(mk('Undo', 'pending'));
+  b.append(a); return b;
+}
+function firstCell(r) {
+  const c1 = el('div', 'c1');
+  if (r.source === 'new' && !r.text) c1.append(el('span', 'newb', 'New'));
+  if (r.title === undefined) { c1.append(lead(r.line || '')); return c1; }
+  if (r.title) c1.append(el('h5', 'ft', r.title));
+  if (r.sub) c1.append(el('p', 'fsub', r.sub));
+  if (r.text) c1.append(clamp(r.text));
+  return c1;
+}
+const WON_PARTS = ['addWon', 'add'], LOST_PARTS = ['addLost', 'add', 'ask'];
+function sugList(r, only) {
+  const l = r.suggestions || [];
+  if (!only) return l;
+  const ok = only === 'won' ? WON_PARTS : LOST_PARTS;
+  return l.filter((g) => ok.indexOf(partOf(g)) >= 0);
+}
+function sugCell(r, only) {
+  const c4 = el('div', 'c4'), l = sugList(r, only);
+  if (!only && r.split) {
+    [['Learning from wins', 'w', l.filter((g) => partOf(g) === 'addWon')], ['Learning from losses', 'l', l.filter((g) => partOf(g) === 'addLost' || partOf(g) === 'ask')]].forEach((x) => {
+      const w = el('div', 'lw'); if (x[2].length) { w.append(el('span', 'lh ' + x[1], x[0])); x[2].forEach((g) => w.append(suggest(g))); } else w.append(el('span', 'na', 'N/A')); c4.append(w);
+    });
+    return c4;
+  }
+  if (l.length) l.forEach((g) => c4.append(suggest(g)));
+  else if (r.keep && !only) { const k = el('div', 'keep'); k.append(el('span', 'lb', 'Keep as is'), el('p', '', 'No change suggested.')); c4.append(k); }
+  else c4.append(el('span', 'na', 'N/A'));
+  return c4;
+}
+function rowEl(r, only) {
+  const has = {}; ['won', 'lost', 'open'].forEach((k) => { has[k] = !!r[k] && (!only || only === k); });
+  const e = el('div', 'grid row' + (!has.won && !has.open && has.lost ? ' onlyl' : '') + ((has.won || has.open) && !has.lost ? ' onlyw' : ''));
+  e.append(firstCell(r));
+  const hasSug = sugList(r, only).length > 0 || (!!r.keep && !only);
+  if (!has.won && !has.lost && !has.open) { const n = el('div', 'na' + (hasSug ? '' : ' all'), 'N/A'); e.append(n); if (!hasSug) return e; }
+  ['won', 'lost', 'open'].forEach((k) => { if (!has[k]) return; const a = el('div', (k === 'lost' ? 'l2' : 'w2') + ' side'), b = el('div', (k === 'lost' ? 'l3' : 'w3') + ' side'); a.append(who(r, k)); b.append(reps(r, k)); e.append(a, b); });
+  e.append(sugCell(r, only));
+  return e;
+}
+const webLink = (l) => { const a = el('a', '', l.title || l.url); if (/^https?:/i.test(l.url || '')) { a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
+function srcLinks(links) { const s = el('div', 'src'); (links || []).forEach((l) => s.append(webLink(l))); return s; }
+function pubEl(r) {
+  const e = el('div', 'pub');
+  if (r.title) e.append(el('h5', '', r.title));
+  if (r.ratings) {
+    const g = el('div', 'rate');
+    [[me, r.ratings.ours], [short, r.ratings.theirs]].forEach((x) => { const c = el('div'); c.append(el('b', '', x[0])); if (x[1] && x[1].length) x[1].forEach((v) => c.append(el('p', '', v))); else c.append(el('span', 'na', 'N/A')); g.append(c); });
+    e.append(g);
+  }
+  const lines = r.lines || [];
+  if (lines.length === 1) e.append(el('p', '', lines[0])); else if (lines.length) { const u = el('ul'); lines.forEach((v) => u.append(el('li', '', v))); e.append(u); }
+  if (r.links && r.links.length) e.append(srcLinks(r.links));
+  return e;
+}
+function profileEl(p) {
+  const sec = el('section', 'sec'); sec.id = 'about'; sec.append(el('h3', '', 'About ' + short));
+  const c = el('div', 'prof');
+  if (p.description) c.append(el('p', '', p.description));
+  const facts = [['Headquarters', p.headquarters], ['CEO', p.ceo], ['Company size', p.size], ['Products', (p.products || []).join(', ')]].filter((x) => x[1]);
+  if (facts.length || p.website) {
+    const d = el('dl', 'facts'); facts.forEach((x) => d.append(el('dt', '', x[0]), el('dd', '', x[1])));
+    if (p.website) { const dd = el('dd'); dd.append(webLink({ title: p.website, url: /^https?:/i.test(p.website) ? p.website : '' })); d.append(el('dt', '', 'Website'), dd); }
+    c.append(d);
+  }
+  if (p.news && p.news.length) { const u = el('ul', 'news'); p.news.forEach((n) => { const li = el('li'); if (n.date) li.append(el('span', '', n.date)); li.append(document.createTextNode(n.text + ' ')); li.append(webLink({ title: n.domain || 'Source', url: n.url })); u.append(li); }); c.append(el('span', 'lb', 'Recent news'), u); }
+  c.append(el('span', 'na', 'From public sources'));
+  sec.append(c); return sec;
+}
+function show(r) {
+  if (side && !r[side]) return false;
+  if (filter === 'needs' && (r.lines || r.ratings || r.links)) return false;
+  if (filter === 'needs' && !(r.suggestions || []).some(pending)) return false;
+  return true;
+}
+function render() {
+  tiles(); prog();
+  const host = $('#secs'), rail = $('#rail'); host.textContent = ''; rail.textContent = '';
+  rail.append(el('h1', '', 'Battle card'), el('p', 'sub', comp));
+  let shown = 0;
+  if (D.profile && !side && filter === 'all') { const sec = profileEl(D.profile); host.append(sec); const a = el('a', '', 'About ' + short); a.dataset.t = 'about'; a.onclick = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); rail.append(a); shown += 1; }
+  D.sections.forEach((s, si) => {
+    const id = 's' + si, label = sectionLabel(s), sec = el('section', 'sec'); sec.id = id; sec.append(el('h3', '', label)); let any = false;
+    const sides = s.key === 'obj' ? (D.closedDeals.basis === 'open' ? ['open'] : ['won', 'lost']) : [null];
+    sides.forEach((sd) => s.blocks.forEach((b, bi) => {
+      if (b.layout && sd && sd !== sides[0]) return;
+      const base = sd && !b.layout ? b.rows.filter((r) => r.source === 'card' || r[sd]) : b.rows;
+      const rows = base.filter(show); if (!rows.length) return; any = true; shown += rows.length;
+      const key = id + ':' + (sd || 'all') + ':' + bi, blk = el('div', 'blk' + (closed[key] ? ' closed' : ''));
+      const all = base.flatMap((r) => sugList(r, sd)), open = all.filter(pending), h = el('div', 'bh');
+      h.append(el('h4', '', sd ? SIDE_TITLE[sd] + ': ' + lowerFirst(blockLabel(b)) : blockLabel(b)));
+      if (all.length && !open.length) h.append(el('span', 'pill won', 'All ' + all.length + ' reviewed')); else if (all.length) h.append(el('span', 'cnt', (all.length - open.length) + ' of ' + all.length + ' reviewed')); else h.append(el('span', 'cnt'));
+      if (open.length) { const ap = el('button', 'btn sm', 'Approve all'); ap.onclick = (ev) => { ev.stopPropagation(); open.forEach((g) => { state[g.id] = 'approved'; }); render(); }; h.append(ap); }
+      h.append(el('span', 'chev')); h.onclick = () => { closed[key] = !closed[key]; blk.classList.toggle('closed'); };
+      const t = el('div', 'tbl');
+      if (b.layout) { rows.forEach((r) => t.append(pubEl(r))); blk.append(h, t); sec.append(blk); return; }
+      const hd = el('div', 'grid hd');
+      colLabels(b, s, sd).forEach((x) => hd.append(el('span', '', x)));
+      t.append(hd); rows.forEach((r) => t.append(rowEl(r, sd))); blk.append(h, t); sec.append(blk);
+    }));
+    if (any) { host.append(sec); const a = el('a', '', label); a.dataset.t = id; a.onclick = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); rail.append(a); }
+  });
+  if (!shown) host.append(el('div', 'empty', 'No rows match. Clear the filter above.'));
+  watch();
+}
+function watch() {
+  const links = [...document.querySelectorAll('.rail a')]; if (!links.length) return;
+  const on = () => { let cur = links[0]; links.forEach((a) => { const s = document.getElementById(a.dataset.t); if (s && s.getBoundingClientRect().top < 140) cur = a; }); links.forEach((a) => a.classList.toggle('on', a === cur)); };
+  window.onscroll = on; on();
+}
+function decisions() {
+  const ok = sugs.filter((g) => state[g.id] === 'approved' && g.status !== 'approved'), no = sugs.filter((g) => state[g.id] === 'rejected' && g.status !== 'rejected');
+  return ok.length || no.length ? 'Approve these battle card suggestions: ' + (ok.map((g) => g.id).join(', ') || 'none') + '. Reject these: ' + (no.map((g) => g.id).join(', ') || 'none') + '.' : '';
+}
+function paste(txt, head) {
+  const out = $('#out'); out.hidden = false; out.textContent = ''; out.append(el('b', '', head || 'Paste this to Claude'), el('pre', '', txt));
+  try { navigator.clipboard.writeText(txt).then(() => { out.append(el('span', 'na', 'Copied.')); }, () => { out.append(el('span', 'na', 'Select the text above and copy it.')); }); } catch (e) { out.append(el('span', 'na', 'Select the text above and copy it.')); }
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+const cardRef = 'the ' + comp + ' battle card' + (D.competitor && D.competitor.entityId ? ' (competitor_id ' + D.competitor.entityId + ')' : '');
+$('#copy').onclick = () => paste(decisions() || 'No new decisions yet. Approve or reject suggestions above first.');
+$('#refresh').onclick = () => { const d = decisions(); paste((d ? d + ' Then read ' : 'Read ') + cardRef + ' from Zime again and update this page.'); };
+$('#publish').onclick = () => {
+  const left = sugs.filter(pending).length, ver = D.version && D.version.number ? ', version ' + D.version.number : '';
+  if (D.version && D.version.state === 'published') { paste('This version is already published. Build or refresh the card to get a new draft.', 'Nothing to publish'); return; }
+  const d = decisions();
+  paste((d ? d + ' Then publish ' : 'Publish ') + cardRef + ver + '.' + (left ? ' ' + left + (left === 1 ? ' suggestion is' : ' suggestions are') + ' still not reviewed: publish without ' + (left === 1 ? 'it' : 'them') + '.' : ''));
+};
+$('#pdf').onclick = () => { window.print(); };
+function csvRows() {
+  const rows = [['Section', 'Block', 'Line', 'Deals', 'Customer deals', 'What customers say', 'How reps respond', 'Followed', 'Partially followed', 'Not followed', 'What Zime suggests', 'Sources']];
+  const sug = (r) => (r.suggestions || []).map((g) => g.action + ': ' + g.text + ' [' + state[g.id] + ']').join(' | ');
+  D.sections.forEach((s) => s.blocks.forEach((b) => b.rows.forEach((r) => {
+    const line = [r.title, r.sub, r.text, r.line].filter(Boolean).join(' - ');
+    const head = [sectionLabel(s), blockLabel(b), line];
+    if (b.layout) { rows.push(head.concat(['', '', (r.lines || []).concat(r.ratings ? [me + ': ' + r.ratings.ours.join(', '), short + ': ' + r.ratings.theirs.join(', ')] : []).join(' | '), '', '', '', '', '', (r.links || []).map((l) => l.url).join(' ')])); return; }
+    const sides = ['won', 'lost', 'open'].filter((k) => r[k]);
+    if (!sides.length) { rows.push(head.concat(['', '', '', '', '', '', '', sug(r) || (r.keep ? 'Keep as is' : ''), ''])); return; }
+    sides.forEach((k, i) => { const x = r[k], f = x.followed || {}; rows.push(head.concat([SIDE_TITLE[k], x.customerDeals, x.customersSay || '', x.repsRespond || '', f.followed || 0, f.partly || 0, f.notFollowed || 0, i === 0 ? sug(r) || (r.keep ? 'Keep as is' : '') : '', ''])); });
+  })));
+  return rows;
+}
+$('#csv').onclick = () => {
+  const cell = (v) => { let x = String(v === undefined || v === null ? '' : v); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  const txt = csvRows().map((r) => r.map(cell).join(',')).join('\r\n');
+  try { const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/csv' })); a.download = comp.replace(/[^\w]+/g, '-') + '-battle-card.csv'; document.body.append(a); a.click(); a.remove(); }
+  catch (e) { paste(txt, 'Copy this into a .csv file'); }
+};
+render();
+</script>
+</body>
+</html>
