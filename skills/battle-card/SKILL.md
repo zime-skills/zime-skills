@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "5"
-  zime:marketplace-version: 0.1.41
+  zime:skill-version: "6"
+  zime:marketplace-version: 0.1.42
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `5` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `6` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -140,6 +140,10 @@ Build the page with the script. Never type the page yourself:
 3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
  battle card". When a page for this competitor already exists in this
  chat, update that page instead of making a new one.
+4. Let the page save files: declare its capabilities as
+ `{"downloads": true}` (the artifact tool that declares capabilities).
+ Without it Export PDF and Export CSV cannot save inside Claude. If no
+ such tool exists here, say that the two export buttons will not work.
 
 `references/sample-card.json` is a made-up card that shows the shape.
 
@@ -158,7 +162,9 @@ three follow-through boxes, and suggestion boxes with Approve and Reject.
 - Analyst perspective and Customer perspective: what analysts say, ratings
 on review sites and public review quotes, each with its source links.
 - Buttons: Refresh, Export PDF, Export CSV, Publish, and "Copy my decisions
-for Claude". Export PDF opens the print dialog; Export CSV saves every row.
+for Claude". Export PDF saves a designed PDF of the whole card (cover,
+counts, every section as tables, page numbers); Export CSV saves every
+row. The viewer confirms each save.
 Refresh, Publish and Copy write a line for the user to paste here.
 
 Rules:
@@ -168,11 +174,10 @@ numbers exactly as returned. Do not compute a win rate.
 - A section with no rows is not in the answer. Do not add it and do not
 fill it from `ask_zime`, the web or your own knowledge. Say which
 sections the card has, and that a new build reads the calls again.
-- The competitor list (`battle_card_competitors`) counts only deals closed
-in the last 6 months with a call moment that names the competitor in its
-own text. A card counts every closed deal tagged with the competitor in
-its own date range, so its counts can be higher. When the two differ, say
-this; the card's counts are the ones to use.
+- The competitor list (`battle_card_competitors`) and a card count deals by
+the same rule: every closed deal tagged with the competitor. The list
+uses the last 6 months. A card built on another date range shows the
+counts of that range; when the two differ, say this is why.
 
 When the user pastes a line from the page:
 

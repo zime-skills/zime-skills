@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A competitor battle card built from closed won and lost deals and call transcripts. Shows deal counts, what customers say, how reps respond and suggested changes, with approve and reject buttons. Laid out as a table with a section list on the left, like a sales battle card or competitive analysis sheet.">
 <style>
 :root{--bg:#f9fafb;--ink:#333;--body:#4b5563;--muted:#6b7280;--line:#e5e7eb;--line2:#f3f4f6;--grid:#d1d5db;--teal:#459493;--teal-d:#397978;--orange:#fe7f50;--orange-bg:#fff7ed;--orange-fg:#c2410c;--win:#15803d;--win-bg:#dcfce7;--won:#22c55e;--loss:#b91c1c;--loss-bg:#fef2f2;--lost:#ef4444;--warn:#a16207;--partial:#e8a100;--r:8px}
+:root{color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 button{font:inherit;cursor:pointer}
@@ -22,7 +23,7 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 .btn:hover{background:var(--line2)}.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--teal-d)}
 .btn.sm{padding:2px 9px;font-size:12px}.btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.no.on{background:var(--loss);border-color:var(--loss)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stat{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stat{text-align:left;color:var(--ink);font:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .stat.t{border-left:3px solid var(--orange)}.stat.w{border-left:3px solid var(--won)}.stat.l{border-left:3px solid var(--lost)}
 .stat.on{outline:2px solid var(--teal)}.stat .k{display:block;font-size:12px;color:var(--body)}.stat .v{font-size:26px;font-weight:700;line-height:1.2}
 .prog{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -62,10 +63,10 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 .pub p,.pub li{margin:0 0 4px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.pub ul{margin:0;padding-left:18px}
 .rate{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rate b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .src{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:6px;font-size:12px}.src a{color:var(--teal-d)}
-@media print{.rail,.tools,.prog,.out,.act,.mor,.chev{display:none!important}.app{display:block}main{padding:0}.blk.closed .tbl{display:block!important}
+@media print{#toast,.rail,.tools,.prog,.out,.act,.mor,.chev{display:none!important}.app{display:block}main{padding:0}.blk.closed .tbl{display:block!important}
 .txt{display:block!important;overflow:visible!important}.blk,.prof,.pub,.row{break-inside:avoid}body{background:#fff}}
 @media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:1fr}
-.hd{display:none}.grid{display:block}.row>div{border-left:0!important;border-top:0!important;border-bottom:1px solid var(--grid)}.row>div:last-child{border-bottom:0}main{padding:16px}}
+.grid{display:block}.grid.hd{display:none}.row>div[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.row>div{border-left:0!important;border-top:0!important;border-bottom:1px solid var(--grid)}.row>div:last-child{border-bottom:0}main{padding:16px}}
 </style>
 </head>
 <body>
@@ -79,6 +80,8 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 <div class="out" id="out" hidden></div>
 </main>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>
 // Replace the next line's object with the exact "data" of the battle_card_get answer. Change nothing else.
 const CARD = __CARD__;
@@ -197,14 +200,15 @@ function sugCell(r, only) {
   else c4.append(el('span', 'na', 'N/A'));
   return c4;
 }
-function rowEl(r, only) {
+function rowEl(r, only, labels) {
+  const L = labels || [];
   const has = {}; ['won', 'lost', 'open'].forEach((k) => { has[k] = !!r[k] && (!only || only === k); });
   const e = el('div', 'grid row' + (!has.won && !has.open && has.lost ? ' onlyl' : '') + ((has.won || has.open) && !has.lost ? ' onlyw' : ''));
-  e.append(firstCell(r));
+  const c1 = firstCell(r); c1.dataset.l = L[0] || ''; e.append(c1);
   const hasSug = sugList(r, only).length > 0 || (!!r.keep && !only);
-  if (!has.won && !has.lost && !has.open) { const n = el('div', 'na' + (hasSug ? '' : ' all'), 'N/A'); e.append(n); if (!hasSug) return e; }
-  ['won', 'lost', 'open'].forEach((k) => { if (!has[k]) return; const a = el('div', (k === 'lost' ? 'l2' : 'w2') + ' side'), b = el('div', (k === 'lost' ? 'l3' : 'w3') + ' side'); a.append(who(r, k)); b.append(reps(r, k)); e.append(a, b); });
-  e.append(sugCell(r, only));
+  if (!has.won && !has.lost && !has.open) { const n = el('div', 'na' + (hasSug ? '' : ' all'), 'N/A'); n.dataset.l = (L[1] || '') + ' and ' + lowerFirst(L[2] || ''); e.append(n); if (!hasSug) return e; }
+  ['won', 'lost', 'open'].forEach((k) => { if (!has[k]) return; const a = el('div', (k === 'lost' ? 'l2' : 'w2') + ' side'), b = el('div', (k === 'lost' ? 'l3' : 'w3') + ' side'); a.append(who(r, k)); b.append(reps(r, k)); a.dataset.l = L[1] || ''; b.dataset.l = L[2] || ''; e.append(a, b); });
+  const c4 = sugCell(r, only); c4.dataset.l = L[3] || ''; e.append(c4);
   return e;
 }
 const webLink = (l) => { const a = el('a', '', l.title || l.url); if (/^https?:/i.test(l.url || '')) { a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
@@ -264,8 +268,8 @@ function render() {
       const t = el('div', 'tbl');
       if (b.layout) { rows.forEach((r) => t.append(pubEl(r))); blk.append(h, t); sec.append(blk); return; }
       const hd = el('div', 'grid hd');
-      colLabels(b, s, sd).forEach((x) => hd.append(el('span', '', x)));
-      t.append(hd); rows.forEach((r) => t.append(rowEl(r, sd))); blk.append(h, t); sec.append(blk);
+      const labels = colLabels(b, s, sd); labels.forEach((x) => hd.append(el('span', '', x)));
+      t.append(hd); rows.forEach((r) => t.append(rowEl(r, sd, labels))); blk.append(h, t); sec.append(blk);
     }));
     if (any) { host.append(sec); const a = el('a', '', label); a.dataset.t = id; a.onclick = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); rail.append(a); }
   });
@@ -295,7 +299,167 @@ $('#publish').onclick = () => {
   const d = decisions();
   paste((d ? d + ' Then publish ' : 'Publish ') + cardRef + ver + '.' + (left ? ' ' + left + (left === 1 ? ' suggestion is' : ' suggestions are') + ' still not reviewed: publish without ' + (left === 1 ? 'it' : 'them') + '.' : ''));
 };
-$('#pdf').onclick = () => { window.print(); };
+let DL = null;
+const dlReady = (() => { try { return window.claude && window.claude.use ? window.claude.use('downloads').then((x) => { DL = x; return x; }, () => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } })();
+const fileBase = () => ((D.companyName ? D.companyName + ' vs ' : '') + comp).replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') + '-battle-card';
+function note(head, txt) { let n = $('#toast'); if (!n) { n = el('div'); n.id = 'toast'; n.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:50;max-width:360px;background:#1f2937;color:#fff;padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)'; document.body.append(n); } n.textContent = ''; n.append(el('b', '', head)); if (txt) { const s = el('div', '', txt); s.style.cssText = 'margin-top:4px;color:#d1d5db'; n.append(s); } n.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => { n.hidden = true; }, 6000); }
+async function saveFile(filename, data, mime) {
+  const dl = DL || await Promise.race([dlReady, new Promise((r) => setTimeout(() => r(null), 1500))]);
+  if (dl) {
+    try { await dl.save({ filename: filename, data: data }); note('Saved ' + filename); }
+    catch (e) { if (e && e.code === 'declined') return; note('Could not save ' + filename, 'Saving files is not available in this view.'); }
+    return;
+  }
+  try { const a = el('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.append(a); a.click(); a.remove(); }
+  catch (e) { note('Could not save ' + filename, 'Saving files is not available in this view.'); }
+}
+const pdfText = (v) => String(v === undefined || v === null ? '' : v).replace(/[‘’′]/g, "'").replace(/[“”″]/g, '"').replace(/[–—−]/g, '-').replace(/…/g, '...').replace(/™/g, '(TM)').replace(/[   ]/g, ' ').replace(/•/g, '-').replace(/[^\x09\x0A\x20-\x7E¡-ÿ]/g, '?');
+function buildPdf() {
+  const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 36, CW = W - 2 * M, TOP = 56, BOT = 44, PAD = 7;
+  const INK = [31, 41, 55], BODY = [75, 85, 99], MUTED = [107, 114, 128], TEAL = [57, 121, 120], ORANGE = [254, 127, 80], LINE = [209, 213, 219], HEAD = [236, 242, 246], WIN = [21, 128, 61], WINBG = [220, 252, 231], LOSS = [185, 28, 28], LOSSBG = [254, 242, 242], DARK = [11, 19, 17], SOFT = [249, 250, 251], AMBER = [161, 98, 7];
+  const title = (D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp;
+  let y = 0;
+  const font = (p) => { doc.setFont('helvetica', p.b ? 'bold' : 'normal'); doc.setFontSize(p.s || 8.5); };
+  const lh = (p) => (p.s || 8.5) * 1.38;
+  const linesOf = (p, w) => { font(p); return doc.splitTextToSize(pdfText(p.t), w); };
+  const measure = (parts, w) => parts.reduce((h, p) => h + (p.gap || 0) + linesOf(p, w).length * lh(p), 0);
+  function draw(parts, x, y0, w) {
+    let yy = y0;
+    parts.forEach((p) => {
+      yy += p.gap || 0; const ls = linesOf(p, w); doc.setTextColor.apply(doc, p.c || INK);
+      ls.forEach((l) => { doc.text(l, x, yy, { baseline: 'top' }); if (p.url) doc.link(x, yy, doc.getTextWidth(l), lh(p), { url: p.url }); yy += lh(p); });
+    });
+    return yy;
+  }
+  const need = (h) => { if (y + h > H - BOT) { doc.addPage(); y = TOP; } };
+  const block = (parts, x, w) => { const h = measure(parts, w); need(h); draw(parts, x, y, w); y += h; };
+  const rich = (parts, extra) => Object.assign({ content: '', parts: parts.length ? parts : [{ t: 'N/A', c: MUTED }] }, extra || {});
+  function table(head, widths, body, opt) {
+    doc.autoTable(Object.assign({
+      startY: y, margin: { left: M, right: M, top: TOP, bottom: BOT }, head: head ? [head] : undefined, body: body, theme: 'grid', rowPageBreak: 'avoid', tableWidth: CW,
+      styles: { font: 'helvetica', fontSize: 8.5, cellPadding: PAD, textColor: INK, lineColor: LINE, lineWidth: 0.5, valign: 'top', overflow: 'linebreak' },
+      headStyles: { fillColor: HEAD, textColor: INK, fontStyle: 'bold', fontSize: 8.5, lineColor: LINE, lineWidth: 0.5 },
+      columnStyles: widths.reduce((o, w, i) => { o[i] = { cellWidth: w }; return o; }, {}),
+      didParseCell: (d) => { const r = d.cell.raw; if (d.section !== 'body' || !r || !r.parts) return; d.cell.text = ['']; d.cell.styles.minCellHeight = measure(r.parts, widths[d.column.index] - 2 * PAD) + 2 * PAD; if (r.fill) d.cell.styles.fillColor = r.fill; },
+      didDrawCell: (d) => { const r = d.cell.raw; if (d.section !== 'body' || !r || !r.parts) return; draw(r.parts, d.cell.x + PAD, d.cell.y + PAD, d.cell.width - 2 * PAD); },
+    }, opt || {}));
+    y = doc.lastAutoTable.finalY + 16;
+  }
+  // Cover band
+  doc.setFillColor.apply(doc, DARK); doc.rect(0, 0, W, 104, 'F'); doc.setFillColor.apply(doc, ORANGE); doc.rect(0, 104, W, 3, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, ORANGE); doc.text('BATTLE CARD', M, 34, { charSpace: 1.6 });
+  doc.setFontSize(24); doc.setTextColor(255, 255, 255); doc.text(pdfText(title), M, 64);
+  const tw = doc.getTextWidth(pdfText(title)), st = STATE[(D.version && D.version.state) || 'draft'] || 'Draft';
+  doc.setFontSize(8); const sw = doc.getTextWidth(st) + 14; doc.setFillColor(38, 52, 48); doc.roundedRect(M + tw + 12, 50, sw, 16, 8, 8, 'F'); doc.setTextColor(238, 245, 241); doc.text(st, M + tw + 19, 61);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(180, 196, 188);
+  doc.text(pdfText('Version ' + ((D.version && D.version.number) || '') + '  ·  Deals closed ' + fmt(D.closedDeals.closeFrom) + ' to ' + fmt(D.closedDeals.closeTo) + (D.closedDeals.products && D.closedDeals.products.length ? '  ·  Product: ' + D.closedDeals.products.join(', ') : '')), M, 84);
+  doc.setFontSize(8.5); doc.text('Exported ' + fmt(new Date()), W - M, 34, { align: 'right' });
+  // Count tiles
+  y = 126;
+  const tilesData = D.closedDeals.basis === 'open' ? [['Open early-stage deals', D.closedDeals.open, ORANGE]] : [['Total closed deals', D.closedDeals.total, ORANGE], ['Won', D.closedDeals.won, [34, 197, 94]], ['Lost', D.closedDeals.lost, [239, 68, 68]]];
+  const gw = 12, tW = (CW - gw * (tilesData.length - 1)) / tilesData.length;
+  tilesData.forEach((t, i) => {
+    const x = M + i * (tW + gw);
+    doc.setFillColor(255, 255, 255); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.6); doc.roundedRect(x, y, tW, 56, 6, 6, 'FD');
+    doc.setFillColor.apply(doc, t[2]); doc.roundedRect(x, y, 4, 56, 2, 2, 'F');
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED); doc.text(t[0], x + 16, y + 20);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor.apply(doc, INK); doc.text(String(t[1] === undefined || t[1] === null ? 'N/A' : t[1]), x + 16, y + 44);
+  });
+  y += 56 + 12;
+  const done = sugs.filter((g) => !pending(g)).length;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED);
+  doc.text(sugs.length ? done + ' of ' + sugs.length + ' suggestions reviewed' : 'No suggestions on this card', M, y + 6); y += 26;
+  let pendingSec = null;
+  const rowH = (row, widths) => 2 * PAD + Math.max.apply(null, row.map((c, i) => (c && c.parts ? measure(c.parts, widths[i] - 2 * PAD) : 12)));
+  const sectionHead = (label) => { pendingSec = label; };
+  const drawSection = (label) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor.apply(doc, INK); doc.text(pdfText(label), M, y + 12); doc.setFillColor.apply(doc, TEAL); doc.rect(M, y + 19, 28, 2, 'F'); y += 34; };
+  const blockHead = (label, right, after) => { const sec = pendingSec; pendingSec = null; need((sec ? 34 : 0) + 18 + 28 + (after || 24)); if (sec) drawSection(sec); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, INK); doc.text(pdfText(label), M, y + 9); if (right) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.text(right, W - M, y + 9, { align: 'right' }); } y += 18; };
+  // About
+  if (D.profile) {
+    const p = D.profile; need(120); drawSection('About ' + short);
+    if (p.description) { block([{ t: p.description, s: 9.5, c: BODY }], M, CW); y += 8; }
+    const facts = [['Headquarters', p.headquarters], ['CEO', p.ceo], ['Company size', p.size], ['Products', (p.products || []).join(', ')], ['Website', p.website]].filter((x) => x[1]);
+    if (facts.length) table(null, [110, CW - 110], facts.map((f) => [rich([{ t: f[0], c: MUTED }], { fill: SOFT }), rich([{ t: f[1], c: f[0] === 'Website' ? TEAL : INK, url: f[0] === 'Website' && /^https?:/i.test(f[1]) ? f[1] : (f[0] === 'Website' ? 'https://' + f[1] : undefined) }])]));
+    if (p.news && p.news.length) {
+      const nw = [80, CW - 80 - 130, 130], nb = p.news.map((n) => [rich([{ t: n.date || '', c: MUTED }]), rich([{ t: n.text, c: BODY }]), rich([{ t: n.domain || 'Source', c: TEAL, url: /^https?:/i.test(n.url || '') ? n.url : undefined }])]);
+      blockHead('Recent news', '', rowH(nb[0], nw));
+      table(['Date', 'What happened', 'Source'], nw, nb);
+    }
+    need(14); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.text('From public sources', M, y); y += 18;
+  }
+  const sugParts = (r) => {
+    const l = r.suggestions || [], out = [];
+    l.forEach((g, i) => {
+      const s = state[g.id], part = partOf(g);
+      out.push({ t: (part === 'addWon' || part === 'addLost' ? 'Add to battle card' : g.action || 'Suggestion').toUpperCase(), b: 1, s: 6.8, c: TEAL, gap: i ? 8 : 0 }, { t: g.text, c: BODY, gap: 2 });
+      if (s !== 'pending') out.push({ t: s === 'approved' ? 'Approved' : 'Rejected', b: 1, s: 7.5, c: s === 'approved' ? WIN : LOSS, gap: 2 });
+    });
+    if (!l.length && r.keep) out.push({ t: 'KEEP AS IS', b: 1, s: 6.8, c: TEAL }, { t: 'No change suggested.', c: BODY, gap: 2 });
+    return out;
+  };
+  const lineParts = (r) => {
+    const out = [];
+    if (r.source === 'new' && !r.text) out.push({ t: 'NEW', b: 1, s: 6.8, c: [194, 65, 12] });
+    if (r.title === undefined) { out.push({ t: r.line || '', b: 1, gap: out.length ? 3 : 0 }); return out; }
+    if (r.title) out.push({ t: r.title, b: 1, s: 9, gap: out.length ? 3 : 0 });
+    if (r.sub) out.push({ t: r.sub, c: MUTED, s: 8, gap: 3 });
+    if (r.text) out.push({ t: r.text, c: BODY, gap: 3 });
+    return out;
+  };
+  D.sections.forEach((s) => {
+    const blocks = s.blocks.filter((b) => b.rows && b.rows.length); if (!blocks.length) return;
+    sectionHead(sectionLabel(s));
+    blocks.forEach((b) => {
+      const all = b.rows.flatMap((r) => r.suggestions || []), rev = all.filter((g) => !pending(g)).length;
+      const bh = (body, widths) => blockHead(blockLabel(b), all.length ? rev + ' of ' + all.length + ' reviewed' : '', rowH(body[0], widths));
+      if (b.layout === 'ratings') {
+        const rw = [170, 220, 220, CW - 610], rb = b.rows.map((r) => [rich([{ t: r.title || '', b: 1 }]), rich(((r.ratings && r.ratings.ours) || []).map((v) => ({ t: v, c: BODY }))), rich(((r.ratings && r.ratings.theirs) || []).map((v) => ({ t: v, c: BODY }))), rich((r.links || []).map((l, i) => ({ t: l.title || l.url, c: TEAL, gap: i ? 2 : 0, url: /^https?:/i.test(l.url || '') ? l.url : undefined })))]);
+        bh(rb, rw); table(['Review site', me, short, 'Source'], rw, rb);
+        return;
+      }
+      if (b.layout) {
+        const pw = [CW - 150, 150], pb = b.rows.map((r) => [rich((r.title ? [{ t: r.title, b: 1, s: 9 }] : []).concat((r.lines || []).map((v, i) => ({ t: v, c: BODY, gap: i || r.title ? 3 : 0 })))), rich((r.links || []).map((l, i) => ({ t: l.title || l.url, c: TEAL, gap: i ? 2 : 0, url: /^https?:/i.test(l.url || '') ? l.url : undefined })))]);
+        bh(pb, pw); table(['From public sources', 'Source'], pw, pb);
+        return;
+      }
+      const labels = colLabels(b, s, null), widths = [168, 48, 192, 192, CW - 600], body = [];
+      b.rows.forEach((r) => {
+        const sides = ['won', 'lost', 'open'].filter((k) => r[k]), sug = sugParts(r);
+        if (!sides.length) { body.push([rich(lineParts(r)), rich([]), rich([]), rich([]), rich(sug)]); return; }
+        sides.forEach((k, i) => {
+          const x = r[k], f = x.followed || { followed: 0, partly: 0, notFollowed: 0 }, col = k === 'lost' ? LOSS : k === 'won' ? WIN : AMBER;
+          const n = x.customerDeals === undefined ? 0 : x.customerDeals;
+          body.push([
+            i ? { content: '' } : rich(lineParts(r)),
+            rich([{ t: k === 'won' ? 'WON' : k === 'lost' ? 'LOST' : 'OPEN', b: 1, s: 7.5, c: col }, { t: n + (n === 1 ? ' deal' : ' deals'), s: 7.5, c: MUTED, gap: 2 }], { fill: k === 'lost' ? LOSSBG : k === 'won' ? WINBG : [255, 247, 237] }),
+            rich([{ t: x.customersSay || 'N/A', c: x.customersSay ? BODY : MUTED }]),
+            rich([{ t: 'Followed ' + (f.followed || 0) + '  ·  Partially ' + (f.partly || 0) + '  ·  Not followed ' + (f.notFollowed || 0), s: 7.2, c: MUTED }, { t: x.repsRespond || 'N/A', c: x.repsRespond ? BODY : MUTED, gap: 4 }]),
+            i ? { content: '' } : rich(sug),
+          ]);
+        });
+      });
+      bh(body, widths); table([labels[0], 'Deals', labels[1], labels[2], labels[3]], widths, body);
+    });
+    y += 6;
+  });
+  // Running header and footer
+  const pages = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pages; i += 1) {
+    doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5);
+    if (i > 1) { doc.setFont('helvetica', 'bold'); doc.setTextColor.apply(doc, INK); doc.text(pdfText(title), M, 30); doc.setFont('helvetica', 'normal'); doc.setTextColor.apply(doc, MUTED); doc.text('Battle card', W - M, 30, { align: 'right' }); doc.line(M, 38, W - M, 38); }
+    doc.line(M, H - 30, W - M, H - 30);
+    doc.text('Built from closed deals, call transcripts and public sources in Zime', M, H - 18); doc.text('Page ' + i + ' of ' + pages, W - M, H - 18, { align: 'right' });
+  }
+  return doc.output('arraybuffer');
+}
+$('#pdf').onclick = async () => {
+  if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) { note('PDF export is not ready', 'The PDF library did not load. Reload the page and try again.'); return; }
+  const b = $('#pdf'); b.disabled = true; b.textContent = 'Building PDF';
+  try { await saveFile(fileBase() + '.pdf', buildPdf(), 'application/pdf'); }
+  catch (e) { note('Could not build the PDF', 'Reload the page and try again.'); }
+  b.disabled = false; b.textContent = 'Export PDF';
+};
 function csvRows() {
   const rows = [['Section', 'Block', 'Line', 'Deals', 'Customer deals', 'What customers say', 'How reps respond', 'Followed', 'Partially followed', 'Not followed', 'What Zime suggests', 'Sources']];
   const sug = (r) => (r.suggestions || []).map((g) => g.action + ': ' + g.text + ' [' + state[g.id] + ']').join(' | ');
@@ -312,8 +476,7 @@ function csvRows() {
 $('#csv').onclick = () => {
   const cell = (v) => { let x = String(v === undefined || v === null ? '' : v); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
   const txt = csvRows().map((r) => r.map(cell).join(',')).join('\r\n');
-  try { const a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/csv' })); a.download = comp.replace(/[^\w]+/g, '-') + '-battle-card.csv'; document.body.append(a); a.click(); a.remove(); }
-  catch (e) { paste(txt, 'Copy this into a .csv file'); }
+  saveFile(fileBase() + '.csv', '\ufeff' + txt, 'text/csv');
 };
 render();
 </script>
