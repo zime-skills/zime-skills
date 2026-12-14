@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "8"
-  zime:marketplace-version: 0.1.49
+  zime:skill-version: "9"
+  zime:marketplace-version: 0.1.50
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `8` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `9` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -140,10 +140,12 @@ Build the page with the script. Never type the page yourself:
 3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
  battle card". When a page for this competitor already exists in this
  chat, update that page instead of making a new one.
-4. Let the page save files: declare its capabilities as
- `{"downloads": true}` (the artifact tool that declares capabilities).
- Without it Export PDF cannot save inside Claude. If no
- such tool exists here, say that Export PDF will not work.
+4. Let the page save files and call Zime: declare its capabilities as
+ `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["battle_card_get", "battle_card_publish", "battle_card_versions", "battle_card_diff"]}]}}`
+ (the artifact tool that declares capabilities; it replaces the whole set).
+ Without `downloads` Export PDF cannot save inside Claude. Without `mcp`
+ Refresh, Version history and Publish stay greyed out. If no such tool
+ exists here, say so.
 
 `references/sample-card.json` is a made-up card that shows the shape.
 
@@ -161,11 +163,18 @@ respond | What Zime suggests), Won and Lost rows with deal counts, the
 three follow-through boxes, and suggestion boxes with Approve and Reject.
 - Analyst perspective and Customer perspective: what analysts say, ratings
 on review sites and public review quotes, each with its source links.
-- One button: Export PDF. It saves a designed PDF of the whole card (cover,
-counts, every section as tables, page numbers).
-- When the user approves or rejects suggestions on the page, the page shows
-one line to paste here ("Approve these battle card suggestions: ...").
-To refresh or publish, the user asks here in chat.
+- Four buttons. They need the Zime connector in the viewer's own Claude; the
+page greys the first three out with a reason when it is missing.
+  - Refresh: reads the card again from Zime and replaces the page.
+  - Version history: lists every version from Zime. View opens one; What
+  changed shows rows added, removed and changed from the version before.
+  - Publish: shows the approved, pending and rejected counts Zime holds, then
+  publishes after the viewer confirms. Company admins only.
+  - Export PDF: saves a designed PDF of the whole card (cover, counts, every
+  section as tables, page numbers). It works without the connector.
+- Approve and Reject on the page are not sent to Zime. When the user
+approves or rejects suggestions, the page shows one line to paste here
+("Approve these battle card suggestions: ..."), and you save them.
 
 Rules:
 
@@ -184,8 +193,8 @@ When the user pastes a line from the page:
 - "Read the ... battle card from Zime again and update this page": call
 `battle_card_get` again and rebuild the same artifact.
 - "Approve these battle card suggestions: ...": follow the next section.
-- "Publish the ... battle card": follow the next section. The page never
-publishes by itself.
+- "Publish the ... battle card": follow the next section. The page's own
+Publish button does the same call for a viewer who has the Zime connector.
 
 Close with: the card is a draft, and the user can approve or reject
 suggestions in the artifact, paste the line it shows back here, and then

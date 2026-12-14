@@ -56,6 +56,11 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 .out{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0 20px}.out pre{margin:8px 0}.out pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:12.5px;margin:8px 0}
 .empty{padding:24px;text-align:center;color:var(--muted)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.msg{margin:0 0 12px;font-size:12.5px;color:var(--muted);min-height:0}.msg:empty{display:none}.msg.ok{color:var(--win)}.msg.err{color:var(--loss)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 20px}.panel h3{margin:0 0 6px;font-size:14px}.panel .na{margin:0 0 12px;font-size:13px;color:var(--body)}
+.panel .row2{display:flex;gap:8px;flex-wrap:wrap}.panel table{width:100%;border-collapse:collapse;font-size:13px}.panel th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.panel td{padding:8px;border-bottom:1px solid var(--grid);vertical-align:top}.panel td .btn{margin-right:6px}.panel .df{margin:10px 0 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font-size:12.5px}.panel .df ul{margin:4px 0 8px;padding-left:18px}.panel .df li{margin:0 0 3px;overflow-wrap:anywhere}
 .prof{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 12px}.prof p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--body)}
 .facts{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:13px;margin:0}.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
 .prof a{color:var(--teal-d)}.prof .lb{margin-top:14px}.news{margin:4px 0 8px;padding:0 0 0 18px;font-size:13px;line-height:1.6}.news span{color:var(--muted);margin-right:6px}
@@ -63,7 +68,7 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 .pub p,.pub li{margin:0 0 4px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.pub ul{margin:0;padding-left:18px}
 .rate{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rate b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .src{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:6px;font-size:12px}.src a{color:var(--teal-d)}
-@media print{#toast,.rail,.tools,.prog,.out,.act,.mor,.chev{display:none!important}.app{display:block}main{padding:0}.blk.closed .tbl{display:block!important}
+@media print{#toast,#msg,#panel,.rail,.tools,.prog,.out,.act,.mor,.chev{display:none!important}.app{display:block}main{padding:0}.blk.closed .tbl{display:block!important}
 .txt{display:block!important;overflow:visible!important}.blk,.prof,.pub,.row{break-inside:avoid}body{background:#fff}}
 @media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:1fr}
 .grid{display:block}.grid.hd{display:none}.row>div[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.row>div{border-left:0!important;border-top:0!important;border-bottom:1px solid var(--grid)}.row>div:last-child{border-bottom:0}main{padding:16px}}
@@ -73,7 +78,9 @@ main{padding:24px 28px 60px;min-width:0;max-width:1240px}
 <div class="app">
 <nav class="rail" id="rail"></nav>
 <main>
-<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="pdf">Export PDF</button></div></div>
+<div class="top"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="tools"><button class="btn" id="b-refresh">Refresh</button><button class="btn" id="b-hist">Version history</button><button class="btn" id="b-publish">Publish</button><button class="btn" id="pdf">Export PDF</button></div></div>
+<p class="msg" id="msg"></p>
+<div class="panel" id="panel" hidden></div>
 <div class="stats" id="stats"></div>
 <div class="prog" id="prog"></div>
 <div class="out" id="out" hidden></div>
@@ -91,12 +98,16 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 const state = {}, closed = {}; let filter = 'all', side = null;
 const comp = (D.competitor && D.competitor.name) || 'Competitor';
 const sugs = [];
-D.sections.forEach((s) => s.blocks.forEach((b) => b.rows.forEach((r) => (r.suggestions || []).forEach((g) => { sugs.push(g); state[g.id] = g.status || 'pending'; }))));
+function derive() {
+  sugs.length = 0; Object.keys(state).forEach((k) => { delete state[k]; });
+  D.sections.forEach((s) => s.blocks.forEach((b) => b.rows.forEach((r) => (r.suggestions || []).forEach((g) => { sugs.push(g); state[g.id] = g.status || 'pending'; }))));
+  withFile = D.sections.some((s) => s.blocks.some((b) => b.rows.some((r) => r.source === 'card')));
+}
 const pending = (g) => state[g.id] === 'pending';
 function fmt(d) { try { return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } }
 const short = (D.competitor && D.competitor.short) || comp;
 const me = ((D.companyName || 'us').trim().split(/\s+/)[0]) || 'us';
-const withFile = D.sections.some((s) => s.blocks.some((b) => b.rows.some((r) => r.source === 'card')));
+let withFile = false;
 const lowerFirst = (v) => v.charAt(0).toLowerCase() + v.slice(1);
 const SIDE_TITLE = { won: 'Won deals', lost: 'Lost deals', open: 'Open deals' };
 function sectionLabel(s) {
@@ -131,12 +142,15 @@ function colLabels(b, s, side) {
 }
 const partOf = (g) => g.part || String(g.id).split(':').pop();
 const STATE = { published: 'Published', draft: 'Draft', generating: 'Building', archived: 'Archived' };
-$('#ttl').textContent = (D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp;
-if (D.version && D.version.state) { const p = el('span', 'stp ' + D.version.state, STATE[D.version.state] || D.version.state); $('#ttl').append(p); }
-$('#sub').textContent = 'Version ' + ((D.version && D.version.number) || '') + ' (' + ((D.version && D.version.state) || 'draft') + ') · deals closed ' + fmt(D.closedDeals.closeFrom) + ' to ' + fmt(D.closedDeals.closeTo) + (D.closedDeals.products && D.closedDeals.products.length ? ' · Product: ' + D.closedDeals.products.join(', ') : '');
-if (D.closedDeals.basis === 'open') $('#sub').textContent += ' · Built from open early-stage deals: no closed deals with calls name this competitor. Not proof of what wins or loses';
-else if (!D.closedDeals.total) $('#sub').textContent += ' · Built from public sources only: no closed deals with calls name this competitor';
-document.title = ((D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp) + ' battle card';
+function head() {
+  $('#ttl').textContent = (D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp;
+  if (D.version && D.version.state) { const p = el('span', 'stp ' + D.version.state, STATE[D.version.state] || D.version.state); $('#ttl').append(p); }
+  $('#sub').textContent = 'Version ' + ((D.version && D.version.number) || '') + ' (' + ((D.version && D.version.state) || 'draft') + ') · deals closed ' + fmt(D.closedDeals.closeFrom) + ' to ' + fmt(D.closedDeals.closeTo) + (D.closedDeals.products && D.closedDeals.products.length ? ' · Product: ' + D.closedDeals.products.join(', ') : '');
+  if (D.closedDeals.basis === 'open') $('#sub').textContent += ' · Built from open early-stage deals: no closed deals with calls name this competitor. Not proof of what wins or loses';
+  else if (!D.closedDeals.total) $('#sub').textContent += ' · Built from public sources only: no closed deals with calls name this competitor';
+  document.title = ((D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp) + ' battle card';
+}
+derive(); head();
 function tiles() {
   const t = $('#stats'); t.textContent = '';
   (D.closedDeals.basis === 'open' ? [['t', 'Open early-stage deals', D.closedDeals.open, null]] : [['t', 'Total closed deals', D.closedDeals.total, null], ['w', 'Won', D.closedDeals.won, 'won'], ['l', 'Lost', D.closedDeals.lost, 'lost']]).forEach((x) => {
@@ -446,6 +460,149 @@ function buildPdf() {
   }
   return doc.output('arraybuffer');
 }
+/* Toolbar: Refresh, Version history, Publish. They talk to the viewer's own Zime connector. */
+let mcp = null, busy = false, panelOpen = '';
+const ZIME = 'Zime';
+const day = (d) => String(d || '').slice(0, 10);
+const say = (t, kind) => { const m = $('#msg'); m.textContent = t || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); };
+function setBusy(on) { busy = on; ['#b-refresh', '#b-hist', '#b-publish'].forEach((id) => { const b = $(id); if (b && mcp) b.disabled = on; }); }
+function errText(e) {
+  const c = (e && e.code) || 'upstream_error', m = (e && e.message) || '';
+  if (/FORBIDDEN/i.test(m)) return 'Zime says only company admins can do this.';
+  return ({
+    needs_reauth: 'Reconnect Zime in claude.ai Settings, Connectors, then try again.',
+    server_not_connected: 'Zime is not connected for you. Check claude.ai Settings, Connectors.',
+    selection_required: 'Pick which Zime connector to use when claude.ai asks, then try again.',
+    approval_required: 'This needs your approval. Click again and allow it when claude.ai asks.',
+    not_in_manifest: 'Zime is turned off for this page in your view.',
+    blocked_by_policy: 'This Zime action is not available to you.',
+    tool_error: 'Zime could not do that' + (m ? ': ' + m.slice(0, 200) : '.'),
+    server_unavailable: 'Zime did not answer in time. Try again.',
+    response_too_large: 'Zime sent more than this page can take.',
+  })[c] || 'Something went wrong talking to Zime (' + c + ').';
+}
+function unwrap(r) {
+  let p = r && r.payload;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { /* plain text */ } }
+  if (p && typeof p === 'object' && p.status && p.status !== 'resolved' && p.data === undefined) throw { code: 'tool_error', message: p.message || p.status };
+  return p && typeof p === 'object' && p.data !== undefined ? p.data : p;
+}
+const readInput = () => {
+  const i = { competitor_id: D.competitor.entityId, start_date: day(D.closedDeals.closeFrom), end_date: day(D.closedDeals.closeTo) };
+  if (D.closedDeals.products && D.closedDeals.products.length === 1) i.product = D.closedDeals.products[0];
+  return i;
+};
+const btn = (t, cls, fn) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = fn; return b; };
+function panel(kind) {
+  const p = $('#panel');
+  if (panelOpen === kind) { closePanel(); return null; }
+  panelOpen = kind; p.hidden = false; p.textContent = ''; return p;
+}
+function closePanel() { panelOpen = ''; $('#panel').hidden = true; }
+function swap(d) {
+  const keep = D.companyName;
+  Object.keys(D).forEach((k) => { delete D[k]; }); Object.assign(D, d);
+  delete D.present; delete D.dashboard_path; if (!D.companyName) D.companyName = keep;
+  derive(); head(); render();
+}
+async function fetchCard(versionId, note) {
+  if (!mcp || busy) return; setBusy(true); say('Loading from Zime...');
+  try {
+    const input = readInput(); if (versionId) input.version_id = versionId;
+    const d = unwrap(await mcp.callTool(ZIME, 'battle_card_get', input, { cache: false }));
+    if (!d || !d.sections) throw { code: 'tool_error', message: d && d.version === null ? 'No card has been built for this competitor.' : 'Zime sent no card.' };
+    swap(d); closePanel();
+    say(note || ('Loaded version ' + ((d.version && d.version.number) || '') + ' from Zime at ' + new Date().toLocaleTimeString() + '.'), 'ok');
+  } catch (e) { say(errText(e), 'err'); }
+  setBusy(false);
+}
+function refreshStart() {
+  if (busy) return;
+  const n = sugs.filter((g) => state[g.id] !== (g.status || 'pending')).length;
+  if (!n) { closePanel(); fetchCard(null); return; }
+  const p = panel('refresh'); if (!p) return;
+  p.append(el('h3', '', 'Refresh and drop ' + n + (n === 1 ? ' decision?' : ' decisions?')), el('p', 'na', 'These decisions are on this page only. Zime does not have them yet, and a refresh replaces the page with what Zime has. Copy the line under the review counter first if you want to keep them.'));
+  const row = el('div', 'row2'); row.append(btn('Refresh anyway', 'pri', () => fetchCard(null)), btn('Cancel', '', closePanel)); p.append(row);
+}
+async function publishStart() {
+  if (busy) return;
+  if (D.version && D.version.state === 'published') { say('Version ' + D.version.number + ' is already published. Reps see it now.', 'ok'); return; }
+  setBusy(true); say('Checking the card with Zime...');
+  try {
+    const input = { competitor_id: D.competitor.entityId }; if (D.version && D.version.id) input.version_id = D.version.id;
+    const pre = unwrap(await mcp.callTool(ZIME, 'battle_card_publish', input, { cache: false }));
+    const p = panel('pub') || panel('pub'); setBusy(false); say('');
+    p.append(el('h3', '', 'Publish this card to reps?'));
+    const c = (pre && (pre.suggestions || pre.counts)) || pre || {};
+    const line = ['approved', 'pending', 'rejected'].filter((k) => c[k] != null).map((k) => c[k] + ' ' + k).join(', ');
+    const v = (D.version && D.version.number) || '';
+    const local = sugs.filter((g) => state[g.id] !== (g.status || 'pending')).length;
+    p.append(el('p', 'na', 'Version ' + v + (line ? ': ' + line + ' in Zime.' : '.') + ' Reps will see the card with the approved suggestions added. Pending and rejected ones are left out.' + (local ? ' ' + local + (local === 1 ? ' decision' : ' decisions') + ' on this page are not in Zime yet and will be left out. Save them first with the line under the review counter.' : '')));
+    const row = el('div', 'row2'); row.append(btn('Publish to reps', 'pri', () => publishDo(input)), btn('Cancel', '', closePanel)); p.append(row);
+  } catch (e) { setBusy(false); say(errText(e), 'err'); }
+}
+async function publishDo(input) {
+  if (busy) return; setBusy(true); say('Publishing...');
+  try {
+    unwrap(await mcp.callTool(ZIME, 'battle_card_publish', Object.assign({}, input, { confirm: true }), { cache: false }));
+    closePanel(); setBusy(false);
+    await fetchCard(null, 'Published. Reps now see this card.');
+  } catch (e) {
+    setBusy(false);
+    const unsure = e && (e.code === 'server_unavailable' || e.code === 'upstream_error');
+    say(unsure ? 'Zime did not confirm. Click Refresh to see if the card was published before trying again.' : errText(e), 'err');
+  }
+}
+const when = (d) => (d ? fmt(d) : 'not yet');
+function diffView(d) {
+  const w = el('div', 'df'), rows = (a) => { const ul = el('ul'); a.slice(0, 12).forEach((x) => ul.append(el('li', '', x))); if (a.length > 12) ul.append(el('li', '', '+ ' + (a.length - 12) + ' more')); return ul; };
+  const add = (d.added || []).map((x) => x.title), rem = (d.removed || []).map((x) => x.title);
+  const chg = (d.changed || []).map((x) => x.field + ': ' + String(x.before || '').slice(0, 80) + ' then ' + String(x.after || '').slice(0, 80));
+  w.append(el('b', '', add.length + ' added, ' + rem.length + ' removed, ' + chg.length + ' changed, ' + (d.unchanged || 0) + ' unchanged'));
+  [['Added', add], ['Removed', rem], ['Changed', chg]].forEach((x) => { if (x[1].length) { w.append(el('div', '', x[0])); w.append(rows(x[1])); } });
+  return w;
+}
+async function histOpen() {
+  if (busy) return;
+  const p = panel('hist'); if (!p) return;
+  p.append(el('h3', '', 'Version history'), el('p', 'na', 'Loading from Zime...'));
+  setBusy(true);
+  try {
+    const d = unwrap(await mcp.callTool(ZIME, 'battle_card_versions', { competitor_id: D.competitor.entityId }, { cache: false }));
+    const list = (d && d.versions) || []; p.textContent = ''; p.append(el('h3', '', 'Version history'));
+    if (!list.length) { p.append(el('p', 'na', 'Zime has no versions for this competitor yet.')); setBusy(false); return; }
+    const t = el('table'), hd = el('tr'); ['Version', 'State', 'Built', 'Published', ''].forEach((x) => hd.append(el('th', '', x))); t.append(hd);
+    const out = el('div');
+    list.forEach((v) => {
+      const tr = el('tr'), now = D.version && D.version.id === v.version_id;
+      tr.append(el('td', '', 'v' + v.number + (now ? ' (shown)' : '')), el('td', '', STATE[v.state] || v.state), el('td', '', when(v.built_at)), el('td', '', when(v.published_at)));
+      const a = el('td');
+      if (!now) a.append(btn('View', 'sm', () => fetchCard(v.version_id, 'Showing version ' + v.number + ' from Zime. Refresh to go back to the live card.')));
+      a.append(btn('What changed', 'sm', async () => {
+        if (busy) return; setBusy(true); out.textContent = ''; out.append(el('p', 'na', 'Comparing v' + v.number + '...'));
+        try { const r = unwrap(await mcp.callTool(ZIME, 'battle_card_diff', { version_id: v.version_id }, { cache: false })); out.textContent = ''; out.append(el('p', 'na', 'Version ' + v.number + ' against the version it was made from:'), diffView(r)); }
+        catch (e) { out.textContent = ''; out.append(el('p', 'na', errText(e))); }
+        setBusy(false);
+      }));
+      tr.append(a); t.append(tr);
+    });
+    const close = el('div', 'row2'); close.append(btn('Close', '', closePanel)); p.append(t, out, close);
+  } catch (e) { p.textContent = ''; p.append(el('h3', '', 'Version history'), el('p', 'na', errText(e))); }
+  setBusy(false);
+}
+$('#b-refresh').onclick = refreshStart; $('#b-hist').onclick = histOpen; $('#b-publish').onclick = publishStart;
+(async () => {
+  try { mcp = window.claude && window.claude.use ? await window.claude.use('mcp') : null; } catch (e) { mcp = null; }
+  const off = (why) => { ['#b-refresh', '#b-hist', '#b-publish'].forEach((id) => { const b = $(id); b.disabled = true; b.title = why; }); say(why + ' Export PDF still works.'); };
+  if (!mcp) { off('Refresh, Version history and Publish need the Zime connector in your Claude.'); return; }
+  try {
+    if (typeof mcp.listTools === 'function') {
+      const r = await mcp.listTools(ZIME), arr = Array.isArray(r) ? r : (r && (r.tools || r.payload)) || [];
+      const names = arr.map((x) => (typeof x === 'string' ? x : x && x.name));
+      if (names.length && names.indexOf('battle_card_versions') < 0) { const b = $('#b-hist'); b.disabled = true; b.title = 'Zime has not been updated with version history yet.'; }
+    }
+  } catch (e) { /* the buttons stay on and each call reports its own error */ }
+})();
 $('#pdf').onclick = async () => {
   if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) { note('PDF export is not ready', 'The PDF library did not load. Reload the page and try again.'); return; }
   const b = $('#pdf'); b.disabled = true; b.textContent = 'Building PDF';
