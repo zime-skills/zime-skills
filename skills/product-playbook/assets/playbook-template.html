@@ -126,7 +126,7 @@ function quote(x) {
   if (safe(x.url)) { const a = el('a', '', 'Open call'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; by.append(a); }
   f.append(by); return f;
 }
-function quotes(list) { const c = el('div'); if (!list || !list.length) { c.append(el('span', 'na', 'N/A')); return c; } list.forEach((x) => c.append(quote(x))); return c; }
+function quotes(list, none) { const c = el('div'); if (!list || !list.length) { c.append(el('span', 'na', none || 'N/A')); return c; } list.forEach((x) => c.append(quote(x))); return c; }
 function links(r) { const l = (r.links || []).filter((x) => safe(x.url)); if (!l.length) return null; const d = el('div', 'links'); l.forEach((x) => { const a = el('a', '', x.label || x.url.replace(/^https:\/\//, '').split('/')[0]); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }); return d; }
 function rowEl(r) {
   const e = el('div', 'grid row'), c1 = el('div'), tags = el('div', 'tags');
@@ -135,7 +135,7 @@ function rowEl(r) {
   e.append(c1);
   if (r.origin === 'web') { const w = el('div', 'wide'); w.append(el('p', 'txt', r.text || '')); const l = links(r); if (l) w.append(l); if (r.play) { const g = sgBox(r, 'play', 'What to do', 'sg play'); g.style.marginTop = '12px'; w.append(g); } e.append(w); return e; }
   if (!(r.buyers || []).length && !(r.reps || []).length && !r.buyerNote && !r.repNote) { const w = el('div', 'wide'); w.append(el('span', 'na', r.flag === 'unused' ? 'Not heard on the calls read.' : 'No call evidence.')); [['play', 'What to do', 'sg play'], ['suggestion', 'Suggested', 'sg']].forEach((x) => { if (r[x[0]]) { const g = sgBox(r, x[0], x[1], x[2]); g.style.marginTop = '12px'; w.append(g); } }); e.append(w); return e; }
-  const b = quotes(r.buyers), p = quotes(r.reps), s = el('div');
+  const b = quotes(r.buyers, 'No buyer quote found on these calls.'), p = quotes(r.reps, 'No rep reply found on these calls.'), s = el('div');
   if (r.buyerNote) { if (!(r.buyers || []).length) b.textContent = ''; b.prepend(el('p', 'txt', r.buyerNote)); }
   if (r.repNote) { if (!(r.reps || []).length) p.textContent = ''; p.prepend(el('p', 'txt', r.repNote)); }
   if (r.publicNote) { const pn = el('div', 'pub'); pn.append(el('span', 'lb', 'Public pages say'), el('p', '', r.publicNote)); const l2 = links(r); if (l2) pn.append(l2); c1.append(pn); } else { const l = links(r); if (l) b.append(l); }

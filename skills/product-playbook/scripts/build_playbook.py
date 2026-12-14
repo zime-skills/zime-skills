@@ -193,6 +193,28 @@ def main(src, out):
             for r in s["rows"]:
                 if isinstance(r.get("deals"), int) and r["deals"] > total_deals:
                     err.append("%s / '%s': deals is %d, more than the %d deals the playbook counts. Use only deals from the playbook's own deal list, or leave deals out" % (s["key"], r.get("title", "?"), r["deals"], total_deals))
+    # A count written inside a sentence must not exceed the playbook's own total.
+    if total_deals:
+        NUM = re.compile(r"\b(\d[\d,]*)\s+(?:closed |won |lost |open |more |other |different )?deals\b", re.I)
+        def over(where, text):
+            for m in NUM.finditer(str(text or "")):
+                n = int(m.group(1).replace(",", ""))
+                if n > total_deals:
+                    err.append("%s says '%s', more than the %d deals the playbook counts. Count only deals from the playbook's own deal list, or drop the number" % (where, m.group(0), total_deals))
+        over("summary", d.get("summary"))
+        for k, v in ((d.get("stage") or {}).get("brief") or {}).items():
+            over("stage.brief." + k, " ".join(v) if isinstance(v, list) else v)
+        for s in d["sections"]:
+            for x in s.get("takeaways") or []:
+                over(s["key"] + " key points", x)
+            for r in s["rows"]:
+                for k in ("title", "text", "play", "suggestion", "repNote", "buyerNote"):
+                    over("%s / '%s' %s" % (s["key"], r.get("title", "?"), k), r.get(k))
+    # Sources must list every question that was sent.
+    with_calls = [s["key"] for s in d["sections"] if any(r.get("origin") == "calls" for r in s["rows"])]
+    asked = [a for a in (d.get("asked") or []) if str(a).strip()]
+    if with_calls and len(asked) < len(with_calls):
+        err.append("asked has %d questions, but %d sections have lines from calls. List every Ask Zime question exactly as sent, second pass and stage questions included" % (len(asked), len(with_calls)))
     if err:
         return fail(err)
 
@@ -208,6 +230,11 @@ def main(src, out):
     print("Built %s: %s" % (out, title))
     for s in d["sections"]:
         print("  %-14s %3d lines" % (s["key"], len(s["rows"])))
+    if with_calls and len(asked) < 2 * len(with_calls):
+        print("asked lists %d questions for %d sections with call lines. The skill sends two per section: check that none is missing." % (len(asked), len(with_calls)))
+    if d.get("mode") == "document":
+        fl = {k: sum(1 for s in d["sections"] for r in s["rows"] if r.get("flag") == k) for k in ("missing", "contradicted", "unused", "confirmed")}
+        print("Document check: %d missing, %d calls disagree, %d not heard on calls, %d confirmed. The reply must use these numbers." % (fl["missing"], fl["contradicted"], fl["unused"], fl["confirmed"]))
     print("Lines by source: " + ", ".join("%s %d (%d%%)" % (k, v, round(v * 100 / total)) for k, v in count.items()))
     WEB_KEYS = ("buyers", "pains", "value", "proof", "competitors", "pricing")
     noweb = [s["title"] for s in d["sections"] if s["key"] in WEB_KEYS and not any(r.get("origin") == "web" or r.get("publicNote") for r in s["rows"])]

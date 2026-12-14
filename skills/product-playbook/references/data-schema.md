@@ -14,7 +14,7 @@
   "calls": 31,
   "competitors": ["Gatewall", "Perimeta"],
   "summary": "Two sentences, only from rows in the page.",
-  "asked": ["Each Ask Zime question, as sent."],
+  "asked": ["Every Ask Zime question, exactly as sent, in order. Never a selection."],
   "checks": ["One sentence per thing the user must verify."],
   "sections": [
     {"key": "pains", "tab": "Pains", "title": "Pains and triggers", "inDocument": true, "rows": []}

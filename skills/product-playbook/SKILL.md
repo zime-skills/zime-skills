@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "9"
-  zime:marketplace-version: 0.1.45
+  zime:skill-version: "10"
+  zime:marketplace-version: 0.1.46
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `9` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `10` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -238,13 +238,16 @@ The chat reply is four lines at most:
 ```
 Built the <product> playbook: [N] lines across [S] sections. [D] from your document, [C] from calls, [W] from public pages.
 Checked against [deals] deals and [calls] calls, <from> to <to>.
-To add or change: [n missing], [n calls disagree]. Top one: [one line].
+To add or change: [n missing], [n calls disagree], [n not heard on calls]. Top one: [one line].
 Check first: [the one or two most important items from checks].
 ```
 
 Rules:
 
 - The split by source is reported as counted. Do not steer it toward a target mix.
+- The add or change numbers are the ones the build script prints under "Document check". Never count them another way.
+- A number of deals inside any sentence (summary, key points, a line's text, "What to do") counts only deals from the playbook's own deal list. The build script rejects a larger number.
+- `asked` lists every Ask Zime question exactly as sent, in order: both questions per section, the second pass, the stage questions and the lost-deal question. Never a selection.
 - Do not paste the playbook into the chat, and do not repeat the page's link when the app already shows the page as a card.
 
 ## Tips
