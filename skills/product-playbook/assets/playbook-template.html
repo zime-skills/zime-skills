@@ -382,7 +382,7 @@ const pubReason = (e) => {
   const raw = String((e && e.message) || e || ''); let j = null;
   try { j = JSON.parse(raw); } catch (x) { const i = raw.indexOf('{'); if (i >= 0) { try { j = JSON.parse(raw.slice(i)); } catch (y) { j = null; } } }
   const code = String((j && (j.error || j.code)) || (e && e.code) || '').toUpperCase(), msg = String((j && j.message) || raw), both = code + ' ' + msg;
-  if (/no approved/i.test(msg)) return 'No lines are approved yet. Approve at least one line on the page, then publish again.';
+  if (/no approved/i.test(msg)) return 'Nothing to publish yet. No line on this page is approved. Click Approve on the lines you want, or Approve all, then press Publish again.';
   if (/ADMIN_REQUIRED|FORBIDDEN/.test(code) || /admin/i.test(msg)) return "Ask your admin to publish this. You don't have admin rights.";
   if (/NOT_GRANTED/.test(code) || /not.granted|not allowed/i.test(msg)) return 'Zime access is off for this page. Allow the Zime connector, then publish again.';
   if (/session|sign.?in|unauthori/i.test(both)) return 'Zime could not tell who you are. Sign in to Zime in this Claude chat and try again.';
