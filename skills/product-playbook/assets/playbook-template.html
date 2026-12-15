@@ -8,7 +8,7 @@
 :root{color-scheme:light;--bg:#FFFFFF;--s1:#F6F4F0;--s2:#E7EBE5;--bd:rgba(22,23,20,.14);--tx:#161714;--body:#4A4B44;--mu:#6C6C66;--ac:#FE7F50;--act:#B8431A;--red:#B42318;--grn:#1F6B3A;--amb:#8A5A00;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .dark{color-scheme:dark;--bg:#161714;--s1:#252622;--bd:rgba(255,255,255,.18);--tx:#FFFFFF;--body:#C3C6BB;--mu:#C3C6BB;--act:#FE7F50;background:var(--bg);color:var(--tx)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:anywhere}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}@media(max-width:700px){.wrap{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
@@ -17,20 +17,20 @@ h2{font-size:24px;letter-spacing:-.02em;margin:44px 0 8px}h3{font-size:16px;font
 p{color:var(--body);margin:0}.note{font-size:13.5px;color:var(--mu)}
 a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}button{font:inherit;color:var(--tx);cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--bd);border-radius:6px;padding:8px 14px;font-weight:500;font-size:14px;white-space:nowrap}
-.btn:hover{background:var(--s1)}.btn.pri{background:var(--tx);border-color:var(--tx);color:var(--bg)}.btn.pri:hover{opacity:.88}.btn.sm{padding:3px 10px;font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:36px;background:transparent;border:1px solid var(--bd);border-radius:6px;padding:0 16px;font-weight:500;font-size:14px;line-height:1;white-space:nowrap}
+.btn:hover{background:var(--s1)}.btn.pri{background:var(--tx);border-color:var(--tx);color:var(--bg)}.btn.pri:hover{opacity:.88}.btn.sm{min-height:28px;padding:0 12px;font-size:12.5px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:4px}header .logo svg{height:28px;width:auto;display:block}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .hero{padding-top:36px;padding-bottom:24px}.hero p{font-size:17px;max-width:72ch;margin-top:12px}
-.eyebrow{display:flex;gap:12px;align-items:center;text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600;margin:0 0 16px;color:var(--tx)}
-.eyebrow::before,nav a[aria-current=page]::before{content:"";width:8px;height:8px;background:var(--ac);display:inline-block;flex:none}
+.eyebrow{display:flex;gap:12px;align-items:flex-start;text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600;margin:0 0 16px;color:var(--tx)}
+.eyebrow::before,nav a[aria-current=page]::before{content:"";width:8px;height:8px;background:var(--ac);display:inline-block;flex:none}.eyebrow::before{margin-top:.42em}
 .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.facts span{font-size:13.5px;color:var(--body);border:1px solid var(--bd);border-radius:6px;padding:5px 12px;white-space:nowrap}
 .msg{min-height:20px;font-size:13.5px;color:var(--body);margin-top:14px}.msg.err{color:#FFB4A8}.msg.ok{color:#B9E6C6}
 nav{position:sticky;top:env(safe-area-inset-top,0);border-bottom:1px solid var(--bd);z-index:5}
-nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}@media(max-width:900px){nav .wrap{flex-wrap:nowrap;overflow-x:auto}}
 nav a{display:flex;gap:9px;align-items:center;flex:none;white-space:nowrap;text-decoration:none;padding:6px 12px;border-radius:6px;color:var(--body);font-weight:500;font-size:14.5px}
 nav a:hover{color:var(--tx)}nav a[aria-current=page]{background:#fff;color:#161714}nav a .n{font-size:12px;opacity:.7}
-main{padding-bottom:80px}
+main.wrap{padding-bottom:96px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
 .tile{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
 .tile .k{display:block;font-size:12.5px;color:var(--mu)}.tile .v{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -43,7 +43,7 @@ main{padding-bottom:80px}
 .list li b{color:var(--tx);font-weight:600;flex:0 0 260px}.list li .r{margin-left:auto;font-size:13px;color:var(--mu)}
 .blk{border:1px solid var(--bd);border-radius:8px;margin-top:16px;overflow:hidden}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
-.hd{background:var(--s1);border-bottom:1px solid var(--bd)}.hd span{padding:10px 16px;font:600 12px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}.hd span+span{border-left:1px solid var(--bd)}
+.hd{background:var(--s1);border-bottom:1px solid var(--bd)}.hd span{padding:12px 18px;font:600 12px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}.hd span+span{border-left:1px solid var(--bd)}
 .row{border-bottom:1px solid var(--bd)}.row:last-child{border-bottom:0}.row>div{padding:18px 18px}.row>div+div{border-left:1px solid var(--bd)}
 .row>.wide{grid-column:2/5}
 .ft{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--tx)}.txt{margin:6px 0 0;font-size:14px;color:var(--body);overflow-wrap:anywhere}
@@ -62,20 +62,44 @@ details.fold{margin-top:14px;border:1px solid var(--bd);border-radius:8px;paddin
 .lb{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}.sg p{font-size:14px}
 .links{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:13px}
 .empty{padding:28px 16px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:8px;margin-top:16px}
-.modal{position:fixed;inset:0;background:rgba(22,23,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px;z-index:20}.modal[hidden]{display:none}
-.mbox{background:var(--bg);border-radius:8px;max-width:520px;width:100%;padding:22px}.mbox h3{font-size:18px;margin-bottom:8px}.mbox .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.modal{position:fixed;inset:0;background:rgba(22,23,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px;z-index:20;overflow-y:auto}.modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:8px;max-width:520px;width:100%;padding:24px;box-sizing:border-box}.mbox h3{font-size:18px;margin-bottom:8px}.mbox .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
 .mbox pre{white-space:pre-wrap;background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0 0}
 @media(max-width:900px){.grid{display:block}.grid.hd{display:none}.row{border-bottom:6px solid var(--s1)}.row>div{border-left:0!important;border-bottom:1px solid var(--bd);padding:14px 16px}.row>div:last-child{border-bottom:0}.cl{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.list li{gap:4px 12px}.list li b{flex:1 1 60%}.list li .r{margin-left:0;flex-basis:100%}.hero{padding-top:24px;padding-bottom:16px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mbox.wide{max-width:780px}.vrow .rv{display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap}.vrow>div:nth-child(2){min-width:0}.vrow .btn.sm{min-height:30px;padding:0 12px;white-space:nowrap}.vrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}.vlist .vrow:first-child{border-top:1px solid var(--bd);margin-top:12px}.vrow .tag{white-space:nowrap}.dadd{color:var(--grn)}.ddel{color:var(--red)}.vtxt{max-height:46vh;overflow:auto;margin-top:12px;padding:10px 12px;background:var(--s1);border:1px solid var(--bd);border-radius:6px;font-size:13px;line-height:1.5}.vtxt p{margin:0 0 6px}
 @media print{nav,.tools,.msg,.modal,.rv,.rbar .btn{display:none!important}.dark{background:#fff;color:#161714;--tx:#161714;--body:#4A4B44;--bd:rgba(22,23,20,.14)}.row{break-inside:avoid}}
 </style></head><body>
 <div class="dark"><header class="wrap"><span class="logo" aria-label="Zime">__LOGO__</span>
-<div class="tools"><button class="btn pri" id="b-export">Export</button></div></header>
+<div class="tools"><button class="btn" id="b-refresh">Refresh</button><button class="btn" id="b-hist">Version history</button><button class="btn" id="b-pub">Publish to Zime</button><button class="btn pri" id="b-export">Export</button></div></header>
 <div class="hero wrap"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1><p id="lede"></p><div class="facts" id="facts"></div><p class="msg" id="msg" role="status"></p></div></div>
 <nav class="dark" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mh"><div class="mbox" id="mbox"></div></div>
 <script>
-const P = __DATA__;
+const EMB = __DATA__;
+/* Version history. Every build is saved in this page's own database (versions and vdata). Nothing is stored in Zime. */
+const VCHUNK = 100000;
+async function vLoad(db) { const snap = await db.collection('versions').orderBy('n').get(); if (snap.metadata && snap.metadata.fromCache) throw new Error('cache'); return snap.docs.map((x) => x.data()); }
+async function vData(db, v) { let s = ''; for (let i = 0; i < (v.parts || 0); i++) { const d = await db.doc('vdata/v' + v.n + '-' + i).get(); if (!d.exists) throw new Error('missing part ' + i); s += d.data().s; } return JSON.parse(s); }
+async function vSave(db, n, data, summary, restored) {
+  const s = JSON.stringify(data), parts = Math.max(1, Math.ceil(s.length / VCHUNK));
+  for (let i = 0; i < parts; i++) await db.doc('vdata/v' + n + '-' + i).set({ s: s.slice(i * VCHUNK, (i + 1) * VCHUNK) });
+  const rec = { n, build_id: data.build_id || '', at: new Date().toISOString(), summary, parts, size: s.length }; if (restored) rec.restored = true;
+  await db.doc('versions/v' + n).set(rec); return rec;
+}
+async function pick() {
+  const none = { data: EMB, db: null, vers: [] };
+  try {
+    const c = window.claude; if (!(c && c.use)) return none; const db = await c.use('db'); if (!db) return none;
+    let vers; try { vers = await vLoad(db); } catch (e) { return { data: EMB, db, vers: null }; }
+    const last = vers[vers.length - 1];
+    if (last && last.restored) { try { return { data: await vData(db, last), db, vers }; } catch (e) { /* show the build in the page */ } }
+    return { data: EMB, db, vers };
+  } catch (e) { return none; }
+}
+const lineDiff = (a, b) => { const A = new Set(a), B = new Set(b); return { add: b.filter((x) => !A.has(x)), del: a.filter((x) => !B.has(x)) }; };
+function start(P, vdb, vers) {
+let VERS = vers || [];
 const $ = (s) => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; };
 let tab = 'overview', dl = null;
@@ -154,9 +178,7 @@ function table(rows) {
 }
 function takeBox(s) { if (!(s.takeaways || []).length) return null; const d = el('div', 'take'); d.append(el('span', 'lb', 'Key points')); const ul = el('ul'); s.takeaways.forEach((x) => ul.append(el('li', '', x))); d.append(ul); return d; }
 function sectionView(s) {
-  const f = document.createDocumentFragment(); f.append(el('h2', '', s.title));
-  const o = {}; s.rows.forEach((r) => { o[r.origin] = (o[r.origin] || 0) + 1; });
-  f.append(el('p', 'note', Object.keys(o).map((k) => plural(o[k], 'line') + ' from ' + SRC[k].toLowerCase()).join(' · ') + (withDoc && s.inDocument === false ? ' · This section is not in your document.' : '')));
+  const f = document.createDocumentFragment(); f.append(el('h2', '', s.tab || s.title));
   const tk = takeBox(s); if (tk) f.append(tk);
   const rb = reviewBar(items.filter((x) => x.s === s), 'in this section'); if (rb) f.append(rb);
   if (s.rows.length) f.append(table(s.rows)); else f.append(el('div', 'empty', s.emptyNote || 'No evidence found for this section.'));
@@ -168,25 +190,21 @@ function overview() {
   f.append(t);
   const rb = reviewBar(items, ''); if (rb) { f.append(rb); const pd = items.filter((x) => isPending(x.id)); if (only && pd.length) { const bySec = P.sections.map((s) => [s, pd.filter((x) => x.s === s).length]).filter((x) => x[1]); const ul0 = el('ul', 'list'); bySec.forEach((x) => { const li = el('li'), a = el('a', '', x[0].title), b = el('b'); a.href = '#' + x[0].key; b.append(a); li.append(b, el('span', '', x[1] + ' to review')); ul0.append(li); }); f.append(ul0); } }
   const n = { doc: 0, calls: 0, web: 0 }; allRows().forEach((x) => { n[x.r.origin] = (n[x.r.origin] || 0) + 1; }); const tot = n.doc + n.calls + n.web || 1;
-  const mix = el('div', 'mix'); mix.append(el('b', '', 'Where the ' + plural(tot, 'line') + ' come from')); const tr = el('div', 'track'), lg = el('div', 'lg');
+  const mix = el('div', 'mix'); const tr = el('div', 'track'), lg = el('div', 'lg');
   ['doc', 'calls', 'web'].forEach((k) => { if (!n[k]) return; const i = el('i', k); i.style.width = (n[k] / tot * 100) + '%'; tr.append(i); lg.append(el('span', k, SRC[k] + ': ' + n[k] + ' (' + Math.round(n[k] / tot * 100) + '%)')); });
   mix.append(tr, lg); f.append(mix);
   const bb = briefBox(); if (bb) { f.append(el('h2', '', 'The ' + (P.stage.label || short(P.stage.name)) + ' stage in short')); f.append(bb); }
-  const ab = P.product.about;
-  if (ab && ab.text) { f.append(el('h2', '', 'What ' + P.product.name + ' is')); const d = el('div', 'take'); const tg = el('div', 'tags'); tg.append(el('span', 'tag src', SRC.web)); d.append(tg, el('p', '', ab.text)); const l = links(ab); if (l) d.append(l); f.append(d); }
-  if (P.summary) { f.append(el('h2', '', 'In short')); f.append(el('p', '', P.summary)); }
-  const ch = changes(); if (ch.length) { f.append(el('h2', '', 'What to add or change')); const p = el('p', ''); const a = el('a', '', plural(ch.length, 'line') + ' flagged'); a.href = '#changes'; p.append(a, document.createTextNode(' after checking the document against calls.')); f.append(p); }
-  const top = allRows().filter((x) => x.r.play && typeof x.r.deals === 'number').sort((a, b) => b.r.deals - a.r.deals).slice(0, 6);
-  if (top.length) { f.append(el('h2', '', 'Top plays')); f.append(el('p', 'note', 'The lines heard on the most deals, with what to do about each.')); const ol = el('ol', 'top'); top.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b, el('p', '', x.r.play), el('span', 'r', (x.s.tab || x.s.title) + ' · heard on ' + plural(x.r.deals, 'deal'))); ol.append(li); }); f.append(ol); }
-  f.append(el('h2', '', 'What is in this playbook'));
-  const ul = el('ul', 'list'); P.sections.forEach((s) => { const li = el('li'), a = el('a', '', s.title), b = el('b'); a.href = '#' + s.key; b.append(a); const fl = s.rows.filter((r) => r.flag && r.flag !== 'confirmed').length; li.append(b, el('span', '', plural(s.rows.length, 'line')), el('span', 'r', [withDoc && s.inDocument === false ? 'Not in your document' : '', fl ? fl + ' flagged' : ''].filter(Boolean).join(' · '))); ul.append(li); }); f.append(ul);
+  const ab = P.product.about, ch = changes();
+  if (P.summary || (ab && ab.text)) { f.append(el('h2', '', 'Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = el('div', 'take'); d.append(el('p', '', ab.text)); const l = links(ab); if (l) d.append(l); f.append(d); } }
+  if (ch.length) { const p = el('p', 'note'); p.style.margin = '16px 0 0'; const a = el('a', '', plural(ch.length, 'line') + ' to add or change'); a.href = '#changes'; p.append(a); f.append(p); }
+  const top = allRows().filter((x) => x.r.play && typeof x.r.deals === 'number').sort((a, b) => b.r.deals - a.r.deals).slice(0, 5);
+  if (top.length) { f.append(el('h2', '', 'Top plays')); const ol = el('ol', 'top'); top.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b, el('p', '', x.r.play), el('span', 'r', (x.s.tab || x.s.title) + ' · heard on ' + plural(x.r.deals, 'deal'))); ol.append(li); }); f.append(ol); }
   return f;
 }
 const rowStages = (r) => [...new Set((r.buyers || []).concat(r.reps || []).map((q) => q.stage).filter(Boolean))];
 function byStage() { if (P.stage || !(P.stages || []).length) return []; return P.stages.map((n) => ({ n, rows: allRows().filter((x) => rowStages(x.r).includes(n)) })).filter((g) => g.rows.length); }
 function stagesView() {
   const f = document.createDocumentFragment(); f.append(el('h2', '', 'By stage'));
-  f.append(el('p', 'note', 'The same lines, grouped by the deal stage of the call they were heard on. Stages with no call evidence are left out.'));
   byStage().forEach((g) => { const h = el('h3', '', short(g.n) + ' · ' + plural(g.rows.length, 'line')); h.style.margin = '28px 0 0'; f.append(h); const ol = el('ol', 'top'); g.rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b); if (x.r.play) li.append(el('p', '', x.r.play)); li.append(el('span', 'r', x.s.tab || x.s.title)); ol.append(li); }); f.append(ol); });
   return f;
 }
@@ -196,7 +214,7 @@ function briefBox() {
   add('Goal of this stage', b.goal); add('Who joins from the buyer', b.joins); add('What must be true to move on', b.exit); add('Next step to ask for', b.nextStep); return d;
 }
 function changesView() {
-  const f = document.createDocumentFragment(); f.append(el('h2', '', 'What to add or change'), el('p', 'note', 'Each line of ' + (P.document && P.document.name ? P.document.name : 'your document') + ' checked against calls.'));
+  const f = document.createDocumentFragment(); f.append(el('h2', '', 'What to add or change'));
   const rbc = reviewBar(items.filter((x) => x.r.flag && x.r.flag !== 'confirmed'), 'on flagged lines'); if (rbc) f.append(rbc);
   ['missing', 'contradicted', 'unused'].forEach((k) => { const rows = changes().filter((x) => x.r.flag === k); if (!rows.length) return; const h = el('h3', '', FLAG_HEAD[k] + ' (' + rows.length + ')'); h.style.marginTop = '28px'; f.append(h); f.append(table(rows.map((x) => x.r))); });
   return f;
@@ -232,9 +250,9 @@ function render() {
   const m = $('#main'); m.textContent = '';
   m.append(tab === 'overview' ? overview() : tab === 'sources' ? sources() : tab === 'changes' ? changesView() : tab === 'stages' ? stagesView() : sectionView(P.sections.find((s) => s.key === tab)));
 }
-function route() { const h = (location.hash || '').slice(1); if (h) tab = h; render(); window.scrollTo(0, 0); }
+function route() { const h = (location.hash || '').slice(1); if (h) tab = h; render(); const hr = document.querySelector('.hero'); const top = hr ? hr.getBoundingClientRect().bottom + window.scrollY : 0; if (window.scrollY > top) window.scrollTo(0, top); }
 window.addEventListener('hashchange', route);
-function modal(build) { const m = $('#modal'), b = $('#mbox'); b.textContent = ''; build(b); m.hidden = false; const f = b.querySelector('button'); if (f) f.focus(); }
+function modal(build) { const m = $('#modal'), b = $('#mbox'); b.textContent = ''; b.className = 'mbox'; build(b); m.hidden = false; const f = b.querySelector('button'); if (f) f.focus(); }
 function closeModal() { $('#modal').hidden = true; }
 $('#modal').onclick = (e) => { if (e.target === $('#modal')) closeModal(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
@@ -284,7 +302,109 @@ function exportOpen() {
     c.onclick = () => { closeModal(); save(fileBase() + '.csv', csv(), 'text/csv'); }; x.onclick = closeModal; a.append(p, c, x); b.append(a); });
 }
 $('#b-export').onclick = exportOpen;
-(async () => { try { const c = window.claude; if (c && c.use) dl = await c.use('downloads'); } catch (e) { dl = null; } })();
+/* Refresh: reads the Zime call list for calls since this build. It changes nothing and costs no credits. A rebuild runs in the Claude chat. */
+let mcp = null;
+const sinceDay = () => String(P.builtAt || '').slice(0, 10);
+async function refreshOpen() {
+  const since = sinceDay(), what = P.product.name + stageName() + ' playbook';
+  const cmd = 'Refresh my ' + what + '. Read only calls since ' + since + ', keep my approvals, update this playbook and say what changed.';
+  modal((b) => {
+    const h = el('h3', '', 'Refresh this playbook'); h.id = 'mh'; b.append(h, el('p', '', 'Checks Zime for recorded calls since this build (' + since + '). It reads the call list only. It does not change this page and costs no credits.'));
+    const out = el('div'); out.style.marginTop = '12px'; b.append(out);
+    const box = el('div'); box.style.marginTop = '16px';
+    box.append(el('p', '', 'A rebuild runs in your Claude chat, because it reads transcripts and asks Zime. Paste this there. Your approvals stay and the page says what changed.'), el('pre', '', cmd));
+    const a = el('div', 'act'), cp = el('button', 'btn pri', 'Copy rebuild command'), x = el('button', 'btn', 'Close');
+    cp.onclick = () => { try { navigator.clipboard.writeText(cmd).then(() => { cp.textContent = 'Copied'; }, () => { cp.textContent = 'Select the text and copy it'; }); } catch (e) { cp.textContent = 'Select the text and copy it'; } };
+    x.onclick = closeModal; a.append(cp, x); box.append(a); b.append(box);
+    if (!mcp) { out.append(el('p', '', 'Zime is not connected in this view, so new calls cannot be checked here. Allow the Zime connector and open Refresh again, or paste the command in Claude.')); return; }
+    out.append(el('p', '', 'Checking...'));
+    mcp.callTool('Zime', 'list_meetings', { list: true, recorded: true, query: P.product.name, limit: 100, start_date: since, end_date: new Date().toISOString().slice(0, 10) }, { cache: false, signal: AbortSignal.timeout(100000) }).then((r) => {
+      let items = []; try { const j = JSON.parse(typeof r.payload === 'string' ? r.payload : JSON.stringify(r.payload)); items = j.items || []; } catch (e) { items = []; }
+      out.textContent = '';
+      if (!items.length) { out.append(el('p', '', 'No new recorded calls match ' + P.product.name + ' since ' + since + '. This playbook is current.')); return; }
+      out.append(el('p', '', items.length + ' recorded call' + (items.length === 1 ? '' : 's') + ' since ' + since + ' match "' + P.product.name + '" by title or deal. This matches titles only, so a rebuild finds the real mentions.'));
+      items.slice(0, 8).forEach((c) => out.append(el('p', '', [c.title, (c.start_time || c.date || '').slice(0, 10), c.deal_name].filter(Boolean).join(' · '))));
+    }, (e) => { out.textContent = ''; out.append(el('p', '', 'Could not check Zime (' + ((e && (e.code || e.message)) || 'error') + '). Try again, or paste the command in Claude.')); });
+  });
+}
+$('#b-refresh').onclick = refreshOpen;
+/* Version history: list, view, compare and restore. */
+function verLines(d) {
+  const L = [], st = d.stage && (d.stage.label || d.stage.name); L.push(d.company + ': ' + d.product.name + (st ? ' ' + short(st) : '') + ' playbook'); if (d.summary) L.push(d.summary);
+  (d.sections || []).forEach((s) => { L.push('## ' + s.title); (s.takeaways || []).forEach((x) => L.push('- ' + x));
+    (s.rows || []).forEach((r) => { L.push('### ' + r.title); if (r.docLine) L.push('Document: ' + r.docLine); if (r.text) L.push(r.text);
+      (r.buyers || []).forEach((x) => L.push('Buyer: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')'));
+      (r.reps || []).forEach((x) => L.push('Rep: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')'));
+      if (r.repNote) L.push('Reps: ' + r.repNote); if (r.play) L.push('What to do: ' + r.play); if (r.suggestion) L.push('Add or change: ' + r.suggestion); }); });
+  return L;
+}
+const vWhen = (v) => { const d = new Date(v.at); return isNaN(d) ? '' : d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+async function registerBuild() {
+  if (!vdb || vers === null || P !== EMB || !EMB.build_id) return;
+  try { if (VERS.some((v) => v.build_id === EMB.build_id)) return; const n = (VERS.length ? VERS[VERS.length - 1].n : 0) + 1; VERS.push(await vSave(vdb, n, EMB, EMB.change_summary || (n === 1 ? 'First build' : 'Rebuilt'), false)); } catch (e) { /* only editors can save a version */ }
+}
+function histOpen() {
+  modal((b) => {
+    b.classList.add('wide'); const h = el('h3', '', 'Version history'); h.id = 'mh'; b.append(h);
+    if (!vdb || vers === null) { b.append(el('p', '', 'Version history needs the page database. Open this page from its own link in Claude and try again.')); const x = el('button', 'btn', 'Close'); x.onclick = closeModal; b.append(x); return; }
+    if (!VERS.length) { b.append(el('p', '', 'No versions saved yet. The first one is saved when the playbook is published, or when an editor opens this page.')); const x = el('button', 'btn', 'Close'); x.onclick = closeModal; b.append(x); return; }
+    b.append(el('p', '', 'Every build of this playbook is kept here, in this page. Nothing is stored in Zime.'));
+    const list = el('div', 'vlist'), box = el('div'); box.style.marginTop = '14px';
+    const busy = (t) => { box.textContent = ''; box.append(el('p', '', t)); };
+    VERS.slice().reverse().forEach((v, i) => {
+      const row = el('div', 'vrow'); row.append(el('span', 'tag' + (i === 0 ? ' confirmed' : ''), 'v' + v.n));
+      const m = el('div'); m.append(el('div', '', v.summary || ''), el('div', 'by', vWhen(v) + (i === 0 ? ' · current' : ''))); row.append(m);
+      const act = el('div', 'rv'), view = el('button', 'btn sm', 'View');
+      view.onclick = async () => { busy('Loading...'); try { const d = await vData(vdb, v); box.textContent = ''; const w = el('div', 'vtxt'); verLines(d).forEach((l) => w.append(el('p', '', l))); box.append(el('b', '', 'Version ' + v.n), w); } catch (e) { busy('Could not load this version.'); } };
+      act.append(view);
+      if (i < VERS.length - 1) { const prev = VERS[VERS.length - 2 - i], cmp = el('button', 'btn sm', 'Compare with v' + prev.n);
+        cmp.onclick = async () => { busy('Loading...'); try { const [a, c] = await Promise.all([vData(vdb, prev), vData(vdb, v)]); const df = lineDiff(verLines(a), verLines(c)); box.textContent = '';
+          box.append(el('b', '', 'Version ' + prev.n + ' to version ' + v.n + ': ' + df.add.length + ' lines added, ' + df.del.length + ' removed.')); const w = el('div', 'vtxt');
+          df.add.slice(0, 60).forEach((l) => w.append(el('p', 'dadd', 'Added: ' + l.slice(0, 260)))); df.del.slice(0, 60).forEach((l) => w.append(el('p', 'ddel', 'Removed: ' + l.slice(0, 260))));
+          if (!df.add.length && !df.del.length) w.append(el('p', '', 'No line changes between these versions.')); box.append(w); } catch (e) { busy('Could not compare these versions.'); } };
+        act.append(cmp); }
+      if (i > 0) { const rs = el('button', 'btn sm', 'Restore');
+        rs.onclick = async () => { busy('Restoring...'); try { const d = await vData(vdb, v), n = VERS[VERS.length - 1].n + 1; await vSave(vdb, n, d, 'Restored from version ' + v.n, true); location.reload(); } catch (e) { busy('Could not restore. Only editors can restore a version.'); } };
+        act.append(rs); }
+      row.append(act); list.append(row);
+    });
+    const a = el('div', 'act'), x = el('button', 'btn', 'Close'); x.onclick = closeModal; a.append(x); b.append(list, box, a);
+  });
+}
+$('#b-hist').onclick = histOpen;
+/* Publish: saves the approved lines in Zime Documents as a PDF, replacing the earlier file. Company admins only; Zime decides. The first call only counts and writes nothing. */
+const pubData = () => {
+  const d = JSON.parse(JSON.stringify(P, (k, v) => (k === '_k' ? undefined : v)));
+  d.sections.forEach((s, si) => s.rows.forEach((r, ri) => { const src = P.sections[si].rows[ri], dec = {}; KINDS.forEach((k) => { if (src[k]) dec[k] = state[src._k + ':' + k]; }); r.decisions = dec; }));
+  return d;
+};
+const zimeAnswer = (r) => {
+  let j; try { j = JSON.parse(typeof r.payload === 'string' ? r.payload : JSON.stringify(r.payload)); } catch (e) { throw new Error('Zime sent an answer this page could not read.'); }
+  if (j && j.error) throw new Error(j.message || 'Zime could not publish this.'); return (j && j.data) || j;
+};
+async function publishOpen() {
+  await registerBuild();
+  const last = VERS.length ? VERS[VERS.length - 1] : null, st = P.stage && P.stage.name ? (P.stage.label || short(P.stage.name)) : '';
+  const args = { kind: 'playbook', key: st ? { name: P.product.name, stage: st } : { name: P.product.name }, title: P.product.name + stageName() + ' playbook', version: last ? last.n : 1, build_id: P.build_id || P.builtAt, built_at: P.builtAt, data: pubData() };
+  const call = (more) => mcp.callTool('Zime', 'artifact_publish', Object.assign({}, args, more), { cache: false, signal: AbortSignal.timeout(120000) }).then(zimeAnswer);
+  modal((b) => {
+    const h = el('h3', '', 'Publish to Zime'); h.id = 'mh'; b.append(h, el('p', '', 'Saves this playbook in Zime Documents as a PDF. Only approved lines are published. Company admins only.'));
+    const out = el('div'); out.style.marginTop = '12px'; b.append(out);
+    const a = el('div', 'act'), go = el('button', 'btn pri', 'Publish'), x = el('button', 'btn', 'Close'); go.disabled = true; x.onclick = closeModal; a.append(go, x); b.append(a);
+    const fail = (e) => { out.textContent = ''; out.append(el('p', '', (e && e.message) || 'Could not reach Zime. Try again.')); };
+    if (!mcp) { go.style.display = 'none'; out.append(el('p', '', 'Zime is not connected in this view. Allow the Zime connector and open Publish again.')); return; }
+    out.append(el('p', '', 'Checking...'));
+    call({}).then((j) => {
+      const c = j.counts || {}; out.textContent = '';
+      out.append(el('p', '', plural(c.approved || 0, 'approved line') + ' in ' + plural(c.rows || 0, 'row') + ' will be published. ' + (c.pending || 0) + ' pending and ' + (c.rejected || 0) + ' rejected will not be. ' + (j.replaces_earlier_file ? 'This replaces the earlier file for this playbook.' : 'This is the first file for this playbook.')));
+      go.disabled = false;
+      go.onclick = () => { go.disabled = true; out.textContent = ''; out.append(el('p', '', 'Publishing...')); call({ confirm: true }).then((r) => { out.textContent = ''; out.append(el('p', '', (r.status === 'unchanged' ? 'Already up to date in Zime Documents: ' : r.status === 'replaced' ? 'Replaced in Zime Documents: ' : 'Saved in Zime Documents: ') + r.file_name)); go.style.display = 'none'; }, (e) => { fail(e); go.disabled = false; }); };
+    }, (e) => { go.style.display = 'none'; fail(e); });
+  });
+}
+$('#b-pub').onclick = publishOpen;
+
+(async () => { try { const c = window.claude; if (c && c.use) dl = await c.use('downloads'); } catch (e) { dl = null; } try { const c = window.claude; if (c && c.use) mcp = await c.use('mcp'); } catch (e) { mcp = null; } })();
 /* Reviews saved with the page: everyone who opens it sees the same choices. Without the page database the choices stay in this browser. */
 (async () => {
   try {
@@ -299,5 +419,8 @@ $('#b-export').onclick = exportOpen;
   } catch (e) { rdb = null; }
 })();
 route();
+registerBuild();
+}
+Promise.race([pick(), new Promise((r) => setTimeout(() => r({ data: EMB, db: null, vers: null }), 3500))]).then((p) => start(p.data, p.db, p.vers));
 </script>
 </body></html>

@@ -7,7 +7,9 @@ Usage: python build_playbook.py <playbook.json> <out.html>
 Exits 1 and lists every problem if the data does not pass (see references/data-schema.md).
 Fix the data and run again. Never edit the template or this script to make a file pass.
 """
-import json, re, sys, pathlib
+import datetime
+import json
+import uuid, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = HERE / "assets" / "playbook-template.html"
@@ -51,6 +53,7 @@ def check_quotes(lst, where, side, err):
 
 def main(src, out):
     d = json.loads(pathlib.Path(src).read_text())
+    d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
     err = []
     for k in ("company", "builtAt", "mode", "product", "sections"):
         if k not in d:
@@ -242,9 +245,9 @@ def main(src, out):
         off = sorted({q.get("stage") for s in d["sections"] for r in s["rows"] for q in (r.get("buyers") or []) + (r.get("reps") or []) if q.get("stage") and q.get("stage") != STAGE})
         if off:
             print("Quotes from other stages in a %s playbook: %s. Keep them only where the row says so in text, and name it in checks." % (STAGE, ", ".join(off)))
-    thin = [s["title"] for s in d["sections"] if 0 < len(s["rows"]) < 4]
+    thin = [s["title"] for s in d["sections"] if 0 < len(s["rows"]) < 3]
     if thin:
-        print("Thin sections (under 4 lines): " + "; ".join(thin) + ". Run the second pass in SKILL.md Step 3 for these before publishing.")
+        print("Thin sections (under 3 lines): " + "; ".join(thin) + ". Run the second pass in SKILL.md Step 3 for these before publishing.")
     empty = [s["title"] for s in d["sections"] if not s["rows"]]
     if empty:
         print("No lines for: " + "; ".join(empty) + ". Name these in checks and in the reply.")

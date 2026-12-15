@@ -8,7 +8,7 @@ metadata:
   zime:roles: pm,se
   zime:visibility: global
   zime:skill-version: "4"
-  zime:marketplace-version: 0.1.52
+  zime:marketplace-version: 0.1.53
 ---
 
 # Product Review

@@ -7,13 +7,13 @@ metadata:
   zime:tag: intelligence
   zime:roles: ae,se,bdr,marketing,pm,cs
   zime:visibility: global
-  zime:skill-version: "13"
-  zime:marketplace-version: 0.1.52
+  zime:skill-version: "14"
+  zime:marketplace-version: 0.1.53
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `13` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `14` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -153,18 +153,20 @@ Each point calls show that the document lacks becomes a row with `origin: calls`
 
 **Every calls row, both modes:**
 
-- **Title:** the point, in eight words or fewer.
-- **Buyers:** up to 3 verbatim quotes. Prefer one won and one lost where both exist.
+- **Title:** the point, in five words or fewer. A plain phrase, no colon, no second clause.
+- **Buyers:** up to 2 verbatim quotes. Prefer one won and one lost where both exist.
 - **Reps:** the verbatim rep reply when Ask Zime gave one. When it gave only a description of what the rep did, put that description in `repNote`. When it found no reply, `repNote` is "No rep reply found on these calls." The rep column is never left blank.
-- **Play:** `play` is required. One or two sentences telling the rep what to do or say next time, built only from this row's evidence: the reply that worked on a won deal, or the gap the buyer named. Start with a verb. No claim that is not in the quotes.
+- **Play:** `play` is required. One sentence of 20 words or fewer telling the rep what to do or say next time, built only from this row's evidence: the reply that worked on a won deal, or the gap the buyer named. Start with a verb. No claim that is not in the quotes.
 - **Deals:** `deals` whenever the answer names the distinct deals, counted from the playbook's own deal list and never more than its total.
 - A note that explains context (for example "raised after the sale") goes in `text`.
 
+**Keep it crisp.** Headings are plain labels of one to three words in sentence case ("Objections", not "Objections and answers, as heard on calls"). No subtitles, no helper lines, no label that repeats the tab. Say each point once. A row holds one point, its best quotes and one play: no background, no hedging, no list of caveats. Put every doubt in `checks`, not in the row.
+
 **Every section:**
 
-- `takeaways`: 2 to 4 sentences, each drawn from rows of that section. Required when the section has 2 or more rows.
+- `takeaways`: 2 to 3 short points of 12 words or fewer, each drawn from rows of that section. Required when the section has 2 or more rows.
 - An empty section needs `emptyNote`: what was asked, including the second pass, and that nothing was found.
-- Aim for 5 to 8 rows per section. Fewer is right only when the calls hold no more.
+- Aim for 3 to 5 rows per section: the points heard on the most deals. Drop the rest. Fewer is right when the calls hold no more.
 
 **Public pages, with web search. Do this for every run, not only when calls are thin.** Search and read, in this order:
 
@@ -177,7 +179,7 @@ Use what you find in two ways:
 - **A row of its own** (`origin: web`) for a point the calls did not raise: who the site says the product is for (`buyers`), the problems it says it solves (`pains`), each value claim (`value`), each case study or number (`proof`), each competitor's own public claim (`competitors`), and public price or packaging (`pricing`). Give `text` in our words, the page link, and a `play` when the rep can use it.
 - **`publicNote` on a calls or document row** when a public page speaks to the same point: one sentence on what the page says, with the page in `links`. Say plainly when the page and the calls disagree, and add it to `checks`.
 
-Also set `product.about`: two or three sentences on what the product is, from the company's own product page, with its link. Do not set a tagline; the page shows none.
+Also set `product.about`: one or two sentences on what the product is, from the company's own product page, with its link. Do not set a tagline; the page shows none.
 
 Rules for public content: our words, at most one short quote per page, every row carries its link, nothing from memory. A review-site complaint is a public objection, never proof of what our buyers said. Aim for at least 2 public rows or notes in each of buyers, pains, value, proof, competitors and pricing. If no public page covers a section, say so in `checks`. No web search tool here → add no web rows, say so in `checks` and in the reply.
 
@@ -186,14 +188,15 @@ Rules for public content: our words, at most one short quote per page, every row
 **Page level:**
 
 - `competitors`: the competitor names buyers raised, most frequent first.
-- `summary`: two or three sentences, only from rows in the page.
+- `summary`: two sentences of 25 words or fewer each, only from rows in the page.
 - `checks`: thin sections, a point resting on one deal, a section left empty, a document line you could not place, evidence that leans on calls after the sale.
 
 ### Step 5: build and publish
 
 1. Write `playbook.json` and run `python scripts/build_playbook.py playbook.json out.html`. Fix every problem it lists in the data and run it again. It prints lines per section and the split by source.
-2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook" ("&lt;product&gt; &lt;stage label&gt; playbook" for one stage, for example "ZTNA MQL playbook"), icon `book`. If this chat already published this playbook, republish to the same artifact so the link stays.
-3. Declare the artifact's capabilities so Export and saved reviews work: `{"downloads": {}, "db": {"rules": [{"path": "reviews", "read": "view", "write": "admin"}]}}`. Editors approve and reject; everyone who can open the page sees the choices. If capabilities cannot be declared here, skip this and say in the reply that Export will not work and approvals stay in each person's browser.
+2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook" ("&lt;product&gt; &lt;stage label&gt; playbook" for one stage, for example "ZTNA MQL playbook"), icon `book`. Before publishing, search the user's artifacts for a page with that exact title (list artifacts, query by title). If one exists, whether it came from this chat or an earlier one, republish to that artifact so the link and its version history stay. Only a title with no match makes a new page.
+3. Declare the artifact's capabilities so Export, Refresh, Publish to Zime, Version history and saved reviews work: `{"downloads": {}, "mcp": {"servers": [{"server": "Zime", "tools": ["list_meetings", "artifact_publish"]}]}, "db": {"rules": [{"path": "reviews", "read": "view", "write": "admin"}, {"path": "versions", "read": "view", "write": "admin"}, {"path": "vdata", "read": "view", "write": "admin"}]}}`. The declaration replaces the whole set, so always send all of it. A republish keeps the declaration; declare again only for a new page, or for a page made before the Publish button, so it can call `artifact_publish`.
+4. Version history saves itself: the first time an editor opens the page after a build, the page stores that build as the next version (v1, v2 and so on) in its own database. End the reply with one line asking the user to open the page once so this build is saved as a version. Say that Version history lists every build of the page, and that a rebuild must update the same page (same title) to keep adding versions. Say that Publish to Zime saves the approved lines in Zime Documents as a PDF, that only company admins can do it, and that anyone else is told to ask their admin.
 
 Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), `__TITLE__` with the title, and `__LOGO__` with the text of `assets/zime-logo-for-dark-bg.svg`. Change nothing else, and say the page was assembled by hand.
 
@@ -210,7 +213,7 @@ Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA_
 
 The page, built from `assets/playbook-template.html`:
 
-- Dark header with the Zime logo and Export (PDF and CSV).
+- Dark header with the Zime logo, Refresh, Version history and Export (PDF and CSV). Version history lists every build of the page (v1, v2 and so on, kept in the page database, nothing in Zime): View, Compare with the one before, and Restore as a new version. Refresh lists recorded calls since the build (read only, no credits) and gives a rebuild command to paste in Claude.
 - Approve and Reject on every "What to do" and every add or change line, a reviewed counter with "Approve all" and a "needs review" filter on Overview, each section and "Add or change". The export carries each line's review state. Never mark a line approved or rejected yourself.
 - Tabs: Overview, one per section, "Add or change" when lines are flagged, and Sources.
 - Overview: deal and call counts, a bar showing how many lines come from the document, calls and public pages, the summary and the section list.

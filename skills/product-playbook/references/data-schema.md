@@ -29,7 +29,7 @@
 - `stages`: the company's deal stage names in pipeline order, from Ask Zime. With it, and a `stage` on quotes, the page shows a By stage tab.
 - `stage`: only for a one-stage playbook: `{"name": "01. MQL (inbound)", "label": "MQL", "brief": {"goal": "One sentence.", "joins": ["Role"], "exit": ["What was true on deals that moved on"], "nextStep": "One sentence."}}`. `name` is the CRM spelling, `label` the short name shown in headings. `brief.goal` is required. Then `deals` and `calls` count only that stage, and every quote needs `stage`.
 - A quote's `stage` is the deal stage when the call was held, spelled as in `stages`.
-- `takeaways`: 2 to 4 sentences drawn from the section's rows. Required when the section has 2 or more rows.
+- `takeaways`: 2 to 3 short points (12 words or fewer) drawn from the section's rows. Required when the section has 2 or more rows.
 - `emptyNote`: required when `rows` is empty. What was asked and that nothing was found.
 
 ## A row
