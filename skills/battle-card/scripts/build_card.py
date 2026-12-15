@@ -14,6 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "assets", "card-template.html")
+LOGO = os.path.join(HERE, "..", "assets", "zime-logo.svg")
 DROP = ("dashboard_path",)
 SIDES = ("won", "lost", "open")
 
@@ -86,8 +87,8 @@ def main(argv):
         card.pop(key, None)
     with open(TEMPLATE, encoding="utf-8") as f:
         page = f.read()
-    if page.count("__CARD__") != 1 or page.count("BATTLE_CARD_TITLE") != 1:
-        print("The template is damaged: it must hold __CARD__ and BATTLE_CARD_TITLE once each.")
+    if page.count("__CARD__") != 1 or page.count("BATTLE_CARD_TITLE") != 1 or page.count("__LOGO__") != 1:
+        print("The template is damaged: it must hold __CARD__, __LOGO__ and BATTLE_CARD_TITLE once each.")
         return 1
     us = (card.get("companyName") or "Our company").strip()
     title = "%s vs %s battle card" % (us, card["competitor"]["name"])
@@ -95,7 +96,9 @@ def main(argv):
     data = json.dumps(card, ensure_ascii=False).replace("</", "<" + chr(92) + "/")
     safe_title = title.replace("&", "&amp;").replace("<", "&lt;")
     # The data goes in last, so a token inside the card's own text is never replaced.
-    page = page.replace("BATTLE_CARD_TITLE", safe_title).replace("__CARD__", data)
+    with open(LOGO, encoding="utf-8") as f:
+        logo = f.read()
+    page = page.replace("BATTLE_CARD_TITLE", safe_title).replace("__LOGO__", logo).replace("__CARD__", data)
     with open(argv[2], "w", encoding="utf-8") as f:
         f.write(page)
     rows = sum(len(b["rows"]) for s in card["sections"] for b in s["blocks"])
