@@ -439,6 +439,18 @@ function histOpen() {
 }
 $('b-hist').onclick = histOpen;
 /* Publish: saves the whole path in Zime Documents as a PDF, replacing the earlier file. Company admins only; Zime decides. The first call only counts and writes nothing. */
+const pubReason = (e) => {
+  const raw = String((e && e.message) || e || ''); let j = null;
+  try { j = JSON.parse(raw); } catch (x) { const i = raw.indexOf('{'); if (i >= 0) { try { j = JSON.parse(raw.slice(i)); } catch (y) { j = null; } } }
+  const code = String((j && (j.error || j.code)) || (e && e.code) || '').toUpperCase(), msg = String((j && j.message) || raw), both = code + ' ' + msg;
+  if (/no approved/i.test(msg)) return 'No lines are approved yet. Approve at least one line on the page, then publish again.';
+  if (/ADMIN_REQUIRED|FORBIDDEN/.test(code) || /admin/i.test(msg)) return "Ask your admin to publish this. You don't have admin rights.";
+  if (/NOT_GRANTED/.test(code) || /not.granted|not allowed/i.test(msg)) return 'Zime access is off for this page. Allow the Zime connector, then publish again.';
+  if (/session|sign.?in|unauthori/i.test(both)) return 'Zime could not tell who you are. Sign in to Zime in this Claude chat and try again.';
+  if (/too.large|too big|payload/i.test(both)) return 'This page is too big to publish in one go.';
+  if (/timeout|abort|timed out/i.test(both)) return 'Zime took too long to answer. Nothing was saved. Try again in a minute.';
+  return 'Publish did not work and nothing was saved. Try again, or ask your admin.';
+};
 const zimeAnswer = (r) => {
   let j; try { j = JSON.parse(typeof r.payload === 'string' ? r.payload : JSON.stringify(r.payload)); } catch (e) { throw new Error('Zime sent an answer this page could not read.'); }
   if (j && j.error) throw new Error(j.message || 'Zime could not publish this.'); return (j && j.data) || j;
@@ -452,7 +464,7 @@ async function publishOpen() {
     const h = el('h3', 'Publish to Zime'); h.id = 'mh'; b.append(h, el('p', 'Saves the whole learning path in Zime Documents as a PDF. Company admins only.'));
     const out = el('div'); out.style.marginTop = '12px'; b.append(out);
     const a = el('div', null, 'act'), go = el('button', 'Publish', 'btn pri'), x = el('button', 'Close', 'btn'); go.disabled = true; x.onclick = closeModal; a.append(go, x); b.append(a);
-    const fail = (e) => { out.textContent = ''; out.append(el('p', (e && e.message) || 'Could not reach Zime. Try again.')); };
+    const fail = (e) => { out.textContent = ''; out.append(el('p', pubReason(e))); };
     if (!mcp) { go.style.display = 'none'; out.append(el('p', 'Zime is not connected in this view. Allow the Zime connector and open Publish again.')); return; }
     out.append(el('p', 'Checking...'));
     call({}).then((j) => {
