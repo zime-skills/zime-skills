@@ -491,7 +491,7 @@ function errText(e) {
   const c = (e && e.code) || 'upstream_error'; let m = (e && e.message) || '';
   const i = m.indexOf('{'); if (i >= 0) { try { const j = JSON.parse(m.slice(i)); m = j.message || m; } catch (x) { /* keep the text as it is */ } }
   if (/FORBIDDEN|ADMIN_REQUIRED|admin/i.test(m)) return "Ask your admin to publish this. You don't have admin rights.";
-  if (/no approved/i.test(m)) return 'No lines are approved yet. Approve at least one line, then publish again.';
+  if (/no approved/i.test(m)) return 'Nothing to publish yet. No line on this card is approved. Click Approve on the lines you want, then press Publish again.';
   return ({
     needs_reauth: 'Reconnect Zime in claude.ai Settings, Connectors, then try again.',
     server_not_connected: 'Zime is not connected for you. Check claude.ai Settings, Connectors.',
