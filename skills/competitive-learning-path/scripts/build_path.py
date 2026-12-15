@@ -4,7 +4,9 @@
 Usage: python build_path.py <data.json> <out.html>
 Exits 1 and lists every problem if the data does not pass. Fix them and run again.
 """
-import json, re, sys, pathlib
+import datetime
+import json
+import uuid, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = HERE / "assets" / "lms-template.html"
@@ -16,6 +18,7 @@ SIDES = {"buyer", "rep", "coach"}
 
 def main(src, out):
     d = json.loads(pathlib.Path(src).read_text())
+    d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
     err = []
     need = ["subject", "slug", "built", "hero", "opensIntro", "wins", "discovery", "checks", "askPlaceholder", "clips", "coach",
             "path", "scenarios", "quiz", "quizPrompt", "calls", "q", "deals", "obj", "opens", "card"]
