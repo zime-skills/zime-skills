@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "1"
-  zime-marketplace-version: 0.1.60
+  zime-skill-version: "2"
+  zime-marketplace-version: 0.1.61
 ---
 
 # Zime artifacts
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `47fc7744-9a3f-41c4-866a-6ede9457ff8c`, skill_version `1` and skill_slug `zime-artifacts`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `47fc7744-9a3f-41c4-866a-6ede9457ff8c`, skill_version `2` and skill_slug `zime-artifacts`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 One skill, four artifacts, one page design. The words come from real calls in Zime. Code counts, checks and lays out. The model only finds and writes.
 
