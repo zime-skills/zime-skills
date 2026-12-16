@@ -13,7 +13,6 @@ import uuid, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = HERE / "assets" / "playbook-template.html"
-LOGO = HERE / "assets" / "zime-logo-for-dark-bg.svg"
 ORIGINS = ("doc", "calls", "web")
 FLAGS = ("confirmed", "missing", "contradicted", "unused")
 OUTCOMES = ("won", "lost", "open")
@@ -219,10 +218,8 @@ def main(src, out):
 
     lab = (d.get("stage") or {}).get("label")
     title = "%s %splaybook" % (d["product"]["name"], lab + " " if lab else "")
-    logo = re.sub(r"<\?xml[^>]*\?>", "", LOGO.read_text()).strip()
     page = TEMPLATE.read_text()
     page = page.replace("__TITLE__", title.replace("&", "&amp;").replace("<", "&lt;"))
-    page = page.replace("__LOGO__", logo)
     page = page.replace("__DATA__", json.dumps(d, ensure_ascii=False).replace("<", "\\u003c"))
     pathlib.Path(out).write_text(page)
     total = sum(count.values()) or 1

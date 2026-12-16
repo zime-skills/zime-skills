@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "16"
-  zime-marketplace-version: 0.1.59
+  zime-skill-version: "17"
+  zime-marketplace-version: 0.1.60
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `16` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `17` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -198,7 +198,7 @@ Rules for public content: our words, at most one short quote per page, every row
 3. Declare the artifact's capabilities so Export, Refresh, Publish to Zime, Version history and saved reviews work: `{"downloads": {}, "mcp": {"servers": [{"server": "Zime", "tools": ["list_meetings", "artifact_publish"]}]}, "db": {"rules": [{"path": "reviews", "read": "view", "write": "admin"}, {"path": "versions", "read": "view", "write": "admin"}, {"path": "vdata", "read": "view", "write": "admin"}]}}`. The declaration replaces the whole set, so always send all of it. A republish keeps the declaration; declare again only for a new page, or for a page made before the Publish button, so it can call `artifact_publish`.
 4. Version history saves itself: the first time an editor opens the page after a build, the page stores that build as the next version (v1, v2 and so on) in its own database. End the reply with one line asking the user to open the page once so this build is saved as a version. Say that Version history lists every build of the page, and that a rebuild must update the same page (same title) to keep adding versions. Say that Publish to Zime saves the approved lines in Zime Documents as a PDF, that only company admins can do it, and that anyone else is told to ask their admin.
 
-Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), `__TITLE__` with the title, and `__LOGO__` with the text of `assets/zime-logo-for-dark-bg.svg`. Change nothing else, and say the page was assembled by hand.
+Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), and `__TITLE__` with the title. Change nothing else, and say the page was assembled by hand.
 
 ### Outcomes
 
