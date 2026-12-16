@@ -71,7 +71,7 @@ Open the skill on [zime.ai/gtm-skills](https://zime.ai/gtm-skills) and download 
 
 Skills are written in the Zime dashboard and published with the **Open source** visibility. The Zime skills publisher renders every open-source skill into this repository and lists it on [zime.ai/gtm-skills](https://zime.ai/gtm-skills), credited to its author by name, role and company.
 
-That means `skills/` is generated, along with the `version` and `name` fields in `.claude-plugin/plugin.json`. Do not edit them by hand; the next publish overwrites them. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or improve a skill.
+That means `plugins/*/skills/` and the root `skills/` copy are generated, along with the `version` and `name` fields in `plugins/*/.claude-plugin/plugin.json`. Do not edit them by hand; the next publish overwrites them. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or improve a skill.
 
 ## Data and privacy
 
