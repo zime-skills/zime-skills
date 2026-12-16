@@ -1,13 +1,14 @@
 // Quality gate for pull requests into main.
 //
-// Layer 1, always on: deterministic rules. Generated paths are off limits,
-// text must be clean UTF-8 with no hidden characters or secrets, links stay
-// on allowed hosts, SKILL.md frontmatter is well formed, and prose must look
-// like prose (a handful of gibberish heuristics).
+// Deterministic rules only. Generated paths are off limits, text must be clean
+// UTF-8 with no hidden characters or secrets, links stay on allowed hosts,
+// SKILL.md frontmatter is well formed, and prose must look like prose (a
+// handful of gibberish heuristics).
 //
-// Layer 2, when ANTHROPIC_API_KEY is set: Claude reads each changed markdown
-// file and grades whether it is coherent, on-topic content for a catalogue of
-// GTM skills. Scores below the bar fail the check with the reason printed.
+// This file ships inside the plugin, because the plugin source is the
+// repository root. Keep it free of dependencies, network calls and
+// credentials: the Claude directory refuses a plugin that reads a key from
+// the environment or installs packages.
 //
 // Exit code 1 fails the check. Everything it flags is printed so the author
 // can fix it without reading this file.
@@ -15,7 +16,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import Anthropic from "@anthropic-ai/sdk";
 
 const repoRoot = path.resolve(process.cwd(), "../..");
 const base = process.env.BASE_SHA;
@@ -94,7 +94,7 @@ function stripMarkdownNoise(md) {
 /** Cheap signals that a block of text is keyboard mash rather than language. */
 function gibberishReport(prose) {
   const tokens = prose.split(/\s+/).filter(Boolean);
-  if (tokens.length < 12) return null; // too short to judge; the LLM judge covers it
+  if (tokens.length < 12) return null; // too short to judge
   const words = tokens.filter((t) => /^[A-Za-z][A-Za-z'’]*$/.test(t));
   const wordRatio = words.length / tokens.length;
   const letters = words.join("").toLowerCase();
@@ -167,7 +167,6 @@ if (files.includes(pluginJsonPath)) {
   }
 }
 
-const markdownForJudge = [];
 for (const file of files) {
   const abs = path.join(repoRoot, file);
   if (!existsSync(abs) || !isText(file)) continue;
@@ -201,61 +200,8 @@ for (const file of files) {
     if (prose.split(/\s+/).filter(Boolean).length < 8 && file.toUpperCase() !== "LICENSE") {
       fail(file, "has almost no readable text");
     }
-    markdownForJudge.push({ file, text });
   }
 }
-
-// ---------------------------------------------------------------- layer 2
-
-const JUDGE_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: ["coherent", "on_topic", "score", "reasons"],
-  properties: {
-    coherent: { type: "boolean", description: "The text is meaningful, grammatical language a reader could act on." },
-    on_topic: { type: "boolean", description: "The text belongs in a public catalogue of go-to-market skills for Claude: skills, docs about them, contribution or licence notes." },
-    score: { type: "integer", enum: [1, 2, 3, 4, 5], description: "1 = gibberish or spam, 3 = rough but usable, 5 = clear and well written." },
-    reasons: { type: "array", items: { type: "string" }, description: "One to three short, specific reasons an author could act on." },
-  },
-};
-
-async function judge(entries) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    notes.push("LLM judge skipped: ANTHROPIC_API_KEY is not set for this repository.");
-    return;
-  }
-  const client = new Anthropic();
-  for (const { file, text } of entries) {
-    const clipped = text.length > 60_000 ? text.slice(0, 60_000) + "\n[truncated for review]" : text;
-    try {
-      const res = await client.beta.messages.create({
-        model: "claude-opus-5",
-        max_tokens: 1024,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        output_config: { effort: "low", format: { type: "json_schema", schema: JUDGE_SCHEMA } },
-        system:
-          "You review files proposed for a public GitHub repository that catalogues open-source go-to-market skills for Claude (call prep, follow-ups, deal reviews and similar), with a README and contributing guide. Decide whether the text is coherent, on-topic content or garbage: gibberish, keyboard mash, spam, placeholder filler, or something unrelated to the repository. Judge substance, not style. Be strict about nonsense and lenient about plain or terse writing.",
-        messages: [{ role: "user", content: `File: ${file}\n\n<file>\n${clipped}\n</file>` }],
-      });
-      if (res.stop_reason === "refusal") {
-        notes.push(`${file}: judge declined to assess (${res.stop_details?.category ?? "no category"}); deterministic rules still apply.`);
-        continue;
-      }
-      const textBlock = res.content.find((b) => b.type === "text");
-      const verdict = JSON.parse(textBlock?.text ?? "{}");
-      const line = `score ${verdict.score}/5; ${verdict.reasons?.join("; ") ?? ""}`;
-      if (!verdict.coherent || !verdict.on_topic || verdict.score < 3) fail(file, `LLM judge rejected it (${line})`);
-      else notes.push(`${file}: LLM judge passed (${line})`);
-    } catch (err) {
-      // The judge is a second opinion. If the API is unreachable the
-      // deterministic rules alone decide; say so rather than blocking merges.
-      notes.push(`${file}: LLM judge unavailable (${err?.constructor?.name ?? "error"}: ${err?.message ?? err}).`);
-    }
-  }
-}
-
-await judge(markdownForJudge);
 
 // ---------------------------------------------------------------- report
 
