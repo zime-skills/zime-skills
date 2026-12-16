@@ -4,7 +4,7 @@ Thanks for helping make Claude better at go-to-market work. This guide explains 
 
 ## This repository is generated
 
-`skills/` is rendered by the Zime skills publisher from the Zime database, and every publish rebuilds it. **A pull request that edits `skills/` will be overwritten**, so please do not send one. The publisher also sets `version` and `name` in `.claude-plugin/plugin.json`; the other fields there (description, keywords, links) are kept across publishes and can be changed by pull request.
+`plugins/*/skills/` is rendered by the Zime skills publisher from the Zime database, and every publish rebuilds it, together with a copy at the root `skills/` that ChatGPT, Codex, Cursor and Gemini read. **A pull request that edits either folder will be overwritten**, so please do not send one. The publisher also sets `version` and `name` in `plugins/*/.claude-plugin/plugin.json`; the other fields there (description, keywords, links) are kept across publishes and can be changed by pull request.
 
 Pull requests are welcome for everything else: this guide, the README, issue templates.
 
