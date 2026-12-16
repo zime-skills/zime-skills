@@ -1,0 +1,472 @@
+{
+  "company": "Northwind",
+  "product": {
+    "name": "Secure Access",
+    "about": {
+      "text": "Sample playbook. Every company, person, quote, number and link here is made up. Secure Access gives staff and contractors access to single apps instead of the whole network.",
+      "links": [
+        {
+          "label": "example.com/secure-access",
+          "url": "https://example.com/secure-access"
+        }
+      ]
+    }
+  },
+  "mode": "document",
+  "document": {
+    "name": "Secure Access playbook v3 (sample)"
+  },
+  "range": {
+    "from": "2025-12-12",
+    "to": "2026-12-12"
+  },
+  "builtAt": "2026-12-12",
+  "deals": {
+    "won": 7,
+    "lost": 5,
+    "open": 4
+  },
+  "calls": 31,
+  "competitors": [
+    "Gatewall",
+    "Perimeta"
+  ],
+  "summary": "Sample data. The document's value points hold up on calls. Calls add two objections and one buyer persona the document does not cover, and one pricing line is contradicted on lost deals.",
+  "asked": [
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, what did buyers say about: who buys it? Give up to 8 points with up to 3 exact quotes each, with speaker role, deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, how did our reps answer on: who buys it? Give exact rep quotes with deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, what did buyers say about: discovery questions? Give up to 8 points with up to 3 exact quotes each, with speaker role, deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, how did our reps answer on: discovery questions? Give exact rep quotes with deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, what did buyers say about: objections and answers? Give up to 8 points with up to 3 exact quotes each, with speaker role, deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, how did our reps answer on: objections and answers? Give exact rep quotes with deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, what did buyers say about: competitors that show up? Give up to 8 points with up to 3 exact quotes each, with speaker role, deal, outcome, stage and date.",
+    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, how did our reps answer on: competitors that show up? Give exact rep quotes with deal, outcome, stage and date."
+  ],
+  "checks": [
+    "Sample data: do not use any line of this page with a customer.",
+    "The pricing line is contradicted on 2 lost deals only. Confirm with sales leadership before changing the document."
+  ],
+  "sections": [
+    {
+      "key": "buyers",
+      "tab": "Who buys",
+      "title": "Who buys it",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "doc",
+          "flag": "confirmed",
+          "title": "IT security lead at a mid-size company",
+          "docLine": "Primary buyer: Head of IT Security at companies with 500 to 5,000 staff.",
+          "deals": 6,
+          "buyers": [
+            {
+              "quote": "\"I run security for about two thousand people and I have four engineers.\"",
+              "who": "Head of IT Security",
+              "deal": "Harborvale Software",
+              "outcome": "won",
+              "date": "2026-09-18",
+              "url": "https://example.com/recording/sample-1",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": []
+        },
+        {
+          "origin": "calls",
+          "flag": "missing",
+          "title": "Network operations manager",
+          "deals": 3,
+          "buyers": [
+            {
+              "quote": "\"Security signs the cheque but my team lives with it every day.\"",
+              "who": "Network Operations Manager",
+              "deal": "Bluepeak Health",
+              "outcome": "won",
+              "date": "2026-10-02",
+              "url": "https://example.com/recording/sample-2",
+              "stage": "Proof of concept"
+            }
+          ],
+          "reps": [
+            {
+              "quote": "\"Then let us get your team in the pilot from day one.\"",
+              "who": "Account Executive",
+              "deal": "Bluepeak Health",
+              "outcome": "won",
+              "date": "2026-10-02",
+              "url": "https://example.com/recording/sample-2",
+              "stage": "Discovery"
+            }
+          ],
+          "suggestion": "Add the network operations manager as a second persona. This role joined calls on 3 deals.",
+          "play": "Invite the network operations manager to the pilot kickoff. This role lives with the product daily."
+        }
+      ],
+      "takeaways": [
+        "The security lead signs. The network operations manager decides if it sticks."
+      ]
+    },
+    {
+      "key": "pains",
+      "tab": "Pains",
+      "title": "Pains and triggers",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "doc",
+          "flag": "confirmed",
+          "title": "VPN is slow for remote staff",
+          "docLine": "Remote staff complain that the VPN is slow and drops calls.",
+          "deals": 8,
+          "buyers": [
+            {
+              "quote": "\"Every Monday the VPN queue is the first ticket.\"",
+              "who": "IT Director",
+              "deal": "Calder Freight",
+              "outcome": "won",
+              "date": "2026-08-11",
+              "url": "https://example.com/recording/sample-3",
+              "stage": "Negotiation"
+            },
+            {
+              "quote": "\"People just turn it off, which is worse.\"",
+              "who": "Head of IT Security",
+              "deal": "Orrin Labs",
+              "outcome": "lost",
+              "date": "2026-07-22",
+              "url": "https://example.com/recording/sample-4",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": []
+        },
+        {
+          "origin": "doc",
+          "flag": "unused",
+          "title": "Audit findings on contractor access",
+          "docLine": "Auditors flag shared contractor accounts.",
+          "text": "No buyer raised this on the calls read."
+        }
+      ],
+      "takeaways": [
+        "Slow VPN for remote staff is the pain buyers raise first."
+      ]
+    },
+    {
+      "key": "value",
+      "tab": "Value",
+      "title": "Value points and positioning",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "web",
+          "title": "One line from the website",
+          "text": "\"Access to each app, not to the whole network.\" Sample quote.",
+          "links": [
+            {
+              "label": "example.com product page",
+              "url": "https://example.com/secure-access"
+            }
+          ]
+        },
+        {
+          "origin": "doc",
+          "flag": "confirmed",
+          "title": "Per-app access instead of full network",
+          "docLine": "Users reach only the apps they are allowed, never the whole network.",
+          "deals": 5,
+          "buyers": [
+            {
+              "quote": "\"So a contractor laptop cannot even see the finance server. That is what I want.\"",
+              "who": "Head of IT Security",
+              "deal": "Harborvale Software",
+              "outcome": "won",
+              "date": "2026-09-18",
+              "url": "https://example.com/recording/sample-1",
+              "stage": "Proof of concept"
+            }
+          ],
+          "reps": [
+            {
+              "quote": "\"Right, each person gets a list of apps, nothing else is visible.\"",
+              "who": "Sales Engineer",
+              "deal": "Harborvale Software",
+              "outcome": "won",
+              "date": "2026-09-18",
+              "url": "https://example.com/recording/sample-1",
+              "stage": "Discovery"
+            }
+          ],
+          "play": "Say it as a contractor example: the contractor laptop cannot see the finance server."
+        }
+      ],
+      "takeaways": [
+        "Per-app access is the line buyers repeat back."
+      ]
+    },
+    {
+      "key": "discovery",
+      "tab": "Discovery",
+      "title": "Discovery questions",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "doc",
+          "flag": "confirmed",
+          "title": "How many people work outside the office?",
+          "docLine": "Ask: how many staff and contractors connect from outside the office each week?",
+          "buyers": [],
+          "reps": [
+            {
+              "quote": "\"Roughly how many people connect from outside on a normal week?\"",
+              "who": "Account Executive",
+              "deal": "Calder Freight",
+              "outcome": "won",
+              "date": "2026-08-11",
+              "url": "https://example.com/recording/sample-3",
+              "stage": "Negotiation"
+            }
+          ]
+        },
+        {
+          "origin": "calls",
+          "flag": "missing",
+          "title": "What happens when the VPN is down?",
+          "deals": 2,
+          "buyers": [
+            {
+              "quote": "\"Honestly, the warehouse stops scanning.\"",
+              "who": "IT Director",
+              "deal": "Calder Freight",
+              "outcome": "won",
+              "date": "2026-08-11",
+              "url": "https://example.com/recording/sample-3",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": [
+            {
+              "quote": "\"What happens to the business in the hour the VPN is down?\"",
+              "who": "Account Executive",
+              "deal": "Calder Freight",
+              "outcome": "won",
+              "date": "2026-08-11",
+              "url": "https://example.com/recording/sample-3",
+              "stage": "Proof of concept"
+            }
+          ],
+          "suggestion": "Add this question. It surfaced a business cost on 2 won deals.",
+          "play": "Ask this in the first call, then stay quiet. It turns a technical pain into a business cost."
+        }
+      ],
+      "takeaways": [
+        "Ask about the cost of VPN downtime early."
+      ]
+    },
+    {
+      "key": "objections",
+      "tab": "Objections",
+      "title": "Objections and answers",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "calls",
+          "flag": "missing",
+          "title": "We just renewed the VPN",
+          "deals": 4,
+          "buyers": [
+            {
+              "quote": "\"We signed three more years on the VPN in March.\"",
+              "who": "Head of IT Security",
+              "deal": "Orrin Labs",
+              "outcome": "lost",
+              "date": "2026-07-22",
+              "url": "https://example.com/recording/sample-4",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": [
+            {
+              "quote": "\"Understood. Could we start with contractors only and leave staff on the VPN?\"",
+              "who": "Account Executive",
+              "deal": "Tessel Retail",
+              "outcome": "won",
+              "date": "2026-10-20",
+              "url": "https://example.com/recording/sample-5",
+              "stage": "Negotiation"
+            }
+          ],
+          "suggestion": "Add this objection with the contractor-first answer. That answer was used on a won deal.",
+          "play": "Offer a contractor-only start and leave staff on the VPN until renewal.",
+          "publicNote": "The product page says Secure Access runs beside an existing VPN.",
+          "links": [
+            {
+              "label": "example.com/secure-access",
+              "url": "https://example.com/secure-access"
+            }
+          ]
+        },
+        {
+          "origin": "doc",
+          "flag": "confirmed",
+          "title": "Agent on every laptop",
+          "docLine": "Objection: we do not want another agent. Answer: browser access needs no agent.",
+          "buyers": [
+            {
+              "quote": "\"Not another agent, please.\"",
+              "who": "Network Operations Manager",
+              "deal": "Bluepeak Health",
+              "outcome": "won",
+              "date": "2026-10-02",
+              "url": "https://example.com/recording/sample-2",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": [
+            {
+              "quote": "\"For web apps there is no agent at all, it runs in the browser.\"",
+              "who": "Sales Engineer",
+              "deal": "Bluepeak Health",
+              "outcome": "won",
+              "date": "2026-10-02",
+              "url": "https://example.com/recording/sample-2",
+              "stage": "Proof of concept"
+            }
+          ]
+        }
+      ],
+      "takeaways": [
+        "A fresh VPN renewal is the top blocker. Start with contractors."
+      ]
+    },
+    {
+      "key": "proof",
+      "tab": "Proof",
+      "title": "Proof",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "web",
+          "title": "Sample case study",
+          "text": "Sample customer cut VPN tickets by half in one quarter. Made up for this sample.",
+          "links": [
+            {
+              "label": "example.com case study",
+              "url": "https://example.com/customers/sample"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "competitors",
+      "tab": "Competitors",
+      "title": "Competitors that show up",
+      "inDocument": false,
+      "rows": [
+        {
+          "origin": "calls",
+          "flag": "missing",
+          "title": "Gatewall",
+          "deals": 5,
+          "buyers": [
+            {
+              "quote": "\"Gatewall comes free with our firewall licence.\"",
+              "who": "IT Director",
+              "deal": "Orrin Labs",
+              "outcome": "lost",
+              "date": "2026-07-22",
+              "url": "https://example.com/recording/sample-4",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": [],
+          "suggestion": "Add a competitors section. Gatewall came up on 5 deals. Build its battle card.",
+          "play": "Ask what Gatewall covers today before comparing. Then build the Gatewall battle card.",
+          "repNote": "No rep reply found on these calls."
+        },
+        {
+          "origin": "web",
+          "title": "Gatewall leads with firewall bundle",
+          "text": "Gatewall's product page sells remote access as part of its firewall bundle.",
+          "links": [
+            {
+              "label": "example.com/gatewall",
+              "url": "https://example.com/gatewall"
+            }
+          ]
+        }
+      ],
+      "takeaways": [
+        "Gatewall is in most deals, usually as an existing firewall vendor."
+      ]
+    },
+    {
+      "key": "pricing",
+      "tab": "Pricing",
+      "title": "Pricing and packaging talk",
+      "inDocument": true,
+      "rows": [
+        {
+          "origin": "doc",
+          "flag": "contradicted",
+          "title": "Per-user pricing is simple",
+          "docLine": "Per-user pricing is easy for buyers to budget.",
+          "deals": 2,
+          "buyers": [
+            {
+              "quote": "\"Per user does not work for us, half our users are seasonal.\"",
+              "who": "Finance Lead",
+              "deal": "Tessel Retail",
+              "outcome": "won",
+              "date": "2026-10-20",
+              "url": "https://example.com/recording/sample-5",
+              "stage": "Negotiation"
+            },
+            {
+              "quote": "\"We cannot predict headcount, so we cannot sign per user.\"",
+              "who": "IT Director",
+              "deal": "Orrin Labs",
+              "outcome": "lost",
+              "date": "2026-07-22",
+              "url": "https://example.com/recording/sample-4",
+              "stage": "Discovery"
+            }
+          ],
+          "reps": [],
+          "suggestion": "Change the line. Buyers with seasonal staff pushed back on per-user pricing on 2 deals."
+        },
+        {
+          "origin": "web",
+          "title": "Public price is per user",
+          "text": "The pricing page lists one per-user plan with no contractor tier.",
+          "links": [
+            {
+              "label": "example.com/pricing",
+              "url": "https://example.com/pricing"
+            }
+          ],
+          "play": "Raise contractor pricing before the buyer does."
+        }
+      ],
+      "takeaways": [
+        "Per-user pricing breaks on contractor headcount. The public page has no contractor tier."
+      ]
+    },
+    {
+      "key": "process",
+      "tab": "Process",
+      "title": "Sales process by stage",
+      "inDocument": false,
+      "rows": [],
+      "emptyNote": "Ask Zime was asked what happened at each deal stage on won deals and found no stage-level detail in this sample."
+    }
+  ],
+  "stages": [
+    "MQL",
+    "Discovery",
+    "Proof of concept",
+    "Negotiation"
+  ]
+}

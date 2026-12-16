@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "5"
-  zime-marketplace-version: 0.1.58
+  zime-skill-version: "6"
+  zime-marketplace-version: 0.1.59
 ---
 
 # Competitive learning path
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `5` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `6` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 A battle card is the summary. This skill builds the course from what sits under it: the closed won and lost deals in the date range, every call where the competitor or product came up, what buyers said word for word, how our reps answered, and our internal coaching. The page follows the Zime onboarding hub format: the subject on our calls, Watch, Talk track, a 30 day path, Practice, Quiz, Ask, Manager view and Sources.
 

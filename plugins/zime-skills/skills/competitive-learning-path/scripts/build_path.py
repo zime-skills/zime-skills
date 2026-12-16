@@ -10,7 +10,6 @@ import uuid, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = HERE / "assets" / "lms-template.html"
-LOGO = HERE / "assets" / "zime-logo-for-dark-bg.svg"
 DASH = re.compile("[–—]")
 STATUS = {"won", "lost", "open", "customer", "internal"}
 SIDES = {"buyer", "rep", "coach"}
@@ -72,7 +71,7 @@ def main(src, out):
     html = TEMPLATE.read_text()
     title = "Zime vs %s learning path" % d["subject"]
     data = json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
-    html = html.replace("__TITLE__", title).replace("__LOGO__", LOGO.read_text().strip()).replace("__DATA__", data)
+    html = html.replace("__TITLE__", title).replace("__DATA__", data)
     pathlib.Path(out).write_text(html)
     unused = set(d["q"]) - {i for o in d["obj"] for i in o["say"] + o["reply"]} - {x[1] for x in d["opens"]} - {x[0] for x in d["clips"]} - set(d["coach"]) - {i for s in d["scenarios"] for i in s[4]}
     print("built %s: %d calls, %d quotes, %d objections%s" % (out, len(d["calls"]), len(d["q"]), len(d["obj"]),

@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
   zime-skill-version: "1"
-  zime-marketplace-version: 0.1.58
+  zime-marketplace-version: 0.1.59
 ---
 
 # Zime artifacts
