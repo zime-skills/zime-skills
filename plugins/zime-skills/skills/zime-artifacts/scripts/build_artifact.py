@@ -11,7 +11,6 @@ import json, os, re, sys
 KINDS = {"battle_card", "playbook", "product", "learning_path"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "assets", "artifact-template.html")
-LOGO = os.path.join(HERE, "..", "assets", "zime-logo.svg")
 MAX_DATA = 240000
 
 def walk_strings(o, path=""):
@@ -91,7 +90,7 @@ def main():
         print("PROBLEMS:"); [print(" -", p) for p in problems]; sys.exit(1)
     html = open(TEMPLATE).read()
     safe = raw.replace("<", "\\u003c")
-    html = html.replace("__TITLE__", re.sub(r"[<>&]", "", d["title"])).replace("__LOGO__", open(LOGO).read()).replace("__DATA__", safe)
+    html = html.replace("__TITLE__", re.sub(r"[<>&]", "", d["title"])).replace("__DATA__", safe)
     open(args[1], "w").write(html)
     items = sum(len(s["items"]) for s in d["sections"])
     print(f"built {args[1]}: {len(d['sections'])} sections, {items} items, {ok} quotes kept, {dropped} dropped, {len(raw)} data chars")
