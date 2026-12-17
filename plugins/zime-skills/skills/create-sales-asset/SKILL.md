@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,marketing
   zime-visibility: global
   zime-skill-version: "1"
-  zime-marketplace-version: 0.1.65
+  zime-marketplace-version: 0.1.66
 ---
 
 # Sales Asset Builder

@@ -94,7 +94,7 @@ main{min-width:0}main.wrap{padding-top:32px;padding-bottom:96px}
 <body>
 <div class="dk">
 <header class="wrap"><span class="logo" aria-label="Zime"><img src="https://zime.ai/landing-assets/zime-logo.svg" alt="Zime" height="28" style="height:28px;width:auto;display:block" onerror="this.replaceWith(document.createTextNode('Zime'))"></span>
-<div class="tools"><button class="btn" id="b-refresh">Refresh</button><button class="btn" id="b-hist">Version history</button><button class="btn" id="pdf">Export PDF</button><button class="btn pri" id="b-publish">Publish</button></div></header>
+<div class="tools"><button class="btn" id="b-refresh">Refresh</button><button class="btn" id="b-hist">Version history</button><button class="btn pri" id="b-publish">Publish</button></div></header>
 <div class="hero wrap"><p class="eyebrow" id="eb">Battle card</p><h1 id="ttl"></h1><p id="sub"></p></div>
 </div>
 <nav class="dk navbar" aria-label="Sections"><div class="wrap" id="rail"></div></nav>
@@ -108,8 +108,6 @@ main{min-width:0}main.wrap{padding-top:32px;padding-bottom:96px}
 </div>
 <div id="secs"></div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>
 // Replace the next line's object with the exact "data" of the battle_card_get answer. Change nothing else.
 const CARD = __CARD__;
@@ -332,160 +330,6 @@ function showDecisions() {
   const c = el('button', 'btn sm', 'Copy'); c.onclick = () => { try { navigator.clipboard.writeText(txt).then(() => { c.textContent = 'Copied'; }, () => { c.textContent = 'Select the text and copy it'; }); } catch (e) { c.textContent = 'Select the text and copy it'; } }; out.append(c);
 }
 const cardRef = 'the ' + comp + ' battle card' + (D.competitor && D.competitor.entityId ? ' (competitor_id ' + D.competitor.entityId + ')' : '');
-let DL = null;
-const dlReady = (() => { try { return window.claude && window.claude.use ? window.claude.use('downloads').then((x) => { DL = x; return x; }, () => null) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } })();
-const fileBase = () => ((D.companyName ? D.companyName + ' vs ' : '') + comp).replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') + '-battle-card';
-function note(head, txt) { let n = $('#toast'); if (!n) { n = el('div'); n.id = 'toast'; n.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:50;max-width:360px;background:#1f2937;color:#fff;padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)'; document.body.append(n); } n.textContent = ''; n.append(el('b', '', head)); if (txt) { const s = el('div', '', txt); s.style.cssText = 'margin-top:4px;color:#d1d5db'; n.append(s); } n.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => { n.hidden = true; }, 6000); }
-async function saveFile(filename, data, mime) {
-  const dl = DL || await Promise.race([dlReady, new Promise((r) => setTimeout(() => r(null), 1500))]);
-  if (dl) {
-    try { await dl.save({ filename: filename, data: data }); note('Saved ' + filename); }
-    catch (e) { if (e && e.code === 'declined') return; note('Could not save ' + filename, 'Saving files is not available in this view.'); }
-    return;
-  }
-  try { const a = el('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.append(a); a.click(); a.remove(); }
-  catch (e) { note('Could not save ' + filename, 'Saving files is not available in this view.'); }
-}
-const pdfText = (v) => String(v === undefined || v === null ? '' : v).replace(/[‘’′]/g, "'").replace(/[“”″]/g, '"').replace(/[–—−]/g, '-').replace(/…/g, '...').replace(/™/g, '(TM)').replace(/[   ]/g, ' ').replace(/•/g, '-').replace(/[^\x09\x0A\x20-\x7E¡-ÿ]/g, '?');
-function buildPdf() {
-  const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
-  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 36, CW = W - 2 * M, TOP = 56, BOT = 44, PAD = 7;
-  const INK = [31, 41, 55], BODY = [75, 85, 99], MUTED = [107, 114, 128], TEAL = [57, 121, 120], ORANGE = [254, 127, 80], LINE = [209, 213, 219], HEAD = [236, 242, 246], WIN = [21, 128, 61], WINBG = [220, 252, 231], LOSS = [185, 28, 28], LOSSBG = [254, 242, 242], DARK = [11, 19, 17], SOFT = [249, 250, 251], AMBER = [161, 98, 7];
-  const title = (D.companyName ? D.companyName + ' vs ' : 'Our company vs ') + comp;
-  let y = 0;
-  const font = (p) => { doc.setFont('helvetica', p.b ? 'bold' : 'normal'); doc.setFontSize(p.s || 8.5); };
-  const lh = (p) => (p.s || 8.5) * 1.38;
-  const linesOf = (p, w) => { font(p); return doc.splitTextToSize(pdfText(p.t), w); };
-  const measure = (parts, w) => parts.reduce((h, p) => h + (p.gap || 0) + linesOf(p, w).length * lh(p), 0);
-  function draw(parts, x, y0, w) {
-    let yy = y0;
-    parts.forEach((p) => {
-      yy += p.gap || 0; const ls = linesOf(p, w); doc.setTextColor.apply(doc, p.c || INK);
-      ls.forEach((l) => { doc.text(l, x, yy, { baseline: 'top' }); if (p.url) doc.link(x, yy, doc.getTextWidth(l), lh(p), { url: p.url }); yy += lh(p); });
-    });
-    return yy;
-  }
-  const need = (h) => { if (y + h > H - BOT) { doc.addPage(); y = TOP; } };
-  const block = (parts, x, w) => { const h = measure(parts, w); need(h); draw(parts, x, y, w); y += h; };
-  const rich = (parts, extra) => Object.assign({ content: '', parts: parts.length ? parts : [{ t: 'N/A', c: MUTED }] }, extra || {});
-  function table(head, widths, body, opt) {
-    doc.autoTable(Object.assign({
-      startY: y, margin: { left: M, right: M, top: TOP, bottom: BOT }, head: head ? [head] : undefined, body: body, theme: 'grid', rowPageBreak: 'avoid', tableWidth: CW,
-      styles: { font: 'helvetica', fontSize: 8.5, cellPadding: PAD, textColor: INK, lineColor: LINE, lineWidth: 0.5, valign: 'top', overflow: 'linebreak' },
-      headStyles: { fillColor: HEAD, textColor: INK, fontStyle: 'bold', fontSize: 8.5, lineColor: LINE, lineWidth: 0.5 },
-      columnStyles: widths.reduce((o, w, i) => { o[i] = { cellWidth: w }; return o; }, {}),
-      didParseCell: (d) => { const r = d.cell.raw; if (d.section !== 'body' || !r || !r.parts) return; d.cell.text = ['']; d.cell.styles.minCellHeight = measure(r.parts, widths[d.column.index] - 2 * PAD) + 2 * PAD; if (r.fill) d.cell.styles.fillColor = r.fill; },
-      didDrawCell: (d) => { const r = d.cell.raw; if (d.section !== 'body' || !r || !r.parts) return; draw(r.parts, d.cell.x + PAD, d.cell.y + PAD, d.cell.width - 2 * PAD); },
-    }, opt || {}));
-    y = doc.lastAutoTable.finalY + 16;
-  }
-  // Cover band
-  doc.setFillColor.apply(doc, DARK); doc.rect(0, 0, W, 104, 'F'); doc.setFillColor.apply(doc, ORANGE); doc.rect(0, 104, W, 3, 'F');
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, ORANGE); doc.text('BATTLE CARD', M, 34, { charSpace: 1.6 });
-  doc.setFontSize(24); doc.setTextColor(255, 255, 255); doc.text(pdfText(title), M, 64);
-  const tw = doc.getTextWidth(pdfText(title)), st = STATE[(D.version && D.version.state) || 'draft'] || 'Draft';
-  doc.setFontSize(8); const sw = doc.getTextWidth(st) + 14; doc.setFillColor(38, 52, 48); doc.roundedRect(M + tw + 12, 50, sw, 16, 8, 8, 'F'); doc.setTextColor(238, 245, 241); doc.text(st, M + tw + 19, 61);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(180, 196, 188);
-  doc.text(pdfText('Version ' + ((D.version && D.version.number) || '') + '  ·  Deals closed ' + fmt(D.closedDeals.closeFrom) + ' to ' + fmt(D.closedDeals.closeTo) + (D.closedDeals.products && D.closedDeals.products.length ? '  ·  Product: ' + D.closedDeals.products.join(', ') : '')), M, 84);
-  doc.setFontSize(8.5); doc.text('Exported ' + fmt(new Date()), W - M, 34, { align: 'right' });
-  // Count tiles
-  y = 126;
-  const tilesData = D.closedDeals.basis === 'open' ? [['Open early-stage deals', D.closedDeals.open, ORANGE]] : [['Total closed deals', D.closedDeals.total, ORANGE], ['Won', D.closedDeals.won, [34, 197, 94]], ['Lost', D.closedDeals.lost, [239, 68, 68]]];
-  const gw = 12, tW = (CW - gw * (tilesData.length - 1)) / tilesData.length;
-  tilesData.forEach((t, i) => {
-    const x = M + i * (tW + gw);
-    doc.setFillColor(255, 255, 255); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.6); doc.roundedRect(x, y, tW, 56, 6, 6, 'FD');
-    doc.setFillColor.apply(doc, t[2]); doc.roundedRect(x, y, 4, 56, 2, 2, 'F');
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED); doc.text(t[0], x + 16, y + 20);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor.apply(doc, INK); doc.text(String(t[1] === undefined || t[1] === null ? 'N/A' : t[1]), x + 16, y + 44);
-  });
-  y += 56 + 12;
-  const done = sugs.filter((g) => !pending(g)).length;
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED);
-  doc.text(sugs.length ? done + ' of ' + sugs.length + ' suggestions reviewed' : 'No suggestions on this card', M, y + 6); y += 26;
-  let pendingSec = null;
-  const rowH = (row, widths) => 2 * PAD + Math.max.apply(null, row.map((c, i) => (c && c.parts ? measure(c.parts, widths[i] - 2 * PAD) : 12)));
-  const sectionHead = (label) => { pendingSec = label; };
-  const drawSection = (label) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor.apply(doc, INK); doc.text(pdfText(label), M, y + 12); doc.setFillColor.apply(doc, TEAL); doc.rect(M, y + 19, 28, 2, 'F'); y += 34; };
-  const blockHead = (label, right, after) => { const sec = pendingSec; pendingSec = null; need((sec ? 34 : 0) + 18 + 28 + (after || 24)); if (sec) drawSection(sec); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, INK); doc.text(pdfText(label), M, y + 9); if (right) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.text(right, W - M, y + 9, { align: 'right' }); } y += 18; };
-  // About
-  if (D.profile) {
-    const p = D.profile; need(120); drawSection('About ' + short);
-    if (p.description) { block([{ t: p.description, s: 9.5, c: BODY }], M, CW); y += 8; }
-    const facts = [['Headquarters', p.headquarters], ['CEO', p.ceo], ['Company size', p.size], ['Products', (p.products || []).join(', ')], ['Website', p.website]].filter((x) => x[1]);
-    if (facts.length) table(null, [110, CW - 110], facts.map((f) => [rich([{ t: f[0], c: MUTED }], { fill: SOFT }), rich([{ t: f[1], c: f[0] === 'Website' ? TEAL : INK, url: f[0] === 'Website' && /^https?:/i.test(f[1]) ? f[1] : (f[0] === 'Website' ? 'https://' + f[1] : undefined) }])]));
-    if (p.news && p.news.length) {
-      const nw = [80, CW - 80 - 130, 130], nb = p.news.map((n) => [rich([{ t: n.date || '', c: MUTED }]), rich([{ t: n.text, c: BODY }]), rich([{ t: n.domain || 'Source', c: TEAL, url: /^https?:/i.test(n.url || '') ? n.url : undefined }])]);
-      blockHead('Recent news', '', rowH(nb[0], nw));
-      table(['Date', 'What happened', 'Source'], nw, nb);
-    }
-    need(14); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.text('From public sources', M, y); y += 18;
-  }
-  const sugParts = (r) => {
-    const l = r.suggestions || [], out = [];
-    l.forEach((g, i) => {
-      const s = state[g.id], part = partOf(g);
-      out.push({ t: (part === 'addWon' || part === 'addLost' ? 'Add to battle card' : g.action || 'Suggestion').toUpperCase(), b: 1, s: 6.8, c: TEAL, gap: i ? 8 : 0 }, { t: g.text, c: BODY, gap: 2 });
-      if (s !== 'pending') out.push({ t: s === 'approved' ? 'Approved' : 'Rejected', b: 1, s: 7.5, c: s === 'approved' ? WIN : LOSS, gap: 2 });
-    });
-    if (!l.length && r.keep) out.push({ t: 'KEEP AS IS', b: 1, s: 6.8, c: TEAL }, { t: 'No change suggested.', c: BODY, gap: 2 });
-    return out;
-  };
-  const lineParts = (r) => {
-    const out = [];
-    if (r.source === 'new' && !r.text) out.push({ t: 'NEW', b: 1, s: 6.8, c: [194, 65, 12] });
-    if (r.title === undefined) { out.push({ t: r.line || '', b: 1, gap: out.length ? 3 : 0 }); return out; }
-    if (r.title) out.push({ t: r.title, b: 1, s: 9, gap: out.length ? 3 : 0 });
-    if (r.sub) out.push({ t: r.sub, c: MUTED, s: 8, gap: 3 });
-    if (r.text) out.push({ t: r.text, c: BODY, gap: 3 });
-    return out;
-  };
-  D.sections.forEach((s) => {
-    const blocks = s.blocks.filter((b) => b.rows && b.rows.length); if (!blocks.length) return;
-    sectionHead(sectionLabel(s));
-    blocks.forEach((b) => {
-      const all = b.rows.flatMap((r) => r.suggestions || []), rev = all.filter((g) => !pending(g)).length;
-      const bh = (body, widths) => blockHead(blockLabel(b), all.length ? rev + ' of ' + all.length + ' reviewed' : '', rowH(body[0], widths));
-      if (b.layout === 'ratings') {
-        const rw = [170, 220, 220, CW - 610], rb = b.rows.map((r) => [rich([{ t: r.title || '', b: 1 }]), rich(((r.ratings && r.ratings.ours) || []).map((v) => ({ t: v, c: BODY }))), rich(((r.ratings && r.ratings.theirs) || []).map((v) => ({ t: v, c: BODY }))), rich((r.links || []).map((l, i) => ({ t: l.title || l.url, c: TEAL, gap: i ? 2 : 0, url: /^https?:/i.test(l.url || '') ? l.url : undefined })))]);
-        bh(rb, rw); table(['Review site', me, short, 'Source'], rw, rb);
-        return;
-      }
-      if (b.layout) {
-        const pw = [CW - 150, 150], pb = b.rows.map((r) => [rich((r.title ? [{ t: r.title, b: 1, s: 9 }] : []).concat((r.lines || []).map((v, i) => ({ t: v, c: BODY, gap: i || r.title ? 3 : 0 })))), rich((r.links || []).map((l, i) => ({ t: l.title || l.url, c: TEAL, gap: i ? 2 : 0, url: /^https?:/i.test(l.url || '') ? l.url : undefined })))]);
-        bh(pb, pw); table(['From public sources', 'Source'], pw, pb);
-        return;
-      }
-      const labels = colLabels(b, s, null), widths = [168, 48, 192, 192, CW - 600], body = [];
-      b.rows.forEach((r) => {
-        const sides = ['won', 'lost', 'open'].filter((k) => r[k]), sug = sugParts(r);
-        if (!sides.length) { body.push([rich(lineParts(r)), rich([]), rich([]), rich([]), rich(sug)]); return; }
-        sides.forEach((k, i) => {
-          const x = r[k], f = x.followed || { followed: 0, partly: 0, notFollowed: 0 }, col = k === 'lost' ? LOSS : k === 'won' ? WIN : AMBER;
-          const n = x.customerDeals === undefined ? 0 : x.customerDeals;
-          body.push([
-            i ? { content: '' } : rich(lineParts(r)),
-            rich([{ t: k === 'won' ? 'WON' : k === 'lost' ? 'LOST' : 'OPEN', b: 1, s: 7.5, c: col }, { t: n + (n === 1 ? ' deal' : ' deals'), s: 7.5, c: MUTED, gap: 2 }], { fill: k === 'lost' ? LOSSBG : k === 'won' ? WINBG : [255, 247, 237] }),
-            rich([{ t: x.customersSay || 'N/A', c: x.customersSay ? BODY : MUTED }]),
-            rich([{ t: 'Followed ' + (f.followed || 0) + '  ·  Partially ' + (f.partly || 0) + '  ·  Not followed ' + (f.notFollowed || 0), s: 7.2, c: MUTED }, { t: x.repsRespond || 'N/A', c: x.repsRespond ? BODY : MUTED, gap: 4 }]),
-            i ? { content: '' } : rich(sug),
-          ]);
-        });
-      });
-      bh(body, widths); table([labels[0], 'Deals', labels[1], labels[2], labels[3]], widths, body);
-    });
-    y += 6;
-  });
-  // Running header and footer
-  const pages = doc.internal.getNumberOfPages();
-  for (let i = 1; i <= pages; i += 1) {
-    doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5);
-    if (i > 1) { doc.setFont('helvetica', 'bold'); doc.setTextColor.apply(doc, INK); doc.text(pdfText(title), M, 30); doc.setFont('helvetica', 'normal'); doc.setTextColor.apply(doc, MUTED); doc.text('Battle card', W - M, 30, { align: 'right' }); doc.line(M, 38, W - M, 38); }
-    doc.line(M, H - 30, W - M, H - 30);
-    doc.text('Built from closed deals, call transcripts and public sources in Zime', M, H - 18); doc.text('Page ' + i + ' of ' + pages, W - M, H - 18, { align: 'right' });
-  }
-  return doc.output('arraybuffer');
-}
 /* Toolbar: Refresh, Version history, Publish. They talk to the viewer's own Zime connector. */
 let mcp = null, busy = false, panelOpen = '';
 const ZIME = 'Zime';
@@ -621,7 +465,7 @@ async function histOpen() {
 $('#b-refresh').onclick = refreshStart; $('#b-hist').onclick = histOpen; $('#b-publish').onclick = publishStart;
 (async () => {
   try { mcp = window.claude && window.claude.use ? await window.claude.use('mcp') : null; } catch (e) { mcp = null; }
-  const off = (why) => { ['#b-refresh', '#b-hist', '#b-publish'].forEach((id) => { const b = $(id); b.disabled = true; b.title = why; }); say(why + ' Export PDF still works.'); };
+  const off = (why) => { ['#b-refresh', '#b-hist', '#b-publish'].forEach((id) => { const b = $(id); b.disabled = true; b.title = why; }); say(why); };
   if (!mcp) { off('Refresh, Version history and Publish need the Zime connector in your Claude.'); return; }
   try {
     if (typeof mcp.listTools === 'function') {
@@ -631,16 +475,10 @@ $('#b-refresh').onclick = refreshStart; $('#b-hist').onclick = histOpen; $('#b-p
     }
   } catch (e) { /* the buttons stay on and each call reports its own error */ }
 })();
-$('#pdf').onclick = async () => {
-  if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) { note('PDF export is not ready', 'The PDF library did not load. Reload the page and try again.'); return; }
-  const b = $('#pdf'); b.disabled = true; b.textContent = 'Building PDF';
-  try { await saveFile(fileBase() + '.pdf', buildPdf(), 'application/pdf'); }
-  catch (e) { note('Could not build the PDF', 'Reload the page and try again.'); }
-  b.disabled = false; b.textContent = 'Export PDF';
-};
 render();
 </script>
 </body>
 </html>
 
 ```
+
