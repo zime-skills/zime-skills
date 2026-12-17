@@ -1,3 +1,8 @@
+Battle card build script. Before running it, copy everything between the \`\`\`python fence below into a new file `scripts/build_card.py` in your working directory, unchanged.
+
+
+
+```python
 #!/usr/bin/env python3
 """Build the battle card page from the data of a battle_card_get answer.
 
@@ -105,3 +110,9 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+
+```
+
+
+
+&nbsp;

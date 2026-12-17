@@ -1,3 +1,8 @@
+Battle card HTML template. Before running `scripts/build_card.py`, copy everything between the \`\`\`html fence below into a new file `assets/card-template.html` in your working directory, unchanged.
+
+
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -637,3 +642,9 @@ render();
 </script>
 </body>
 </html>
+
+```
+
+
+
+&nbsp;

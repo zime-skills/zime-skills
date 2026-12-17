@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "15"
-  zime-marketplace-version: 0.1.71
+  zime-skill-version: "16"
+  zime-marketplace-version: 0.1.72
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `15` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `16` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -85,10 +85,10 @@ use its `competitor_id`. If the user asks what is available, call
 `battle_card_competitors`.
 2. **Card file.**
    - `upload`: read the whole attached document and pass its text as
-   `card_text`, and the file's name as `card_file_name`. Keep headings, list
-   items and table rows as plain text lines; do not summarise or reorder.
-   The limit is 60,000 characters: if the document is longer, tell the user
-   and ask which part is the battle card.
+    `card_text`, and the file's name as `card_file_name`. Keep headings, list
+    items and table rows as plain text lines; do not summarise or reorder.
+    The limit is 60,000 characters: if the document is longer, tell the user
+    and ask which part is the battle card.
    - `redline`: send no file. If the answer lists several card files, ask the
     user to pick one and send its `document_id`. If Zime says there is no
     card file, offer `upload` (attach the card) or `build`.
@@ -134,7 +134,7 @@ Build the page with the script. Never type the page yourself:
 1. Save the `data` object of the `battle_card_get` answer to `card.json`,
 exactly as it came: every section, block, row and suggestion, word for
 word. Add `"companyName": "<our company>"` only when the data has none.
-2. Run `python scripts/build_card.py card.json out.html`. It checks the data,
+2. Copy the fenced code in scripts/build\_card.md into a new file scripts/build\_card.py, and the fenced code in assets/card-template.md into a new file assets/card-template.html, both verbatim, in your working directory. Then Run `python scripts/build_card.py card.json out.html`. It checks the data,
 fills `assets/card-template.html` and writes the page. If it lists
 problems, fix `card.json` from the tool answer and run it again.
 3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
