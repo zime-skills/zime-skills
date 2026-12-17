@@ -7,22 +7,22 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "3"
-  zime-marketplace-version: 0.1.66
+  zime-skill-version: "4"
+  zime-marketplace-version: 0.1.70
 ---
 
 # Zime artifacts
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `47fc7744-9a3f-41c4-866a-6ede9457ff8c`, skill_version `3` and skill_slug `zime-artifacts`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `47fc7744-9a3f-41c4-866a-6ede9457ff8c`, skill_version `4` and skill_slug `zime-artifacts`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
-One skill, four artifacts, one page design. The words come from real calls in Zime. A fixed, written procedure counts, checks and lays out. The model only finds and writes.
+One skill, four artifacts, one page design. The words come from real calls in Zime. Code counts, checks and lays out. The model only finds and writes.
 
 ## The line this skill holds
 
-- Every quote is checked against `get_transcript` text, following `references/build-steps.md` step 1. A quote that fails is dropped. It is never shown as spoken words. Summary wording is not a quote.
+- Every quote is checked against `get_transcript` text by `scripts/verify_quotes.py`. A quote that fails is dropped. It is never shown as spoken words. Summary wording is not a quote.
 - A buyer line and our rep's reply are two separate boxes. If our rep gave no answering reply, the reply box says N/A. Do not invent or stretch one.
 - A reply counts only if it is the first turn by our team within 90 seconds of the remark, answers it, has 12 words or more, with the same person's consecutive turns merged. Otherwise N/A.
-- Counts come from the checked data or the list tools. Never from memory. One deal is "1 deal", never a pattern. A pattern needs 2 or more deals.
+- Counts come from code or the list tools. Never from memory. One deal is "1 deal", never a pattern. A pattern needs 2 or more deals.
 - Never state a loss reason Zime did not record.
 - If the Zime connector is missing, or answers `FORBIDDEN`, say so and stop.
 - Copy is plain, short, with no em or en dashes.
@@ -39,10 +39,10 @@ Make a task list with these steps. Tell the user the scope in one line at the st
 3. **Collect.** Free first: closed deals (won, lost), calls, accounts, from the list tools. Then `ask_zime` for the moments, one question per 3 calls, calls named by title, date and recording id:
 "Give the exact verbatim statements about &lt;subject&gt; by someone outside our team, with speaker name, role and timestamp, and our team's reply. Keep transcription errors. Mark cuts with \[...\]. Skip statements under 6 words. If there was no reply, write N/A."
 Say "all deals our team closed", never "my deals". Keep each ask to 3 calls or fewer. Send independent asks in parallel. Add one meaning-based ask per subject for statements that never name it, capped at 12 rows. Use only calls with a mapped deal and an outside participant. Ask for the recorded win or loss reason of each closed deal, about 4 deals per ask.
-4. **Verify.** For every call you cite, fetch `get_transcript` (free, about 1 second, fetch in parallel, retry once). Then follow `references/build-steps.md` step 1 to check every quote against its transcript text. Use `qid` = `<item id>:buyer` or `<item id>:rep` to track which quote is which. Drop what fails. If a transcript cannot be fetched, drop its quotes.
+4. **Verify by code.** For every call you cite, fetch `get_transcript` (free, about 1 second, fetch in parallel, retry once) and save each as `<call_id>.txt`. Write `quotes.json` as `[{"id","call_id","quote"}]`, then run `python scripts/verify_quotes.py quotes.json transcripts/ verified.json`. Use `qid` = `<item id>:buyer` or `<item id>:rep`. Drop what fails. If a transcript cannot be fetched, drop its quotes.
 5. **Write the data file** following `references/data-schema.md`, with the sections for the type in `references/types.md`. Item ids are the slug of the title, so they stay the same on a refresh and Approve and Reject marks carry over. Put anything you could not confirm in `checks`.
-6. **Build.** Follow `references/build-steps.md` steps 2 and 3: it checks the data file and fills `references/artifact-template.md`'s template to produce the page. Fix every problem it finds and check again before building.
-7. **Publish.** Publish the page with the Artifact tool, title as in the data, icon `book` for a learning path and `file` otherwise. If an artifact for this type and subject exists, republish to the same slug and pass its read value as `shared_live`. Then declare capabilities (the declaration replaces the whole set):
+6. **Build.** `python scripts/build_artifact.py data.json out.html --quotes verified.json`. Fix every problem it lists. It drops quotes not verified.
+7. **Publish.** Publish `out.html` with the Artifact tool, title as in the data, icon `book` for a learning path and `file` otherwise. If an artifact for this type and subject exists, republish to the same slug and pass its read value as `shared_live`. Then declare capabilities (the declaration replaces the whole set):
    ```json
      {"db": {"rules": [{"path": "", "read": "view", "write": "admin"}, {"path": "review", "read": "view", "write": "interact"}]},
       "mcp": {"servers": [{"server": "Zime", "tools": ["list_meetings"]}]}, "downloads": {}}

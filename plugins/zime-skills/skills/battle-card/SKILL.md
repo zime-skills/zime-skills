@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "14"
-  zime-marketplace-version: 0.1.66
+  zime-skill-version: "15"
+  zime-marketplace-version: 0.1.70
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `14` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `15` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -129,24 +129,28 @@ Show the card as an artifact, not as chat text, and keep the chat reply to two
 or three lines (what was built, deal counts, credits used). If artifacts are
 not available, show the same content in the chat as tables.
 
-Build the page by following `references/build-steps.md`. Never type the page yourself:
+Build the page with the script. Never type the page yourself:
 
-1. Save the `data` object of the `battle_card_get` answer, exactly as it came:
-every section, block, row and suggestion, word for word. Add
-`"companyName": "<our company>"` only when the data has none.
-2. Follow `references/build-steps.md` exactly: it checks the data and fills
-`references/card-template.md`'s template to produce the page. If a check
-fails, fix the data from the tool's own answer and check again.
-3. Publish the page as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
+1. Save the `data` object of the `battle_card_get` answer to `card.json`,
+exactly as it came: every section, block, row and suggestion, word for
+word. Add `"companyName": "<our company>"` only when the data has none.
+2. Run `python scripts/build_card.py card.json out.html`. It checks the data,
+fills `assets/card-template.html` and writes the page. If it lists
+problems, fix `card.json` from the tool answer and run it again.
+3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
 battle card". When a page for this competitor already exists in this
 chat, update that page instead of making a new one.
-4. Let the page call Zime: declare its capabilities as
-`{"mcp": {"servers": [{"server": "Zime", "tools": ["battle_card_get", "battle_card_publish", "battle_card_versions", "battle_card_diff"]}]}}`
+4. Let the page save files and call Zime: declare its capabilities as
+`{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["battle_card_get", "battle_card_publish", "battle_card_versions", "battle_card_diff"]}]}}`
 (the artifact tool that declares capabilities; it replaces the whole set).
-Without `mcp` Refresh, Version history and Publish stay greyed out. If no
-such tool exists here, say so.
+Without `downloads` Export PDF cannot save inside Claude. Without `mcp`
+Refresh, Version history and Publish stay greyed out. If no such tool
+exists here, say so.
 
 `references/sample-card.json` is a made-up card that shows the shape.
+
+If you cannot run code, show the same content in the chat as tables with
+the four columns below. Do not type the page by hand.
 
 What the page shows, all of it from the data:
 
@@ -159,13 +163,15 @@ respond | What Zime suggests), Won and Lost rows with deal counts, the
 three follow-through boxes, and suggestion boxes with Approve and Reject.
 - Analyst perspective and Customer perspective: what analysts say, ratings
 on review sites and public review quotes, each with its source links.
-- Three buttons. They need the Zime connector in the viewer's own Claude; the
-page greys them out with a reason when it is missing.
+- Four buttons. They need the Zime connector in the viewer's own Claude; the
+page greys the first three out with a reason when it is missing.
   - Refresh: reads the card again from Zime and replaces the page.
   - Version history: lists every version from Zime. View opens one; What
   changed shows rows added, removed and changed from the version before.
   - Publish: shows the approved, pending and rejected counts Zime holds, then
   publishes after the viewer confirms. Company admins only.
+  - Export PDF: saves a designed PDF of the whole card (cover, counts, every
+  section as tables, page numbers). It works without the connector.
 - Approve and Reject on the page are not sent to Zime. When the user
 approves or rejects suggestions, the page shows one line to paste here
 ("Approve these battle card suggestions: ..."), and you save them.
@@ -214,7 +220,7 @@ that publishing shows the card to reps with the approved suggestions added.
 Ask "Publish it" or "Not yet" as a choice. After a clear yes, call again
 with `confirm: true`.
 3. After either step, call `battle_card_get` again and rebuild the same
-artifact following `references/build-steps.md`, so its statuses match.
+artifact with the script, so its statuses match.
 
 ## Routing
 

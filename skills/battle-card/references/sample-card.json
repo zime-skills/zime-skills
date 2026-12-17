@@ -224,8 +224,8 @@
               "source": "new",
               "title": "Setup effort",
               "lines": [
-                "\u201cSetup took our admin about two weeks.\u201d (example.com, sample reviewer)",
-                "\u201cThe recorder is solid, the coaching part we never used.\u201d (example.com, sample reviewer)"
+                "“Setup took our admin about two weeks.” (example.com, sample reviewer)",
+                "“The recorder is solid, the coaching part we never used.” (example.com, sample reviewer)"
               ],
               "links": [{ "title": "example.com", "url": "https://example.com/reviews" }]
             }
