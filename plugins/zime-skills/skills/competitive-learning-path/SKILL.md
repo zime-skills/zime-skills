@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "9"
-  zime-marketplace-version: 0.1.75
+  zime-skill-version: "10"
+  zime-marketplace-version: 0.1.76
 ---
 
 # Competitive learning path
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `9` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `10` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 A battle card is the summary. This skill builds the course from what sits under it: the closed won and lost deals in the date range, every call where the competitor or product came up, what buyers said word for word, how our reps answered, and our internal coaching. The page follows the Zime onboarding hub format: the subject on our calls, Watch, Talk track, a 30 day path, Practice, Quiz, Ask, Manager view and Sources.
 
@@ -45,13 +45,10 @@ Make a task list with these steps. The user may be away: tell them the scope in 
 8. **Look.** If Playwright is available, screenshot the subject tab, Talk track with one objection open, and Sources at 1200 and 390 px wide. Fix overflow or clipped text.
 9. **Publish.** Have the Artifact tool publish `out.html` with title "Zime vs &lt;subject&gt; learning path" and icon `book`. If a path for this subject already exists (search the user's artifacts by that title), republish to the same slug so links people already have keep working (if it is already shared, pass its current read value as `shared_live`). Then declare the page's capabilities (the declaration replaces the whole set, so send all of it; `downloads` lets Export save, `mcp` lets Refresh check Zime):
    ```json
-        {"db": {"rules": [{"path": "", "read": "view", "write": "admin"}, {"path": "progress", "read": "admin", "write": "admin"},
-          {"path": "progress/{self}", "read": "view", "write": "interact"}, {"path": "signoffs", "read": "view", "write": "admin"}]},
-         "user": {"scopes": ["profile"]}, "sample": {}, "downloads": {},
-        "mcp": {"servers": [{"server": "Zime", "tools": ["list_meetings", "artifact_publish"]}]}}
-   ```
-   ```
-   Version history saves itself: the first time an editor opens the page after a build, the page stores that build as the next version (v1, v2 and so on) in its own database. End the reply with one line asking the user to open the page once so this build is saved as a version. Say that Publish to Zime saves the path in Zime Documents as a PDF, that only company admins can do it, and that anyone else is told to ask their admin. A rebuild must update the same page (same title) to keep adding versions.
+         {"db": {"rules": [{"path": "", "read": "view", "write": "admin"}, {"path": "progress", "read": "admin", "write": "admin"},
+           {"path": "progress/{self}", "read": "view", "write": "interact"}, {"path": "signoffs", "read": "view", "write": "admin"}]},
+          "user": {"scopes": ["profile"]}, "sample": {}, "downloads": {},
+         "mcp": {"servers": [{"server": "Zime", "tools": ["list_meetings", "artifact_publish"]}]}}
    ```
 10. **Reply** in three or four lines: what was built (deals, calls, quotes), the `checks` the user should resolve before reps use it, and two things the manager does next on the page: share it with reps from the page's own Share menu, and paste each Zime role play link on the Practice tab. Do not repeat the link; the artifact card shows it. Do not edit the battle card.
 

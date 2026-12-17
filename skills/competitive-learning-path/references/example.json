@@ -6,14 +6,14 @@
   "eyebrow": "Sample learning path: Callwise",
   "title": "Sell when the buyer already owns Callwise",
   "accent": "already",
-  "lede": "This is a made up example. Callwise, the accounts, the people and every quote are invented to show the shape of a finished path."
+  "lede": "Made up example. Callwise, the accounts, the people and every quote are invented to show the shape of a finished path."
  },
- "opensIntro": "When buyers already own Callwise, these are the gaps they name. Each one is an opening for discovery.",
+ "opensIntro": "When buyers already own Callwise, these are the gaps they name.",
  "card": {
   "version": 1,
-  "deals": 4,
-  "won": 2,
-  "lost": 2,
+  "deals": 1,
+  "won": 1,
+  "lost": 0,
   "from": "2026-03-01",
   "to": "2026-05-31"
  },
@@ -24,55 +24,6 @@
    "Northwind Freight",
    "won",
    "https://example.com/recordings/1001"
-  ],
-  "nw2": [
-   "2026-03-18",
-   "Northwind demo (sample)",
-   "Northwind Freight",
-   "won",
-   "https://example.com/recordings/1002"
-  ],
-  "bp1": [
-   "2026-04-02",
-   "Bluepeak discovery (sample)",
-   "Bluepeak Health",
-   "lost",
-   "https://example.com/recordings/1003"
-  ],
-  "bp2": [
-   "2026-04-16",
-   "Bluepeak pricing review (sample)",
-   "Bluepeak Health",
-   "lost",
-   "https://example.com/recordings/1004"
-  ],
-  "hv1": [
-   "2026-04-22",
-   "Harborvale first call (sample)",
-   "Harborvale Software",
-   "lost",
-   "https://example.com/recordings/1005"
-  ],
-  "tk1": [
-   "2026-05-06",
-   "Tessaline demo (sample)",
-   "Tessaline Robotics",
-   "open",
-   "https://example.com/recordings/1006"
-  ],
-  "mc1": [
-   "2026-05-12",
-   "Quarterly review with Marrowcroft (sample)",
-   "Marrowcroft Energy",
-   "customer",
-   "https://example.com/recordings/1007"
-  ],
-  "in1": [
-   "2026-05-20",
-   "Internal deal review (sample)",
-   "Internal",
-   "internal",
-   "https://example.com/recordings/1008"
   ]
  },
  "q": {
@@ -84,14 +35,6 @@
    "buyer",
    "We bought Callwise two years ago. It records everything, but nobody opens the summaries after the first week."
   ],
-  "ana2": [
-   "nw1",
-   455,
-   "00:07:35",
-   "Ana Rivera, VP Sales",
-   "buyer",
-   "My managers still ask reps what happened on the call. So what did we pay for?"
-  ],
   "dev1": [
    "nw1",
    500,
@@ -99,158 +42,6 @@
    "Dev Sample, Account Executive",
    "rep",
    "Before I show anything, how would your CRO describe what is still missing after Callwise?"
-  ],
-  "ana3": [
-   "nw2",
-   1220,
-   "00:20:20",
-   "Ana Rivera, VP Sales",
-   "buyer",
-   "If this only gives me another dashboard, I am not interested. I have dashboards."
-  ],
-  "dev2": [
-   "nw2",
-   1260,
-   "00:21:00",
-   "Dev Sample, Account Executive",
-   "rep",
-   "Fair. Let me show you one deal from your own pipeline and what the rep should do next, not a dashboard."
-  ],
-  "dev3": [
-   "nw2",
-   1700,
-   "00:28:20",
-   "Dev Sample, Account Executive",
-   "rep",
-   "I will be plain about the limit. If a call covers several accounts, we will get some of it wrong until we tune it with you."
-  ],
-  "omar1": [
-   "bp1",
-   300,
-   "00:05:00",
-   "Omar Field, Revenue Operations",
-   "buyer",
-   "Callwise already scores our qualification framework. Why would I add a second tool for that?"
-  ],
-  "lee1": [
-   "bp1",
-   345,
-   "00:05:45",
-   "Lee Sample, Account Executive",
-   "rep",
-   "We do more than that. We are far more accurate than Callwise."
-  ],
-  "omar2": [
-   "bp1",
-   380,
-   "00:06:20",
-   "Omar Field, Revenue Operations",
-   "buyer",
-   "Everyone says they are more accurate. Show me on our calls."
-  ],
-  "omar3": [
-   "bp2",
-   900,
-   "00:15:00",
-   "Omar Field, Revenue Operations",
-   "buyer",
-   "One of your screens looked a lot like the Callwise forecast view, with the dots per deal."
-  ],
-  "lee2": [
-   "bp2",
-   940,
-   "00:15:40",
-   "Lee Sample, Account Executive",
-   "rep",
-   "It looks similar, yes. The difference is what sits behind each dot. Can I show you one built from your own playbook?"
-  ],
-  "omar4": [
-   "bp2",
-   1500,
-   "00:25:00",
-   "Omar Field, Revenue Operations",
-   "buyer",
-   "Our renewal with Callwise is in eight months. I cannot justify paying twice until then."
-  ],
-  "jo1": [
-   "hv1",
-   250,
-   "00:04:10",
-   "Jo Mercer, Head of Enablement",
-   "buyer",
-   "My new CRO used Callwise at her last company and she wants it here."
-  ],
-  "lee3": [
-   "hv1",
-   290,
-   "00:04:50",
-   "Lee Sample, Account Executive",
-   "rep",
-   "What did she like most about it there? I would start from that."
-  ],
-  "jo2": [
-   "hv1",
-   600,
-   "00:10:00",
-   "Jo Mercer, Head of Enablement",
-   "buyer",
-   "We could build this ourselves on top of the Callwise transcripts."
-  ],
-  "lee4": [
-   "hv1",
-   640,
-   "00:10:40",
-   "Lee Sample, Account Executive",
-   "rep",
-   "You could. Who would keep it current when your playbook changes next quarter?"
-  ],
-  "kim1": [
-   "tk1",
-   800,
-   "00:13:20",
-   "Kim Okafor, Sales Director",
-   "buyer",
-   "Callwise took us five months to roll out. I do not have five months."
-  ],
-  "dev4": [
-   "tk1",
-   840,
-   "00:14:00",
-   "Dev Sample, Account Executive",
-   "rep",
-   "Understood. What would you need to see working in the first two weeks to call it a success?"
-  ],
-  "sam1": [
-   "mc1",
-   1100,
-   "00:18:20",
-   "Sam Whitlow, CRO",
-   "buyer",
-   "With Callwise I never saw anything that changed what reps did on the next call."
-  ],
-  "sam2": [
-   "mc1",
-   1150,
-   "00:19:10",
-   "Sam Whitlow, CRO",
-   "buyer",
-   "What changed for us was the prompt before the call, in the tool reps already use."
-  ],
-  "c1": [
-   "in1",
-   120,
-   "00:02:00",
-   "Priya Sample, Sales Manager",
-   "coach",
-   "Do not open by attacking Callwise. Ask what they still do not get from it, then stop talking."
-  ],
-  "c2": [
-   "in1",
-   200,
-   "00:03:20",
-   "Priya Sample, Sales Manager",
-   "coach",
-   "Never say we are more accurate unless you can show it on their own calls."
   ]
  },
  "deals": [
@@ -261,25 +52,7 @@
    "amount": "$40,000",
    "owner": "Dev Sample",
    "url": "https://example.com/deals/2001",
-   "story": "Callwise was in place but summaries went unread. Dev asked how the CRO would describe the gap, showed one deal from their own pipeline and stated a limit plainly."
-  },
-  {
-   "name": "Bluepeak Health",
-   "outcome": "lost",
-   "close": "2026-05-02",
-   "amount": "Not recorded",
-   "owner": "Lee Sample",
-   "url": "https://example.com/deals/2002",
-   "story": "The buyer said Callwise already scored their framework and one screen looked like its forecast view. A renewal eight months out was raised. No loss reason is recorded."
-  },
-  {
-   "name": "Harborvale Software",
-   "outcome": "lost",
-   "close": "2026-05-09",
-   "amount": "Not recorded",
-   "owner": "Lee Sample",
-   "url": "https://example.com/deals/2003",
-   "story": "A new CRO preferred Callwise from a past company, and the buyer talked about building on its transcripts. No loss reason is recorded."
+   "story": "Callwise was in place but summaries went unread. Dev asked how the CRO would describe the gap."
   }
  ],
  "obj": [
@@ -287,142 +60,38 @@
    "id": "have",
    "title": "\"We already have Callwise\"",
    "say": [
-    "ana1",
-    "ana2",
-    "omar1"
+    "ana1"
    ],
    "reply": [
-    "dev1",
-    "lee1"
+    "dev1"
    ],
-   "lesson": "Buyers who own Callwise mostly use it to record and summarize. Ask what they still do not get from it before you claim anything.",
+   "lesson": "Buyers who own Callwise mostly use it to record and summarize. Ask what they still do not get from it first.",
    "do": "Ask how the CRO would describe the gap, as Dev did at Northwind Freight (won).",
-   "dont": "Do not claim to be more accurate. At Bluepeak Health (lost) the buyer asked for proof straight away."
-  },
-  {
-   "id": "same",
-   "title": "\"This looks like Callwise\"",
-   "say": [
-    "omar3",
-    "ana3"
-   ],
-   "reply": [
-    "lee2",
-    "dev2"
-   ],
-   "lesson": "Agree that it looks similar, then show one thing built from the buyer's own playbook or pipeline.",
-   "do": "Show one deal from their pipeline and the next step for the rep.",
-   "dont": "Do not argue that the screens are different."
-  },
-  {
-   "id": "build",
-   "title": "\"We will build it on Callwise transcripts\"",
-   "say": [
-    "jo2"
-   ],
-   "reply": [
-    "lee4"
-   ],
-   "lesson": "Do not dispute that they can build it. Ask who keeps it current.",
-   "do": "Ask who owns upkeep when the playbook changes.",
-   "dont": "Do not say it cannot be built."
-  },
-  {
-   "id": "leader",
-   "title": "\"Our leader prefers Callwise\"",
-   "say": [
-    "jo1"
-   ],
-   "reply": [
-    "lee3"
-   ],
-   "lesson": "Find out what the leader valued, and start from that.",
-   "do": "Ask what the leader liked most about it.",
-   "dont": "Do not go around the leader."
+   "dont": "Do not claim to be more accurate without proof on the buyer's own calls."
   }
  ],
  "opens": [
   [
    "Summaries go unread",
    "ana1"
-  ],
-  [
-   "Managers still ask reps",
-   "ana2"
-  ],
-  [
-   "Did not change the next call",
-   "sam1"
-  ],
-  [
-   "Slow to roll out",
-   "kim1"
   ]
  ],
- "wins": [
-  [
-   "Discovery before claims.",
-   "At Northwind Freight (won) the first question was how the CRO would describe the gap."
-  ],
-  [
-   "Stating limits plainly.",
-   "Dev named what would be inaccurate at first, in the Northwind demo."
-  ],
-  [
-   "In the tool reps already use.",
-   "The Marrowcroft Energy CRO said the prompt before the call is what changed behavior."
-  ]
- ],
+ "wins": [],
  "discovery": [
-  "What do you get from Callwise today, and what do you still not get?",
-  "How would your CRO describe what is missing?",
-  "Who opens the call summaries after the first week?",
-  "What has to change on the next call for this to be worth it?",
-  "When is your Callwise renewal, and who decides?"
+  "What do you get from Callwise today, and what do you still not get?"
  ],
- "coach": [
-  "c1",
-  "c2"
- ],
+ "coach": [],
  "clips": [
   [
    "ana1",
    "Why summaries went unread",
    "The won deal starts with this gap."
-  ],
-  [
-   "dev1",
-   "The opening question",
-   "Discovery before any claim."
-  ],
-  [
-   "lee1",
-   "A claim that backfired",
-   "The buyer asks for proof in the next line."
-  ],
-  [
-   "lee2",
-   "Agreeing it looks similar",
-   "Then offering one view from the buyer's playbook."
-  ],
-  [
-   "sam2",
-   "What changed for a customer",
-   "The prompt before the call."
   ]
  ],
  "checks": [
   [
    "Sample data.",
-   "Every name, quote, amount and link in this file is made up. Do not show it to a customer or a rep as real."
-  ],
-  [
-   "Deal count.",
-   "The sample card counts 4 closed deals. Only 3 are verified on calls here, to show how a mismatch is reported."
-  ],
-  [
-   "Accuracy claim.",
-   "A rep said \"far more accurate than Callwise\". No source backs it, so it stays out of the lessons."
+   "Every name, quote, amount and link in this file is made up."
   ]
  ],
  "askPlaceholder": "The buyer says Callwise already scores their framework. What worked when that came up?",
@@ -433,23 +102,9 @@
     [
      "l1",
      "Read Callwise on our calls",
-     "The three deals and the gaps buyers name.",
+     "The deal and the gap buyers name.",
      2,
      "#comp"
-    ],
-    [
-     "l2",
-     "Watch the Northwind moments",
-     "Why summaries went unread, and the opening question.",
-     4,
-     "#watch"
-    ],
-    [
-     "l3",
-     "Study the four objections",
-     "Read each buyer quote and our reply on the Talk track tab.",
-     7,
-     "#talk"
     ],
     [
      "qz",
@@ -461,48 +116,8 @@
    ]
   ],
   [
-   "Days 11 to 20: practice the conversation",
-   [
-    [
-     "p1",
-     "Role play: summaries nobody reads",
-     "On the Practice tab.",
-     13,
-     "#practice"
-    ],
-    [
-     "p2",
-     "Role play: \"This looks like Callwise\"",
-     "On the Practice tab.",
-     16,
-     "#practice"
-    ],
-    [
-     "p3",
-     "Role play: the leader who prefers Callwise",
-     "On the Practice tab.",
-     18,
-     "#practice"
-    ],
-    [
-     "a1",
-     "Assignment: your discovery plan",
-     "Five questions you will ask, and what a good answer sounds like. Paste a doc link.",
-     20,
-     0,
-     true
-    ]
-   ]
-  ],
-  [
    "Days 21 to 30: use it on live deals",
    [
-    [
-     "r1",
-     "Run the discovery questions on a live deal",
-     "Ask what they do not get from Callwise before you claim anything.",
-     25
-    ],
     [
      "so",
      "Manager sign off",
@@ -519,40 +134,11 @@
    "Based on Northwind Freight (won). You own Callwise. It records every call, but nobody opens the summaries.",
    [
     "Asks how the CRO would describe the gap",
-    "Shows one deal, not a dashboard",
     "States one limit plainly"
    ],
    [
     "ana1",
     "dev1"
-   ]
-  ],
-  [
-   "same",
-   "\"This looks like Callwise\"",
-   "Based on Bluepeak Health (lost). One screen in the demo looks like the Callwise forecast view to you.",
-   [
-    "Agrees it looks similar",
-    "Shows one view built from the buyer's playbook",
-    "Makes no accuracy claim"
-   ],
-   [
-    "omar3",
-    "lee2"
-   ]
-  ],
-  [
-   "leader",
-   "The leader who prefers Callwise",
-   "Based on Harborvale Software (lost). Your new CRO used Callwise before and wants it again.",
-   [
-    "Asks what the leader liked most",
-    "Does not go around the leader",
-    "Agrees a next step with the champion"
-   ],
-   [
-    "jo1",
-    "lee3"
    ]
   ]
  ],
@@ -564,56 +150,6 @@
     "Nobody opened them after the first week",
     "They were in the wrong language",
     "They cost extra"
-   ],
-   1
-  ],
-  [
-   "What did Dev ask before showing anything at Northwind Freight?",
-   [
-    "What the budget was",
-    "How the CRO would describe what is still missing",
-    "Who else they were evaluating",
-    "When the renewal was"
-   ],
-   1
-  ],
-  [
-   "What happened after a rep said \"far more accurate than Callwise\"?",
-   [
-    "The buyer agreed",
-    "The buyer asked to see it on their own calls",
-    "The buyer ended the call",
-    "The buyer asked for a discount"
-   ],
-   1
-  ],
-  [
-   "How did the rep answer \"it looks like the Callwise forecast view\"?",
-   [
-    "Denied it",
-    "Agreed it looks similar and offered a view from the buyer's playbook",
-    "Changed the subject",
-    "Offered a lower price"
-   ],
-   1
-  ],
-  [
-   "What question answered \"we will build it on Callwise transcripts\"?",
-   [
-    "How much will that cost?",
-    "Who would keep it current when your playbook changes?",
-    "Do you have engineers?",
-    "Why would you do that?"
-   ],
-   1
-  ],
-  [
-   "What does internal coaching say not to do?",
-   [
-    "Ask discovery questions",
-    "Open by attacking Callwise",
-    "State limits",
-    "Show the buyer's own deal"
    ],
    1
   ]
