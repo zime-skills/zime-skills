@@ -1,11 +1,11 @@
 {
-  "name": "zime-skill",
+  "name": "zime-skills",
   "description": "Open-source GTM skills for Claude: call prep, follow-ups, deal and account reviews, competitive intel, sales assets and CS handovers, grounded in your real calls and CRM through the Zime MCP connector. Requires a Zime account.",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.77",
   "license": "MIT",
   "author": {
-    "name": "Zime",
+    "name": "Zime, Inc.",
     "url": "https://zime.ai"
   },
   "homepage": "https://zime.ai/gtm-skills",
