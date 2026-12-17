@@ -1,3 +1,8 @@
+# Artifact page template
+
+The literal HTML of the artifact page, used by every type (battle_card, playbook, product, learning_path). It holds two placeholder tokens, each appearing exactly once: `__TITLE__` and `__DATA__`. Do not edit anything inside the fenced block below; copy it exactly when building a page.
+
+```html
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
@@ -271,3 +276,5 @@ window.addEventListener('hashchange',function(){var h=location.hash.replace('#t-
 render();
 (async function(){try{mcp=await claude.use('mcp')}catch(e){mcp=null}try{dl=await claude.use('downloads')}catch(e){dl=null}await loadDb()})();
 </script></body></html>
+
+```
