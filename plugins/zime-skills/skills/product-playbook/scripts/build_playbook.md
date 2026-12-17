@@ -1,3 +1,8 @@
+Product playbook build script. Before running it, copy everything between the \`\`\`python fence below into a new file `scripts/build_playbook.py` in your working directory, unchanged.
+
+
+
+```python
 import re
 #!/usr/bin/env python3
 """Check the playbook data and build the page.
@@ -255,3 +260,9 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     main(sys.argv[1], sys.argv[2])
+
+```
+
+
+
+&nbsp;
