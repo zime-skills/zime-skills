@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "17"
-  zime-marketplace-version: 0.1.64
+  zime-skill-version: "18"
+  zime-marketplace-version: 0.1.65
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `17` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `18` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -39,7 +39,7 @@ This is not Zime's Playbooks page. That page holds stage checklists that Zime sc
 │  + Confirmed, missing, calls disagree, not heard on calls        │
 │  + Public pages for the product line and proof                   │
 ├─────────────────────────────────────────────────────────────────┤
-│  STEP 5: PAGE (scripts/build_playbook.py + template)             │
+│  STEP 5: PAGE (references/build-steps.md + template)             │
 ├─────────────────────────────────────────────────────────────────┤
 │  NOT THIS SKILL (route away)                                     │
 │  ✗ One competitor, head to head      → battle-card               │
@@ -131,7 +131,7 @@ Use the answers for `stage.brief`: `goal`, `joins`, `exit` (what was true on dea
 
 **Lost deals.** If the first answer names no lost deal, ask once: "Which deals where &lt;product&gt; was discussed were closed lost or went quiet, and what did the buyer say last?" Use what it finds in Objections and Competitors.
 
-**One deal list, one set of counts.** The count tiles and the rows must agree. Keep one list of deals for the whole run: start with the first answer, and add every deal a later answer quotes, with its outcome. `deals.won`, `deals.lost` and `deals.open` count that final list, so a deal quoted as won on any row is counted as won. Never leave a tile at 0 while a row quotes a deal with that outcome. A row's `deals` counts only deals on that list that the row's own answer named; never copy a larger number from an answer (for example "128 deals" from a wider question), and leave `deals` out when you cannot name the deals. When Ask Zime says its list is partial, say in `checks` that the counts are a minimum. The build script refuses a page whose rows quote more won, lost or open deals than the tiles count, or a row with more deals than the playbook.
+**One deal list, one set of counts.** The count tiles and the rows must agree. Keep one list of deals for the whole run: start with the first answer, and add every deal a later answer quotes, with its outcome. `deals.won`, `deals.lost` and `deals.open` count that final list, so a deal quoted as won on any row is counted as won. Never leave a tile at 0 while a row quotes a deal with that outcome. A row's `deals` counts only deals on that list that the row's own answer named; never copy a larger number from an answer (for example "128 deals" from a wider question), and leave `deals` out when you cannot name the deals. When Ask Zime says its list is partial, say in `checks` that the counts are a minimum. The check in `references/build-steps.md` refuses a page whose rows quote more won, lost or open deals than the tiles count, or a row with more deals than the playbook.
 
 **Discovery never stays empty without a transcript check.** If Ask Zime finds no discovery questions, take the earliest recorded call of up to 3 won deals from the first answer, read each with `get_transcript`, and pull the questions our rep asked in the first third of the call, with the buyer's answer when there is one.
 
@@ -193,12 +193,10 @@ Rules for public content: our words, at most one short quote per page, every row
 
 ### Step 5: build and publish
 
-1. Write `playbook.json` and run `python scripts/build_playbook.py playbook.json out.html`. Fix every problem it lists in the data and run it again. It prints lines per section and the split by source.
-2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook" ("&lt;product&gt; &lt;stage label&gt; playbook" for one stage, for example "ZTNA MQL playbook"), icon `book`. Before publishing, search the user's artifacts for a page with that exact title (list artifacts, query by title). If one exists, whether it came from this chat or an earlier one, republish to that artifact so the link and its version history stay. Only a title with no match makes a new page.
+1. Write `playbook.json` and follow `references/build-steps.md`: it checks the data and fills `references/playbook-template.md`'s template to produce the page. Fix every problem it finds in the data and check again before building. Work out the lines-per-section and split-by-source numbers yourself (see `references/build-steps.md` section 7) for the reply.
+2. Publish the page with the artifact tool: title "&lt;product&gt; playbook" ("&lt;product&gt; &lt;stage label&gt; playbook" for one stage, for example "ZTNA MQL playbook"), icon `book`. Before publishing, search the user's artifacts for a page with that exact title (list artifacts, query by title). If one exists, whether it came from this chat or an earlier one, republish to that artifact so the link and its version history stay. Only a title with no match makes a new page.
 3. Declare the artifact's capabilities so Export, Refresh, Publish to Zime, Version history and saved reviews work: `{"downloads": {}, "mcp": {"servers": [{"server": "Zime", "tools": ["list_meetings", "artifact_publish"]}]}, "db": {"rules": [{"path": "reviews", "read": "view", "write": "admin"}, {"path": "versions", "read": "view", "write": "admin"}, {"path": "vdata", "read": "view", "write": "admin"}]}}`. The declaration replaces the whole set, so always send all of it. A republish keeps the declaration; declare again only for a new page, or for a page made before the Publish button, so it can call `artifact_publish`.
 4. Version history saves itself: the first time an editor opens the page after a build, the page stores that build as the next version (v1, v2 and so on) in its own database. End the reply with one line asking the user to open the page once so this build is saved as a version. Say that Version history lists every build of the page, and that a rebuild must update the same page (same title) to keep adding versions. Say that Publish to Zime saves the approved lines in Zime Documents as a PDF, that only company admins can do it, and that anyone else is told to ask their admin.
-
-Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA__` with the JSON (write each `<` inside it as `<`), and `__TITLE__` with the title. Change nothing else, and say the page was assembled by hand.
 
 ### Outcomes
 
@@ -211,7 +209,7 @@ Where code cannot be run: read `assets/playbook-template.html`, replace `__DATA_
 
 ## Output
 
-The page, built from `assets/playbook-template.html`:
+The page, built from `references/playbook-template.md`:
 
 - Dark header with the Zime logo, Refresh, Version history and Export (PDF and CSV). Version history lists every build of the page (v1, v2 and so on, kept in the page database, nothing in Zime): View, Compare with the one before, and Restore as a new version. Refresh lists recorded calls since the build (read only, no credits) and gives a rebuild command to paste in Claude.
 - Approve and Reject on every "What to do" and every add or change line, a reviewed counter with "Approve all" and a "needs review" filter on Overview, each section and "Add or change". The export carries each line's review state. Never mark a line approved or rejected yourself.
@@ -232,8 +230,8 @@ Check first: [the one or two most important items from checks].
 Rules:
 
 - The split by source is reported as counted. Do not steer it toward a target mix.
-- The add or change numbers are the ones the build script prints under "Document check". Never count them another way.
-- A number of deals inside any sentence (summary, key points, a line's text, "What to do") counts only deals from the playbook's own deal list. The build script rejects a larger number.
+- The add or change numbers are the ones `references/build-steps.md` section 7 works out ("Document check" counts). Never count them another way.
+- A number of deals inside any sentence (summary, key points, a line's text, "What to do") counts only deals from the playbook's own deal list. The check in `references/build-steps.md` rejects a larger number.
 - `asked` lists every Ask Zime question exactly as sent, in order: both questions per section, the second pass, the stage questions and the lost-deal question. Never a selection.
 - Do not paste the playbook into the chat, and do not repeat the page's link when the app already shows the page as a card.
 
