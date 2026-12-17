@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
   zime-skill-version: "1"
-  zime-marketplace-version: 0.1.77
+  zime-marketplace-version: 0.1.78
 ---
 
 # Enablement library
