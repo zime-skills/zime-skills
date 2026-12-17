@@ -23,10 +23,17 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install the judge's SDK
+        working-directory: .github/quality-gate
+        run: npm install --no-audit --no-fund --silent
+
       - name: Check the changed files
         working-directory: .github/quality-gate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          # Optional. Without it the LLM judge is skipped and only the
+          # deterministic rules run. Add it under Settings > Secrets.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node check.mjs
