@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "7"
-  zime-marketplace-version: 0.1.68
+  zime-skill-version: "8"
+  zime-marketplace-version: 0.1.69
 ---
 
 # Competitive learning path
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `7` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `8` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 A battle card is the summary. This skill builds the course from what sits under it: the closed won and lost deals in the date range, every call where the competitor or product came up, what buyers said word for word, how our reps answered, and our internal coaching. The page follows the Zime onboarding hub format: the subject on our calls, Watch, Talk track, a 30 day path, Practice, Quiz, Ask, Manager view and Sources.
 
@@ -21,7 +21,7 @@ A battle card is the summary. This skill builds the course from what sits under 
 
 ## Design
 
-`references/lms-template.md` holds the onboarding hub design: dark header and hero, sticky tabs, white content, hairline rows, 6px corners, one square accent. Do not restyle it, swap fonts or colours, or add sections it does not have. The page is shared with the page's own Share menu, and the Manager view tab shows the owner and editors each rep's progress.
+`assets/lms-template.html` is the onboarding hub design: dark header and hero, sticky tabs, white content, hairline rows, 6px corners, one square accent. Do not restyle it, swap fonts or colours, or add sections it does not have. The page is shared with the page's own Share menu, and the Manager view tab shows the owner and editors each rep's progress.
 
 ## The line this skill holds
 
@@ -41,9 +41,9 @@ Make a task list with these steps. The user may be away: tell them the scope in 
 4. **Verbatim exchanges.** Batch 3 to 6 calls per `ask_zime` question, naming each call by title, date and recording id: "Give the exact verbatim statements about &lt;subject&gt; with speaker names, role and timestamps, and our rep's exact reply, from these calls: ...". Do the closed deals first, then the strongest open or customer calls, then internal calls ("what guidance did the team give on positioning against &lt;subject&gt;"). Send independent questions in parallel. For each closed deal, also ask for the recorded loss or win reason.
 5. **Check the card.** Ask `ask_zime` for the call behind each card line. If a line is attributed to the wrong side (for example a rep's demo words recorded as a buyer's), add it to `checks`.
 6. **Write the data file** following `references/data-schema.md`. Group quotes into objections (what buyers said, how reps answered, do and don't), openings (gaps buyers name), where we win, discovery questions from what worked or what coaching recommended, role plays "Based on &lt;account&gt; (&lt;outcome&gt;)", and a quiz whose every answer is provable from a quote. Keep our copy short, plain and free of em and en dashes. Be crisp: page headings and titles are plain labels of 1 to 4 words with no subtitle or helper line; each point appears once; one quote or line per point unless a second adds new information; put every doubt in `checks`, not in the lessons.
-7. **Build.** Follow `references/build-steps.md`: it checks the data file and fills `references/lms-template.md`'s template to produce the page. Fix every problem it finds and check again before building. It also flags quotes you collected but never showed anywhere: use the good ones or drop them.
+7. **Build.** Run `python scripts/build_path.py data.json out.html`. Fix every problem it lists and run it again. It names quotes you collected but never showed: use the good ones or drop them.
 8. **Look.** If Playwright is available, screenshot the subject tab, Talk track with one objection open, and Sources at 1200 and 390 px wide. Fix overflow or clipped text.
-9. **Publish.** Have the Artifact tool publish the page with title "Zime vs &lt;subject&gt; learning path" and icon `book`. If a path for this subject already exists (search the user's artifacts by that title), republish to the same slug so links people already have keep working (if it is already shared, pass its current read value as `shared_live`). Then declare the page's capabilities (the declaration replaces the whole set, so send all of it; `downloads` lets Export save, `mcp` lets Refresh check Zime):
+9. **Publish.** Have the Artifact tool publish `out.html` with title "Zime vs &lt;subject&gt; learning path" and icon `book`. If a path for this subject already exists (search the user's artifacts by that title), republish to the same slug so links people already have keep working (if it is already shared, pass its current read value as `shared_live`). Then declare the page's capabilities (the declaration replaces the whole set, so send all of it; `downloads` lets Export save, `mcp` lets Refresh check Zime):
    ```json
       {"db": {"rules": [{"path": "", "read": "view", "write": "admin"}, {"path": "progress", "read": "admin", "write": "admin"},
         {"path": "progress/{self}", "read": "view", "write": "interact"}, {"path": "signoffs", "read": "view", "write": "admin"}]},
