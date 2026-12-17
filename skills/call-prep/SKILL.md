@@ -2,12 +2,13 @@
 name: call-prep
 description: "Builds a quick prep note before an upcoming call. Shows the biggest risk, and 2-3 things to do. Only works for your own upcoming meetings."
 license: MIT
-"zime:skill-id": dfeec687-3057-43fb-abc0-bb0c46256665
-"zime:tag": workflow
-"zime:roles": ae,se
-"zime:visibility": global
-"zime:skill-version": 1
-"zime:marketplace-version": 0.1.20
+metadata:
+  zime-skill-id: dfeec687-3057-43fb-abc0-bb0c46256665
+  zime-tag: workflow
+  zime-roles: ae,se
+  zime-visibility: global
+  zime-skill-version: "1"
+  zime-marketplace-version: 0.1.20
 ---
 
 # Call Prep

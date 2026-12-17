@@ -2,12 +2,13 @@
 name: daily-briefing
 description: "Gives you your day at a glance. Today's meetings, what changed on your deals, and what needs attention now."
 license: MIT
-"zime:skill-id": aa4d7a1f-2f3c-4c5d-be5f-6d7cec6f6816
-"zime:tag": workflow
-"zime:roles": ae,bdr
-"zime:visibility": global
-"zime:skill-version": 1
-"zime:marketplace-version": 0.1.20
+metadata:
+  zime-skill-id: aa4d7a1f-2f3c-4c5d-be5f-6d7cec6f6816
+  zime-tag: workflow
+  zime-roles: ae,bdr
+  zime-visibility: global
+  zime-skill-version: "1"
+  zime-marketplace-version: 0.1.20
 ---
 
 # Daily Briefing

@@ -2,12 +2,13 @@
 name: review-call
 description: "Everything about one call or meeting, at whatever depth you need: the record, a structured recap, or the exact words. Use for \"when is my Acme call\", \"who was on the Northwind demo\", \"was it recorded\", \"what happened on the Acme call\", \"recap that call\", \"what did we agree\", \"get me the transcript\", or \"what exactly did they say about pricing\". Covers upcoming calendar meetings and past recorded calls alike, and says plainly when a meeting has no recording rather than substituting another call. Resolves which call you mean first, then answers at the depth the question asked for. One call at a time: for themes across many calls use competitive-intelligence, for an upcoming call's prep use call-prep, and for the follow-up email use follow-up."
 license: MIT
-"zime:skill-id": af945a16-edc8-4838-ac82-6b315a89527d
-"zime:tag": intelligence
-"zime:roles": ae,se,cs
-"zime:visibility": global
-"zime:skill-version": 1
-"zime:marketplace-version": 0.1.20
+metadata:
+  zime-skill-id: af945a16-edc8-4838-ac82-6b315a89527d
+  zime-tag: intelligence
+  zime-roles: ae,se,cs
+  zime-visibility: global
+  zime-skill-version: "1"
+  zime-marketplace-version: 0.1.20
 ---
 
 # Review Call
