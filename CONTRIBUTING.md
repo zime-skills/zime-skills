@@ -6,6 +6,8 @@ Thanks for helping make Claude better at go-to-market work. This guide explains 
 
 `plugins/*/skills/` is rendered by the Zime skills publisher from the Zime database, and every publish rebuilds it, together with a copy at the root `skills/` that ChatGPT, Codex, Cursor and Gemini read. **A pull request that edits either folder will be overwritten**, so please do not send one. The publisher also sets `version` and `name` in `plugins/*/.claude-plugin/plugin.json`; the other fields there (description, keywords, links) are kept across publishes and can be changed by pull request.
 
+The quality gate rejects a pull request that touches either folder on the file path alone, whatever the change contains. Even a one-line fix, such as swapping an embedded asset for a hosted one, fails the same way. Make the change in the Zime dashboard instead; the next publish carries it over.
+
 Pull requests are welcome for everything else: this guide, the README, issue templates.
 
 ## How to contribute a skill
