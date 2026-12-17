@@ -1,3 +1,8 @@
+# Learning path page template
+
+The literal HTML of the onboarding hub / learning path page. It holds two placeholder tokens, each appearing exactly once: `__TITLE__` and `__DATA__`. Do not edit anything inside the fenced block below; copy it exactly when building a page.
+
+```html
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
@@ -505,3 +510,5 @@ registerBuild();
 Promise.race([pick(), new Promise((r) => setTimeout(() => r({ data: EMB, db: null, vers: null }), 3500))]).then((p) => start(p.data, p.db, p.vers));
 </script>
 </body></html>
+
+```
