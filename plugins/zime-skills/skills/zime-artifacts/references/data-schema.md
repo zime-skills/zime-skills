@@ -38,3 +38,4 @@ One JSON object. `build_artifact.py` checks it and fills `counts.quotes_ok` and 
 - `tags` carry the source of anything not from a call, for example `public page: skan.ai`. Public page facts have no `evidence`.
 - No em or en dashes anywhere. Use a comma, colon or full stop.
 - Sample data in `example.json` is made up. Never copy it into a real build.
+
