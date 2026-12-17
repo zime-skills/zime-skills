@@ -2,13 +2,12 @@
 name: follow-up
 description: "Drafts the follow-up email after one call. Recaps what was agreed and states the next step, using only what was actually said. Always a draft for you to review before sending."
 license: MIT
-metadata:
-  "zime:skill-id": 92e9d1f2-67c9-43c2-9d25-26e6cefe69d0
-  "zime:tag": communication
-  "zime:roles": ae,bdr
-  "zime:visibility": global
-  "zime:skill-version": 1
-  "zime:marketplace-version": 0.1.20
+"zime:skill-id": 92e9d1f2-67c9-43c2-9d25-26e6cefe69d0
+"zime:tag": communication
+"zime:roles": ae,bdr
+"zime:visibility": global
+"zime:skill-version": 1
+"zime:marketplace-version": 0.1.20
 ---
 
 # Follow-up

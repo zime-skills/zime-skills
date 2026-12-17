@@ -2,13 +2,12 @@
 name: skill-builder
 description: "Builds a new Claude skill from a plain-language request, or tightens an existing one. Knows the Zime connector inside out, so a skill for calls, deals, accounts, pipeline or prep uses the right Zime tools and follows the same shape as every other Zime skill. Works for any other connector too, from a short profile of its tools. Use for \"make me a skill that…\", \"create a skill for…\", \"turn this prompt into a skill\", \"build a skill on top of Zime\", \"write a skill for the HubSpot connector\", \"improve this skill\", \"why isn't my skill triggering\", or \"package this as a .skill\". Not for running a skill: to prep a call, recap one, or review a deal, use those skills directly."
 license: MIT
-metadata:
-  "zime:skill-id": ca80a662-d53f-4b06-b391-c8e62151ce8f
-  "zime:tag": workflow
-  "zime:roles": ae,se,bdr,marketing,pm,cs
-  "zime:visibility": global
-  "zime:skill-version": 2
-  "zime:marketplace-version": 0.1.20
+"zime:skill-id": ca80a662-d53f-4b06-b391-c8e62151ce8f
+"zime:tag": workflow
+"zime:roles": ae,se,bdr,marketing,pm,cs
+"zime:visibility": global
+"zime:skill-version": 2
+"zime:marketplace-version": 0.1.20
 ---
 
 # Skill Builder
