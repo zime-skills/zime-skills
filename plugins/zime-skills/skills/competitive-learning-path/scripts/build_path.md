@@ -1,3 +1,8 @@
+Learning path build script. Before running it, copy everything between the \`\`\`python fence below into a new file `scripts/build_path.py` in your working directory, unchanged.
+
+
+
+```python
 #!/usr/bin/env python3
 """Check a learning path data file and build the page.
 
@@ -87,3 +92,9 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     main(sys.argv[1], sys.argv[2])
+
+```
+
+
+
+&nbsp;

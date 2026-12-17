@@ -1,3 +1,8 @@
+Learning path HTML template. Before running `scripts/build_path.py`, copy everything between the \`\`\`html fence below into a new file `assets/lms-template.html` in your working directory, unchanged.
+
+
+
+```html
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
@@ -505,3 +510,9 @@ registerBuild();
 Promise.race([pick(), new Promise((r) => setTimeout(() => r({ data: EMB, db: null, vers: null }), 3500))]).then((p) => start(p.data, p.db, p.vers));
 </script>
 </body></html>
+
+```
+
+
+
+&nbsp;
