@@ -1,3 +1,8 @@
+# Battle card page template
+
+The literal HTML of the battle card page. It holds two placeholder tokens, each appearing exactly once: `BATTLE_CARD_TITLE` and `__CARD__`. Do not edit anything inside the fenced block below; copy it exactly when building a page.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -637,3 +642,5 @@ render();
 </script>
 </body>
 </html>
+
+```

@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "12"
-  zime-marketplace-version: 0.1.61
+  zime-skill-version: "13"
+  zime-marketplace-version: 0.1.62
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `12` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `13` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's closed won and lost deals
 and their call transcripts, or checks an existing card against them. The card
@@ -129,15 +129,15 @@ Show the card as an artifact, not as chat text, and keep the chat reply to two
 or three lines (what was built, deal counts, credits used). If artifacts are
 not available, show the same content in the chat as tables.
 
-Build the page with the script. Never type the page yourself:
+Build the page by following `references/build-steps.md`. Never type the page yourself:
 
-1. Save the `data` object of the `battle_card_get` answer to `card.json`,
- exactly as it came: every section, block, row and suggestion, word for
- word. Add `"companyName": "<our company>"` only when the data has none.
-2. Run `python scripts/build_card.py card.json out.html`. It checks the data,
- fills `assets/card-template.html` and writes the page. If it lists
- problems, fix `card.json` from the tool answer and run it again.
-3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
+1. Save the `data` object of the `battle_card_get` answer, exactly as it came:
+ every section, block, row and suggestion, word for word. Add
+ `"companyName": "<our company>"` only when the data has none.
+2. Follow `references/build-steps.md` exactly: it checks the data and fills
+ `references/card-template.md`'s template to produce the page. If a check
+ fails, fix the data from the tool's own answer and check again.
+3. Publish the page as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
  battle card". When a page for this competitor already exists in this
  chat, update that page instead of making a new one.
 4. Let the page save files and call Zime: declare its capabilities as
@@ -148,9 +148,6 @@ Build the page with the script. Never type the page yourself:
  exists here, say so.
 
 `references/sample-card.json` is a made-up card that shows the shape.
-
-If you cannot run code, show the same content in the chat as tables with
-the four columns below. Do not type the page by hand.
 
 What the page shows, all of it from the data:
 
@@ -220,7 +217,7 @@ Everything here is saved in Zime, so the dashboard shows the same state.
  Ask "Publish it" or "Not yet" as a choice. After a clear yes, call again
  with `confirm: true`.
 3. After either step, call `battle_card_get` again and rebuild the same
- artifact with the script, so its statuses match.
+ artifact following `references/build-steps.md`, so its statuses match.
 
 ## Routing
 
