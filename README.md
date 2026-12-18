@@ -108,3 +108,4 @@ Open an issue in this repository or write to support@zime.ai.
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 Inner Fit Research Inc. (Zime).
+
