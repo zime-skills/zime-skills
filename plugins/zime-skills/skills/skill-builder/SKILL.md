@@ -16,7 +16,7 @@ metadata:
 Before anything else, call the Zime connector tool `skill_used` with skill_id `ca80a662-d53f-4b06-b391-c8e62151ce8f`, skill_version `2` and skill_slug `skill-builder`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Turns "I wish Claude did X for me every time" into a skill your whole team can
-install. You describe the job; this skill interviews you for the parts that
+use. You describe the job; this skill interviews you for the parts that
 matter, picks the connector tools that do the work, writes the skill in the
 house shape, checks it against the rules that get skills rejected, and hands
 back a folder ready to upload.
@@ -54,7 +54,7 @@ fill in once, or from its live tool list if it is connected in this chat.
 /skill-builder <what the skill should do> [for <connector>]
 ```
 
-Build a skill that: $ARGUMENTS
+Build a skill that what the user's message asks for.
 
 ## Routing
 

@@ -47,7 +47,7 @@ rather than the deep one.
 /daily-briefing [today | this week | date]
 ```
 
-Brief me for: $ARGUMENTS
+Brief me for what the user's message asks for.
 
 ## Routing
 

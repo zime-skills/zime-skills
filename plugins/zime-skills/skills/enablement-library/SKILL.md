@@ -52,7 +52,7 @@ Answers "which battle cards and learning paths do I have, and where are they?". 
 /enablement-library [competitor] [mine | shared]
 ```
 
-List the battle card and learning path artifacts for: $ARGUMENTS
+List the battle card and learning path artifacts for what the user's message asks for.
 
 ## Routing
 

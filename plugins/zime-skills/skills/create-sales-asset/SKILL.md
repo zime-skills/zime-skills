@@ -65,7 +65,7 @@ precisely why fabrication here is the most expensive.
 /create-sales-asset <asset type> for <account, deal, or competitor>
 ```
 
-Build: $ARGUMENTS
+Build what the user's message asks for.
 
 ## Routing
 

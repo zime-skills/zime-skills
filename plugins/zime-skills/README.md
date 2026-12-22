@@ -8,7 +8,7 @@ Browse the skills at https://zime.ai/gtm-skills. Source and license: MIT.
 
 These skills are for people who already have a Zime account. Zime records and analyses your sales calls and holds your CRM deals, accounts and contacts. The skills read that context through the Zime MCP connector at `https://mcp.zime.ai/mcp` so that Claude's answers come from your own calls and deals instead of guesses. Without a Zime account the skills have nothing to work from.
 
-The plugin bundles the connector configuration (`.mcp.json`). Claude asks you to sign in to Zime the first time a skill runs.
+The plugin bundles the connector configuration. Claude asks you to sign in to Zime the first time a skill runs.
 
 ## Recordings and the other people on your calls
 

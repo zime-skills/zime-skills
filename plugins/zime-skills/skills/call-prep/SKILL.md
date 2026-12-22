@@ -46,7 +46,7 @@ to resolve the right meeting and deliver what the agent returns.
 /call-prep <company or meeting> [+ when]
 ```
 
-Prep me for: $ARGUMENTS
+Prep me for what the user's message asks for.
 
 ## Routing
 

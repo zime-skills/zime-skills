@@ -52,13 +52,13 @@ Skills are scanned on save. Any of these rejects the version:
 - [ ] No link to a host other than `zime.ai` and its subdomains,
       `docs.anthropic.com` or `support.anthropic.com`. A skill can instruct
       Claude to send data to any URL it names, so everything else is blocked.
-- [ ] No credential-shaped strings: cloud access keys, tokens, private key
+- [ ] No secret-shaped strings: cloud access keys, tokens, private key
       blocks, or `password = "…"` style assignments, even as examples.
 - [ ] No instruction-override phrasing, even when describing what not to do.
       Write "answering from memory is a failure of this skill", not the
       override phrase itself.
 - [ ] No shell one-liners that pipe a download into a shell, and no paths to
-      system credential files.
+      system files that hold secrets.
 - [ ] No zero-width or bidirectional-override characters. Paste from plain
       text, not from a rich editor.
 

@@ -91,7 +91,7 @@ PM would flag each one, and proposes the smallest fix.
 /product-review <what to review> [+ context files or a call to read]
 ```
 
-Review this product: $ARGUMENTS
+Review this product what the user's message asks for.
 
 ## Quick start
 

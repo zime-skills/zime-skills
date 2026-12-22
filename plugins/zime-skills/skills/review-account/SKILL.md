@@ -91,7 +91,7 @@ not that the deal is clean.
 /review-account <account, deal, segment, rep, or window> [+ your angle]
 ```
 
-Review: $ARGUMENTS
+Review what the user's message asks for.
 
 ## Routing
 

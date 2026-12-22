@@ -18,7 +18,7 @@ and derive the checks from that action.
 | VAL value added | VAL-6 to 11 | VAL-5, 9, 10 | all | VAL-1, 3 | skip | VAL-3, 9 |
 | DAT data display | yes | yes | yes | DAT-9 | skip | yes |
 | MET metrics and charts | MET-1 to 5, 8 | MET-1, 2, 5 | MET-1, 8 | skip | skip | MET-1, 2 |
-| PIP pipeline and list | skip | yes | skip | skip | skip | skip |
+| PLN pipeline and list | skip | yes | skip | skip | skip | skip |
 | FLW flows and forms | skip | skip | skip | skip | yes | skip |
 | GEN generated output | skip | skip | GEN-2 | yes | skip | GEN-2 |
 | ACT action | yes | yes | yes | yes | yes | yes |
@@ -57,12 +57,12 @@ First five seconds: which rows need me now, and why?
 
 Extra checks:
 - Stage or status definitions are visible and match the owner's process
-  (PIP-1).
-- Staleness and "what changed since last review" are visible (PIP-2).
-- Attention rows surface at the top with a stated reason (PIP-3, PIP-7).
-- Each row supports a next step with owner and date (PIP-4).
+  (PLN-1).
+- Staleness and "what changed since last review" are visible (PLN-2).
+- Attention rows surface at the top with a stated reason (PLN-3, PLN-7).
+- Each row supports a next step with owner and date (PLN-4).
 - Group, sort and saved views exist for the roles that use it: rep, manager,
-  executive (PIP-5).
+  executive (PLN-5).
 - Totals shown on the page agree with each other as printed (DAT-2). Checks
   against the system of record go to the hand-off list.
 - Filters apply everywhere and persist (DAT-8).

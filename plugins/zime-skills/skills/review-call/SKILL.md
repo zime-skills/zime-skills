@@ -72,7 +72,7 @@ why no transcript exists.
 /review-call <company, topic, or attendee> [+ when] [+ what you want]
 ```
 
-Review the call: $ARGUMENTS
+Review the call what the user's message asks for.
 
 ## Choosing the depth
 

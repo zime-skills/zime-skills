@@ -40,7 +40,7 @@ UXC, CPY, DEM and DAT apply to everything; SRC applies only when the user
 
 brings their own source; VAL-1 to 5 and 8 apply to tools that suggest or
 
-compare; MET applies to anything with numbers or charts; PIP, FLW and GEN
+compare; MET applies to anything with numbers or charts; PLN, FLW and GEN
 
 apply to their own types. Examples below come from one document-redline
 
@@ -70,7 +70,7 @@ findings directly against Scope and Applicability above.
 - **DEM** — Demo and stakeholder readiness
 - **STA** — States and edges (any product)
 - **MET** — Metrics and charts (anything with numbers)
-- **PIP** — Pipeline and list workflows
+- **PLN** — Pipeline and list workflows
 - **FLW** — Flows, forms, onboarding
 - **GEN** — Generated output
 - **USE** — Role-specific usability
