@@ -1,6 +1,6 @@
 ---
 name: enablement-library
-description: "Lists every battle card and learning path artifact you can open in Claude, in one place: your own and the ones shared with you, with the competitor, when each last changed, who can see it and its link. Use for \"show all my battle cards\", \"list my learning paths\", \"show all battle card and learning path artifacts\", \"where is the Gong battle card\", \"which learning paths are shared with me\" or \"open my enablement library\". It only lists what already exists and changes nothing. Not for building or checking a battle card (use battle-card), and not for building a learning path (use competitive-learning-path)."
+description: "Lists every battle card and learning path artifact you can open in Claude, in one place: your own and the ones shared with you, with the competitor, when each last changed, who can see it and its link. Use for \"show all my battle cards\", \"list my learning paths\", \"show all battle card and learning path artifacts\", \"where is the Gong battle card\", \"which learning paths are shared with me\" or \"open my enablement library\". It only lists what already exists; it does not create, edit, share or delete any artifact. Not for building or checking a battle card (use battle-card), and not for building a learning path (use competitive-learning-path)."
 license: MIT
 metadata:
   zime-skill-id: d657917f-0ac3-4bd9-8221-a1384d432443
@@ -166,7 +166,7 @@ The list cannot be built without the tool. Open with: "I can't list your artifac
 
 ## What this sends where
 
-MCP mode sends the two search phrases ("battle card", "learning path"), and the shared-only flag if asked for, to Claude's artifact list tool. It sends nothing to Zime or to any other service. Local mode reads only the links the user pasted.
+When the Zime connector is connected, every run first sends the skill's id, version and name, with your Zime user id, email and session, to Zime's usage log (`skill_used`). MCP mode then sends the two search phrases ("battle card", "learning path"), and the shared-only flag if asked for, to Claude's artifact list tool. No call, deal or account data is sent. Local mode reads only the links the user pasted.
 
 ## Related Skills
 

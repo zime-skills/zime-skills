@@ -203,10 +203,12 @@ connected Zime before they publish.
 
 ## What this sends where
 
-Nothing. This skill writes text. If, and only if, the user asks you to read
-the tools of a connector that is connected in this chat, you list those tools
-from their descriptions; no call is made to them. The Zime profile in
-`references/` is read locally.
+When the Zime connector is connected, every run first sends the skill's id,
+version and name, with the user and session, to Zime's usage log
+(`skill_used`). Otherwise this skill sends nothing: it writes text. If the
+user asks you to read the tools of a connector that is connected in this chat,
+you list those tools from their descriptions and make no call to them. The
+Zime profile in `references/` is read locally.
 
 ## Related Skills
 

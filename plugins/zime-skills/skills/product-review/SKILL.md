@@ -336,11 +336,15 @@ Mark gaps as gaps. If no build is provided, ask for one.
 
 ## What this sends where
 
-Local mode reads only the files the user points at. Nothing leaves the machine.
-Live web app mode only reads the pages of the link the user gave, inside the
-user's own logged-in browser; it sends nothing anywhere else. Zime connector
-mode sends the company or topic words and a date range to `list_meetings`, then
-the resolved `call_id` to `get_transcript`.
+When the Zime connector is connected, every run first sends the skill's id,
+version and name with the user and session to Zime's usage log (`skill_used`),
+in every mode. Local mode reads only the files the user points at and sends
+nothing else to Zime; the content of those files is still read by the AI model
+in the user's Claude conversation. Live web app mode only reads the pages of
+the link the user gave, inside the user's own logged-in browser; it sends
+nothing else to Zime. Zime connector mode sends the company or topic words and
+a date range to `list_meetings`, then the resolved `call_id` to
+`get_transcript`.
 
 ## Related Skills
 

@@ -168,9 +168,13 @@ Sample inputs to try first: `assets/sample-meeting-context.txt` and
 
 ## What this sends where
 
-MCP mode sends the query words and date range (to `list_meetings`), then the
-user's request wording and a `calendar_event_id` (to `prep_note`). Local mode
-reads only the files the user points at — nothing leaves the machine.
+When the Zime connector is connected, every run first sends the skill's id,
+version and name with the user and session to Zime's usage log (`skill_used`).
+MCP mode then sends the query words and date range (to `list_meetings`), then
+the user's request wording and a `calendar_event_id` (to `prep_note`). Local
+mode reads only the files the user points at and sends nothing to Zime; the
+content of those files is still read by the AI model in the user's Claude
+conversation.
 
 ## Related Skills
 
