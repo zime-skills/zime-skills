@@ -169,8 +169,9 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
                                       the export list, title() the page title (the export file name is made from it).
                                       subject {name, id, type, stage} is only needed when it is not data.subject.
      ZP.data  ZP.tab  ZP.doc          the data on screen, the open tab key, "battle card" | "playbook" | "learning path"
-     ZP.head({eyebrow, title, accent, sub})  the hero: eyebrow, heading with the state pill, and one line made of the
-                                      version number and the sub parts. render() calls it.
+     ZP.head({eyebrow, title, accent, sub, noVersion})  the hero: eyebrow, heading with the state pill, and the sub line made
+                                      of the version number (not with noVersion) and the sub parts. A sub part "\n" starts a
+                                      new line. render() calls it.
      ZP.tabs([{key, label, n, tag}], show)   hash tabs. show(key) draws the tab. The tab stays in the link.
      ZP.tiles()                       the deal count tiles: Deals, Won and Lost (TILES names them; TILE_WORD puts "deals" after
                                       the number). A tile's number opens its deals in the side panel
@@ -527,8 +528,14 @@ const Z = {}, ZP = {};
     if (i >= 0) h1.append(document.createTextNode(t.slice(0, i)), el('span', 'z-acc', H.accent), document.createTextNode(t.slice(i + H.accent.length))); else h1.textContent = t;
     if (v.state) h1.append(el('span', 'z-state ' + v.state, STATE[v.state] || v.state));
     const sub = document.getElementById('z-sub'); sub.textContent = '';
-    /* A part is a text, or {text, label, url}: the text, then the label as a link. */
-    [v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).forEach((x, n) => { if (n) sub.append(' \u00B7 '); if (typeof x === 'string') sub.append(x); else sub.append(x.text || '', link(x.label, x.url)); });
+    /* A part is a text, or {text, label, url}: the text, then the label as a link. The part "\n" starts a new line; noVersion
+       leaves the version number out of the line. */
+    let first = true;
+    [H.noVersion ? '' : v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).forEach((x) => {
+      if (x === '\n') { if (!first) sub.append(el('br')); first = true; return; }
+      if (!first) sub.append(' \u00B7 '); first = false;
+      if (typeof x === 'string') sub.append(x); else sub.append(x.text || '', link(x.label, x.url));
+    });
     since();
   };
   const TILES = [['Deals', '', 'Deals'], ['Won', 'won', 'Won deals'], ['Lost', 'lost', 'Lost deals']]; /* the tiles shown: [label, outcome, panel title]; '' counts every deal */
@@ -645,14 +652,17 @@ const Z = {}, ZP = {};
       return e;
     }
     present.forEach((k, i) => {
-      const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), c4 = cell(4, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
+      const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
-      /* The deal count opens the evidence panel with every deal and quote of the side. */
-      /* The deal count opens Pipeline review on those deals; the quote count opens the evidence panel. */
-      const n = x.deals || 0, url = n && (x.dealIds || []).length === n ? ZP.reportUrl(x.dealIds, k) : '', quoted = (x.quotes || []).length;
+      /* The learning cell of a side with no lines is left out: no heading and no N/A. */
+      const c4 = (x.learning || []).length || last ? cell(4, i, k) : null;
+      /* The deal count opens the evidence panel with every deal and quote of the side. The count opens Pipeline review
+         on those deals when the data gives their page; the quotes are read in the side panel only, never as a button here. */
+      const n = x.deals || 0, url = n && (x.dealIds || []).length === n ? ZP.reportUrl(x.dealIds, k) : '';
       const open = (label, cls) => { const q = el('button', 'z-num' + cls, label); q.type = 'button'; q.dataset.state = 'all'; q.setAttribute('aria-haspopup', 'dialog'); q.title = 'Open the deals and evidence'; q.onclick = () => ZP.panel(r, k, 'all'); return q; };
-      const count = url ? countLink(plural(n, 'deal'), url) : n ? open(plural(n, 'deal'), '') : el('span', 'z-num', plural(n, 'deal'));
-      c2.append(topRow(ZP.chip(k), count, url && quoted ? open(plural(x.quoteTotal || quoted, 'quote'), ' z-qn') : ''));
+      /* With no followed bars the count is the only way into the quotes, so it opens the panel even when it has a link. */
+      const count = url && !((x.quotes || []).length && !f) ? countLink(plural(n, 'deal'), url) : n ? open(plural(n, 'deal'), '') : el('span', 'z-num', plural(n, 'deal'));
+      c2.append(topRow(ZP.chip(k), count));
       /* Columns 2 and 3 show the summary. With no summary text, the first quote stands in, cut short. */
       c2.append(x.say ? ZP.clamp(x.say) : cust.length ? el('p', '', '"' + cut(cust[0].text, 160) + '"') : ZP.na());
       /* Column 3 is the rep's answer in full, with the speaker's name; N/A when no rep reply was read. */
@@ -667,9 +677,9 @@ const Z = {}, ZP = {};
         });
         c3.append(fb);
       }
+      if (!c4) return;
       c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
       learn(c4, x.learning);
-      if (!(x.learning || []).length && !last) c4.append(ZP.na());
       if (last) ZP.learning(c4, r.learning);
     });
     return e;
@@ -1120,7 +1130,7 @@ const firstLine = (r) => { const x = ZP.lines([{ rows: [r] }])[0]; return x ? el
 const topList = (rows, tail) => { const ol = el('ol', 'top'); rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'), r = el('span', 'r', x.s.tab || x.s.title); a.href = '#' + x.s.key; b.append(a); tail(x, r); li.append(b, firstLine(x.r), r); ol.append(li); }); return ol; };
 function overview() {
   const f = document.createDocumentFragment(), ab = P.product && P.product.about, ch = changes(), br = P.stage && P.stage.brief;
-  f.append(ZP.tiles(), ZP.reviewBar());
+  f.append(ZP.reviewBar(), ZP.tiles());
   if (br) { f.append(ZP.sectionHead('The ' + stageLabel() + ' stage in short')); [['Goal of this stage', null, br.goal], ['Who joins from the buyer', br.joins], ['What must be true to move on', br.exit], ['Next step to ask for', null, br.nextStep]].forEach((x) => { if ((x[1] || []).length || x[2]) f.append(box(x[0], x[1], x[2])); }); }
   if (P.summary || (ab && ab.text)) { f.append(ZP.sectionHead('Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = box('About ' + P.subject.name, null, ab.text); d.append(links(ab.links)); f.append(d); } }
   if (ch.length) { const p = el('div', 'z-note'); p.append(ZP.num(ch.length, 'line', '#changes'), ' to add to your playbook.'); f.append(p); }

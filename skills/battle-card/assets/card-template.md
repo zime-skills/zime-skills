@@ -15,11 +15,12 @@ Battle card HTML template. The file is inside the code fence below. Write it out
 /* The battle card's own content: document lines, the About block and public source blocks. The theme is in the shared block. */
 .dp ul{margin:0;padding-left:18px}.dp b{color:var(--z-ink)}.dp .tw{overflow-x:auto}.dp table{border-collapse:collapse;font-size:12px}.dp th,.dp td{overflow-wrap:normal}.dp th,.dp td{padding:4px 8px;border:1px solid var(--z-line);text-align:left;vertical-align:top}
 .dp>*{margin:0 0 6px}.dp>:last-child{margin-bottom:0}
-.prof-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}.prof-h h3{margin:0}.src-web{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:var(--z-accent);color:#161714;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.prof{margin:0 0 16px;padding:20px 24px;border:1px solid var(--z-line);border-radius:10px;font-size:13.5px;color:var(--z-body)}.prof h3{margin:0 0 8px}.prof p{margin:0 0 10px}
-.facts{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin:0 0 10px}.facts dt{color:var(--z-muted)}.facts dd{margin:0}.news{margin:0 0 10px;padding-left:18px}.news span{margin-right:6px;color:var(--z-muted)}
-.pub{padding:16px 20px;border-bottom:1px solid var(--z-line);font-size:13px;color:var(--z-body)}.pub:last-child{border-bottom:0}.pub>*{margin:0 0 8px}.pub>:last-child{margin-bottom:0}
-.rate{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rate b{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--z-muted)}
+.prof-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}.prof-h h3{margin:0}.src-web{display:inline-flex;align-items:center;flex:none;height:20px;padding:0 8px;border:1px solid var(--z-line);border-radius:4px;background:var(--z-soft);color:var(--z-ink);font-size:11px;font-weight:600;line-height:1;white-space:nowrap}
+.prof{margin:0 0 16px;padding:20px 24px;border:1px solid var(--z-line);border-radius:10px;font-size:13.5px;color:var(--z-body)}.prof h3{margin:0}.prof p{margin:0 0 14px;line-height:1.55}
+.facts{display:grid;grid-template-columns:150px 1fr;margin:0 0 14px;border-top:1px solid var(--z-line)}.facts dt,.facts dd{margin:0;padding:7px 0;border-bottom:1px solid var(--z-line)}.facts dt{color:var(--z-muted)}.facts dd{color:var(--z-ink);overflow-wrap:anywhere}
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--z-line)}.news li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--z-line)}.news .nd{color:var(--z-muted);white-space:nowrap}.news .nt{color:var(--z-body)}.news .nt a{margin-left:6px}
+.pub{padding:10px 14px;border-bottom:1px solid var(--z-line);font-size:13px;color:var(--z-body)}.pub:last-child{border-bottom:0}.pub>*{margin:0 0 4px}.pub>:last-child{margin-bottom:0}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.rate b{display:block;margin-bottom:2px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--z-muted)}
 /* SHARED:BEGIN v1 css */
 /* Shared page parts: the one theme, header, hero, tab bar, deal tiles, section heading, review bar, row table and dialogs
    of the three pages. A template adds only the classes of its own content, and takes every colour from the --z-* variables. */
@@ -172,8 +173,9 @@ const EMB = __CARD__;
                                       the export list, title() the page title (the export file name is made from it).
                                       subject {name, id, type, stage} is only needed when it is not data.subject.
      ZP.data  ZP.tab  ZP.doc          the data on screen, the open tab key, "battle card" | "playbook" | "learning path"
-     ZP.head({eyebrow, title, accent, sub})  the hero: eyebrow, heading with the state pill, and one line made of the
-                                      version number and the sub parts. render() calls it.
+     ZP.head({eyebrow, title, accent, sub, noVersion})  the hero: eyebrow, heading with the state pill, and the sub line made
+                                      of the version number (not with noVersion) and the sub parts. A sub part "\n" starts a
+                                      new line. render() calls it.
      ZP.tabs([{key, label, n, tag}], show)   hash tabs. show(key) draws the tab. The tab stays in the link.
      ZP.tiles()                       the deal count tiles: Deals, Won and Lost (TILES names them; TILE_WORD puts "deals" after
                                       the number). A tile's number opens its deals in the side panel
@@ -530,8 +532,14 @@ const Z = {}, ZP = {};
     if (i >= 0) h1.append(document.createTextNode(t.slice(0, i)), el('span', 'z-acc', H.accent), document.createTextNode(t.slice(i + H.accent.length))); else h1.textContent = t;
     if (v.state) h1.append(el('span', 'z-state ' + v.state, STATE[v.state] || v.state));
     const sub = document.getElementById('z-sub'); sub.textContent = '';
-    /* A part is a text, or {text, label, url}: the text, then the label as a link. */
-    [v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).forEach((x, n) => { if (n) sub.append(' \u00B7 '); if (typeof x === 'string') sub.append(x); else sub.append(x.text || '', link(x.label, x.url)); });
+    /* A part is a text, or {text, label, url}: the text, then the label as a link. The part "\n" starts a new line; noVersion
+       leaves the version number out of the line. */
+    let first = true;
+    [H.noVersion ? '' : v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).forEach((x) => {
+      if (x === '\n') { if (!first) sub.append(el('br')); first = true; return; }
+      if (!first) sub.append(' \u00B7 '); first = false;
+      if (typeof x === 'string') sub.append(x); else sub.append(x.text || '', link(x.label, x.url));
+    });
     since();
   };
   const TILES = [['Deals', '', 'Deals'], ['Won', 'won', 'Won deals'], ['Lost', 'lost', 'Lost deals']]; /* the tiles shown: [label, outcome, panel title]; '' counts every deal */
@@ -648,14 +656,17 @@ const Z = {}, ZP = {};
       return e;
     }
     present.forEach((k, i) => {
-      const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), c4 = cell(4, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
+      const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
-      /* The deal count opens the evidence panel with every deal and quote of the side. */
-      /* The deal count opens Pipeline review on those deals; the quote count opens the evidence panel. */
-      const n = x.deals || 0, url = n && (x.dealIds || []).length === n ? ZP.reportUrl(x.dealIds, k) : '', quoted = (x.quotes || []).length;
+      /* The learning cell of a side with no lines is left out: no heading and no N/A. */
+      const c4 = (x.learning || []).length || last ? cell(4, i, k) : null;
+      /* The deal count opens the evidence panel with every deal and quote of the side. The count opens Pipeline review
+         on those deals when the data gives their page; the quotes are read in the side panel only, never as a button here. */
+      const n = x.deals || 0, url = n && (x.dealIds || []).length === n ? ZP.reportUrl(x.dealIds, k) : '';
       const open = (label, cls) => { const q = el('button', 'z-num' + cls, label); q.type = 'button'; q.dataset.state = 'all'; q.setAttribute('aria-haspopup', 'dialog'); q.title = 'Open the deals and evidence'; q.onclick = () => ZP.panel(r, k, 'all'); return q; };
-      const count = url ? countLink(plural(n, 'deal'), url) : n ? open(plural(n, 'deal'), '') : el('span', 'z-num', plural(n, 'deal'));
-      c2.append(topRow(ZP.chip(k), count, url && quoted ? open(plural(x.quoteTotal || quoted, 'quote'), ' z-qn') : ''));
+      /* With no followed bars the count is the only way into the quotes, so it opens the panel even when it has a link. */
+      const count = url && !((x.quotes || []).length && !f) ? countLink(plural(n, 'deal'), url) : n ? open(plural(n, 'deal'), '') : el('span', 'z-num', plural(n, 'deal'));
+      c2.append(topRow(ZP.chip(k), count));
       /* Columns 2 and 3 show the summary. With no summary text, the first quote stands in, cut short. */
       c2.append(x.say ? ZP.clamp(x.say) : cust.length ? el('p', '', '"' + cut(cust[0].text, 160) + '"') : ZP.na());
       /* Column 3 is the rep's answer in full, with the speaker's name; N/A when no rep reply was read. */
@@ -670,9 +681,9 @@ const Z = {}, ZP = {};
         });
         c3.append(fb);
       }
+      if (!c4) return;
       c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
       learn(c4, x.learning);
-      if (!(x.learning || []).length && !last) c4.append(ZP.na());
       if (last) ZP.learning(c4, r.learning);
     });
     return e;
@@ -1111,9 +1122,12 @@ function against(doc) {
 }
 function head() {
   const c = EMB.closedDeals || {}, r = EMB.range || {};
-  ZP.head({ eyebrow: 'Battle card \u00B7 ' + comp(), title: title(), sub: ['Deals from ' + ZP.fmtDate(r.from) + ' to ' + ZP.fmtDate(r.to),
-    (c.products || []).length ? 'Product: ' + c.products.join(', ') : '', EMB.mode === 'document' && EMB.document && EMB.document.name ? against(EMB.document) : '',
-    c.basis === 'open' ? 'Built from open early-stage deals: no closed deals with calls name this competitor. Not proof of what wins or loses' : !(EMB.deals || []).length ? 'Built from public sources only: no deals with calls name this competitor' : ''] });
+  /* Line 1: the date range. Line 2: the card file link, then the product and the basis note. No version number. */
+  const line2 = [EMB.mode === 'document' && EMB.document && EMB.document.name ? against(EMB.document) : '',
+    (c.products || []).length ? 'Product: ' + c.products.join(', ') : '',
+    c.basis === 'open' ? 'Built from open early-stage deals: no closed deals with calls name this competitor. Not proof of what wins or loses' : !(EMB.deals || []).length ? 'Built from public sources only: no deals with calls name this competitor' : ''].filter(Boolean);
+  ZP.head({ eyebrow: 'Battle card \u00B7 ' + comp(), title: title(), noVersion: true,
+    sub: ['Deals from ' + ZP.fmtDate(r.from) + ' to ' + ZP.fmtDate(r.to)].concat(line2.length ? ['\n'] : [], line2) });
 }
 /* The document's own parts for a row: text, label and text, bullet, table. A part that only repeats the row title is left out. */
 const partText = (p) => (typeof p === 'string' ? p : p.li || p.t || '');
@@ -1178,12 +1192,13 @@ const profSrc = (p) => ZP.SRC[EMB.profileSource === 'web' || EMB.profileSource =
 const webAddr = (t) => (/^https?:\/\//i.test(t) ? t.replace(/^http:/i, 'https:') : /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t) ? 'https://' + t : '');
 function overview(v) {
   const p = EMB.profile;
-  if (!p) { v.append(ZP.tiles(), ZP.reviewBar()); return; }
+  if (!p) { v.append(ZP.reviewBar(), ZP.tiles()); return; }
   const c = el('div', 'prof'), facts = [['Headquarters', p.headquarters], ['CEO', p.ceo], ['Company size', p.size], ['Products', (p.products || []).join(', ')], ['Website', p.website]].filter((x) => x[1]);
   const h = el('div', 'prof-h'); h.append(el('h3', '', 'About ' + comp())); if (profSrc(p)) h.append(el('span', 'src-web', profSrc(p))); c.append(h); if (p.description) c.append(el('p', '', p.description));
   if (facts.length) { const d = el('dl', 'facts'); facts.forEach((x) => { const dd = el('dd'); dd.append(x[0] === 'Website' ? link(x[1], webAddr(x[1])) : document.createTextNode(x[1])); d.append(el('dt', '', x[0]), dd); }); c.append(d); }
-  if ((p.news || []).length) { const u = el('ul', 'news'); p.news.forEach((n) => { const li = el('li'); if (n.date) li.append(el('span', '', ZP.fmtDate(n.date) || n.date)); li.append(document.createTextNode(n.text + ' '), link(n.domain || 'Source', n.url)); u.append(li); }); c.append(u); }
-  v.append(c, ZP.tiles(), ZP.reviewBar());
+  /* News: a dated list, the date in its own column and the text with its source link. */
+  if ((p.news || []).length) { const u = el('ul', 'news'); p.news.forEach((n) => { const li = el('li'), body = el('span', 'nt'); li.append(el('span', 'nd', n.date ? ZP.fmtDate(n.date) || n.date : '')); body.append(document.createTextNode(n.text + ' '), link(n.domain || 'Source', n.url)); li.append(body); u.append(li); }); c.append(u); }
+  v.append(ZP.reviewBar(), ZP.tiles(), c);
 }
 function show(key) {
   const v = $('view'), t = tabsOf().find((x) => x.key === key); v.textContent = '';

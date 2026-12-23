@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "22"
-  zime-marketplace-version: 0.1.95
+  zime-skill-version: "23"
+  zime-marketplace-version: 0.1.96
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `22` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `23` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -187,10 +187,17 @@ What the page shows, all of it from the data:
 document's own sections.
 - Review progress ("x of y suggestions reviewed", Needs review, Approve all)
 at the top of every tab.
-- Overview: "About &lt;competitor&gt;" first, with a highlighted "Public web" mark
-beside its heading when it came from public pages (`profileSource` is `web`),
-then three deal counts (Deals, Won, Lost). A count opens Pipeline review on
-those deals; a list too long for a link opens a side panel instead.
+- Overview order, top to bottom: the suggestions review bar, then the deal tiles
+(Deals, Won, Lost), then "About &lt;competitor&gt;", then the tab content and every
+strengths or objections row. Its heading row holds a neutral "Public web"
+tag when it came from public pages (`profileSource` is `web`); then the
+description, the facts as a two-column list, and the news as a dated list with
+links. Then three deal counts (Deals, Won, Lost). A count opens Pipeline review
+on those deals; a list too long for a link opens a side panel instead.
+- The subtitle under the title has two lines: the date range ("Deals from ... to
+...") on the first, and "Checked against &lt;document&gt;" (a link to the card file in
+Zime Documents) on the second, with the product and the basis note after it. No
+version number is shown there.
 - A section with no call evidence (analyst lines, public pages) is a plain
 list, not the four column table.
 - One table per block with four columns: the card line, What customers say,
@@ -201,7 +208,7 @@ cut short, when Zime gave no summary); three bars for how far reps followed
 the card line ("Followed", "Partially followed", "Not followed", each with
 its deal count); and the suggestions under "Learning from wins" or
 "Learning from losses", each a small card labelled with what approving it
-does ("Add to your battle card" or "Ask reps to do this better"). A deal count opens Pipeline review on those deals; a click on a bar, or on the quote count, opens a side
+does ("Add to your battle card" or "Ask reps to do this better"). A deal count opens Pipeline review on those deals; a click on a bar opens a side
 panel for that row and outcome: the deals, each a link to its Pipeline
 review page in Zime, and every call quote with the rep reply under it. A
 bar's panel lists that state's own deals when the data says which they are;
@@ -226,8 +233,8 @@ Anyone signed in to Zime can review.
 
 Rules:
 
-- An empty side or an empty rep response shows "N/A". Never fill it in
-yourself. Use the numbers exactly as returned. Do not compute a win rate.
+- An empty side or an empty rep response shows "N/A". A "Learning from ..." cell
+with no lines is left out, with its heading. Never fill it in yourself. Use the numbers exactly as returned. Do not compute a win rate.
 - A section with no rows is not in the answer. Do not add it and do not fill
 it from `ask_zime`, the web or your own knowledge. Say which sections the
 card has, and that a new build reads the calls again.
