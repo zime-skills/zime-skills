@@ -3,38 +3,63 @@
 One JSON file holds everything the page shows. `scripts/build_path.py` checks it and builds the page.
 `example.json` is a complete, made up sample: copy its shape, never its content.
 
+## Top level
+
+| Key | Shape | Notes |
+|---|---|---|
+| `kind` | `"learning_path"` | |
+| `company` | string | The seller's company. Never "Zime" unless Zime is the seller. |
+| `subject` | `{name, type}` | `type` is `competitor`, `product` or `topic`. It drives every title: a competitor reads "<company> vs <name> learning path", a product or topic reads "<name> learning path". |
+| `mode` | `default` or `document` | In document mode add `document {id, name}` (`id` is the `document_id` from `artifact_build` when the document is in Zime Documents) and give every section an `origin`. |
+| `range` | `{from, to}` | `YYYY-MM-DD`. Every quote date sits inside it. |
+| `filter` | `{outcomes[], stages[]}` | The user's pick: any of won, lost, open; stages empty means any stage. |
+| `builtAt` | `YYYY-MM-DD` | |
+| `slug` | lower case, hyphens | Names the personal progress kept in the browser. |
+| `hero` | `{title, accent, lede}` | `accent` is one word inside `title`. |
+
+Do not write `build_id`, `change_summary` or `version`: the script and Zime set them.
+
 ## Evidence (from Zime, never invented)
 
 | Key | Shape | Notes |
 |---|---|---|
-| `calls` | `{id: [date, title, account, status, url]}` | date `YYYY-MM-DD`; status `won`, `lost` (the call's deal closed that way), `open`, `customer`, `internal`; url is the Zime recording link without `?t=` |
-| `q` | `{id: [callId, seconds, "HH:MM:SS", speaker, side, text]}` | side `buyer`, `rep` or `coach` (internal coaching). `seconds` is the start offset for the link. `text` is verbatim; mark cuts with `[...]`; keep transcription errors |
-| `deals` | `[{name, outcome, close, amount, owner, url, story}]` | only closed won or lost deals in the range with the subject verified on a call. `amount` "Not recorded" when missing. `story` is 2 sentences of 25 words or fewer each, built only from the quotes; say "No loss reason is recorded" when none is |
-| `card` | `{version, deals, won, lost, from, to}` | numbers from the battle card (`battle_card_get`), so the page can show where the card and the verified evidence differ |
+| `deals` | `[{id, name, outcome, url, stage, close, amount, owner, reason, story}]` | Only the deals `artifact_build` returned. `outcome` is `won`, `lost` or `open`. `url` is the deal's `link`. Leave out `close`, `amount`, `owner`, `reason` and `story` when Zime does not have them. `story` is at most 2 sentences built only from the quotes. |
+| `sections` | `[{key, tab, title, origin, rows[]}]` | Always holds `objections`, `buyers-say` (What buyers say), `win` (Where we win) and `lose` (Where we lose); `rows` may be empty. In document mode the document's own sections come first, with their own keys and titles, and `origin` is `doc` or `calls`. A key is lower case with hyphens and is not one of `deals`, `watch`, `discovery`, `path`, `practice`, `quiz`, `ask`, `manager`, `sources`, nor one Claude uses: `settings`, `sidebar`, `customize`, `upgrade`, `downloads`. At most 500 rows in all. |
 
-## Lessons (your synthesis, tied to quote ids)
+A row follows the shared row model:
 
-| Key | Shape |
-|---|---|
-| `obj` | `[{id, title, say:[quoteIds], reply:[quoteIds], lesson, do, dont}]`: one per objection, at most 5, most frequent first; at least one buyer quote each; `title` is the buyer's words in 6 words or fewer; `lesson`, `do` and `dont` are one sentence each, 20 words or fewer |
-| `opens` | `[[title, quoteId]]`: up to 4 gaps buyers name in the subject; each title 6 words or fewer |
-| `wins` | `[[bold lead, sentence]]`: where we win, each naming the account or quote it comes from |
-| `discovery` | `[question]`: 4 to 6, taken from what worked or what coaching recommended |
-| `coach` | `[quoteIds]`: internal coaching quotes (side `coach`) |
-| `clips` | `[[quoteId, title, one line]]`: 4 to 6 moments to watch; each title 6 words or fewer |
-| `checks` | `[[bold lead, sentence]]`: everything a rep must not repeat until confirmed (count mismatches, misattributed card lines, unverified prices, percentages, claims) |
+```json
+{"id": "objections:we-already-have-callwise", "title": "We already have Callwise", "text": "the lesson in one sentence, or the document's own words",
+ "source": "calls | doc | web", "check": "confirmed | missing | contradicted | unused",
+ "links": [{"label": "example.com", "url": "https://..."}],
+ "won": {"deals": 2, "dealIds": ["d1", "d2"], "say": "", "quoteTotal": 2,
+         "quotes": [{"text": "...", "speaker": "Ana Rivera", "role": "customer", "dealId": "d1", "callUrl": "https://...", "call": "Intro call",
+                     "sec": 410, "date": "2026-03-04", "callType": "external",
+                     "reply": {"text": "...", "speaker": "Dev Sample", "sec": 500}}],
+         "rep": {"text": ""},
+         "learning": [{"id": "objections:we-already-have-callwise:won:do", "action": "Do", "text": "..."}]},
+ "lost": {}, "open": {}, "learning": []}
+```
+
+- Row id: `<section key>:<slug of the title>`; a document row is `<section key>:d<first 8 hex of sha1 of the line>`. Learning id: `<row id>:<won, lost, open or row>:<action>`, the action in lower case letters only: `do`, `add`, `change`, `ask`, `dont`. A second line of the same action on the same side ends in `-2`, the third in `-3` (`objections:price-too-high:won:dont-2`). Keep ids on a refresh.
+- A side exists only when it has `say` or a quote: a side with neither stops the build. Its outcome comes from the deals in `dealIds`, never from the call.
+- `checked: true` on a row says you read its quotes and they support the title in other words; without it, a row none of whose quotes shares a word with its title stops the build.
+- `quotes`: at most 10 per side, `quoteTotal` holds the full count. `callType` is `external` on every evidence quote. `sec`, required on every quote, is the start in seconds; the page makes the time label and the link from it. A quote's `dealId` is one of its side's `dealIds`. When the transcript gives the speaker no name ("Speaker 2"), drop the quote. `reply` is the rep turn that follows on the same call; leave it out when the rep said nothing.
+- `learning` actions: `Do`, `Don't`, `Add`, `Change`, `Ask`. Every side with evidence has at least one line. Row level `learning` is only for a row with no side (a document line not heard on calls, a public page). The page shows the text alone, without the action: write it so it reads right on its own, and start the text of a `Don't` line with "Do not".
+- A row in `win` needs a won side with a quote. A row in `lose` needs a lost side with a quote.
+- Empty means an empty string or a missing key. The page prints "N/A". Never write "Not recorded" or a similar sentence.
 
 ## Course
 
 | Key | Shape |
 |---|---|
-| `path` | `[[phase title, [[id, title, hint, day, href?, isAssignment?]]]]`. Must include ids `qz` (ticked by the quiz) and `so` (manager sign off). `href` is a tab: `#comp`, `#watch`, `#talk`, `#practice`, `#quiz`. Assignments (`true` as 6th item) get a link box |
-| `scenarios` | `[[id, title, setup, [good looks like], [quoteIds]]]`: role plays, each "Based on <account> (<outcome>)" |
-| `quiz` | `[[question, [options], correctIndex]]`: 5 to 6, every answer provable from a quote |
-| `quizPrompt` | the short written answer prompt |
+| `clips` | `[{title, line, buyer, rep}]`: moments to watch. `buyer` (role `customer`) and `rep` (role `rep`) are quotes from one call, the rep after the buyer, each with `text, speaker, role, dealId, callUrl, call, sec, date`. |
+| `coach` | `[quote]` with `role: "coach"` and `callType: "internal"`: internal and training calls only, no `dealId`. A coach is never a customer on another quote. |
+| `discovery` | `[question]`: 4 to 6, from what worked or what coaching recommended. |
+| `path` | `[{title, tasks: [{id, title, hint, day, tab, url, assignment}]}]`. Must include ids `qz` (ticked by the quiz) and `so` (manager sign off). `tab` is a tab of the page: `deals`, a section key, `discovery`, `practice`, `quiz`. A task that sends the rep to a call moment has `url`, the recording link with `?t=<seconds>`. `assignment: true` gives a link box. |
+| `scenarios` | `[[id, title, setup, [good looks like], [quotes]]]`: role plays, with the quotes written in full. |
+| `quiz` | `[[question, [options], index of the right option]]`: 5 to 6, every answer provable from a quote. Spread the right option across positions. |
+| `quizPrompt`, `askPlaceholder` | strings |
+| `checks` | `[[bold lead, sentence]]`, always pairs of two strings: everything a rep must not repeat until confirmed (unverified prices, percentages, claims, thin evidence). |
 
-## Page copy
-
-`subject` (e.g. "Gong"), `slug` (lowercase, hyphens), `built` (e.g. "11 Dec 2026"), `hero {eyebrow, title, accent, lede}` where `accent` is one word inside `title`, `opensIntro`, `askPlaceholder`.
-
-No em or en dashes in any copy you write. Quotes are exempt.
+No em or en dashes in any copy you write. Quotes and names from Zime are exempt.

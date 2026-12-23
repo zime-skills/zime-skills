@@ -1,150 +1,667 @@
 {
- "subject": "Callwise",
- "slug": "callwise-sample",
- "built": "sample data",
- "hero": {
-  "eyebrow": "Sample learning path: Callwise",
-  "title": "Sell when the buyer already owns Callwise",
-  "accent": "already",
-  "lede": "Made up example. Callwise, the accounts, the people and every quote are invented to show the shape of a finished path."
+ "kind": "learning_path",
+ "company": "Brightlane",
+ "subject": {
+  "name": "Callwise",
+  "type": "competitor"
  },
- "opensIntro": "When buyers already own Callwise, these are the gaps they name.",
- "card": {
-  "version": 1,
-  "deals": 1,
-  "won": 1,
-  "lost": 0,
+ "mode": "default",
+ "slug": "callwise-sample",
+ "range": {
   "from": "2026-03-01",
   "to": "2026-05-31"
  },
- "calls": {
-  "nw1": [
-   "2026-03-04",
-   "Northwind intro call (sample)",
-   "Northwind Freight",
+ "filter": {
+  "outcomes": [
    "won",
-   "https://example.com/recordings/1001"
-  ]
- },
- "q": {
-  "ana1": [
-   "nw1",
-   410,
-   "00:06:50",
-   "Ana Rivera, VP Sales",
-   "buyer",
-   "We bought Callwise two years ago. It records everything, but nobody opens the summaries after the first week."
+   "lost"
   ],
-  "dev1": [
-   "nw1",
-   500,
-   "00:08:20",
-   "Dev Sample, Account Executive",
-   "rep",
-   "Before I show anything, how would your CRO describe what is still missing after Callwise?"
-  ]
+  "stages": []
+ },
+ "builtAt": "2026-06-02",
+ "hero": {
+  "title": "Sell when the buyer already owns Callwise",
+  "accent": "already",
+  "lede": "This is a made up example. Callwise, the accounts, the people and every quote are invented to show the shape of a finished path."
  },
  "deals": [
   {
+   "id": "d1",
    "name": "Northwind Freight",
    "outcome": "won",
+   "url": "https://app.zime.ai/pipeline-review?deal=d1",
+   "stage": "Closed won",
    "close": "2026-05-15",
    "amount": "$40,000",
    "owner": "Dev Sample",
-   "url": "https://example.com/deals/2001",
-   "story": "Callwise was in place but summaries went unread. Dev asked how the CRO would describe the gap."
-  }
- ],
- "obj": [
+   "story": "Callwise was in place but summaries went unread. Dev asked how the CRO would describe the gap and showed one deal from their own pipeline."
+  },
   {
-   "id": "have",
-   "title": "\"We already have Callwise\"",
-   "say": [
-    "ana1"
-   ],
-   "reply": [
-    "dev1"
-   ],
-   "lesson": "Buyers who own Callwise mostly use it to record and summarize. Ask what they still do not get from it first.",
-   "do": "Ask how the CRO would describe the gap, as Dev did at Northwind Freight (won).",
-   "dont": "Do not claim to be more accurate without proof on the buyer's own calls."
+   "id": "d2",
+   "name": "Marrowcroft Energy",
+   "outcome": "won",
+   "url": "https://app.zime.ai/pipeline-review?deal=d2",
+   "stage": "Closed won",
+   "close": "2026-05-28",
+   "owner": "Dev Sample"
+  },
+  {
+   "id": "d3",
+   "name": "Bluepeak Health",
+   "outcome": "lost",
+   "url": "https://app.zime.ai/pipeline-review?deal=d3",
+   "stage": "Closed lost",
+   "close": "2026-05-02",
+   "owner": "Lee Sample"
+  },
+  {
+   "id": "d4",
+   "name": "Harborvale Software",
+   "outcome": "lost",
+   "url": "https://app.zime.ai/pipeline-review?deal=d4",
+   "stage": "Closed lost",
+   "close": "2026-05-09",
+   "owner": "Lee Sample",
+   "reason": "Stayed with Callwise"
   }
  ],
- "opens": [
-  [
-   "Summaries go unread",
-   "ana1"
-  ]
+ "sections": [
+  {
+   "key": "objections",
+   "tab": "Objections",
+   "title": "Objections",
+   "rows": [
+    {
+     "id": "objections:we-already-have-callwise",
+     "title": "We already have Callwise",
+     "source": "calls",
+     "text": "Buyers who own Callwise mostly use it to record and summarize. Ask what they still do not get from it before you claim anything.",
+     "won": {
+      "deals": 2,
+      "dealIds": [
+       "d1",
+       "d2"
+      ],
+      "say": "Buyers owned Callwise and named a gap when asked.",
+      "quotes": [
+       {
+        "text": "We bought Callwise two years ago. It records everything, but nobody opens the summaries after the first week.",
+        "speaker": "Ana Rivera",
+        "role": "customer",
+        "dealId": "d1",
+        "callUrl": "https://app.zime.ai/calls/c1001",
+        "call": "Northwind intro call",
+        "sec": 410,
+        "date": "2026-03-04",
+        "callType": "external",
+        "reply": {
+         "text": "Before I show anything, how would your CRO describe what is still missing after Callwise?",
+         "speaker": "Dev Sample",
+         "sec": 500
+        }
+       },
+       {
+        "text": "We already have Callwise on every seat, so I need a reason to look again.",
+        "speaker": "Sam Whitlow",
+        "role": "customer",
+        "dealId": "d2",
+        "callUrl": "https://app.zime.ai/calls/c1007",
+        "call": "Marrowcroft quarterly review",
+        "sec": 300,
+        "date": "2026-05-12",
+        "callType": "external",
+        "reply": {
+         "text": "What do you still not get from Callwise today?",
+         "speaker": "Dev Sample",
+         "sec": 312
+        }
+       }
+      ],
+      "quoteTotal": 2,
+      "rep": {
+       "text": "Reps asked what was still missing before any claim."
+      },
+      "learning": [
+       {
+        "id": "objections:we-already-have-callwise:won:do",
+        "action": "Do",
+        "text": "Ask how the CRO would describe the gap before you show anything."
+       }
+      ]
+     },
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d3"
+      ],
+      "say": "The buyer asked for proof on their own calls.",
+      "quotes": [
+       {
+        "text": "Callwise already scores our qualification framework. Why would I add a second tool for that?",
+        "speaker": "Omar Field",
+        "role": "customer",
+        "dealId": "d3",
+        "callUrl": "https://app.zime.ai/calls/c1003",
+        "call": "Bluepeak discovery",
+        "sec": 300,
+        "date": "2026-04-02",
+        "callType": "external",
+        "reply": {
+         "text": "We do more than that. We are far more accurate than Callwise.",
+         "speaker": "Lee Sample",
+         "sec": 345
+        }
+       },
+       {
+        "text": "Everyone says they are more accurate than Callwise. Show me on our calls.",
+        "speaker": "Omar Field",
+        "role": "customer",
+        "dealId": "d3",
+        "callUrl": "https://app.zime.ai/calls/c1003",
+        "call": "Bluepeak discovery",
+        "sec": 380,
+        "date": "2026-04-02",
+        "callType": "external"
+       }
+      ],
+      "quoteTotal": 2,
+      "rep": {
+       "text": "The rep claimed better accuracy and offered no proof."
+      },
+      "learning": [
+       {
+        "id": "objections:we-already-have-callwise:lost:dont",
+        "action": "Don't",
+        "text": "Do not claim to be more accurate. The buyer asked for proof straight away."
+       },
+       {
+        "id": "objections:we-already-have-callwise:lost:ask",
+        "action": "Ask",
+        "text": "Which of your calls should we score side by side with Callwise?"
+       }
+      ]
+     }
+    },
+    {
+     "id": "objections:this-looks-like-callwise",
+     "title": "This looks like Callwise",
+     "source": "calls",
+     "text": "",
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d3"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "One of your screens looks a lot like the Callwise forecast view, with the dots per deal.",
+        "speaker": "Omar Field",
+        "role": "customer",
+        "dealId": "d3",
+        "callUrl": "https://app.zime.ai/calls/c1004",
+        "call": "Bluepeak pricing review",
+        "sec": 900,
+        "date": "2026-04-16",
+        "callType": "external",
+        "reply": {
+         "text": "It looks similar, yes. The difference is what sits behind each dot.",
+         "speaker": "Lee Sample",
+         "sec": 940
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "objections:this-looks-like-callwise:lost:change",
+        "action": "Change",
+        "text": "Agree that it looks similar, then show one view built from the buyer's own playbook."
+       }
+      ]
+     }
+    },
+    {
+     "id": "objections:build-it-on-callwise-transcripts",
+     "title": "We will build it on Callwise transcripts",
+     "source": "calls",
+     "text": "",
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d4"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "We could build this ourselves on top of the Callwise transcripts.",
+        "speaker": "Jo Mercer",
+        "role": "customer",
+        "dealId": "d4",
+        "callUrl": "https://app.zime.ai/calls/c1005",
+        "call": "Harborvale first call",
+        "sec": 600,
+        "date": "2026-04-22",
+        "callType": "external",
+        "reply": {
+         "text": "You could. Who would keep it current when your playbook changes next quarter?",
+         "speaker": "Lee Sample",
+         "sec": 640
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "objections:build-it-on-callwise-transcripts:lost:ask",
+        "action": "Ask",
+        "text": "Who owns upkeep when the playbook changes?"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "buyers-say",
+   "tab": "What buyers say",
+   "title": "What buyers say",
+   "rows": [
+    {
+     "id": "buyers-say:summaries-go-unread",
+     "title": "Summaries go unread",
+     "source": "calls",
+     "text": "",
+     "won": {
+      "deals": 2,
+      "dealIds": [
+       "d1",
+       "d2"
+      ],
+      "say": "Buyers say the summaries are recorded and never read.",
+      "quotes": [
+       {
+        "text": "My managers still ask reps what happened on the call. So what did we pay for with those summaries?",
+        "speaker": "Ana Rivera",
+        "role": "customer",
+        "dealId": "d1",
+        "callUrl": "https://app.zime.ai/calls/c1001",
+        "call": "Northwind intro call",
+        "sec": 455,
+        "date": "2026-03-04",
+        "callType": "external",
+        "reply": {
+         "text": "What would they do with a summary they trusted?",
+         "speaker": "Dev Sample",
+         "sec": 475
+        }
+       },
+       {
+        "text": "Summaries land in a channel nobody reads.",
+        "speaker": "Ana Rivera",
+        "role": "customer",
+        "dealId": "d1",
+        "callUrl": "https://app.zime.ai/calls/c1001",
+        "call": "Northwind intro call",
+        "sec": 515,
+        "date": "2026-03-04",
+        "callType": "external",
+        "reply": {
+         "text": "Where do your reps already look before a call?",
+         "speaker": "Dev Sample",
+         "sec": 535
+        }
+       },
+       {
+        "text": "I have never opened a Callwise summary myself.",
+        "speaker": "Ana Rivera",
+        "role": "customer",
+        "dealId": "d1",
+        "callUrl": "https://app.zime.ai/calls/c1001",
+        "call": "Northwind intro call",
+        "sec": 575,
+        "date": "2026-03-04",
+        "callType": "external"
+       }
+      ],
+      "quoteTotal": 3,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "buyers-say:summaries-go-unread:won:do",
+        "action": "Do",
+        "text": "Open with the unread summaries and ask who reads them today."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "win",
+   "tab": "Where we win",
+   "title": "Where we win",
+   "rows": [
+    {
+     "id": "win:in-the-tool-reps-already-use",
+     "title": "In the tool reps already use",
+     "source": "calls",
+     "text": "",
+     "won": {
+      "deals": 1,
+      "dealIds": [
+       "d2"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "What changed for us was the prompt before the call, in the tool reps already use.",
+        "speaker": "Sam Whitlow",
+        "role": "customer",
+        "dealId": "d2",
+        "callUrl": "https://app.zime.ai/calls/c1007",
+        "call": "Marrowcroft quarterly review",
+        "sec": 1150,
+        "date": "2026-05-12",
+        "callType": "external",
+        "reply": {
+         "text": "Which tool is that for your team?",
+         "speaker": "Dev Sample",
+         "sec": 1160
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "win:in-the-tool-reps-already-use:won:do",
+        "action": "Do",
+        "text": "Show the prompt inside the tool the reps already use."
+       }
+      ]
+     }
+    },
+    {
+     "id": "win:show-one-deal-not-a-dashboard",
+     "title": "Show one deal, not a dashboard",
+     "source": "calls",
+     "text": "",
+     "won": {
+      "deals": 1,
+      "dealIds": [
+       "d1"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "If this only gives me another dashboard, I am not interested. I have dashboards.",
+        "speaker": "Ana Rivera",
+        "role": "customer",
+        "dealId": "d1",
+        "callUrl": "https://app.zime.ai/calls/c1002",
+        "call": "Northwind demo",
+        "sec": 1220,
+        "date": "2026-03-18",
+        "callType": "external",
+        "reply": {
+         "text": "Fair. Let me show you one deal from your own pipeline and what the rep should do next, not a dashboard.",
+         "speaker": "Dev Sample",
+         "sec": 1260
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "win:show-one-deal-not-a-dashboard:won:do",
+        "action": "Do",
+        "text": "Show one deal from the buyer's pipeline and the next step for the rep."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "lose",
+   "tab": "Where we lose",
+   "title": "Where we lose",
+   "rows": [
+    {
+     "id": "lose:the-leader-prefers-callwise",
+     "title": "The leader prefers Callwise",
+     "source": "calls",
+     "text": "",
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d4"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "My new CRO used Callwise at her last company and she prefers it here.",
+        "speaker": "Jo Mercer",
+        "role": "customer",
+        "dealId": "d4",
+        "callUrl": "https://app.zime.ai/calls/c1005",
+        "call": "Harborvale first call",
+        "sec": 250,
+        "date": "2026-04-22",
+        "callType": "external",
+        "reply": {
+         "text": "What did she like most about it there? I would start from that.",
+         "speaker": "Lee Sample",
+         "sec": 290
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "lose:the-leader-prefers-callwise:lost:change",
+        "action": "Change",
+        "text": "Meet the leader before the second call, not after the decision."
+       }
+      ]
+     }
+    }
+   ]
+  }
  ],
- "wins": [],
- "discovery": [
-  "What do you get from Callwise today, and what do you still not get?"
- ],
- "coach": [],
  "clips": [
-  [
-   "ana1",
-   "Why summaries went unread",
-   "The won deal starts with this gap."
-  ]
+  {
+   "title": "The opening question",
+   "line": "Discovery before any claim.",
+   "buyer": {
+    "text": "We bought Callwise two years ago. It records everything, but nobody opens the summaries after the first week.",
+    "speaker": "Ana Rivera",
+    "role": "customer",
+    "dealId": "d1",
+    "callUrl": "https://app.zime.ai/calls/c1001",
+    "call": "Northwind intro call",
+    "sec": 410,
+    "date": "2026-03-04",
+    "callType": "external"
+   },
+   "rep": {
+    "text": "Before I show anything, how would your CRO describe what is still missing after Callwise?",
+    "speaker": "Dev Sample",
+    "role": "rep",
+    "dealId": "d1",
+    "callUrl": "https://app.zime.ai/calls/c1001",
+    "call": "Northwind intro call",
+    "sec": 500,
+    "date": "2026-03-04",
+    "callType": "external"
+   }
+  }
  ],
- "checks": [
-  [
-   "Sample data.",
-   "Every name, quote, amount and link in this file is made up."
-  ]
- ],
- "askPlaceholder": "The buyer says Callwise already scores their framework. What worked when that came up?",
- "path": [
-  [
-   "Days 1 to 10: learn what buyers say",
-   [
-    [
-     "l1",
-     "Read Callwise on our calls",
-     "The deal and the gap buyers name.",
-     2,
-     "#comp"
-    ],
-    [
-     "qz",
-     "Quiz: Callwise on our calls",
-     "Submitting it ticks this off.",
-     10,
-     "#quiz"
-    ]
-   ]
-  ],
-  [
-   "Days 21 to 30: use it on live deals",
-   [
-    [
-     "so",
-     "Manager sign off",
-     "Your manager signs you off in Manager view.",
-     30
-    ]
-   ]
-  ]
+ "coach": [
+  {
+   "text": "Do not open by attacking Callwise. Ask what they still do not get from it, then stop talking.",
+   "speaker": "Priya Sample",
+   "role": "coach",
+   "callType": "internal",
+   "callUrl": "https://app.zime.ai/calls/c1008",
+   "call": "Internal deal review",
+   "sec": 120,
+   "date": "2026-05-20"
+  },
+  {
+   "text": "Never say we are more accurate unless you can show it on their own calls.",
+   "speaker": "Priya Sample",
+   "role": "coach",
+   "callType": "internal",
+   "callUrl": "https://app.zime.ai/calls/c1008",
+   "call": "Internal deal review",
+   "sec": 200,
+   "date": "2026-05-20"
+  }
  ],
  "scenarios": [
   [
    "unread",
    "Summaries nobody reads",
-   "Based on Northwind Freight (won). You own Callwise. It records every call, but nobody opens the summaries.",
+   "You own Callwise. It records every call, but nobody opens the summaries.",
    [
     "Asks how the CRO would describe the gap",
+    "Shows one deal, not a dashboard",
     "States one limit plainly"
    ],
    [
-    "ana1",
-    "dev1"
+    {
+     "text": "We bought Callwise two years ago. It records everything, but nobody opens the summaries after the first week.",
+     "speaker": "Ana Rivera",
+     "role": "customer",
+     "dealId": "d1",
+     "callUrl": "https://app.zime.ai/calls/c1001",
+     "call": "Northwind intro call",
+     "sec": 410,
+     "date": "2026-03-04",
+     "callType": "external"
+    },
+    {
+     "text": "Before I show anything, how would your CRO describe what is still missing after Callwise?",
+     "speaker": "Dev Sample",
+     "role": "rep",
+     "dealId": "d1",
+     "callUrl": "https://app.zime.ai/calls/c1001",
+     "call": "Northwind intro call",
+     "sec": 500,
+     "date": "2026-03-04",
+     "callType": "external"
+    }
    ]
   ]
  ],
+ "checks": [
+  [
+   "Sample data.",
+   "Every name, quote, amount and link in this file is made up. Do not show it to a customer or a rep as real."
+  ],
+  [
+   "Accuracy claim.",
+   "A rep said \"far more accurate than Callwise\". No source backs it, so it stays out of the lessons."
+  ]
+ ],
+ "discovery": [
+  "What do you get from Callwise today, and what do you still not get?",
+  "Who opens the call summaries after the first week?",
+  "What has to change on the next call for this to be worth it?",
+  "Who decides, and by when?"
+ ],
+ "path": [
+  {
+   "title": "Days 1 to 10: learn what buyers say",
+   "tasks": [
+    {
+     "id": "l1",
+     "title": "Read the deals",
+     "hint": "The deals and what buyers said in each.",
+     "day": 2,
+     "tab": "deals"
+    },
+    {
+     "id": "l2",
+     "title": "Watch the opening question",
+     "hint": "The buyer line and our reply, on the recording.",
+     "day": 4,
+     "url": "https://app.zime.ai/calls/c1001?t=410"
+    },
+    {
+     "id": "l3",
+     "title": "Study the objections",
+     "hint": "Read each buyer quote and our reply.",
+     "day": 7,
+     "tab": "objections"
+    },
+    {
+     "id": "qz",
+     "title": "Quiz: Callwise",
+     "hint": "Submitting it ticks this off.",
+     "day": 10,
+     "tab": "quiz"
+    }
+   ]
+  },
+  {
+   "title": "Days 11 to 20: practice the conversation",
+   "tasks": [
+    {
+     "id": "p1",
+     "title": "Role play: summaries nobody reads",
+     "hint": "On the Practice tab.",
+     "day": 13,
+     "tab": "practice"
+    },
+    {
+     "id": "a1",
+     "title": "Assignment: your discovery plan",
+     "hint": "Five questions you will ask. Paste a doc link.",
+     "day": 20,
+     "assignment": true
+    }
+   ]
+  },
+  {
+   "title": "Days 21 to 30: use it on live deals",
+   "tasks": [
+    {
+     "id": "r1",
+     "title": "Run the discovery questions on a live deal",
+     "hint": "Ask before you claim anything.",
+     "day": 25
+    },
+    {
+     "id": "so",
+     "title": "Manager sign off",
+     "hint": "Your manager signs you off in Manager view.",
+     "day": 30
+    }
+   ]
+  }
+ ],
  "quiz": [
   [
-   "What did the Northwind Freight buyer say about Callwise summaries?",
+   "What did the first buyer say about call summaries?",
    [
     "They were too long",
     "Nobody opened them after the first week",
@@ -152,7 +669,48 @@
     "They cost extra"
    ],
    1
+  ],
+  [
+   "What did the rep ask before showing anything?",
+   [
+    "How the CRO would describe what is still missing",
+    "What the budget was",
+    "Who else they were evaluating",
+    "When the renewal was"
+   ],
+   0
+  ],
+  [
+   "What did the buyer ask for after the accuracy claim?",
+   [
+    "A discount",
+    "A longer trial",
+    "A reference call",
+    "To see it on their own calls"
+   ],
+   3
+  ],
+  [
+   "What does coaching say not to do?",
+   [
+    "Ask discovery questions",
+    "State limits",
+    "Open by attacking the other tool",
+    "Show the buyer's own deal"
+   ],
+   2
+  ],
+  [
+   "Which question answers \"we will build it ourselves\"?",
+   [
+    "How much will that cost?",
+    "Do you have engineers?",
+    "Who keeps it current when your playbook changes?",
+    "Why would you do that?"
+   ],
+   2
   ]
  ],
- "quizPrompt": "A buyer says: \"We already have Callwise.\" Write your first two sentences back."
+ "quizPrompt": "A buyer says: \"We already have a tool for this.\" Write your first two sentences back.",
+ "askPlaceholder": "The buyer says they already have a tool for this. What worked when that came up?"
 }
