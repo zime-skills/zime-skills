@@ -12,11 +12,7 @@ Product playbook HTML template. The file is inside the code fence below. Write i
 <meta name="claude:search" content="A product sales playbook for one product: who buys it, pains, value points, discovery questions, objections, proof, competitors, pricing talk and sales process. Each line shows where it came from (the team's document, real sales calls or public pages), what customers say on won and lost deals, how reps respond, and the learning from wins and from losses. Dark header, tab per section, white content.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-/* The playbook's own content: source mix, plain lists, key point boxes and the top lines list. The theme is in the shared block. */
-.mix{margin:0 0 24px;padding:14px 16px;border:1px solid var(--z-line);border-radius:10px}
-.mix .track{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--z-line);margin:0 0 10px}
-.mix .track i{display:block;height:100%;background:var(--c)}.mix .doc{--c:var(--z-ink)}.mix .calls{--c:var(--z-accent)}.mix .web{--c:var(--z-muted)}
-.mix .lg{display:flex;gap:8px;flex-wrap:wrap}.mix .lg .z-num::before{content:"";width:8px;height:8px;margin-right:7px;background:var(--c)}.mix .lg [aria-pressed=true]{background:var(--z-soft);border-color:var(--z-ink);color:var(--z-ink)}
+/* The playbook's own content: plain lists, key point boxes and the top lines list. The theme is in the shared block. */
 .list{border-top:1px solid var(--z-line);list-style:none;margin:0 0 20px;padding:0;font-size:13px}.list li{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--z-line);color:var(--z-body)}
 .list li b{color:var(--z-ink);font-weight:600;flex:0 0 260px}.list li .r{margin-left:auto;font-size:12px;color:var(--z-muted)}
 .take{margin:0 0 16px;padding:14px 16px;background:var(--z-soft);border:1px solid var(--z-line);border-radius:10px;font-size:13px}.take ul{margin:0;padding-left:18px;color:var(--z-body)}.take li{margin:4px 0}.take .z-links{margin-top:8px}
@@ -986,38 +982,23 @@ function calls() {
   (P.calls || []).forEach((c) => add(c.url, c.name, c.dealId, c.date)); allRows().forEach((x) => quotesOf(x.r).forEach((q) => add(q.callUrl, q.call, q.dealId, q.date)));
   return Object.values(by);
 }
-/* The playbook's own filter: lines from one source. It works with the shared "needs review" filter and resets on reload. */
-let only = '';
-const keep = (r) => ZP.keep(r) && (!only || r.source === only);
-const setOnly = (k) => { only = only === k ? '' : k; ZP.redraw(); };
 function table(rows) {
-  const list = rows.filter(keep); if (!list.length) return el('p', 'z-note', rows.length ? 'No line here matches the filter.' : 'N/A');
+  const list = rows.filter(ZP.keep); if (!list.length) return el('p', 'z-note', rows.length ? 'No row here needs review.' : 'N/A');
   const g = ZP.rowGrid(list);
   list.forEach((r, i) => { if (!r.publicNote) return; const c1 = g.children[i + 1].firstChild; c1.insertBefore(el('p', 'z-fol', 'Public pages say: ' + r.publicNote), c1.querySelector('.z-links')); });
   return g;
 }
-function filterNote() {
-  if (!SRC[only]) return ''; const n = el('div', 'z-banner', 'Showing only lines tagged "' + SRC[only] + '".');
-  n.append(ZP.btn('Show all lines', 'sm', () => setOnly(only))); return n;
-}
 const box = (label, items, text) => { const d = el('div', 'take'); d.append(el('span', 'lb', label)); if (text) d.append(el('p', '', text)); if ((items || []).length) { const ul = el('ul'); items.forEach((x) => ul.append(el('li', '', x))); d.append(ul); } return d; };
 function sectionView(s) {
   const f = document.createDocumentFragment();
-  f.append(ZP.sectionHead(s.title || s.tab, s.rows, withDoc() && s.origin === 'calls' ? 'From calls' : ''), (s.takeaways || []).length ? box('Key points', s.takeaways) : '', ZP.needsNote(), filterNote(), table(s.rows));
+  f.append(ZP.sectionHead(s.title || s.tab, s.rows, withDoc() && s.origin === 'calls' ? 'From calls' : ''), (s.takeaways || []).length ? box('Key points', s.takeaways) : '', ZP.needsNote(), table(s.rows));
   return f;
-}
-function mix() {
-  const n = { doc: 0, calls: 0, web: 0 }; allRows().forEach((x) => { n[x.r.source] += 1; });
-  const tot = n.doc + n.calls + n.web || 1, m = el('div', 'mix'), tr = el('div', 'track'), lg = el('div', 'lg');
-  Object.keys(SRC).forEach((k) => { if (!n[k]) return; const i = el('i', k), b = el('button', 'z-num ' + k, SRC[k] + ': ' + plural(n[k], 'line')); i.style.width = (n[k] / tot * 100) + '%'; b.type = 'button'; b.setAttribute('aria-pressed', String(only === k)); b.onclick = () => setOnly(k); tr.append(i); lg.append(b); });
-  m.append(tr, lg); return m;
 }
 const firstLine = (r) => { const x = ZP.lines([{ rows: [r] }])[0]; return x ? el('p', '', x.line.text) : ''; };
 const topList = (rows, tail) => { const ol = el('ol', 'top'); rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'), r = el('span', 'r', x.s.tab || x.s.title); a.href = '#' + x.s.key; b.append(a); tail(x, r); li.append(b, firstLine(x.r), r); ol.append(li); }); return ol; };
 function overview() {
   const f = document.createDocumentFragment(), ab = P.product && P.product.about, ch = changes(), br = P.stage && P.stage.brief;
-  f.append(ZP.tiles(), ZP.reviewBar(), mix());
-  if (only) { const ul = el('ul', 'list'); P.sections.forEach((s) => { const n = s.rows.filter(keep).length; if (!n) return; const li = el('li'); li.append(el('b', '', s.tab || s.title), ZP.num(n, 'line', '#' + s.key)); ul.append(li); }); f.append(filterNote(), ul); }
+  f.append(ZP.tiles(), ZP.reviewBar());
   if (br) { f.append(ZP.sectionHead('The ' + stageLabel() + ' stage in short')); [['Goal of this stage', null, br.goal], ['Who joins from the buyer', br.joins], ['What must be true to move on', br.exit], ['Next step to ask for', null, br.nextStep]].forEach((x) => { if ((x[1] || []).length || x[2]) f.append(box(x[0], x[1], x[2])); }); }
   if (P.summary || (ab && ab.text)) { f.append(ZP.sectionHead('Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = box('About ' + P.subject.name, null, ab.text); d.append(links(ab.links)); f.append(d); } }
   if (ch.length) { const p = el('div', 'z-note'); p.append(ZP.num(ch.length, 'line', '#changes'), ' to add or change in your document.'); f.append(p); }
@@ -1035,7 +1016,7 @@ function stagesView() {
 }
 function changesView() {
   const f = document.createDocumentFragment(), ch = changes().map((x) => x.r);
-  f.append(ZP.needsNote(), filterNote());
+  f.append(ZP.needsNote());
   Object.keys(CHECK_HEAD).forEach((k) => { const rows = ch.filter((r) => r.check === k); if (rows.length) f.append(ZP.sectionHead(CHECK_HEAD[k], rows), table(rows)); });
   return f;
 }
