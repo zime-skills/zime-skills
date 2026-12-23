@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "23"
-  zime-marketplace-version: 0.1.97
+  zime-skill-version: "24"
+  zime-marketplace-version: 0.1.98
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `23` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `24` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -156,26 +156,26 @@ the one line about the page's buttons from the shared steps.
 Build the page with the script. Never type the page yourself:
 
 1. Save the `artifact_get` answer to `card.json`, exactly as it came: the
- `data` object, or the whole answer. Change nothing in it.
+`data` object, or the whole answer. Change nothing in it.
 2. Run the build script (see "Get the files"). It checks the data, fills the
- template and writes the page. Lines that start
- with `warning:` are about the server's data: the script repairs it or
- leaves the bad item out (for example a rep reply timed before its quote
- is dropped and the quote stays), and the page is still built, so do not
- edit the data to silence them. It says "Not built" only when the file is
- not a built battle card (not JSON, the old shape, another kind, or no
- version yet): save the answer again as it came and rerun. If the same
- problem stays, tell the user the line it printed and stop.
+template and writes the page. Lines that start
+with `warning:` are about the server's data: the script repairs it or
+leaves the bad item out (for example a rep reply timed before its quote
+is dropped and the quote stays), and the page is still built, so do not
+edit the data to silence them. It says "Not built" only when the file is
+not a built battle card (not JSON, the old shape, another kind, or no
+version yet): save the answer again as it came and rerun. If the same
+problem stays, tell the user the line it printed and stop.
 3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
- battle card". When a page for this competitor already exists in this chat,
- update that page instead of making a new one.
+battle card". When a page for this competitor already exists in this chat,
+update that page instead of making a new one.
 4. Declare the page's capabilities after every publish, so it can save files
- and talk to Zime:
- `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_get", "artifact_status", "artifact_build", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
- (the artifact tool that declares capabilities; it replaces the whole set).
- Without `downloads` Export cannot save inside Claude. Without `mcp` the
- review buttons, Refresh, Version history and Publish stay off. If no such
- tool exists here, say so.
+and talk to Zime:
+`{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_get", "artifact_status", "artifact_build", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
+(the artifact tool that declares capabilities; it replaces the whole set).
+Without `downloads` Export cannot save inside Claude. Without `mcp` the
+review buttons, Refresh, Version history and Publish stay off. If no such
+tool exists here, say so.
 
 `references/sample-card.json` is a made-up card in the shape `artifact_get`
 returns. If you cannot run code, say so and stop. Do not type the page by

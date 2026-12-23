@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "28"
-  zime-marketplace-version: 0.1.97
+  zime-skill-version: "29"
+  zime-marketplace-version: 0.1.98
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `28` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `29` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -115,7 +115,6 @@ The Refresh button on the page checks Zime for new data and gives the user a lin
 6. Run the build script with `--prev prev.json`. It reports the ids that are reused, new and dropped.
 7. Publish the page to the same artifact. The page saves it in Zime as a new version with the script's change summary. On a playbook, approvals stay on every line whose id and text did not change.
 
-
 ## Get the files
 
 The template and the script come either as real files (`assets/playbook-template.html`, `scripts/build_playbook.py`) or packed as `assets/playbook-template.md` and `scripts/build_playbook.md`, each holding the file inside one code fence. When the real files exist, use them. When only the `.md` files exist, write the real files with these two commands, run from the skill folder (or give full paths and keep the `assets/` and `scripts/` folders side by side in a folder you can write to):
@@ -185,7 +184,7 @@ Write the rows as `references/data-schema.md` says. Read `references/example.jso
 1. Write `playbook.json` and run the build script (see "Get the files"). It stops on every broken rule and says what to fix. Fix the data, never the script, and run it again. Also fix every "Read again" line it prints, unless the calls hold nothing to fill it with: then name it in `checks`.
 2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook", or "&lt;product&gt; &lt;stage label&gt; playbook" for one stage, icon `book`. First search the user's artifacts for that exact title and republish to it when it exists, so the link stays.
 3. Declare the page's capabilities after every publish, in one call (it replaces the whole set):
- `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
+`{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
 4. The page saves this build in Zime as a new version the first time it is opened. Ask the user to open it.
 
 Where code cannot be run, say so and stop: the checks in the script are part of the build. When a Zime tool fails, use the message and steps of "Before a build", step 1. When a tool fails twice in the middle of a build, say which sections are not done. Never present guessed lines as call evidence.
