@@ -307,6 +307,15 @@ def check_model(d, err, warn, strict=True):
     for path, v in list(_strings(sections, "sections")) + list(_strings(d.get("deals") or [], "deals")):  # 7
         if Z_PLACEHOLDER.fullmatch(v):
             soft.append("%s holds the placeholder %r: leave it empty" % (path, v.strip()))
+    for s in sections:  # 13: a suggestion must be an action for reps, not the quote again
+        for r in s.get("rows") or []:
+            for holder in [r] + [r.get(k) or {} for k in Z_SIDES]:
+                quoted = [set(_norm(q.get("text", "")).split()) for q in holder.get("quotes") or [] if isinstance(q, dict)]
+                for g in holder.get("learning") or []:
+                    words = set(_norm(g.get("text", "")).split()) if isinstance(g, dict) else set()
+                    if len(words) >= 4 and any(words <= q for q in quoted):
+                        msg = "%s / %s: learning line %r only repeats its quote. Write what the rep should do" % (s.get("key"), r.get("title"), g.get("id"))
+                        (err if strict else soft).append(msg)
     if rows > 500 and not server:
         err.append("%d rows. Zime saves at most 500 rows in one page: merge rows that say the same thing" % rows)
     if cust_sides and no_reply * 2 > cust_sides:  # 9
@@ -337,6 +346,28 @@ def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     safe_title = title.replace("&", "&amp;").replace("<", "&lt;")
     # The data goes in last, so a token inside the data's own text is never replaced.
     return template.replace(title_token, safe_title).replace(data_token, data)
+
+
+def carry_ids(d, prev):
+    """Give a row the id it had in the last build when the title and section match, so approvals and version compare carry over.
+    Learning line ids start with their row id, so they are renamed with it. Only ids change: no text or decision is copied."""
+    old = {}
+    for s in prev.get("sections") or []:
+        for r in s.get("rows") or []:
+            old[(s.get("key"), _norm(r.get("title", "")))] = r.get("id")
+    taken = set()
+    for s in d.get("sections") or []:
+        for r in s.get("rows") or []:
+            new_id, old_id = r.get("id"), old.get((s.get("key"), _norm(r.get("title", ""))))
+            if not old_id or old_id in taken or old_id == new_id:
+                continue
+            taken.add(old_id)
+            r["id"] = old_id
+            for holder in [r] + [r.get(k) or {} for k in Z_SIDES]:
+                for g in holder.get("learning") or []:
+                    if isinstance(g, dict) and str(g.get("id", "")).startswith(str(new_id) + ":"):
+                        g["id"] = str(old_id) + str(g["id"])[len(str(new_id)):]
+    return d
 
 
 def diff_prev(d, prev):
