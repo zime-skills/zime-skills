@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "29"
-  zime-marketplace-version: 0.1.98
+  zime-skill-version: "30"
+  zime-marketplace-version: 0.1.99
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `29` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `30` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -92,9 +92,9 @@ The build script checks these and stops when one is broken. Fix the data, never 
 1. Work only from the deal list that `artifact_build` returns after the yes. Every quote names its `dealId`. Won, Lost or Open comes from that deal, never from the call.
 2. For each row collect quotes from won deals and from lost deals separately. Use open deals only when the user picked Open.
 3. For each customer quote read the same call with `get_transcript` and take the rep turn that follows it as `reply`. If the rep said nothing on that point, leave `reply` out.
-4. Every quote has the speaker name as the transcript gives it, the role (customer or rep), the call link, `sec` (the second of the call where it starts: the page shows that time and opens the call 5 seconds earlier, so the lead-in is heard) and the date. When the transcript has no name for the speaker ("Speaker 2"), drop the quote.
+4. Every quote has the speaker name as the transcript gives it, the role (customer or rep), the call link, `sec` (the second of the call where it starts: the page shows that time and opens the call 5 seconds earlier, so the lead-in is heard) and the date. When the transcript has no name for the speaker ("Speaker 2"), keep the quote as the transcript gives it; the script warns, so fix the name if the call shows it.
 5. Only customer calls feed evidence rows. Internal and training calls feed Coaching only. One speaker has one role.
-6. Read each quote against its row title. Drop it if it does not support the row. When no quote of a row shares a word with its title, the script stops: drop the quotes, or set `checked: true` on the row when you have read them and they support it in other words.
+6. Read each quote against its row title. Drop it if it does not support the row. When no quote of a row shares a word with its title, keep the row and its quotes and mark it: set `checked: true` on the row once you have read them and they support it in other words. The script warns about any row that is not marked, and the row stays on the page.
 7. One quote appears in one row. Merge rows that say the same thing.
 8. Never write a sentence where data is missing. Leave the field empty and the page shows "N/A".
 9. Every side has its deal count and `dealIds`.
@@ -114,6 +114,7 @@ The Refresh button on the page checks Zime for new data and gives the user a lin
 5. Merge into the data file. Keep the id of every row and learning line that stays.
 6. Run the build script with `--prev prev.json`. It reports the ids that are reused, new and dropped.
 7. Publish the page to the same artifact. The page saves it in Zime as a new version with the script's change summary. On a playbook, approvals stay on every line whose id and text did not change.
+
 
 ## Get the files
 
@@ -151,11 +152,11 @@ Depth matters more than speed: a thin playbook is a failed run. Collect by the e
 - **Two questions per section** from `references/default-structure.md` (buyer and rep), sent in parallel. Each names the product, the date range and the outcomes picked, and asks for up to 8 distinct points with up to 3 exact quotes each, the speaker's name and role, the deal, the call, the date, the time in the call and the deal stage at that time.
 - **Match every quote to the deal list.** Drop a quote whose deal is not on it. Its side is the deal's outcome on that list.
 - **Rep replies.** For each customer quote kept, read that call with `get_transcript` and take the rep turn that follows as `reply` (`text`, `speaker`, `sec`). Take `sec`, the speaker names and the call link from the transcript and the deal list, not from the Ask Zime summary. When Ask Zime only described what reps did, put that one sentence in `rep.text`. When you count how far the reps did what the row says, write `rep.followed` with the three counts and with `byState`, the deal ids behind each count (see `references/data-schema.md`).
-- **Won and lost apart.** Up to 10 quotes per side, most telling first. If no answer names a lost deal though the list has some, ask once: "On these lost deals: &lt;names&gt;, what did the buyer say about &lt;product&gt; on the last calls?"
+- **Won and lost apart.** Up to 10 quotes per side as guidance, most telling first. More is allowed when the calls support it: the script warns, it does not stop. If no answer names a lost deal though the list has some, ask once: "On these lost deals: &lt;names&gt;, what did the buyer say about &lt;product&gt; on the last calls?"
 - **Verbatim pass.** An Ask Zime answer often paraphrases. Never drop a point for that reason alone: open the call it names with `get_transcript`, find the exact words and quote them. Do this for every point of an answer before you call a section thin, and read at least one call of every deal the answers name, lost deals first. A quote is a whole sentence: never cut it where the transcript only breaks a line.
 - **Stage on every quote**, spelled as in `stages`. Process rows are one per stage, in pipeline order.
 - **One-stage playbook.** Limit every question to calls held while the deal was in that stage (for a stage before any deal exists, such as MQL: "first calls with leads that had no deal yet or were in &lt;stage&gt;"). Also ask what reps tried to get done, which buyer roles joined, and what differed on deals that moved on against deals that stalled. Use the answers for `stage.brief`. Never fill a stage playbook with quotes from other stages.
-- **Second pass** for every section under 4 points: ask again with the same deals and dates, naming the deals the first answer did not use. Never widen the dates or outcomes. Say in `checks` which sections stayed thin.
+- **Second pass** for every section under 4 points: ask again with the same deals and dates, naming the deals the first answer did not use. If the section is still thin, widen its dates by 12 months and drop the won/lost filter for it; open deals stay in the list. Say in `checks` which sections were widened and which stayed thin.
 - **Discovery.** If Ask Zime finds no discovery questions, read the earliest call of up to 3 won deals and take the questions our rep asked in the first third, with the buyer's answer.
 - **Document mode** adds one question per section, up to 8 lines each: "For each of these lines from our playbook, did a buyer or rep say something on a call that confirms it or disagrees with it? Give exact words, the speaker, the deal, the call, the date, the time in the call and the stage. Lines: ...".
 
@@ -184,7 +185,7 @@ Write the rows as `references/data-schema.md` says. Read `references/example.jso
 1. Write `playbook.json` and run the build script (see "Get the files"). It stops on every broken rule and says what to fix. Fix the data, never the script, and run it again. Also fix every "Read again" line it prints, unless the calls hold nothing to fill it with: then name it in `checks`.
 2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook", or "&lt;product&gt; &lt;stage label&gt; playbook" for one stage, icon `book`. First search the user's artifacts for that exact title and republish to it when it exists, so the link stays.
 3. Declare the page's capabilities after every publish, in one call (it replaces the whole set):
-`{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
+ `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
 4. The page saves this build in Zime as a new version the first time it is opened. Ask the user to open it.
 
 Where code cannot be run, say so and stop: the checks in the script are part of the build. When a Zime tool fails, use the message and steps of "Before a build", step 1. When a tool fails twice in the middle of a build, say which sections are not done. Never present guessed lines as call evidence.

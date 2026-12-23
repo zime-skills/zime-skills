@@ -129,7 +129,7 @@ def check_model(d, err, warn, strict=True):
                 use_id(g.get("id"), where)  # 1
             if not str(g.get("text", "")).strip():
                 bad.append("%s: a learning line has no text" % where)
-            if strict and any(k in g for k in ("status", "by", "at")):  # 8
+            if any(k in g for k in ("status", "by", "at")) and (strict or d.get("kind") != "battle_card"):  # 8
                 err.append("%s: learning line %s carries status, by or at. Remove them: review decisions live in Zime only" % (where, g.get("id")))
 
     for s in sections:
@@ -264,6 +264,8 @@ def check_model(d, err, warn, strict=True):
                             q.pop("callUrl", None)
                     if sec is None and not server:
                         err.append("%s: a quote needs sec, the second of the call where it starts, so its link opens there" % at)
+                    elif sec is None:
+                        bad.append("%s: a quote has no sec (no timestamp), so its link does not open where the quote starts" % at)
                     elif sec is not None and (not isinstance(sec, int) or isinstance(sec, bool)):
                         bad.append("%s: quote sec must be a whole number of seconds" % at)
                         if server:
@@ -311,7 +313,7 @@ def check_model(d, err, warn, strict=True):
                     words = set(_norm(g.get("text", "")).split()) if isinstance(g, dict) else set()
                     if len(words) >= 4 and any(words <= q for q in quoted):
                         msg = "%s / %s: learning line %r only repeats its quote. Write what the rep should do" % (s.get("key"), r.get("title"), g.get("id"))
-                        (err if strict else soft).append(msg)
+                        (err if strict or d.get("kind") != "battle_card" else soft).append(msg)
     if rows > 500 and not server:
         err.append("%d rows. Zime saves at most 500 rows in one page: merge rows that say the same thing" % rows)
     if cust_sides and no_reply * 2 > cust_sides:  # 9
@@ -492,7 +494,7 @@ def check_path(d, err, warn):
                         customers.add(str(q.get("speaker", "")).strip())
             for key, side, word in (("win", "won", "wins"), ("lose", "lost", "losses")):
                 if s.get("key") == key and not (r.get(side) or {}).get("quotes"):
-                    err.append("%s: a row in %s needs a %s side with at least one quote" % (where, key, side))
+                    warn.append("%s: a row in %s has no %s side with a quote. The row is kept; add the call quote that shows it" % (where, key, side))
     # coaching: internal calls only, and nobody is both a coach and a customer
     for i, q in enumerate(d["coach"]):
         if not quote_ok(q, "coach") or q.get("callType") != "internal":
@@ -576,7 +578,7 @@ def main(argv):
     d = read_json(src)
     err, warn = [], []
     check_path(d, err, warn)
-    check_model(d, err, warn)
+    check_model(d, err, warn, strict=False)
     for w in warn:
         print("warning: " + w)
     if err:

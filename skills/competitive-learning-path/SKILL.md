@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "17"
-  zime-marketplace-version: 0.1.98
+  zime-skill-version: "18"
+  zime-marketplace-version: 0.1.99
 ---
 
 # Competitive learning path
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `17` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `18` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 A course built from what buyers and reps said on recorded calls, for one subject: a competitor, one of the company's products, or a topic. The seller is the user's company. The page has Deals, one tab per section (Objections, What buyers say, Where we win, Where we lose, plus the sections of the user's document in document mode), Watch, Discovery, 30-day path, Practice, Quiz, Ask, Manager view and Sources.
 
@@ -81,9 +81,9 @@ The build script checks these and stops when one is broken. Fix the data, never 
 1. Work only from the deal list that `artifact_build` returns after the yes. Every quote names its `dealId`. Won, Lost or Open comes from that deal, never from the call.
 2. For each row collect quotes from won deals and from lost deals separately. Use open deals only when the user picked Open.
 3. For each customer quote read the same call with `get_transcript` and take the rep turn that follows it as `reply`. If the rep said nothing on that point, leave `reply` out.
-4. Every quote has the speaker name as the transcript gives it, the role (customer or rep), the call link, `sec` (the second of the call where it starts: the page shows that time and opens the call 5 seconds earlier, so the lead-in is heard) and the date. When the transcript has no name for the speaker ("Speaker 2"), drop the quote.
+4. Every quote has the speaker name as the transcript gives it, the role (customer or rep), the call link, `sec` (the second of the call where it starts: the page shows that time and opens the call 5 seconds earlier, so the lead-in is heard) and the date. When the transcript has no name for the speaker ("Speaker 2"), keep the quote as the transcript gives it; the script warns, so fix the name if the call shows it.
 5. Only customer calls feed evidence rows. Internal and training calls feed Coaching only. One speaker has one role.
-6. Read each quote against its row title. Drop it if it does not support the row. When no quote of a row shares a word with its title, the script stops: drop the quotes, or set `checked: true` on the row when you have read them and they support it in other words.
+6. Read each quote against its row title. Drop it if it does not support the row. When no quote of a row shares a word with its title, keep the row and its quotes and mark it: set `checked: true` on the row once you have read them and they support it in other words. The script warns about any row that is not marked, and the row stays on the page.
 7. One quote appears in one row. Merge rows that say the same thing.
 8. Never write a sentence where data is missing. Leave the field empty and the page shows "N/A".
 9. Every side has its deal count and `dealIds`.
@@ -125,7 +125,7 @@ Tell the user the scope in one line at the start. Send findings that change the 
 3. **Calls.** Read the calls of those deals with `get_transcript`. These are customer calls: mark every quote from them `callType: external`. Ask `ask_zime` for internal or training calls on the subject: their quotes are `callType: internal` and go in `coach` only, never in a row.
 4. **Rows.** For each objection, buyer statement, win and loss, collect the buyer quotes from won deals and from lost deals as separate sides, and open deals only if the user picked Open. After each buyer quote take the rep turn that follows on the same call as `reply`. When you count how far the reps did what the row says, write `rep.followed` with the three counts and with `byState`, the deal ids behind each count (see `references/data-schema.md`). One speaker is on one side everywhere in the file.
 5. **Sections.** Objections, What buyers say (`buyers-say`), Where we win (`win`, rows with a won side) and Where we lose (`lose`, rows with a lost side) are always present; a section with nothing found keeps empty `rows`. In document mode keep the document's sections and lines first (`origin: doc`, `source: doc`, with `check`), add any of the four it lacks with `origin: calls`, and put call content that fits no document section in a new section with `origin: calls`. Add public pages only as `source: web` rows with their link.
-6. **Course.** Use everything you collected: a clip for every buyer quote that has a rep reply, and a role play for every objection. Fill the whole 30 days in `path`: a task for the deals and for each section, one for each clip with its recording link, one for discovery, one for the role plays, then `qz` and `so`. Every sentence in a row, a `story`, a role play goal or a quiz answer says only what a quote on the page says: never add the rep's next step, a feature detail or an outcome the quote does not hold. `clips`: a buyer line and the rep reply from the same call. `coach`: internal quotes. `discovery`, `path` (a task that sends the rep to a call has the recording link with `?t=` in `url`), `scenarios`, `quiz` (right option in varied positions), `checks`.
+6. **Course.** Use everything you collected: a clip for every buyer quote that has a rep reply, and a role play for every objection. Fill the whole 30 days in `path`: a task for the deals and for each section, one for each clip with its recording link, one for discovery, one for the role plays, then `qz` and `so`. Every sentence in a row, a `story`, a role play goal or a quiz answer is grounded in the quotes on the page: fuller course text (the steps, why each one matters) is fine when the quotes support it, but never add a feature detail or an outcome that no quote holds. `clips`: a buyer line and the rep reply from the same call. `coach`: internal quotes. `discovery`, `path` (a task that sends the rep to a call has the recording link with `?t=` in `url`), `scenarios`, `quiz` (right option in varied positions), `checks`.
 7. **Write the data file** following `references/data-schema.md`. Copy is short and plain, with no em or en dashes. Titles are plain labels of 1 to 6 words. Leave a field out when Zime does not have it. Put every doubt in `checks`.
 8. **Build.** Run the build script (see "Get the files"). Fix every problem it lists in the data and run it again. Read its warnings: a deal with no quote gets no deal card, and won quotes that all come from one call are thin proof.
 9. **Publish the page.** Have the Artifact tool publish `out.html` with the title the script printed and icon `book`. If a page with that title exists in the user's artifacts, republish to it so links keep working (pass its current read value as `shared_live` when it is shared). Then declare the page's capabilities after every publish; the declaration replaces the whole set:
@@ -143,4 +143,4 @@ For a refresh, follow "Refresh from the page" above, then steps 8 and 9 with `--
 
 ## When evidence is thin
 
-Fewer than 3 calls on the subject: build only if the user agrees, say which tabs will be thin, and never pad with general knowledge. No deals for an outcome the user picked: say so, leave that side out, and note it in `checks`.
+Fewer than 3 calls on the subject: build anyway, say which tabs are thin in the reply and in `checks`, and never pad with general knowledge. Do not stop to ask for agreement. No deals for an outcome the user picked: say so, leave that side out, and note it in `checks`.

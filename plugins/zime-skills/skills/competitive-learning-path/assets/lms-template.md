@@ -277,7 +277,7 @@ const Z = {}, ZP = {};
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const link = (t, u) => { if (!safe(u)) return el('span', '', t); const a = el('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
   const btn = (t, cls, fn) => { const b = el('button', 'z-btn ' + (cls || ''), t); b.type = 'button'; b.onclick = fn; return b; };
-  const sidesOf = (r) => SIDES.filter((k) => r[k] && (r[k].say || (r[k].quotes || []).length));
+  const sidesOf = (r) => SIDES.filter((k) => r[k] && (r[k].say || (r[k].quotes || []).length || (r[k].rep && r[k].rep.followed)));
   const custOf = (x) => (x.quotes || []).filter((q) => q.role !== 'rep');
   /* How far reps followed the line, as three counts: [label, key in rep.followed]. The page and the exports use this one list. */
   const FOL = [['Followed', 'followed'], ['Partially followed', 'partly'], ['Not followed', 'notFollowed']];
@@ -561,6 +561,13 @@ const Z = {}, ZP = {};
      A short list of deals is named one by one. A list too long for a link can only be told as "this competitor, closed in
      the card's dates", plus the stage categories when the data carries them (stageCategories.won / .lost). */
   const REVIEW = '/accounts/pipeline-review', MAX_URL = 4000;
+  /* The stage names of one outcome, from the deal list, when a playbook or learning path carries no stageCategories.
+     A battle card keeps its own links, so it gets only the data's own list. */
+  const stageCats = (o) => {
+    if (D.stageCategories || D.kind === 'battle_card') return (D.stageCategories || {})[o] || null;
+    const names = [...new Set((D.deals || []).filter((d) => d.outcome === o && d.stage).map((d) => d.stage))];
+    return names.length ? names : null;
+  };
   const origin = () => {
     const b = String((D.links && D.links.base) || '').replace(/\/+$/, ''); if (safe(b)) return b;
     const u = (D.deals || []).map((d) => d.url).find(safe); return u ? u.split('/').slice(0, 3).join('/') : '';
@@ -570,7 +577,7 @@ const Z = {}, ZP = {};
     const s = D.subject || {}, c = D.closedDeals || {};
     if (!origin() || s.type !== 'competitor' || !s.name || c.basis === 'open' || !c.closeFrom || !c.closeTo) return '';
     /* No outcome asked: every closed category, when the data names them. */
-    const all = D.stageCategories || {}, use = cats || (all.won && all.lost ? all.won.concat(all.lost) : null);
+    const won = stageCats('won'), lost = stageCats('lost'), use = cats || (won && lost ? won.concat(lost) : null);
     const f = { competition_name: [s.name] }; if (use && use.length) f.deal_stage_category = use;
     f.deal_close_date = { from: c.closeFrom, to: c.closeTo };
     return reviewUrl(f);
@@ -578,15 +585,15 @@ const Z = {}, ZP = {};
   /* The link that lists exactly these deals, or '' when no link can say that. */
   ZP.reportUrl = (ids, outcome) => {
     const found = (ids || []).map((id) => deals[id]).filter(Boolean);
-    if (!origin() || !found.length || found.length !== ids.length) return '';
+    if (!origin() || !found.length) return '';
     /* Deal names repeat across years: the card's close dates keep a same-named older deal out of the list. */
     const c = D.closedDeals || {}, named = { deal_name: [...new Set(found.map((d) => d.name))] };
     if (c.basis !== 'open' && c.closeFrom && c.closeTo) named.deal_close_date = { from: c.closeFrom, to: c.closeTo };
-    const own = outcome ? (D.stageCategories || {})[outcome] : null; if (own && own.length) named.deal_stage_category = own;
+    const own = outcome ? stageCats(outcome) : null; if (own && own.length) named.deal_stage_category = own;
     const byName = reviewUrl(named);
     if (byName.length <= MAX_URL) return byName;
     if (found.length !== (D.deals || []).filter((d) => !outcome || d.outcome === outcome).length) return '';
-    const cats = outcome ? (D.stageCategories || {})[outcome] : null;
+    const cats = outcome ? stageCats(outcome) : null;
     return outcome && !(cats && cats.length) ? '' : byCompetitor(cats);
   };
   const countLink = (t, url) => { const a = link(t, url); a.className = 'z-num'; a.title = 'Open in Pipeline review'; return a; };
@@ -666,8 +673,8 @@ const Z = {}, ZP = {};
     present.forEach((k, i) => {
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
-      /* The learning cell of a side with no lines is left out: no heading and no N/A. */
-      const c4 = (x.learning || []).length || last ? cell(4, i, k) : null;
+      /* The learning cell of a side with no lines is left out: no heading and no N/A, unless the side has quotes to show. */
+      const noLines = !(x.learning || []).length, c4 = !noLines || last || cust.length ? cell(4, i, k) : null;
       /* The deal count opens the evidence panel with every deal and quote of the side. The count opens Pipeline review
          on those deals when the data gives their page; the quotes are read in the side panel only, never as a button here. */
       const n = x.deals || 0, url = n && (x.dealIds || []).length === n ? ZP.reportUrl(x.dealIds, k) : '';
@@ -692,6 +699,7 @@ const Z = {}, ZP = {};
       if (!c4) return;
       c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
       learn(c4, x.learning);
+      if (noLines) cust.slice(0, 3).forEach((q) => c4.append(el('p', '', (q.speaker ? q.speaker + ': ' : '') + '"' + cut(q.text, 200) + '"')));
       if (last) ZP.learning(c4, r.learning);
     });
     return e;

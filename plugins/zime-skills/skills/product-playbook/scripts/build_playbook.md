@@ -132,7 +132,7 @@ def check_model(d, err, warn, strict=True):
                 use_id(g.get("id"), where)  # 1
             if not str(g.get("text", "")).strip():
                 bad.append("%s: a learning line has no text" % where)
-            if strict and any(k in g for k in ("status", "by", "at")):  # 8
+            if any(k in g for k in ("status", "by", "at")) and (strict or d.get("kind") != "battle_card"):  # 8
                 err.append("%s: learning line %s carries status, by or at. Remove them: review decisions live in Zime only" % (where, g.get("id")))
 
     for s in sections:
@@ -267,6 +267,8 @@ def check_model(d, err, warn, strict=True):
                             q.pop("callUrl", None)
                     if sec is None and not server:
                         err.append("%s: a quote needs sec, the second of the call where it starts, so its link opens there" % at)
+                    elif sec is None:
+                        bad.append("%s: a quote has no sec (no timestamp), so its link does not open where the quote starts" % at)
                     elif sec is not None and (not isinstance(sec, int) or isinstance(sec, bool)):
                         bad.append("%s: quote sec must be a whole number of seconds" % at)
                         if server:
@@ -314,7 +316,7 @@ def check_model(d, err, warn, strict=True):
                     words = set(_norm(g.get("text", "")).split()) if isinstance(g, dict) else set()
                     if len(words) >= 4 and any(words <= q for q in quoted):
                         msg = "%s / %s: learning line %r only repeats its quote. Write what the rep should do" % (s.get("key"), r.get("title"), g.get("id"))
-                        (err if strict else soft).append(msg)
+                        (err if strict or d.get("kind") != "battle_card" else soft).append(msg)
     if rows > 500 and not server:
         err.append("%d rows. Zime saves at most 500 rows in one page: merge rows that say the same thing" % rows)
     if cust_sides and no_reply * 2 > cust_sides:  # 9
@@ -487,7 +489,7 @@ def check_trace(d, err, warn):
         have = " ".join(_row_text(r) for r in rows)
         for name in d.get("competitors") or []:
             if isinstance(name, str) and _norm(name) in _norm(line) and _norm(name) not in _norm(have):
-                err.append("%s: '%s' names %s, but no row there does. Write key points and the summary from rows only" % (where, line, name))
+                warn.append("%s: '%s' names %s, but no row there does. Write key points and the summary from rows only" % (where, line, name))
         words = _stems(line)
         if words and len(words & _stems(have)) * 2 < len(words):
             warn.append("%s: '%s' is mostly not in the rows behind it. Rewrite it from a row, or drop it" % (where, line))
@@ -510,7 +512,7 @@ def check_depth(d, warn):
                                 % (s.get("key"), r.get("title"), k, ", ".join(missing)))
 
 
-def check_playbook(d, err):
+def check_playbook(d, err, warn):
     """The checks that only a playbook has. The shared row model is checked by check_model."""
     day = lambda v: bool(Z_DAY.fullmatch(str(v or "")))
     if not str(d.get("company", "")).strip():
@@ -588,7 +590,7 @@ def check_playbook(d, err):
                     err.append(where + ": a document row needs check confirmed, contradicted or unused")
             if src == "calls":
                 if not quotes:
-                    err.append(where + ": a calls row needs at least one quote on its won, lost or open side")
+                    warn.append(where + ": a calls row has no quote on its won, lost or open side. The row is kept; add the call quote that shows it")
                 if d.get("mode") == "document" and chk != "missing":
                     err.append(where + ": a calls row in document mode is something the document lacks, so check must be missing")
             if src == "web":
@@ -640,10 +642,10 @@ def main(src, out, prev=None):
     if not isinstance(d.get("deals"), list):
         err.append("deals must be the deal list that artifact_build returned: [{id, name, outcome, url, stage, close}], not counts")
         d["deals"] = []
-    check_model(d, err, warn)
+    check_model(d, err, warn, strict=False)
     if not isinstance(d.get("sections"), list) or not d["sections"]:
         stop(err or ["sections must be a list with at least one section"])
-    check_playbook(d, err)
+    check_playbook(d, err, warn)
     check_trace(d, err, warn)
     check_depth(d, warn)
     if err:
