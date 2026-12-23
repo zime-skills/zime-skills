@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "18"
-  zime-marketplace-version: 0.1.85
+  zime-skill-version: "19"
+  zime-marketplace-version: 0.1.86
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `18` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `19` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -61,7 +61,7 @@ Ask these in this order, one at a time, with click choices where there is a list
 6. **Cost.** State the counts (deals by outcome, calls) and the cost as "up to N credits" (`cost.credits` is the most the build can use; it often uses fewer), with the credits the user has (`cost.credits_available`, when it is not null), then wait for a clear yes. When `cost.credits_available` is lower than `cost.credits`, say both numbers and that the build cannot start, and do not ask for a yes: Zime refuses that build, and nothing is built or charged. When the answer gives no credit figure, state the counts and say the cost depends on the questions asked.
 7. **Build.**
 
-After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and with suggestions and none approved it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
+After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and when there are suggestions but none is approved, it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
 
 
 
@@ -185,18 +185,25 @@ What the page shows, all of it from the data:
 
 - Tabs from the data, with Overview first. In document mode the tabs are the
 document's own sections.
+- Review progress ("x of y suggestions reviewed", Needs review, Approve all)
+at the top of every tab.
 - Overview: three deal counts (Deals, Won, Lost), each opening its deal list
-with links to Pipeline review in Zime; review progress; "About
+with links to Pipeline review in Zime; "About
 &lt;competitor&gt;", tagged "Public web" only when it came from public pages
 (`profileSource` is `web`) and "From calls" when it was written from calls.
 - One table per block with four columns: the card line, What customers say,
 How reps respond, What Zime suggests. Each row has one line per outcome
-(Won, Lost, Open), each with its chip shown once, beside the deal count that
-opens the deal list, three lines for how far reps followed the card line
-("Followed", "Partially followed", "Not followed", each with its deal
-count), "See evidence" with three call quotes and the rest behind
-"+N others", and the suggestions under "Learning from wins" or
-"Learning from losses". A quote's time is where the buyer starts to speak;
+(Won, Lost, Open), each with its chip shown once, beside the deal count; a
+summary of what customers said and of how reps responded (the first quote,
+cut short, when Zime gave no summary); three bars for how far reps followed
+the card line ("Followed", "Partially followed", "Not followed", each with
+its deal count); and the suggestions under "Learning from wins" or
+"Learning from losses". A click on a bar, or on the deal count, opens a side
+panel for that row and outcome: the deals, each a link to its Pipeline
+review page in Zime, and every call quote with the rep reply under it. A
+bar's panel lists that state's own deals when the data says which they are;
+otherwise it lists all deals of the outcome and says "Deals are not split
+by state for this row." A quote's time is where the buyer starts to speak;
 its link opens the call 5 seconds earlier, on purpose, so the lead-in is
 heard. A row Zime would keep as it is has no suggestion and is not counted.
 - Approve, Reject, Edit and Undo on every suggestion, and Approve all per

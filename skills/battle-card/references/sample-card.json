@@ -172,7 +172,8 @@
         "reply": {
          "text": "No. Keep it. I will show the import now.",
          "speaker": "Sam Lee",
-         "sec": 760
+         "sec": 760,
+         "followed": "followed"
         }
        }
       ],
@@ -215,7 +216,8 @@
         "reply": {
          "text": "We can take ten percent off the first year.",
          "speaker": "Sam Lee",
-         "sec": 1507
+         "sec": 1507,
+         "followed": "notFollowed"
         }
        }
       ],
@@ -387,7 +389,8 @@
         "reply": {
          "text": "Most people miss it. Ask them for the full order form.",
          "speaker": "Priya Nair",
-         "sec": 911
+         "sec": 911,
+         "followed": "followed"
         }
        }
       ],
@@ -450,7 +453,8 @@
         "reply": {
          "text": "That gap is what we close. Here is what a rep gets before the next call.",
          "speaker": "Sam Lee",
-         "sec": 1787
+         "sec": 1787,
+         "followed": "followed"
         }
        }
       ],

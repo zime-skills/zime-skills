@@ -34,6 +34,7 @@ Z_ID = re.compile(r"[a-z0-9][a-z0-9:-]{2,80}")
 Z_ID_SERVER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_:-]{2,80}")
 Z_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 Z_SIDES = ("won", "lost", "open")
+Z_FOLLOW = ("followed", "partly", "notFollowed")
 Z_BAD_SPEAKER = re.compile(r"participant|speaker\s*\d+|unknown", re.I)
 Z_PLACEHOLDER = re.compile(r"\s*(no\b.{0,60}\bfound\b.{0,40}|not recorded|n/?a|none|unknown|tbd)\s*\.?\s*", re.I)
 # A sentence that only says there is nothing, in the two fields we write ourselves: say and rep.text.
@@ -48,6 +49,11 @@ Z_MARKERS = ("SHARED:BEGIN v1 css", "SHARED:BEGIN v1 header", "SHARED:BEGIN v1 j
 
 def _norm(text):
     return re.sub(r"[^a-z0-9]+", " ", str(text).lower()).strip()
+
+
+def _count(n, word):
+    """'1 row', '2 rows': a count with its word."""
+    return "%d %s%s" % (n, word, "" if n == 1 else "s")
 
 
 def _strings(v, path):
@@ -74,7 +80,8 @@ def check_model(d, err, warn, strict=True):
     Server data is never refused for one bad item, because the person cannot fix what the server sent. Each
     such problem goes to warn and d is repaired in place: a bad deal, quote, learning line or link is left
     out, a reply that is not after its quote is dropped and the quote stays, a bad date, sec or call link is
-    removed from its quote, more than 10 quotes are cut to 10, and deals is set to the deals that are listed.
+    removed from its quote, more than 10 quotes are cut to 10, deals is set to the deals that are listed, and a
+    rep.followed.byState that does not match its counts or its side's deals is removed (the counts stay).
     Only a file that is not a page at all stops: no sections, a wrong kind, no subject.
     """
     soft = err if strict else warn
@@ -106,7 +113,7 @@ def check_model(d, err, warn, strict=True):
 
     def use_id(i, where):
         if not isinstance(i, str) or not (Z_ID_SERVER if server else Z_ID).fullmatch(i):
-            bad.append("%s: id %r must be %s, 3 to 81 long" % (where, i, "letters, digits, ':', '-' and '_'" if server else "lower case letters, digits, ':' and '-'"))
+            bad.append("%s: id %r must be %s, 3 to 81 characters long" % (where, i, "letters, digits, ':', '-' and '_'" if server else "lower case letters, digits, ':' and '-'"))
         elif i in ids:
             bad.append("%s: id %s appears twice" % (where, i))
         ids.add(i)
@@ -136,7 +143,7 @@ def check_model(d, err, warn, strict=True):
             if server:  # the tabs open by key, so the section gets one of its own
                 key = s["key"] = "%s-%d" % (key or "section", len(keys) + 1)
         if key in Z_RESERVED:
-            soft.append("section key %r is taken by Claude. Do not use %s" % (key, ", ".join(Z_RESERVED)))
+            soft.append("section key %r is reserved. Do not use %s" % (key, ", ".join(Z_RESERVED)))
         keys.add(key)
         if d.get("mode") == "document" and s.get("origin") not in (("doc", "calls", "web") if server else ("doc", "calls")):
             bad.append("section %s: in document mode every section needs origin doc or calls" % key)
@@ -182,7 +189,7 @@ def check_model(d, err, warn, strict=True):
                         elif deals[i]["outcome"] != side:
                             warn.append("%s: deal %s is %s, so it cannot sit on the %s side" % (at, i, deals[i]["outcome"], side))
                     if n != len(known) or isinstance(n, bool):
-                        warn.append("%s: deals is %r but %d deals are listed" % (at, n, len(known)))
+                        warn.append("%s: deals is %r but %s listed" % (at, n, "1 deal is" if len(known) == 1 else "%d deals are" % len(known)))
                     if not known:
                         del r[side]  # a side with no deal the page can name is not drawn
                         continue
@@ -202,6 +209,26 @@ def check_model(d, err, warn, strict=True):
                         err.append("%s: dealId %s is not in deals" % (at, i))
                     elif deals[i]["outcome"] != side:
                         err.append("%s: deal %s is %s, so it cannot sit on the %s side" % (at, i, deals[i]["outcome"], side))
+                fol = (x.get("rep") or {}).get("followed")
+                if isinstance(fol, dict) and fol.get("byState") is not None:  # 3 the deals behind each of the three counts
+                    by, left, state_of = fol["byState"], len(bad), {}
+                    if not isinstance(by, dict) or any(not isinstance(by.get(k), list) for k in Z_FOLLOW) or set(by) - set(Z_FOLLOW):
+                        bad.append("%s: rep.followed.byState must hold three lists of deal ids and nothing else: %s" % (at, ", ".join(Z_FOLLOW)))
+                    else:
+                        for k in Z_FOLLOW:
+                            for i in by[k]:
+                                if i not in deals:
+                                    bad.append("%s: rep.followed.byState.%s holds deal %r, which is not in deals" % (at, k, i))
+                                elif i not in dids:
+                                    bad.append("%s: rep.followed.byState.%s holds deal %s, which is not in this side's dealIds" % (at, k, i))
+                                elif i in state_of:
+                                    bad.append("%s: rep.followed.byState lists deal %s twice, under %s and %s. One deal has one state" % (at, i, state_of[i], k))
+                                else:
+                                    state_of[i] = k
+                            if fol.get(k, 0) != len(by[k]) or isinstance(fol.get(k), bool):
+                                bad.append("%s: rep.followed.%s is %r but byState.%s lists %s" % (at, k, fol.get(k, 0), k, _count(len(by[k]), "deal")))
+                    if server and len(bad) > left:
+                        del fol["byState"]  # the page then shows the three counts without their deals
                 if len(quotes) > 10:  # 4
                     bad.append("%s: %d quotes. Keep at most 10 and put the full count in quoteTotal" % (at, len(quotes)))
                     if server:
@@ -285,8 +312,9 @@ def check_model(d, err, warn, strict=True):
     if cust_sides and no_reply * 2 > cust_sides:  # 9
         checks = json.dumps(d.get("checks") or "").lower()
         if not (d.get("repRepliesChecked") is True and "rep repl" in checks):
-            soft.append("%d of %d sides with customer quotes have no rep reply: read the rep turn after each quote. "
-                        "If the reps said nothing, set repRepliesChecked to true and say so in checks with the words 'rep replies'" % (no_reply, cust_sides))
+            soft.append("%d of %s with customer quotes %s no rep reply: read the rep turn after each quote. "
+                        "If the reps said nothing, set repRepliesChecked to true and say so in checks with the words 'rep replies'"
+                        % (no_reply, _count(cust_sides, "side"), "has" if cust_sides == 1 else "have"))
 
 
 def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
@@ -329,8 +357,8 @@ def diff_prev(d, prev):
                   "reworded": sorted(i for i in set(lines) & set(old_lines) if lines[i] != old_lines[i])},
     }
     r, l = out["rows"], out["lines"]
-    out["summary"] = "%d rows kept, %d new, %d dropped. %d learning lines kept (%d reworded), %d new, %d dropped." % (
-        len(r["reused"]), len(r["new"]), len(r["dropped"]), len(l["reused"]), len(l["reworded"]), len(l["new"]), len(l["dropped"]))
+    out["summary"] = "%s kept, %d new, %d dropped. %s kept (%d reworded), %d new, %d dropped." % (
+        _count(len(r["reused"]), "row"), len(r["new"]), len(r["dropped"]), _count(len(l["reused"]), "learning line"), len(l["reworded"]), len(l["new"]), len(l["dropped"]))
     return out
 
 
@@ -363,6 +391,11 @@ def stop(err):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "assets", "card-template.html")
+
+
+def _n(n, word):
+    """A count and its noun: 1 deal, 2 deals."""
+    return "%d %s%s" % (n, word, "" if n == 1 else "s")
 
 
 def problems(card, warn):
@@ -420,6 +453,34 @@ def absolute(card):
             item[key] = base + item[key]
 
 
+def by_state(card):
+    """Write rep.followed.byState: which deal is behind each of the three counts.
+
+    Zime sends the counts per side and puts the state on each rep reply it returns (reply.followed). It counts
+    a deal once, by its best reply: followed, then partly, then notFollowed. The answer holds only some of the
+    quotes, so the deals read from them are written only when they give every count its exact number. Then
+    they are the deals Zime counted. Otherwise the side keeps its three counts and no byState.
+    """
+    rank = dict(zip(Z_FOLLOW, (3, 2, 1)))
+    for s in card.get("sections") or []:
+        for r in (s.get("rows") or []) if isinstance(s, dict) else []:
+            for k in Z_SIDES:
+                x = r.get(k) if isinstance(r, dict) else None
+                fol = ((x.get("rep") or {}) if isinstance(x, dict) else {}).get("followed")
+                if not isinstance(fol, dict) or fol.get("byState") is not None:
+                    continue
+                best = {}
+                for q in x.get("quotes") or []:
+                    reply = q.get("reply") if isinstance(q, dict) else None
+                    state = reply.get("followed") if isinstance(reply, dict) else None
+                    deal = q.get("dealId") if isinstance(q, dict) else None
+                    if isinstance(state, str) and state in rank and isinstance(deal, str) and rank[state] > rank.get(best.get(deal), 0):
+                        best[deal] = state
+                found = {state: [i for i in best if best[i] == state] for state in Z_FOLLOW}
+                if all(fol.get(state, 0) == len(found[state]) and not isinstance(fol.get(state), bool) for state in Z_FOLLOW):
+                    fol["byState"] = found
+
+
 def main(argv):
     src, out, prev = cli(argv[1:], __doc__)
     card = read_json(src)
@@ -429,6 +490,7 @@ def main(argv):
     err = problems(card, warn)
     if not err:
         absolute(card)
+        by_state(card)
         check_model(card, err, warn, strict=False)
     page = ""
     if not err:
@@ -449,7 +511,7 @@ def main(argv):
         f.write(page)
     tabs = len(set(s.get("tabKey") or s.get("key") for s in card["sections"]))
     rows = sum(len(s["rows"]) for s in card["sections"])
-    print("Built %s: %d tabs, %d sections, %d rows, %d warnings. Title: %s" % (out, tabs, len(card["sections"]), rows, len(warn), title))
+    print("Built %s: %s, %s, %s, %s. Title: %s" % (out, _n(tabs, "tab"), _n(len(card["sections"]), "section"), _n(rows, "row"), _n(len(warn), "warning"), title))
     return 0
 
 
