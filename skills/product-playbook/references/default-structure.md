@@ -1,8 +1,8 @@
 # Default playbook structure
 
-Used as the whole structure when the user gives no document, and as the checklist of sections when they do. The sections follow what published sales playbook guides agree on: who buys, pains, messaging, discovery, objections with proof, competitors, pricing and process.
+Used as the whole structure when there is no document, and as the checklist of sections to add when there is one. The sections follow what published sales playbook guides agree on: who buys, pains, messaging, discovery, objections with proof, competitors, pricing and process.
 
-In every question, replace `<product>`, `<from>` and `<to>`, and ask for the deal stage at the time of each call. For a one-stage playbook, limit every question to calls held in that stage (see SKILL.md Step 3). End every question with: "Give up to 8 distinct points, each with up to 3 exact quotes, the speaker's role, the deal or account, won, lost or open, the call date and the recording link. Say plainly if nothing was found."
+In every question, replace `<product>`, `<from>` and `<to>`, and name the outcomes the user picked. For a one-stage playbook, limit every question to calls held in that stage (see SKILL.md Step 3). End every question with: "Give up to 8 distinct points, each with up to 3 exact quotes, the speaker's name and role, the deal, the call, the call date, the time in the call and the deal stage at the time of the call. Say plainly if nothing was found."
 
 | # | `key` | `tab` | `title` | Filled from |
 |---|---|---|---|---|
@@ -34,13 +34,15 @@ Each section has a buyer question (a) and a rep question (b). Ask both.
 
 ## Row shape per section
 
-- `buyers`: title is the role. Buyer quote shows what the role cares about.
-- `pains`, `value`, `competitors`, `pricing`: title is the point. Buyer quotes first, rep replies beside them.
-- `discovery`: title is the question. The rep quote is the question as asked; the buyer quote is the answer.
-- `objections`: title is the objection in the buyer's words, shortened. Rep quote is the answer that was used. Prefer the answer from a won deal.
+Every row keeps won and lost evidence apart, each side with its own learning line.
+
+- `buyers`: title is the role. The customer quote shows what the role cares about.
+- `pains`, `value`, `competitors`, `pricing`: title is the point. Customer quotes, each with the rep reply that followed.
+- `discovery`: title is the question. The quote is the question as the rep asked it (`role: rep`); the customer's answer is a quote of its own on the same side.
+- `objections`: title is the objection in the customer's words, shortened. The reply is the answer the rep gave on that call.
 - `proof`: title is the story or number. Public rows carry the page link.
-- `process`: one row per stage, title is the stage name.
+- `process`: one row per stage in pipeline order, title is the short stage name, `stage` is the stage as spelled in `stages`.
 
 ## When a document is given
 
-Keep the document's own section titles in `title` where it has them, and map each to the nearest `key` above. A document section that fits none gets its own `key` (lowercase, hyphens) and sits after the nine. A default section the document lacks is still built from calls, with `inDocument: false`.
+The page takes its sections and tabs from the document. Keep the document's sections in the document's order, each with its own title and `origin: "doc"`. Use a `key` above when a section matches one, else a `key` made from its title (lowercase, hyphens). A default section the document lacks is added after them, built from calls, with `origin: "calls"`. Call content that fits no document section goes in a section of its own, also `origin: "calls"`.

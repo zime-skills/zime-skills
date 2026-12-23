@@ -1,67 +1,411 @@
 {
-  "company": "Northwind",
-  "product": {
-    "name": "Secure Access",
-    "about": {
-      "text": "Sample playbook. Every company, person, quote, number and link here is made up. Secure Access gives staff and contractors access to single apps instead of the whole network."
-    }
-  },
-  "mode": "document",
-  "document": {
-    "name": "Secure Access playbook v3 (sample)"
-  },
-  "range": {
-    "from": "2025-12-12",
-    "to": "2026-12-12"
-  },
-  "builtAt": "2026-12-12",
-  "deals": {
-    "won": 7,
-    "lost": 5,
-    "open": 4
-  },
-  "calls": 31,
-  "competitors": [
-    "Gatewall",
-    "Perimeta"
-  ],
-  "summary": "Sample data. The document's value points hold up on calls. Calls add objections the document does not cover.",
-  "asked": [
-    "On deals between 2025-12-12 and 2026-12-12 where Secure Access was discussed, what did buyers say about: who buys it? Give up to 8 points with up to 3 exact quotes each, with speaker role, deal, outcome, stage and date."
-  ],
-  "checks": [
-    "Sample data: do not use any line of this page with a customer."
-  ],
-  "sections": [
+ "kind": "playbook",
+ "company": "Northwind Systems",
+ "subject": {
+  "name": "SecureEdge",
+  "type": "product"
+ },
+ "product": {
+  "about": {
+   "text": "Sample playbook. Every company, person, quote, number and link here is made up. SecureEdge gives staff and contractors access to single apps instead of the whole network.",
+   "links": [
     {
-      "key": "buyers",
-      "tab": "Who buys",
-      "title": "Who buys it",
-      "inDocument": true,
-      "rows": [
-        {
-          "origin": "doc",
-          "flag": "confirmed",
-          "title": "IT security lead at a mid-size company",
-          "docLine": "Primary buyer: Head of IT Security at companies with 500 to 5,000 staff.",
-          "deals": 6,
-          "buyers": [
-            {
-              "quote": "\"I run security for about two thousand people and I have four engineers.\"",
-              "who": "Head of IT Security",
-              "deal": "Harborvale Software",
-              "outcome": "won",
-              "date": "2026-09-18",
-              "url": "https://example.com/recording/sample-1",
-              "stage": "Discovery"
-            }
-          ],
-          "reps": []
-        }
-      ],
-      "takeaways": [
-        "The security lead signs the deal."
-      ]
+     "label": "example.com",
+     "url": "https://example.com/secureedge"
     }
+   ]
+  }
+ },
+ "mode": "document",
+ "range": {
+  "from": "2026-06-01",
+  "to": "2026-12-01"
+ },
+ "filter": {
+  "outcomes": [
+   "won",
+   "lost"
+  ],
+  "stages": [
+   "02. Proof of concept (2 calls)"
   ]
+ },
+ "builtAt": "2026-12-01",
+ "deals": [
+  {
+   "id": "d1",
+   "name": "Acme Retail",
+   "outcome": "won",
+   "url": "https://app.zime.ai/pipeline-review?deal=d1",
+   "stage": "04. Negotiation",
+   "close": "2026-10-02"
+  },
+  {
+   "id": "d2",
+   "name": "Borealis Bank",
+   "outcome": "won",
+   "url": "https://app.zime.ai/pipeline-review?deal=d2",
+   "stage": "04. Negotiation",
+   "close": "2026-09-18"
+  },
+  {
+   "id": "d3",
+   "name": "Cobalt Health",
+   "outcome": "won",
+   "url": "https://app.zime.ai/pipeline-review?deal=d3",
+   "stage": "04. Negotiation",
+   "close": "2026-11-05"
+  },
+  {
+   "id": "d4",
+   "name": "Delta Freight",
+   "outcome": "lost",
+   "url": "https://app.zime.ai/pipeline-review?deal=d4",
+   "stage": "03. Proposal",
+   "close": "2026-10-20"
+  },
+  {
+   "id": "d5",
+   "name": "Eastgate Media",
+   "outcome": "lost",
+   "url": "https://app.zime.ai/pipeline-review?deal=d5",
+   "stage": "02. Proof of concept (2 calls)",
+   "close": "2026-08-30"
+  },
+  {
+   "id": "d6",
+   "name": "Fjord Energy",
+   "outcome": "lost",
+   "url": "https://app.zime.ai/pipeline-review?deal=d6",
+   "stage": "03. Proposal",
+   "close": "2026-11-12"
+  },
+  {
+   "id": "d7",
+   "name": "Granite Foods",
+   "outcome": "open",
+   "url": "https://app.zime.ai/pipeline-review?deal=d7",
+   "stage": "02. Proof of concept (2 calls)",
+   "close": ""
+  },
+  {
+   "id": "d8",
+   "name": "Harbor Logistics",
+   "outcome": "open",
+   "url": "https://app.zime.ai/pipeline-review?deal=d8",
+   "stage": "03. Proposal",
+   "close": ""
+  }
+ ],
+ "stages": [
+  "01. Discovery",
+  "02. Proof of concept (2 calls)",
+  "03. Proposal",
+  "04. Negotiation"
+ ],
+ "competitors": [
+  "Gatewall",
+  "Perimeta"
+ ],
+ "document": {
+  "name": "SecureEdge playbook 2026.docx"
+ },
+ "stage": {
+  "name": "02. Proof of concept (2 calls)",
+  "label": "PoC",
+  "brief": {
+   "goal": "Prove two apps work for twenty users in three weeks.",
+   "joins": [
+    "IT security lead",
+    "Network engineer"
+   ],
+   "exit": [
+    "The buyer named the apps for rollout."
+   ],
+   "nextStep": "Book the rollout plan review."
+  }
+ },
+ "summary": "Sample data. The document's value points hold up on PoC calls. Calls add one objection the document does not cover.",
+ "sections": [
+  {
+   "key": "why-we-win",
+   "tab": "Why we win",
+   "title": "Why we win",
+   "origin": "doc",
+   "takeaways": [
+    "Per app access is confirmed on won deals.",
+    "One line was not heard on calls."
+   ],
+   "rows": [
+    {
+     "id": "why-we-win:dc9ea4194",
+     "title": "Per app access",
+     "text": "SecureEdge gives access to one app at a time, never the whole network.",
+     "source": "doc",
+     "check": "confirmed",
+     "links": [
+      {
+       "label": "example.com",
+       "url": "https://example.com/secureedge"
+      }
+     ],
+     "won": {
+      "deals": 1,
+      "dealIds": [
+       "d1"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "Access to one app at a time is what our auditors asked for.",
+        "speaker": "Jane Roe",
+        "role": "customer",
+        "dealId": "d1",
+        "callUrl": "https://app.zime.ai/calls/c18",
+        "call": "Call 18",
+        "sec": 726,
+        "date": "2026-08-12",
+        "stage": "02. Proof of concept (2 calls)",
+        "reply": {
+         "text": "Yes. Each user sees only the apps on their list.",
+         "speaker": "Sam Lee",
+         "sec": 740
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": "Reps showed the per user app list."
+      },
+      "learning": [
+       {
+        "id": "why-we-win:dc9ea4194:won:do",
+        "action": "Do",
+        "text": "Show the per user app list in the pilot."
+       }
+      ]
+     },
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d4"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "Per app access sounds like more admin work for us.",
+        "speaker": "Lena Fischer",
+        "role": "customer",
+        "dealId": "d4",
+        "callUrl": "https://app.zime.ai/calls/c19",
+        "call": "Call 19",
+        "sec": 763,
+        "date": "2026-08-20",
+        "stage": "02. Proof of concept (2 calls)",
+        "reply": {
+         "text": "It is some setup at the start.",
+         "speaker": "Priya Nair",
+         "sec": 777
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "why-we-win:dc9ea4194:lost:change",
+        "action": "Change",
+        "text": "Show that the app list is built from the directory groups."
+       }
+      ]
+     },
+     "publicNote": "The product page says access is granted per app."
+    },
+    {
+     "id": "why-we-win:d0b8d2bec",
+     "title": "No hardware",
+     "text": "No hardware to install at any site.",
+     "source": "doc",
+     "check": "unused",
+     "keep": true
+    }
+   ]
+  },
+  {
+   "key": "security-questions",
+   "tab": "Security questions",
+   "title": "Security questions we get",
+   "origin": "doc",
+   "rows": [
+    {
+     "id": "security-questions:d459d43bb",
+     "title": "Data stays in region",
+     "text": "Customer data stays in the region the customer picks.",
+     "source": "doc",
+     "check": "contradicted",
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d6"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "Your own pilot logs showed traffic leaving our region.",
+        "speaker": "Kofi Mensah",
+        "role": "customer",
+        "dealId": "d6",
+        "callUrl": "https://app.zime.ai/calls/c20",
+        "call": "Call 20",
+        "sec": 800,
+        "date": "2026-10-28",
+        "stage": "02. Proof of concept (2 calls)",
+        "reply": {
+         "text": "That was the test tenant. I will check and come back.",
+         "speaker": "Sam Lee",
+         "sec": 814
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "security-questions:d459d43bb:lost:change",
+        "action": "Change",
+        "text": "Say that test tenants may route outside the region, and offer a regional pilot tenant."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "objections",
+   "tab": "Objections",
+   "title": "Objections",
+   "origin": "doc",
+   "takeaways": [
+    "Pilot scope is the objection the document lacks."
+   ],
+   "rows": [
+    {
+     "id": "objections:pilot-is-too-small-to-prove-it",
+     "title": "Pilot is too small to prove it",
+     "text": "",
+     "source": "calls",
+     "check": "missing",
+     "won": {
+      "deals": 1,
+      "dealIds": [
+       "d2"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "Twenty users will not show us how it behaves at scale.",
+        "speaker": "Omar Haddad",
+        "role": "customer",
+        "dealId": "d2",
+        "callUrl": "https://app.zime.ai/calls/c21",
+        "call": "Call 21",
+        "sec": 837,
+        "date": "2026-09-09",
+        "stage": "02. Proof of concept (2 calls)",
+        "reply": {
+         "text": "We can add a load test for five hundred users in week three.",
+         "speaker": "Priya Nair",
+         "sec": 851
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "objections:pilot-is-too-small-to-prove-it:won:add",
+        "action": "Add",
+        "text": "Add this objection with the week three load test answer."
+       }
+      ]
+     },
+     "checked": true
+    },
+    {
+     "id": "objections:analyst-view",
+     "title": "Analyst view",
+     "text": "An analyst page lists SecureEdge among per app access tools.",
+     "source": "web",
+     "links": [
+      {
+       "label": "example.org",
+       "url": "https://example.org/report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pricing",
+   "tab": "Pricing",
+   "title": "Pricing and packaging talk",
+   "origin": "calls",
+   "rows": [
+    {
+     "id": "pricing:pilot-fee",
+     "title": "Pilot fee",
+     "text": "",
+     "source": "calls",
+     "check": "missing",
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d5"
+      ],
+      "say": "",
+      "quotes": [
+       {
+        "text": "We do not pay for pilots.",
+        "speaker": "Marta Ruiz",
+        "role": "customer",
+        "dealId": "d5",
+        "callUrl": "https://app.zime.ai/calls/c22",
+        "call": "Call 22",
+        "sec": 874,
+        "date": "2026-08-25",
+        "stage": "02. Proof of concept (2 calls)"
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": ""
+      },
+      "learning": [
+       {
+        "id": "pricing:pilot-fee:lost:add",
+        "action": "Add",
+        "text": "Add the rule for when the pilot fee is credited back."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "asked": [
+  "Sample question 1 about SecureEdge at the PoC stage.",
+  "Sample question 2 about SecureEdge at the PoC stage.",
+  "Sample question 3 about SecureEdge at the PoC stage.",
+  "Sample question 4 about SecureEdge at the PoC stage."
+ ],
+ "checks": [
+  "Sample data only.",
+  "Pricing rests on one deal."
+ ]
 }

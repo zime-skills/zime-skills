@@ -1,68 +1,96 @@
 # Data file for the playbook page
 
-`scripts/build_playbook.py` takes one file, `playbook.json`.
+`scripts/build_playbook.py` takes one file, `playbook.json`. It follows the row model that the battle card and the learning path also use. `references/example.json` is a complete, made up sample in document mode for one stage: copy its shape, never its content.
 
 ```json
 {
   "company": "Northwind",
-  "product": {"name": "Secure Access", "about": {"text": "Two or three sentences on what the product is, from the company's product page.", "links": [{"label": "example.com/secure-access", "url": "https://example.com/secure-access"}]}},
+  "subject": {"name": "Secure Access", "type": "product"},
+  "product": {"about": {"text": "One or two sentences from the company's product page.", "links": [{"label": "example.com", "url": "https://example.com/secure-access"}]}},
   "mode": "document",
-  "document": {"name": "Secure Access playbook v3"},
-  "range": {"from": "2025-12-12", "to": "2026-12-12"},
+  "document": {"id": "the document_id from artifact_build, when the document is in Zime Documents", "name": "Secure Access playbook v3"},
+  "range": {"from": "2026-06-01", "to": "2026-12-01"},
+  "filter": {"outcomes": ["won", "lost"], "stages": []},
   "builtAt": "2026-12-12",
-  "deals": {"won": 7, "lost": 5, "open": 4},
-  "calls": 31,
-  "competitors": ["Gatewall", "Perimeta"],
+  "deals": [{"id": "d1", "name": "Tessel Retail", "outcome": "won", "url": "https://...", "stage": "Negotiation", "close": "2026-10-02"}],
+  "calls": [{"url": "https://...", "name": "Demo 2", "date": "2026-10-20", "dealId": "d1"}],
+  "stages": ["MQL", "Discovery", "Proof of concept", "Negotiation"],
+  "competitors": ["Gatewall"],
   "summary": "Two sentences, only from rows in the page.",
-  "asked": ["Every Ask Zime question, exactly as sent, in order. Never a selection."],
+  "asked": ["Every Ask Zime question, exactly as sent, in order."],
   "checks": ["One sentence per thing the user must verify."],
   "sections": [
-    {"key": "pains", "tab": "Pains", "title": "Pains and triggers", "inDocument": true, "rows": []}
+    {"key": "pains", "tab": "Pains", "title": "Pains and triggers", "origin": "doc", "takeaways": [], "rows": []}
   ]
 }
 ```
 
-- `mode`: `document` when the user gave a document, else `default`. In `default` mode leave out `document`, never use `origin: doc`, and never set a `flag`.
-- `deals` and `calls`: counted from the run's one deal list: the first Ask Zime answer plus every deal a later answer quotes. A deal quoted as won, lost or open on any row is counted under that outcome. Leave a count out when Zime did not give it.
-- `sections`: in the order of `references/default-structure.md`. Keys are lowercase letters, digits and hyphens. `overview`, `changes` and `sources` are taken. `rows: []` is right when nothing was found.
-- `inDocument`: `false` for a default section the document lacks. Only used in `document` mode.
-- `stages`: the company's deal stage names in pipeline order, from Ask Zime. With it, and a `stage` on quotes, the page shows a By stage tab.
-- `stage`: only for a one-stage playbook: `{"name": "01. MQL (inbound)", "label": "MQL", "brief": {"goal": "One sentence.", "joins": ["Role"], "exit": ["What was true on deals that moved on"], "nextStep": "One sentence."}}`. `name` is the CRM spelling, `label` the short name shown in headings. `brief.goal` is required. Then `deals` and `calls` count only that stage, and every quote needs `stage`.
-- A quote's `stage` is the deal stage when the call was held, spelled as in `stages`.
-- `takeaways`: 2 to 3 short points (12 words or fewer) drawn from the section's rows. Required when the section has 2 or more rows.
-- `emptyNote`: required when `rows` is empty. What was asked and that nothing was found.
+- `subject.type` is always `product`. The script sets `kind` and `build_id` itself.
+- `mode`: `document` when there is a document (from Zime Documents or attached), else `default`. In `default` mode leave out `document`, never use `source: doc` and never set a `check`.
+- `range`: the dates the user picked. Every quote date lies inside it.
+- `filter`: the outcomes and stages the user picked. `stages: []` means any stage.
+- `deals`: the deal list `artifact_build` returned after the yes, whole and unchanged (`link` is written as `url`). The page counts Deals, Won, Lost and Open from it. Never write counts.
+- `calls`: every call that was read or quoted. Optional: the page adds the calls the quotes name.
+- `stages`: the deal stage names in pipeline order. Needed for an all-stage playbook.
+- `stage`: only for a one-stage playbook: `{"name": "01. MQL (inbound)", "label": "MQL", "brief": {"goal": "One sentence.", "joins": ["Role"], "exit": ["What was true on deals that moved on"], "nextStep": "One sentence."}}`. `name` is the CRM spelling, `label` the short name shown in headings. `brief.goal` is required.
+- `sections`: in document mode, the document's own sections in its order (`origin: "doc"`), then every default section it lacks and any section for call content that fits none (`origin: "calls"`). In default mode, the sections of `references/default-structure.md`, with no `origin`. Keys are lowercase letters, digits and hyphens; `overview`, `changes`, `stages` and `sources` are taken by the page, and `settings`, `sidebar`, `customize`, `upgrade` and `downloads` by Claude. At most 500 rows in all.
+- `takeaways`: 2 to 3 short points drawn from the section's rows. Needed when the section has 2 or more rows.
+- `rows: []` is right when nothing was found. Name the section in `checks`. Do not write a sentence that says nothing was found.
 
 ## A row
 
 ```json
 {
-  "origin": "doc",
-  "flag": "contradicted",
-  "title": "Per-user pricing is simple",
-  "docLine": "Per-user pricing is easy for buyers to budget.",
-  "deals": 2,
-  "buyers": [{"quote": "\"Per user does not work for us.\"", "who": "Finance Lead", "deal": "Tessel Retail", "outcome": "won", "date": "2026-10-20", "url": "https://..."}],
-  "reps": [],
-  "suggestion": "Change the line. Buyers with seasonal staff pushed back on 2 deals.",
-  "text": "Optional plain note.",
-  "links": [{"label": "example.com", "url": "https://..."}]
+  "id": "objections:we-just-renewed-the-vpn",
+  "title": "We just renewed the VPN",
+  "text": "",
+  "source": "calls",
+  "check": "missing",
+  "publicNote": "The product page says Secure Access runs beside an existing VPN.",
+  "links": [{"label": "example.com", "url": "https://example.com/secure-access"}],
+  "won": {
+    "deals": 1, "dealIds": ["d1"],
+    "say": "",
+    "quotes": [{"text": "We signed three more years on the VPN in March.", "speaker": "Jane Roe", "role": "customer",
+                "dealId": "d1", "callUrl": "https://...", "call": "Demo 2", "sec": 754, "date": "2026-10-20", "stage": "Negotiation",
+                "reply": {"text": "Could we start with contractors only and leave staff on the VPN?", "speaker": "Sam Lee", "sec": 771}}],
+    "quoteTotal": 1,
+    "rep": {"text": ""},
+    "learning": [{"id": "objections:we-just-renewed-the-vpn:won:add", "action": "Add", "text": "Add this objection with the contractor-first answer."}]
+  },
+  "lost": {},
+  "learning": [],
+  "keep": false
 }
 ```
 
-| `origin` | Means | Needs | `flag` in document mode |
+| `source` | Means | Needs | `check` in document mode |
 |---|---|---|---|
-| `doc` | A line of the user's document | `docLine`, word for word | `confirmed`, `contradicted` or `unused` |
-| `calls` | A point from Ask Zime | at least one entry in `buyers` or `reps` | `missing` |
-| `web` | A finding from a public page | `text` and at least one link; no quotes | none |
+| `doc` | A line of the document | `text`: the line, word for word | `confirmed`, `contradicted` or `unused` |
+| `calls` | A point from calls | at least one side with a quote | `missing` |
+| `web` | A finding from a public page | `text` in our words and at least one link; no sides | none |
 
-- A `calls` row also needs `play` (one or two sentences on what the rep should do or say, from this row's evidence) and either a rep quote or `repNote` (Ask Zime's description of what reps did, or "No rep reply found on these calls.").
-- `buyerNote` is optional: Ask Zime's own sentence about what buyers said, shown above the buyer quotes.
-- `play` is optional on `doc` and `web` rows.
-- `publicNote` is optional on `calls` and `doc` rows: one sentence on what a public page says about the same point. It needs that page in `links`.
-- `confirmed` and `contradicted` need the call quote that shows it. `missing` and `contradicted` need a `suggestion`.
-- A quote needs `quote` and `deal`. `who` is the speaker's role. `outcome` is `won`, `lost` or `open`. `date` is YYYY-MM-DD. `url` is the recording link and starts with `https://`.
-- Quotes are verbatim, in quotation marks. Keep transcription errors. Mark cuts with `[...]`.
-- `deals` is a whole number, only when the answer names the distinct deals, and never more than the playbook's total deals.
-- `title`, `suggestion`, `text` and `summary` are our words: short, plain, no em or en dashes.
+**Sides.** `won`, `lost` and `open` hold the evidence from deals with that outcome. Leave a side out when it has none: a side with no `say` and no quote stops the build.
 
-`references/example.json` is a complete, made up sample in document mode: copy its shape, never its content.
+- `deals` and `dealIds`: the deals of that outcome that raised the point. `deals` equals the number of ids.
+- `quotes`: at most 10, most telling first; `quoteTotal` is the full count. The page shows 3, then "+N others".
+- A quote needs `text` (verbatim, transcription errors kept, cuts marked `[...]`), `speaker` (the name in the transcript), `role` (`customer` or `rep`), `dealId` (a deal of this side), `callUrl`, `date` and `stage` (the deal stage when the call was held, spelled as in `stages`). `sec`, also required, is the second in the call where the quote starts; the page turns it into the time label and the link. `call` is the call's name. When the transcript gives the speaker no name ("Speaker 2"), drop the quote. One name has one role within a deal.
+- `reply`: the rep turn that follows the customer quote on the same call, with `text`, `speaker` and a `sec` after the quote's. Leave it out when the rep said nothing on the point.
+- `say`: one sentence on what customers said. `rep.text`: one sentence on what reps did. Both optional. Empty shows "N/A" on the page.
+- `learning`: at least one line on every side that has `say` or a quote. `action` is `Do`, `Add`, `Change` or `Ask`. The page shows the lines under "Learning from wins", "Learning from losses" or "From open deals". Never write `status`, `by` or `at`: approvals live in Zime. The page shows the text alone, without the action: write it so it reads right on its own.
+
+**Row level.** `learning` on the row itself is only for a row with no side (a document line not heard on calls, a public row). `keep: true` marks a document line to keep as it is. `checked: true` says you read the row's quotes and they support the title in other words; without it, a row none of whose quotes shares a word with its title stops the build. `publicNote` is one sentence on what a public page says about the same point; it needs that page in `links`. A process row carries `stage`, and process rows follow the order of `stages`.
+
+**Checks.** `confirmed` and `contradicted` need the quote that shows it. `missing` and `contradicted` need a learning line with action `Add` or `Change`.
+
+**Ids.** Lowercase letters, digits, `:` and `-`. Unique in the file.
+
+| Thing | Id |
+|---|---|
+| Calls or public row | `<section key>:<title in lower case, words joined by hyphens>` |
+| Document row | `<section key>:d<first 8 hex of the sha1 of text>`. The script prints the right id when it differs. |
+| Learning line | `<row id>:<won, lost, open or row>:<action>`, the action in lower case letters only: `do`, `add`, `change`, `ask`, `dont`. A second line of the same action on the same side ends in `-2`, the third in `-3` (`objections:price-too-high:won:dont-2`). |
+
+On a refresh keep the id of every row and line that stays, also when a title was reworded.
+
+**Words.** `title`, `say`, `rep.text`, learning lines, `takeaways` and `summary` are our words: short, plain, no em or en dashes. A link `label` is the site name, never the address. A number of deals inside a sentence never exceeds the number of deals in `deals`.

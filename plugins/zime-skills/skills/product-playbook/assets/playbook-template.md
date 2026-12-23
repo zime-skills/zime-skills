@@ -1,446 +1,1005 @@
-Product playbook HTML template. Before running `scripts/build_playbook.py`, copy everything between the \`\`\`html fence below into a new file `assets/playbook-template.html` in your working directory, unchanged.
+Product playbook HTML template. The file is inside the code fence below. Write it out unchanged with the command in SKILL.md, section "Get the files": python3 -c "import re,sys;open(sys.argv[2],'w',encoding='utf-8').write(re.search(r'\n\x60{3}\w+\n(.*)\n\x60{3}\n',open(sys.argv[1],encoding='utf-8').read(),re.S).group(1))" assets/playbook-template.md assets/playbook-template.html
 
 
 
 ```html
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A product sales playbook for one product: who buys it, pains, value points, discovery questions, objections, proof, competitors, pricing talk and sales process. Each line shows where it came from (the team's document, real sales calls or public pages), what buyers said, how reps answered and what to add or change. Dark header, tab per section, white content.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<meta name="claude:search" content="A product sales playbook for one product: who buys it, pains, value points, discovery questions, objections, proof, competitors, pricing talk and sales process. Each line shows where it came from (the team's document, real sales calls or public pages), what customers say on won and lost deals, how reps respond, and the learning from wins and from losses. Dark header, tab per section, white content.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-/* LOOK the Zime learning path page: dark header and hero, sticky tab bar, white content, one square accent, hairline rows. */
-:root{color-scheme:light;--bg:#FFFFFF;--s1:#F6F4F0;--s2:#E7EBE5;--bd:rgba(22,23,20,.14);--tx:#161714;--body:#4A4B44;--mu:#6C6C66;--ac:#FE7F50;--act:#B8431A;--red:#B42318;--grn:#1F6B3A;--amb:#8A5A00;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.dark{color-scheme:dark;--bg:#161714;--s1:#252622;--bd:rgba(255,255,255,.18);--tx:#FFFFFF;--body:#C3C6BB;--mu:#C3C6BB;--act:#FE7F50;background:var(--bg);color:var(--tx)}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:anywhere}
+/* The playbook's own content: source mix, plain lists, key point boxes and the top lines list. The theme is in the shared block. */
+.mix{margin:0 0 24px;padding:14px 16px;border:1px solid var(--z-line);border-radius:10px}
+.mix .track{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--z-line);margin:0 0 10px}
+.mix .track i{display:block;height:100%;background:var(--c)}.mix .doc{--c:var(--z-ink)}.mix .calls{--c:var(--z-accent)}.mix .web{--c:var(--z-muted)}
+.mix .lg{display:flex;gap:8px;flex-wrap:wrap}.mix .lg .z-num::before{content:"";width:8px;height:8px;margin-right:7px;background:var(--c)}.mix .lg [aria-pressed=true]{background:var(--z-soft);border-color:var(--z-ink);color:var(--z-ink)}
+.list{border-top:1px solid var(--z-line);list-style:none;margin:0 0 20px;padding:0;font-size:13px}.list li{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--z-line);color:var(--z-body)}
+.list li b{color:var(--z-ink);font-weight:600;flex:0 0 260px}.list li .r{margin-left:auto;font-size:12px;color:var(--z-muted)}
+.take{margin:0 0 16px;padding:14px 16px;background:var(--z-soft);border:1px solid var(--z-line);border-radius:10px;font-size:13px}.take ul{margin:0;padding-left:18px;color:var(--z-body)}.take li{margin:4px 0}.take .z-links{margin-top:8px}
+.lb{display:block;margin-bottom:4px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--z-muted)}
+.top{border-top:1px solid var(--z-line);list-style:none;margin:0 0 20px;padding:0;counter-reset:n;font-size:13px}.top li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--z-line)}.top li::before{content:counter(n);font-weight:600;color:var(--z-muted)}.top b{font-weight:600}.top li>:not(b){grid-column:2}.top .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--z-muted)}
+@media(max-width:860px){.list li b{flex:1 1 60%}.list li .r{margin-left:0;flex-basis:100%}}
+/* SHARED:BEGIN v1 css */
+/* Shared page parts: the one theme, header, hero, tab bar, deal tiles, section heading, review bar, row table and dialogs
+   of the three pages. A template adds only the classes of its own content, and takes every colour from the --z-* variables. */
+:root{color-scheme:light;--z-bg:#fff;--z-soft:#f9fafb;--z-line:#d1d5db;--z-ink:#161714;--z-body:#4b5563;--z-muted:#6b7280;--z-accent:#fe7f50;--z-win:#1f6b3a;--z-loss:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--z-bg);color:var(--z-ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}@media(max-width:700px){.wrap{padding:0 18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em}
-h2{font-size:24px;letter-spacing:-.02em;margin:44px 0 8px}h3{font-size:16px;font-weight:600}
-p{color:var(--body);margin:0}.note{font-size:13.5px;color:var(--mu)}
-a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}button{font:inherit;color:var(--tx);cursor:pointer}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:36px;background:transparent;border:1px solid var(--bd);border-radius:6px;padding:0 16px;font-weight:500;font-size:14px;line-height:1;white-space:nowrap}
-.btn:hover{background:var(--s1)}.btn.pri{background:var(--tx);border-color:var(--tx);color:var(--bg)}.btn.pri:hover{opacity:.88}.btn.sm{min-height:28px;padding:0 12px;font-size:12.5px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:4px}header .logo svg{height:28px;width:auto;display:block}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.hero{padding-top:36px;padding-bottom:24px}.hero p{font-size:17px;max-width:72ch;margin-top:12px}
-.eyebrow{display:flex;gap:12px;align-items:flex-start;text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600;margin:0 0 16px;color:var(--tx)}
-.eyebrow::before,nav a[aria-current=page]::before{content:"";width:8px;height:8px;background:var(--ac);display:inline-block;flex:none}.eyebrow::before{margin-top:.42em}
-.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.facts span{font-size:13.5px;color:var(--body);border:1px solid var(--bd);border-radius:6px;padding:5px 12px;white-space:nowrap}
-.msg{min-height:20px;font-size:13.5px;color:var(--body);margin-top:14px}.msg.err{color:#FFB4A8}.msg.ok{color:#B9E6C6}
-nav{position:sticky;top:env(safe-area-inset-top,0);border-bottom:1px solid var(--bd);z-index:5}
-nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}@media(max-width:900px){nav .wrap{flex-wrap:nowrap;overflow-x:auto}}
-nav a{display:flex;gap:9px;align-items:center;flex:none;white-space:nowrap;text-decoration:none;padding:6px 12px;border-radius:6px;color:var(--body);font-weight:500;font-size:14.5px}
-nav a:hover{color:var(--tx)}nav a[aria-current=page]{background:#fff;color:#161714}nav a .n{font-size:12px;opacity:.7}
-main.wrap{padding-bottom:96px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
-.tile{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
-.tile .k{display:block;font-size:12.5px;color:var(--mu)}.tile .v{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
-.mix{margin-top:22px;padding:14px 16px;border:1px solid var(--bd);border-radius:8px}
-.mix .track{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--s2);margin:10px 0}
-.mix .track i{display:block;height:100%}.mix .track .doc{background:var(--tx)}.mix .track .calls{background:var(--ac)}.mix .track .web{background:#9AA39A}
-.mix .lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--body)}.mix .lg span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--tx)}
-.mix .lg .calls::before{background:var(--ac)}.mix .lg .web::before{background:#9AA39A}
-.list{border-top:1px solid var(--bd);list-style:none;margin:14px 0 0;padding:0}.list li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--bd);color:var(--body)}
-.list li b{color:var(--tx);font-weight:600;flex:0 0 260px}.list li .r{margin-left:auto;font-size:13px;color:var(--mu)}
-.blk{border:1px solid var(--bd);border-radius:8px;margin-top:16px;overflow:hidden}
-.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
-.hd{background:var(--s1);border-bottom:1px solid var(--bd)}.hd span{padding:12px 18px;font:600 12px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}.hd span+span{border-left:1px solid var(--bd)}
-.row{border-bottom:1px solid var(--bd)}.row:last-child{border-bottom:0}.row>div{padding:18px 18px}.row>div+div{border-left:1px solid var(--bd)}
-.row>.wide{grid-column:2/5}
-.ft{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--tx)}.txt{margin:6px 0 0;font-size:14px;color:var(--body);overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
-.tag.won,.tag.confirmed{color:var(--grn);border-color:var(--grn)}.tag.lost,.tag.contradicted{color:var(--red);border-color:var(--red)}.tag.open,.tag.missing{color:var(--act);border-color:var(--act)}.tag.unused{color:var(--amb);border-color:var(--amb)}
-.tag.src{text-transform:none;letter-spacing:0;font-weight:500}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.q{margin:0 0 16px;padding:0 0 0 12px;border-left:2px solid var(--bd)}.q:last-child{margin-bottom:0}.q p{font-size:14px;color:var(--tx);overflow-wrap:anywhere}
-.q .by{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12.5px;color:var(--mu)}.q .by a{color:var(--mu)}
-.na{color:var(--mu);font-size:13.5px}
-.sg{border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:6px;padding:10px 12px;margin-bottom:10px}.sg:last-child{margin-bottom:0}.sg.play{border-left-color:var(--tx)}.sg.ok{border-left-color:var(--grn);background:#F1F8F3}.sg.rej{border-left-color:var(--red);background:#FCF3F2}.sg.rej p{color:var(--mu);text-decoration:line-through}.sg .rv{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.rbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;border:1px solid var(--bd);border-radius:8px;padding:10px 14px;margin:14px 0}.rbar b{font-weight:600;font-size:14px}.rbar .trk{flex:1 1 160px;height:6px;border-radius:3px;background:var(--s2);overflow:hidden}.rbar .trk i{display:block;height:100%;background:var(--grn)}.btn.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
-.pub{margin-top:12px;padding:10px 12px;background:var(--s1);border-radius:6px;font-size:13.5px}.pub .lb{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
-.take{margin:16px 0 0;padding:16px 18px;background:var(--s1);border:1px solid var(--bd);border-radius:8px}.take ul{margin:6px 0 0;padding-left:18px;color:var(--body)}.take li{margin:4px 0}
-.cl{display:none}
-details.fold{margin-top:14px;border:1px solid var(--bd);border-radius:8px;padding:12px 16px}details.fold summary{cursor:pointer;font-weight:600}
-.top{border-top:1px solid var(--bd);list-style:none;margin:14px 0 0;padding:0;counter-reset:n}.top li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--bd)}.top li::before{content:counter(n);font-weight:600;color:var(--act)}.top b{font-weight:600}.top p{grid-column:2;font-size:14px}.top .r{grid-column:2;font-size:12.5px;color:var(--mu)}
-.lb{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}.sg p{font-size:14px}
-.links{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:13px}
-.empty{padding:28px 16px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:8px;margin-top:16px}
-.modal{position:fixed;inset:0;background:rgba(22,23,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px;z-index:20;overflow-y:auto}.modal[hidden]{display:none}
-.mbox{background:var(--bg);border-radius:8px;max-width:520px;width:100%;padding:24px;box-sizing:border-box}.mbox h3{font-size:18px;margin-bottom:8px}.mbox .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
-.mbox pre{white-space:pre-wrap;background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0 0}
-@media(max-width:900px){.grid{display:block}.grid.hd{display:none}.row{border-bottom:6px solid var(--s1)}.row>div{border-left:0!important;border-bottom:1px solid var(--bd);padding:14px 16px}.row>div:last-child{border-bottom:0}.cl{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}.list li{gap:4px 12px}.list li b{flex:1 1 60%}.list li .r{margin-left:0;flex-basis:100%}.hero{padding-top:24px;padding-bottom:16px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mbox.wide{max-width:780px}.vrow .rv{display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap}.vrow>div:nth-child(2){min-width:0}.vrow .btn.sm{min-height:30px;padding:0 12px;white-space:nowrap}.vrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}.vlist .vrow:first-child{border-top:1px solid var(--bd);margin-top:12px}.vrow .tag{white-space:nowrap}.dadd{color:var(--grn)}.ddel{color:var(--red)}.vtxt{max-height:46vh;overflow:auto;margin-top:12px;padding:10px 12px;background:var(--s1);border:1px solid var(--bd);border-radius:6px;font-size:13px;line-height:1.5}.vtxt p{margin:0 0 6px}
-@media print{nav,.tools,.msg,.modal,.rv,.rbar .btn{display:none!important}.dark{background:#fff;color:#161714;--tx:#161714;--body:#4A4B44;--bd:rgba(22,23,20,.14)}.row{break-inside:avoid}}
-</style></head><body>
-<div class="dark"><header class="wrap"><span class="logo" aria-label="Zime"><img src="https://zime.ai/landing-assets/zime-logo.svg" alt="Zime" height="28" style="height:28px;width:auto;display:block" onerror="this.replaceWith(document.createTextNode('Zime'))"></span>
-<div class="tools"><button class="btn" id="b-refresh">Refresh</button><button class="btn" id="b-hist">Version history</button><button class="btn" id="b-pub">Publish to Zime</button><button class="btn pri" id="b-export">Export</button></div></header>
-<div class="hero wrap"><p class="eyebrow" id="eyebrow"></p><h1 id="h1"></h1><p id="lede"></p><div class="facts" id="facts"></div><p class="msg" id="msg" role="status"></p></div></div>
-<nav class="dark" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
-<main class="wrap" id="main"></main>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mh"><div class="mbox" id="mbox"></div></div>
+main.wrap{min-width:0;padding-top:24px;padding-bottom:96px}
+main h2{margin:0;font-size:16px;font-weight:700;line-height:1.4}main h3{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--z-accent);outline-offset:2px}
+.z-dark{background:#161714;color:#fff;font-family:"Instrument Sans",Inter,system-ui,sans-serif}
+.z-hero{padding-top:40px;padding-bottom:32px}
+.z-eyebrow{display:flex;gap:12px;align-items:center;margin:0 0 16px;text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600}.z-eyebrow::before{content:"";width:8px;height:8px;flex:none;background:var(--z-accent)}
+.z-dark h1{margin:0;font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.03em}.z-acc{color:var(--z-accent)}
+.z-sub{margin:14px 0 0;max-width:90ch;font-size:15.5px;color:#c3c6bb}.z-sub:empty,.z-eyebrow:empty{display:none}
+.z-state{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:12px;border:1px solid rgba(255,255,255,.3);border-radius:99px;font:600 11.5px Inter,sans-serif;letter-spacing:0;vertical-align:middle}.z-state.published{border-color:#4ade80;color:#4ade80}
+.z-nav{position:sticky;top:0;z-index:5;border-top:1px solid rgba(255,255,255,.18)}
+#z-nav{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;color:#c3c6bb}@media(max-width:860px){#z-nav{flex-wrap:nowrap;overflow-x:auto}}
+.z-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;align-items:start;margin:0 0 16px}
+.z-stat{border:1px solid var(--z-line);border-left:3px solid var(--z-accent);border-radius:10px;padding:14px 16px}.z-stat.won{border-left-color:var(--z-win)}.z-stat.lost{border-left-color:var(--z-loss)}
+.z-stat .k{display:block;margin-bottom:6px;font-size:12px;color:var(--z-body)}.z-stat .z-num{height:auto;padding:0;border:0;border-radius:4px;background:none;font-size:18px;font-weight:700;line-height:1.3;color:var(--z-ink)}.z-stat .z-list{margin:10px 0 0;max-height:260px;overflow:auto}
+.z-prog{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 32px;padding:14px 20px;border:1px solid var(--z-line);border-radius:10px}
+.z-prog .bar{flex:1;min-width:160px;height:6px;border-radius:99px;overflow:hidden;background:var(--z-line)}.z-prog .bar i{display:block;height:100%;background:var(--z-win)}
+.z-sh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:24px 0 10px}.z-sh:first-child{margin-top:0}.z-sh .z-cnt{margin-left:auto}
+.z-cnt{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--z-muted);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.z-cnt[aria-pressed=true]{color:var(--z-ink);font-weight:600}
+.z-note{margin:12px 0;font-size:13px;color:var(--z-muted)}
+.z-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:4px}
+.z-logo svg{height:28px;width:auto;display:block}
+.z-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.z-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:30px;padding:0 12px;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit;font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer}
+.z-btn:hover{background:var(--z-soft)}.z-btn.pri{background:var(--z-ink);border-color:var(--z-ink);color:var(--z-bg)}.z-btn.pri:hover{opacity:.88}
+.z-btn.sm{min-height:26px;padding:0 10px;font-size:12px}.z-btn[disabled]{opacity:.5;cursor:not-allowed}
+.z-head .z-btn{min-height:36px;padding:0 16px;font-size:14px;background:transparent;color:var(--z-head-ink,#fff);border-color:color-mix(in srgb,var(--z-head-ink,#fff) 22%,transparent)}
+.z-head .z-btn:hover{background:color-mix(in srgb,var(--z-head-ink,#fff) 10%,transparent)}
+.z-head .z-btn.pri{background:var(--z-head-ink,#fff);border-color:var(--z-head-ink,#fff);color:var(--z-head-bg,#161714)}
+.z-tab{display:flex;gap:9px;align-items:center;flex:none;white-space:nowrap;text-decoration:none;padding:6px 12px;border-radius:6px;color:inherit;font-weight:500;font-size:14.5px;cursor:pointer}
+.z-tab::before{content:"";width:8px;height:8px;flex:none;background:transparent}
+.z-tab[aria-current=page]{background:var(--z-head-ink,#fff);color:var(--z-head-bg,#161714)}.z-tab[aria-current=page]::before{background:var(--z-accent)}
+.z-tab .z-n{font-size:12px;opacity:.7}.z-tab .z-tag{height:18px;color:inherit;border-color:currentColor;opacity:.75}
+.z-msg{margin:12px 0;font-size:13px;line-height:1.5;color:var(--z-body)}.z-msg:empty{display:none}.z-msg.ok{color:var(--z-win)}.z-msg.err{color:var(--z-loss)}
+.z-banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:10px 14px;background:var(--z-soft);border:1px solid var(--z-line);border-radius:8px;font-size:13px;color:var(--z-ink)}
+.z-blk{background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;overflow:hidden;margin:0 0 20px}
+.z-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+.z-hd{background:var(--z-soft);border-bottom:1px solid var(--z-line)}.z-hd span{padding:12px 20px;font-size:12px;font-weight:600;color:var(--z-ink)}.z-hd span+span{border-left:1px solid var(--z-line)}
+.z-row{border-bottom:1px solid var(--z-line)}.z-row:last-child{border-bottom:0}
+.z-c{min-width:0;padding:18px 20px;font-size:13px;line-height:20px;color:var(--z-body);overflow-wrap:anywhere}
+.z-c1{grid-column:1}.z-c2{grid-column:2}.z-c3{grid-column:3}.z-c4{grid-column:4}
+.z-c2,.z-c3,.z-c4{border-left:1px solid var(--z-line)}.z-nx{border-top:1px solid var(--z-line)}
+.z-mr{display:flex;align-items:center;gap:6px;height:22px;white-space:nowrap;overflow:hidden}
+.z-c>*{margin:0 0 8px}.z-c>:last-child{margin-bottom:0}.z-c p{margin:0}
+.z-t{font-weight:600;color:var(--z-ink)}.z-fol{font-size:12px;color:var(--z-muted)}
+.z-fb{display:grid;gap:6px}.z-c p+.z-fb{margin-top:8px}.z-fb div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 10px;background:var(--z-soft);border:1px solid var(--z-line);border-left:3px solid color-mix(in srgb,var(--z-muted) 45%,var(--z-line));border-radius:8px;font-size:13px;line-height:20px;color:var(--z-muted)}
+.z-fb b{flex:none;font-weight:600;color:var(--z-ink);white-space:nowrap}
+.z-links{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px}.z-c a,.z-mbox a{color:var(--z-ink);text-underline-offset:2px}
+.z-chip{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:600;line-height:1}
+.z-chip.won{background:color-mix(in srgb,var(--z-win) 14%,var(--z-bg));color:var(--z-win)}.z-chip.lost{background:color-mix(in srgb,var(--z-loss) 10%,var(--z-bg));color:var(--z-loss)}
+.z-chip.open{background:color-mix(in srgb,var(--z-accent) 16%,var(--z-bg));color:color-mix(in srgb,var(--z-accent) 62%,#000)}
+.z-tag{display:inline-flex;align-items:center;flex:none;height:20px;padding:0 8px;border:1px solid var(--z-line);border-radius:4px;font-size:11px;font-weight:600;line-height:1;color:var(--z-muted);white-space:nowrap}
+.z-tag.ok{color:var(--z-win);border-color:var(--z-win)}.z-tag.bad{color:var(--z-loss);border-color:var(--z-loss)}.z-tag.warn{color:color-mix(in srgb,var(--z-accent) 62%,#000);border-color:var(--z-accent)}
+.z-lh{font-size:11px;font-weight:700;color:var(--z-muted)}.z-lh.won{color:var(--z-win)}.z-lh.lost{color:var(--z-loss)}.z-lh.open{color:color-mix(in srgb,var(--z-accent) 62%,#000)}
+.z-na{color:var(--z-muted);font-size:13px}.z-c>.z-na{display:block}
+.z-num{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 9px;border:1px solid var(--z-line);border-radius:6px;background:none;font:inherit;font-size:12px;line-height:1;color:var(--z-body);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{background:var(--z-soft);color:var(--z-ink)}
+.z-list{list-style:none;padding:8px 10px;background:var(--z-soft);border-radius:6px;font-size:12.5px}.z-list li+li{margin-top:4px}.z-list small{color:var(--z-muted);font-size:12px;margin-left:6px}
+.z-more{display:block;border:0;background:none;padding:0;margin-top:4px;font:inherit;font-size:12px;color:var(--z-ink);text-decoration:underline;cursor:pointer}
+.z-voc summary{cursor:pointer;font-size:12.5px;font-weight:500;color:var(--z-ink)}
+.z-q{margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--z-line)}.z-q p{color:var(--z-ink)}
+.z-by{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:12px;color:var(--z-muted)}.z-by a{color:var(--z-muted)}
+.z-ln{padding-left:10px;border-left:3px solid var(--z-accent)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}
+.z-rv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.z-ln textarea{display:block;width:100%;min-height:72px;box-sizing:border-box;padding:6px 8px;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit}
+.z-err{flex-basis:100%;font-size:12px;color:var(--z-loss)}
+.z-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px;overflow-y:auto;background:rgba(22,23,20,.5)}.z-modal[hidden]{display:none}
+.z-mbox{box-sizing:border-box;width:100%;max-width:520px;padding:24px;border-radius:8px;background:var(--z-bg);color:var(--z-ink);font-size:14px;line-height:1.5}.z-mbox.wide{max-width:820px}
+.z-mbox h3{margin:0 0 8px;font-size:18px;font-weight:600}.z-mbox p{margin:0 0 8px;color:var(--z-body)}.z-mbox .z-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}.z-mbox .z-btn{min-height:34px;padding:0 14px;font-size:13.5px}.z-mbox .z-btn.sm{min-height:28px;padding:0 10px;font-size:12.5px}
+.z-mbox pre{margin:12px 0 0;padding:10px;white-space:pre-wrap;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.z-vrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--z-line)}.z-vrow:first-child{border-top:1px solid var(--z-line)}
+.z-vrow small{display:block;font-size:12.5px;color:var(--z-muted)}.z-vrow .z-rv{margin:0;justify-content:flex-end}
+.z-df{margin-top:12px;padding:10px 12px;max-height:40vh;overflow:auto;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font-size:13px}.z-df ul{margin:4px 0 8px;padding-left:18px}
+@media(max-width:860px){.z-grid{display:block}.z-hd{display:none}.z-row{border-bottom:6px solid var(--z-soft)}.z-c{border-left:0;border-top:0;border-bottom:1px solid var(--z-line)}.z-c:last-child{border-bottom:0}
+.z-c[data-l]::before{content:attr(data-l);display:block;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--z-muted)}
+.z-mr{height:auto;min-height:22px;flex-wrap:wrap;white-space:normal}.z-vrow{grid-template-columns:auto minmax(0,1fr)}.z-vrow .z-rv{grid-column:1/3;justify-content:flex-start}}
+@media(max-width:480px){.z-tools{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+@media print{.z-head,.z-nav,.z-prog,.z-modal,.z-rv,.z-msg,.z-banner,.z-more,.z-sh .z-btn{display:none!important}.z-dark{background:#fff;color:#161714}.z-hero{padding-top:0}.z-sub{color:#4b5563}.z-state{border-color:#6b7280}.z-row{break-inside:avoid}}
+/* SHARED:END css */
+</style>
+</head>
+<body>
+<!-- SHARED:BEGIN v1 header -->
+<div class="z-dark">
+<header class="wrap z-head"><span class="z-logo" aria-label="Zime"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.4 2.1 4176.4 1390.3" width="418" height="139"><path d="M592 114l-64 8-59 13-48 15-42 17-32 16-45 26-59 41-53 47-41 44-39 52-24 39-36 72-20 55-10 33-9 40-10 73 0 94 9 65 13 58 21 63 26 58 14 25 21 35 42 58 40 44 40 36 49 37 44 28 72 36 55 20 39 11 38 8 69 10 93 0 74-10 51-12 65-22 58-26 59-35 56-41 44-40 38-43 38-50 31-51 31-63 20-56 16-60 10-65 1-40-1-82-6-52-7-33-19-67-11-31-15-33-18-35-21-35-27-40-85 0-365 366 2 18-4 21-4 9-15 17-10 9-19 6-13 2-23-5-8-3-8-6-18-19-6-21-1-15 3-16 4-11 13-15 13-11 23-7 25 1 366-365 0-85-52-35-42-23-43-20-60-21-51-13-56-10-40-3zM684 242l47 6 51 11 37 12 19 8 56 28 14 13 5 15-5 16-11 12-13 5-10 0-58-28-37-14-43-12-45-7-51-1-50 1-43 7-46 12-44 17-37 18-49 32-31 26-27 26-32 39-31 48-21 40-12 31-10 33-5 23-8 51 0 81 7 52 17 60 23 52 15 28 18 27 15 21 23 26 22 22 38 32 24 17 46 26 30 13 43 16 47 10 40 5 87-1 46-7 41-11 33-12 39-18 32-19 37-26 30-25 19-19 22-26 27-36 15-26 21-40 20-55 7-31 5-25 4-40-1-62-3-33-6-33-15-52-18-42-17-32-4-15 6-17 10-10 6-3 9-3 6 1 12 4 7 6 7 11 27 51 16 46 15 64 7 55 2 46-5 53-8 48-7 30-20 58-30 57-18 30-44 55-33 34-29 25-43 32-76 40-21 8-52 15-37 9-61 6-42 2-52-5-48-8-29-7-57-20-58-30-30-18-55-44-34-33-25-29-32-43-40-76-8-21-15-52-9-39-6-56-2-43 5-53 8-48 7-30 12-37 9-20 29-58 18-30 45-56 36-37 24-20 32-24 32-20 56-29 33-12 50-14 53-9 55-5zM665 465l25 3 33 7 18 10 8 10 4 14-4 14-8 10-11 6-12 2-25-7-27-4-54 0-29 6-27 9-20 9-20 12-32 26-28 32-14 22-8 17-9 24-7 37-1 32 2 32 7 30 12 31 15 25 16 22 26 27 22 16 27 15 31 12 31 7 33 2 36-2 30-6 41-18 34-22 17-16 17-19 12-15 12-19 9-19 8-22 7-33 1-26-1-37-5-25-5-16-1-7 3-13 7-11 11-7 14-3 13 5 12 13 6 12 7 36 4 31 1 27-8 52-4 19-12 33-17 33-7 11-29 36-13 13-15 14-25 19-30 16-34 16-25 7-30 5-28 3-21 1-52-7-21-5-31-12-34-16-12-8-36-29-13-13-14-15-18-25-21-36-12-28-6-23-6-29-3-29-1-23 8-54 4-19 12-33 12-24 12-20 20-26 23-25 39-31 37-20 27-12 33-9 29-4 29-2z" fill="#ff8255"/><path d="M1151 81l-78 79 1 158 158 1 158-157-158-2-2-158z" fill="#4a9694"/><path d="M2164 257l1 147 88 1 91-1 1-73-1-74-93-1zM2804 490l-30 3-26 6-25 9-27 13-16 12-22 17-22 23-17 21-3 1-2-8-1-79-169 1-1 540 2 118 49 1 129-1 1-41 1-353 1-20 4-21 7-21 12-25 11-14 14-13 15-10 19-8 24-7 18-1 22 1 20 4 15 6 13 9 11 11 9 12 9 22 4 13 2 22 1 29 1 404 6 1 45 1 130-1 1-52 2-342 1-24 3-21 8-24 8-17 13-19 12-11 15-10 19-9 21-4 21-2 22 2 19 4 15 6 15 9 12 12 11 15 6 14 6 21 3 24 1 35 0 343 1 49 16 2 88 0 66-1 12-1 0-390-2-89-7-39-12-36-15-31-19-24-19-18-13-10-28-15-21-9-30-8-35-5-36-2-32 1-25 4-21 5-21 9-23 11-22 16-21 17-18 18-22 26-19-30-14-18-22-20-23-14-29-12-33-8-37-5zM3842 490l-41 3-33 6-35 10-32 14-26 14-33 23-29 26-23 25-28 42-18 36-12 31-9 38-5 34-3 39 1 39 5 40 4 24 9 34 11 28 18 35 18 27 22 27 26 25 25 18 27 17 31 15 30 10 31 7 34 5 37 2 38-1 51-6 49-13 42-19 40-25 30-29 15-18 15-23 25-48 11-28 2-10-22-1-135 0-12 22-16 18-21 18-24 13-22 8-25 5-40 1-26-2-28-8-25-11-21-15-16-17-12-21-10-27-7-34-3-23 1-8 55-1 421-1 2-13-1-57-11-69-10-34-10-27-17-34-15-24-19-25-29-31-21-17-27-18-32-16-19-8-28-8-26-5-39-4zM3872 628l23 4 22 8 18 11 15 14 15 22 12 25 12 38 3 11-1 5-186 1-107-2 0-9 4-21 9-28 16-27 22-22 26-16 26-10 35-5zM1808 508l-278 1-1 68 1 66 317 3-343 384 1 137 173 1 433-1 1-34-1-101-366-2 343-386 0-118-2-19zM2165 509l-1 435 1 223 178 0 2-17 0-96-1-545-81-1z" fill="#fff"/></svg></span>
+<div class="z-tools"><button class="z-btn" id="b-refresh" type="button">Refresh</button><button class="z-btn" id="b-hist" type="button">Version history</button><button class="z-btn" id="b-export" type="button">Export</button><button class="z-btn pri" id="b-publish" type="button">Publish</button></div></header>
+<div class="z-hero wrap"><p class="z-eyebrow" id="z-eb"></p><h1 id="z-h1"></h1><p class="z-sub" id="z-sub"></p></div></div>
+<nav class="z-dark z-nav" aria-label="Sections"><div class="wrap" id="z-nav"></div></nav>
+<main class="wrap"><div id="view"></div></main>
+<!-- SHARED:END header -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>
-const EMB = __DATA__;
-/* Version history. Every build is saved in this page's own database (versions and vdata). Nothing is stored in Zime. */
-const VCHUNK = 100000;
-async function vLoad(db) { const snap = await db.collection('versions').orderBy('n').get(); if (snap.metadata && snap.metadata.fromCache) throw new Error('cache'); return snap.docs.map((x) => x.data()); }
-async function vData(db, v) { let s = ''; for (let i = 0; i < (v.parts || 0); i++) { const d = await db.doc('vdata/v' + v.n + '-' + i).get(); if (!d.exists) throw new Error('missing part ' + i); s += d.data().s; } return JSON.parse(s); }
-async function vSave(db, n, data, summary, restored) {
-  const s = JSON.stringify(data), parts = Math.max(1, Math.ceil(s.length / VCHUNK));
-  for (let i = 0; i < parts; i++) await db.doc('vdata/v' + n + '-' + i).set({ s: s.slice(i * VCHUNK, (i + 1) * VCHUNK) });
-  const rec = { n, build_id: data.build_id || '', at: new Date().toISOString(), summary, parts, size: s.length }; if (restored) rec.restored = true;
-  await db.doc('versions/v' + n).set(rec); return rec;
-}
-async function pick() {
-  const none = { data: EMB, db: null, vers: [] };
-  try {
-    const c = window.claude; if (!(c && c.use)) return none; const db = await c.use('db'); if (!db) return none;
-    let vers; try { vers = await vLoad(db); } catch (e) { return { data: EMB, db, vers: null }; }
-    const last = vers[vers.length - 1];
-    if (last && last.restored) { try { return { data: await vData(db, last), db, vers }; } catch (e) { /* show the build in the page */ } }
-    return { data: EMB, db, vers };
-  } catch (e) { return none; }
-}
-const lineDiff = (a, b) => { const A = new Set(a), B = new Set(b); return { add: b.filter((x) => !A.has(x)), del: a.filter((x) => !B.has(x)) }; };
-function start(P, vdb, vers) {
-let VERS = vers || [];
-const $ = (s) => document.querySelector(s);
-const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; };
-let tab = 'overview', dl = null;
-const SRC = { doc: 'Your document', calls: 'Calls', web: 'Public web' };
-const FLAG = { confirmed: 'Confirmed by calls', missing: 'Missing from document', contradicted: 'Calls disagree', unused: 'Not heard on calls' };
-const FLAG_HEAD = { missing: 'Add: calls show it, the document does not', contradicted: 'Change: calls disagree with the document', unused: 'Review: in the document, not heard on calls' };
-const withDoc = P.mode === 'document';
-const COLS = ['Playbook line', 'What buyers said', 'How our reps answered', withDoc ? 'What to do, and what to change' : 'What to do'];
-const lab = (c, i) => { c.prepend(el('span', 'cl', COLS[i])); return c; };
-const fmt = (d) => { const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? String(d || '') : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
-const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-const safe = (u) => /^https:\/\//.test(u || '');
+/* SHARED:BEGIN v1 js */
+/* Shared page code for the battle card, playbook and learning path pages.
+   Edit only in skill-shared/shared-parts.html, then run sync.py. Three names are global: TOOLS, Z, ZP.
+
+   Z  the Zime tools. Every tool name and every argument or answer field name of the server is in Z and nowhere else.
+     Z.get({versionId, outline, lines})  the page data of one version (the newest one when versionId is left out).
+                                      lines: true reads the learning lines with their decisions and no quotes
+     Z.versions()                     [{id, number, state, by, at, summary}], newest first
+     Z.diff({versionId, baseId})      {added[], removed[], changed[], unchanged}
+     Z.review({ids, decision, text})  decision: approved | rejected | pending; text alone is an edit; {all: true, decision}
+                                      decides every pending line. Answers [{id, status, by, at, text}]
+     Z.restore({versionId})           makes a new version from an old one
+     Z.publish({confirm})             preview {counts, where, replaces}; with confirm {url}
+     Z.newData()                      {since, calls, callItems, reason, dealsChanged, dealsNew, document, upToDate}; calls,
+                                      dealsChanged and document are null when Zime cannot check them
+     Z.save(data, summary)            stores a chat-built page as a version. Safe to repeat for one build_id. {id, number, state}
+     Z.build({confirm})               battle card only: the same card again, from the page's own range, deal pick, product
+                                      and document. no confirm {credits, deals, calls}; with confirm {versionId}
+     Z.status({versionId})            {done, failed}
+     Every call throws {case, message}. case: not_added | declined | approval | signed_out | no_right | blocked |
+     no_answer | too_large | nothing_approved | refused | other.
+     Each tool refuses arguments it does not know. Z.call cuts every call to the list in ARGS.
+
+   ZP  the page parts.
+     ZP.init({data, render, blocks, title, subject})  call once. Draws the page with render() at once, wires the four
+                                      header buttons, and switches the Zime features on when Claude hands over the
+                                      connector: then it saves the build once and reads the decisions. blocks() returns
+                                      the export list, title() the page title (the export file name is made from it).
+                                      subject {name, id, type, stage} is only needed when it is not data.subject.
+     ZP.data  ZP.tab  ZP.doc          the data on screen, the open tab key, "battle card" | "playbook" | "learning path"
+     ZP.head({eyebrow, title, accent, sub})  the hero: eyebrow, heading with the state pill, and one line made of the
+                                      version number and the sub parts. render() calls it.
+     ZP.tabs([{key, label, n, tag}], show)   hash tabs. show(key) draws the tab. The tab stays in the link.
+     ZP.tiles()                       the deal count tiles: Deals, Won and Lost (TILES names them; TILE_WORD puts "deals" after the number)
+     ZP.sectionHead(title, rows, tag) a section heading. With rows: "x of y reviewed" (a click shows only the rows that
+                                      need review) and "Approve all". A learning path has no review, so no count
+     ZP.reviewBar(rows)               "x of y suggestions reviewed", "Needs review (n)", "Approve all". '' when the
+                                      page has no review
+     ZP.keep(row)  ZP.needsNote()     true when the row passes the needs review filter; the banner shown while it is on
+     ZP.cols(rows)                    the four column headings
+     ZP.rowGrid(rows, cols)           one table block: heading line plus ZP.row(row, cols) per row
+     ZP.row(row, cols)                one four-column row with a line per side (won, lost, open). The side's chip is
+                                      drawn once, in column 2 beside the deal count
+     ZP.chip(side)  ZP.na()           the Won, Lost, Open chip and the one N/A
+     ZP.voc(quotes)                   "See evidence (N)": 3 quotes, then "+N others". null when empty
+     ZP.quote(q, withChip)            one quote with speaker, deal link, date and call link
+     ZP.num(n, word, list)            a clickable count. list: [{t, url, sub}] or a function giving it (opens under the
+                                      count, in the same cell), "#tab" (jumps there) or an https link (opens it)
+     ZP.dealItems(ids)                the list for ZP.num from deal ids
+     ZP.review(line)                  one learning line with Approve, Reject, Edit, Undo (learning path: Edit only)
+     ZP.learning(cell, lines, label)  row-level lines into a cell: a line with a side gets that side's label, the rest
+                                      go under label
+     ZP.reviewAll(lines, decision)    one call for many lines, for "Approve all"
+     ZP.lines(sections)               every learning line as {line, row, side}
+     ZP.why()                         why review and the Zime buttons are off, or ''
+     ZP.link(text, url)  ZP.btn(text, cls, fn)  ZP.plural(n, word)  ZP.safe(url)  ZP.cap(text)  ZP.SIDES  ZP.SRC
+     ZP.sideLabel(side)               "Learning from wins" | "Learning from losses" | "From open deals"
+     ZP.modal(build, wide)  ZP.closeModal()       the one dialog
+     ZP.dialogs                       {refresh, history, exportOpen, publish}
+     ZP.err(e)  ZP.say(text, kind)    the message for a failed call; the status line (kind: ok | err)
+     ZP.rowBlocks(sections)           export blocks for row sections, following the one export rule
+     ZP.exportAs(fmt)                 pdf | docx | md, made from blocks()
+     ZP.saveFile(name, data, mime)    save through Claude, or a plain download when the page is a local file
+     ZP.sync()                        read the decisions from Zime again; redraws only what changed
+     ZP.fmtDate(d)  ZP.ts(sec)  ZP.el(tag, cls, text)  ZP.clamp(text)
+
+   Review decisions (status, by, at) live in Zime only. The page data does not carry them: they are read after load. */
+const TOOLS = { get: 'artifact_get', versions: 'artifact_versions', diff: 'artifact_diff', review: 'artifact_review',
+  restore: 'artifact_restore', publish: 'artifact_publish', newData: 'artifact_new_data', save: 'artifact_save',
+  build: 'artifact_build', status: 'artifact_status' };
+const Z = {}, ZP = {};
+(() => {
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; };
+  const DOC = { battle_card: 'battle card', playbook: 'playbook', learning_path: 'learning path' };
+  const SIDES = ['won', 'lost', 'open'];
+  const SIDE = { won: ['Won', 'Learning from wins'], lost: ['Lost', 'Learning from losses'], open: ['Open', 'From open deals'] };
+  const SRC = { doc: 'Your document', calls: 'From calls', web: 'Public web' };
+  const CHECK = { confirmed: ['Confirmed by calls', 'ok'], missing: ['Missing from document', 'warn'], contradicted: ['Calls disagree', 'bad'], unused: ['Not heard on calls', ''] };
+  const STATE = { published: 'Published', draft: 'Draft', generating: 'Building', archived: 'Archived' };
+  const MSG = {
+    not_added: 'Zime is not connected in your Claude. Nothing was saved. 1. Open Claude Settings, Connectors and add Zime. 2. If Zime is not listed, open Zime, Agents, MCP. 3. Reload this page.',
+    signed_out: 'You are signed out of Zime. Nothing was saved. 1. Open Claude Settings, Connectors. 2. Reconnect Zime. 3. Try again.',
+    declined: 'Zime is switched off for this page in your Claude. Nothing was saved. Allow Zime when Claude asks, or turn it on for this page, then reload.',
+    approval: 'Claude needs your approval to use Zime here. Nothing was saved. Press the button again and choose Allow when Claude asks.',
+    no_right: 'Your Zime account cannot do this. Nothing was saved. Ask your company admin.',
+    blocked: 'This Zime action is not available to you in Claude. Nothing was saved.',
+    no_answer: 'Zime did not answer. Try again in a minute.',
+    timeout: 'Zime took too long to answer. Try again in a minute.',
+    too_large: 'The answer from Zime is too large for this page to read. Open this in your Claude chat instead.',
+    nothing_approved: 'Nothing to publish yet. No line is approved. Click Approve on the lines you want, then press Publish again.',
+  };
+  const ADMIN = 'Only a company admin can publish. Nothing was published. Ask your admin.';
+  let O = {}, D = null, mcp = null, dl = null, deals = {}, viewing = null, wait = false, needs = false, live = [], H = {};
+  const safe = (u) => /^https:\/\//.test(u || '');
+  const plural = (n, w) => n + (w ? ' ' + w + (n === 1 ? '' : 's') : '');
+  const day = (d) => String(d || '').slice(0, 10);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const link = (t, u) => { if (!safe(u)) return el('span', '', t); const a = el('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  const btn = (t, cls, fn) => { const b = el('button', 'z-btn ' + (cls || ''), t); b.type = 'button'; b.onclick = fn; return b; };
+  const sidesOf = (r) => SIDES.filter((k) => r[k] && (r[k].say || (r[k].quotes || []).length));
+  const custOf = (x) => (x.quotes || []).filter((q) => q.role !== 'rep');
+  /* How far reps followed the line, as three counts: [label, key in rep.followed]. The page and the exports use this one list. */
+  const FOL = [['Followed', 'followed'], ['Partially followed', 'partly'], ['Not followed', 'notFollowed']];
+  const repsOf = (x) => (x.quotes || []).flatMap((q) => (q.role === 'rep' ? [q] : q.reply && q.reply.text ? [Object.assign({}, q, q.reply, { reply: null })] : []));
+
+  /* Zime tools */
+  function fail(e) {
+    if (e && e.case) return e;
+    let code = String((e && (e.code || e.error || e.name)) || ''), m = String((e && e.message) || '');
+    const i = m.indexOf('{'); if (i >= 0) { try { const j = JSON.parse(m.slice(i)); code += ' ' + (j.error || j.code || ''); m = j.message || m; } catch (x) { /* keep the text as it is */ } }
+    const both = code + ' ' + m;
+    /* One case per thing the viewer can do about it. The codes are Claude's own, then the Zime server's. */
+    const c = /nothing_approved|nothing_to_publish|no approved/i.test(both) ? 'nothing_approved'
+      : /not_in_manifest|consent_required/i.test(code) ? 'declined'
+        : /approval_required/i.test(code) ? 'approval'
+          : /held_export/i.test(code) ? 'held'
+            : /response_too_large/i.test(code) ? 'too_large'
+              : /cancelled/i.test(code) ? 'timeout'
+                : /server_not_connected|server_not_found|selection_required|not_granted|capability_disabled|capability_removed/i.test(both) ? 'not_added'
+                  : /needs_reauth|unauthori[sz]ed/i.test(both) ? 'signed_out'
+                    : /blocked_by_policy/i.test(code) ? 'blocked'
+                      : /forbidden|admin_required/i.test(both) ? 'no_right'
+                        : /invalid_argument|invalid_date_range|file_not_saved/i.test(code) && m ? 'refused'
+                          : /server_unavailable|upstream_error|rate_limited|timeout|timed out|abort/i.test(both) ? 'no_answer' : 'other';
+    /* held: Claude's own sentence for the viewer. refused: the server's own sentence. */
+    return { case: c, message: MSG[c] || (c === 'held' && m) || (c === 'held' ? MSG.not_added : c === 'refused' ? m : 'Zime could not do that' + (m ? ': ' + m.slice(0, 200).replace(/\.$/, '') : '') + '. Nothing was saved.') };
+  }
+  const vid = () => (D.version && D.version.id) || undefined;
+  const DECISION = { approved: 'approve', rejected: 'reject', pending: 'undo' };
+  /* The arguments each tool takes, as the server registers them. */
+  const ARGS = {
+    build: ['kind', 'subject', 'subject_id', 'start_date', 'end_date', 'outcomes', 'stages', 'mode', 'document_id', 'product', 'confirm'],
+    status: ['kind', 'version_id'],
+    save: ['kind', 'subject', 'title', 'build_id', 'built_at', 'content', 'subject_type', 'subject_id', 'stage', 'change_summary'],
+    get: ['kind', 'subject', 'subject_id', 'version_id', 'stage', 'start_date', 'end_date', 'product', 'quotes', 'outline'],
+    versions: ['kind', 'subject', 'subject_id', 'stage'],
+    diff: ['kind', 'version_id', 'against'],
+    review: ['kind', 'version_id', 'decisions', 'all_pending'],
+    restore: ['kind', 'version_id'],
+    publish: ['kind', 'version_id', 'confirm'],
+    newData: ['kind', 'version_id'],
+  };
+  const READS = ['get', 'versions', 'diff', 'status', 'newData'];
+  const card = () => D.kind === 'battle_card';
+  const base = () => String((D.links && D.links.base) || '').replace(/\/+$/, '');
+  const abs = (u) => (safe(u) ? u : base() && /^\/(?!\/)/.test(u || '') ? base() + u : '');
+  const some = (v) => (Array.isArray(v) && v.length ? v : undefined);
+  /* The page's own scope: a battle card is named by its competitor and counted in its date range and product; a
+     playbook or learning path is named by subject, type and stage. */
+  const scope = () => {
+    const s = O.subject || D.subject || {}, r = D.range || {}, id = s.id == null || String(s.id).length > 40 ? undefined : String(s.id);
+    if (!card()) return { kind: D.kind, subject: s.name, subject_type: s.type, stage: s.stage, save_id: id };
+    return { kind: D.kind, subject: s.name, subject_id: id, start_date: r.from && r.to ? day(r.from) : undefined, end_date: r.from && r.to ? day(r.to) : undefined, product: product() };
+  };
+  /* One product the user typed can stand for several product names. The words every name shares bring the same
+     names back, and Z.build checks the answer. */
+  const products = () => some(D.closedDeals && D.closedDeals.products) || [];
+  const product = () => {
+    if (typeof D.product === 'string' && D.product) return D.product;
+    const p = products(), has = (n, w) => (' ' + n.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ').indexOf(' ' + w + ' ') >= 0;
+    return p.length < 2 ? p[0] : p[0].toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter((w) => p.every((n) => has(n, w))).join(' ') || p[0];
+  };
+  Z.server = 'Zime';
+  Z.call = async (name, args) => {
+    if (!mcp) throw fail({ code: 'server_not_connected' });
+    const all = Object.assign(scope(), args), send = {};
+    if (name === 'save') all.subject_id = all.save_id;
+    ARGS[name].forEach((k) => { if (all[k] !== undefined && all[k] !== null && all[k] !== '') send[k] = all[k]; });
+    let p;
+    /* Only a read gets a time limit: a call that is cut off may still have run. */
+    try { p = (await mcp.callTool(Z.server, TOOLS[name], send, READS.indexOf(name) < 0 ? { cache: false } : { cache: false, signal: AbortSignal.timeout(120000) })).payload; } catch (e) { throw fail(e); }
+    if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { /* plain text */ } }
+    if (!p || typeof p !== 'object') return p;
+    if (p.error || p.status === 'error' || p.status === 'no_match') throw fail({ code: p.error || p.code || p.status, message: p.message || (p.status === 'no_match' ? 'Zime found no match for this name' : '') });
+    if (p.status === 'multiple_matches') throw Object.assign(fail({ message: 'Zime found more than one match for this name' }), { candidates: p.candidates || [] });
+    return p.data !== undefined ? p.data : p.items !== undefined ? p.items : p;
+  };
+  Z.ver = (v) => ({ id: v.version_id || v.id, number: v.number, state: v.state || 'draft', by: v.built_by || '', at: v.built_at || '', summary: v.summary || '' });
+  /* A battle card outline carries no decisions, so its lines are read from the full answer with no quotes. */
+  Z.get = (a) => Z.call('get', { version_id: a && a.versionId, outline: (a && (a.outline || (a.lines && !card()))) || undefined, quotes: a && a.lines && card() ? 0 : 10 });
+  Z.versions = () => Z.call('versions', {}).then((r) => ((r && r.versions) || []).map(Z.ver).sort((a, b) => b.number - a.number));
+  Z.diff = (a) => Z.call('diff', { version_id: a.versionId, against: a.baseId }).then((r) => ({
+    added: (r.added || []).map((x) => x.title || x), removed: (r.removed || []).map((x) => x.title || x), unchanged: r.unchanged || 0,
+    changed: (r.changed || []).map((x) => (typeof x === 'string' ? x : x.field + ': ' + String(x.before || '').slice(0, 80) + ' then ' + String(x.after || '').slice(0, 80))) }));
+  Z.review = async (a) => {
+    if (a.all) return ((await Z.call('review', { version_id: vid(), all_pending: a.decision === 'rejected' ? 'reject' : 'approve' })) || {}).lines || [];
+    const ids = [...new Set(a.ids)], out = [];
+    /* One call takes at most 200 decisions. */
+    for (let i = 0; i < ids.length; i += 200) {
+      const r = await Z.call('review', { version_id: vid(), decisions: ids.slice(i, i + 200).map((id) => (a.text !== undefined ? { id, decision: 'edit', edited_text: a.text } : { id, decision: DECISION[a.decision] })) });
+      out.push(...((r && r.lines) || []));
+    }
+    return out;
+  };
+  Z.restore = (a) => Z.call('restore', { version_id: a.versionId }).then(Z.ver);
+  Z.publish = (a) => Z.call('publish', { version_id: vid(), confirm: a.confirm ? true : undefined }).then((r) => ({ counts: r.counts || {}, where: r.appears_in || '', replaces: !!r.replaces_earlier, url: r.open_in_zime || abs(r.open_path || (a.confirm && D.links && D.links.open_path) || '') }));
+  Z.newData = () => Z.call('newData', { version_id: vid() }).then((r) => ({
+    since: day(r.built_at || D.builtAt), calls: r.new_calls ? r.new_calls.count : null, reason: r.reason || '', upToDate: r.up_to_date === true,
+    callItems: ((r.new_calls && r.new_calls.items) || []).map((c) => ({ t: c.deal_name || 'Call', sub: ZP.fmtDate(c.date), url: abs(c.path) })),
+    dealsChanged: r.deals ? (r.deals.changed || []).length : null, dealsNew: r.deals ? (Array.isArray(r.deals.new) ? r.deals.new.length : r.deals.new || 0) : 0,
+    document: r.document ? !!r.document.changed : null }));
+  Z.save = (data, summary) => Z.call('save', { title: String(O.title()).slice(0, 200), build_id: data.build_id, built_at: data.builtAt, change_summary: summary ? String(summary).slice(0, 300) : undefined, content: data }).then(Z.ver);
+  /* The same card again: range, deal pick, product and document come from the page data, so a refresh never builds
+     another card. The document of the first answer is sent again with the yes. */
+  let planDoc;
+  Z.build = async (a) => {
+    const f = D.filter || {}, doc = D.document || {}, m = { redline: 'redline', upload: 'upload', document: 'redline' }[D.mode] || 'build';
+    const args = { confirm: a.confirm ? true : undefined, outcomes: some(f.outcomes), stages: some(f.stages), mode: m, document_id: m === 'build' ? undefined : doc.id || doc.document_id || (a.confirm && planDoc) || undefined };
+    if (m === 'upload' && !args.document_id) args.mode = 'redline';
+    let r;
+    try { r = await Z.call('build', args); } catch (e) {
+      /* Several card files in Zime Documents: take the one this card was checked against, by name. */
+      const hit = args.mode !== 'build' && !args.document_id && doc.name ? (e.candidates || []).filter((x) => x.document_id && (x.file_name === doc.name || x.title === doc.name)) : [];
+      if (hit.length !== 1) throw e.candidates && args.mode !== 'build' ? fail({ message: 'Zime Documents holds more than one battle card file for this competitor. Refresh from your Claude chat and pick the file there' }) : e;
+      r = await Z.call('build', Object.assign(args, { document_id: hit[0].document_id }));
+    }
+    const want = products(), got = (r.product && r.product.names) || [];
+    if (want.length && typeof D.product !== 'string' && (got.length !== want.length || want.some((n) => got.indexOf(n) < 0))) throw fail({ message: 'this card is limited to ' + want.join(', ') + ' and Zime no longer finds exactly these products. Refresh from your Claude chat' });
+    if (!a.confirm) planDoc = r.document_id;
+    return { versionId: r.version_id, credits: r.cost ? r.cost.credits : null, available: r.cost && r.cost.credits_available != null ? r.cost.credits_available : null, deals: r.selection ? r.selection.deals : null, calls: r.selection ? r.selection.calls : null };
+  };
+  Z.status = (a) => Z.call('status', { version_id: a.versionId }).then((r) => ({ failed: r.status === 'failed' || r.status === 'cancelled', done: r.status === 'completed' || r.status === 'partial' }));
+
+  /* Small parts */
+  ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC;
+  ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
+  ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
+  ZP.na = () => el('span', 'z-na', 'N/A');
+  ZP.chip = (side) => el('span', 'z-chip ' + side, SIDE[side][0]);
+  ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
+  ZP.ts = (sec) => { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = String(sec % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s; };
+  ZP.err = (e) => fail(e).message;
+  ZP.say = (t, kind) => {
+    let m = document.getElementById('z-msg');
+    if (!m) { m = el('p'); m.id = 'z-msg'; m.setAttribute('role', 'status'); (document.querySelector('main') || document.body).prepend(m); }
+    m.textContent = t || ''; m.className = 'z-msg' + (kind ? ' ' + kind : '');
+  };
+  const open = {};
+  ZP.clamp = (text) => {
+    const p = el('p', '', text); if (text.length <= 260) return p;
+    const w = el('div'), m = el('button', 'z-more'); m.type = 'button';
+    const set = (on) => { p.style.cssText = on ? '' : 'display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden'; m.textContent = on ? 'Show less' : 'Show more'; };
+    set(!!open[text]); m.onclick = () => { open[text] = !open[text]; set(open[text]); }; w.append(p, m); return w;
+  };
+  /* The label is the time of the quote and the link opens at that same second: a "t" already in the link is set to it. */
+  /* The label is the time the quote starts. The link opens the call LEAD seconds earlier, on purpose, so the lead-in is heard: the same rule as Zime's own call links. */
+  const LEAD = 5;
+  const callLink = (q) => { const u = String(q.callUrl), t = Math.max(0, q.sec - LEAD); return q.sec == null ? link('Open call', u) : link(ZP.ts(q.sec), /[?&]t=\d+/.test(u) ? u.replace(/([?&])t=\d+/, '$1t=' + t) : u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + t); };
+  ZP.quote = (q, withChip) => {
+    const f = el('figure', 'z-q'), by = el('div', 'z-by'), d = deals[q.dealId];
+    if (withChip && d) by.append(ZP.chip(d.outcome));
+    if (q.speaker) by.append(el('span', '', q.speaker));
+    if (d) by.append(link(d.name, d.url));
+    if (q.date) by.append(el('span', '', ZP.fmtDate(q.date)));
+    if (q.stage) by.append(el('span', '', q.stage));
+    if (safe(q.callUrl)) by.append(callLink(q));
+    f.append(el('p', '', q.text), by); return f;
+  };
+  ZP.voc = (quotes) => {
+    if (!quotes || !quotes.length) return null;
+    const d = el('details', 'z-voc'), rest = quotes.length - 3;
+    d.append(el('summary', '', 'See evidence (' + quotes.length + ')'));
+    quotes.slice(0, 3).forEach((q) => d.append(ZP.quote(q)));
+    if (rest > 0) { const m = el('button', 'z-more', '+' + rest + (rest === 1 ? ' other' : ' others')); m.type = 'button'; m.onclick = () => { quotes.slice(3).forEach((q) => m.before(ZP.quote(q))); m.remove(); }; d.append(m); }
+    return d;
+  };
+  ZP.dealItems = (ids) => (ids || []).map((id) => deals[id]).filter(Boolean).map((d) => ({ t: d.name, url: d.url, sub: [SIDE[d.outcome] && SIDE[d.outcome][0], d.stage, ZP.fmtDate(d.close)].filter(Boolean).join(', ') }));
+  ZP.num = (n, word, list) => {
+    const t = plural(n, word);
+    if (!n || !list) return el('span', 'z-num', t);
+    if (typeof list === 'string') { const a = el('a', 'z-num', t); a.href = list; if (safe(list)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
+    const b = el('button', 'z-num', t); let box = null; b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    b.onclick = () => {
+      if (box) { box.remove(); box = null; } else {
+        box = el('ul', 'z-list');
+        (typeof list === 'function' ? list() : list).forEach((x) => { const li = el('li'); li.append(link(x.t, x.url)); if (x.sub) li.append(el('small', '', x.sub)); box.append(li); });
+        (b.closest('.z-mr') || b).after(box);
+      }
+      b.setAttribute('aria-expanded', String(!!box));
+    };
+    return b;
+  };
+
+  /* Learning lines and review */
+  ZP.lines = (sections) => (sections || D.sections).flatMap((s) => s.rows.flatMap((row) => SIDES.flatMap((side) => ((row[side] && row[side].learning) || []).map((line) => ({ line, row, side }))).concat((row.learning || []).map((line) => ({ line, row, side: null })))));
+  function settle(answer) {
+    const by = {}; answer.forEach((a) => { by[a.id] = a; });
+    ZP.lines().forEach((x) => { const a = by[x.line.id]; if (a && a.status) Object.assign(x.line, { status: a.status, by: a.by || '', at: a.at || '', text: a.text || x.line.text }); });
+  }
+  /* A decision on the published version is saved, and reps do not see it until Publish is pressed again. The page says so
+     in one line under the heading. Zime sends the same fact as version.changedSincePublish. */
+  const since = () => {
+    const v = D.version || {}, s = document.getElementById('z-sub'), on = v.state === 'published' && !!v.changedSincePublish;
+    let n = document.getElementById('z-chg');
+    if (on && !n && s) { n = el('p', 'z-sub', 'Changes since publish. Press Publish to update what reps see.'); n.id = 'z-chg'; s.after(n); } else if (!on && n) n.remove();
+  };
+  /* A battle card changes for reps only by an approved line; a playbook or a learning path by any decision or edit. */
+  const decided = (answer) => { const v = D.version; settle(answer); if (v && v.state === 'published' && answer.length && (!card() || answer.some((a) => a.status === 'approved'))) v.changedSincePublish = true; since(); };
+  ZP.reviewAll = async (lines, decision) => {
+    try { decided(await Z.review({ ids: lines.map((g) => g.id), decision })); O.render(); } catch (e) { ZP.say('Not saved. ' + ZP.err(e), 'err'); }
+  };
+  /* Review progress. One filter, "needs review", shared by the bar and by every section heading. It resets on reload. */
+  const isOpen = (g) => (g.status || 'pending') === 'pending';
+  const reviews = () => D.kind !== 'learning_path';
+  const linesIn = (rows) => ZP.lines(rows ? [{ rows }] : null).map((x) => x.line);
+  ZP.keep = (r) => !needs || linesIn([r]).some(isOpen);
+  const setNeeds = (on) => {
+    needs = on;
+    /* Turned on where no row table is on screen (an overview): go to the first tab that has a row to review. */
+    const s = on && !document.querySelector('#view .z-blk') && D.sections.find((x) => linesIn(x.rows).some(isOpen));
+    if (s) location.hash = '#' + (s.tabKey || s.key); else O.render();
+  };
+  ZP.needsNote = () => { if (!needs) return ''; const n = el('div', 'z-banner', 'Showing only rows that need review.'); n.append(btn('Show all rows', 'sm', () => setNeeds(false))); return n; };
+  const approveAll = (todo) => { const b = btn('Approve all ' + todo.length, 'sm', () => ZP.reviewAll(todo, 'approved')), why = ZP.why(); b.disabled = !!why; b.title = why; return b; };
+  ZP.sectionHead = (title, rows, tag) => {
+    const h = el('div', 'z-sh'), tail = el('span');
+    tail.style.display = 'contents'; h.append(el('h2', '', title)); if (tag) h.append(el('span', 'z-tag', tag)); h.append(tail);
+    const fill = () => {
+      const all = linesIn(rows), todo = all.filter(isOpen), c = el('button', 'z-cnt', (all.length - todo.length) + ' of ' + all.length + ' reviewed');
+      tail.textContent = ''; if (!all.length) return;
+      c.type = 'button'; c.title = needs ? 'Show all rows' : 'Show only rows that need review'; c.setAttribute('aria-pressed', String(needs)); c.onclick = () => setNeeds(!needs);
+      tail.append(c); if (todo.length) tail.append(approveAll(todo));
+    };
+    if (rows && reviews()) { fill(); live.push(fill); }
+    return h;
+  };
+  ZP.reviewBar = (rows) => {
+    if (!reviews()) return '';
+    const p = el('div', 'z-prog');
+    const fill = () => {
+      const all = linesIn(rows), todo = all.filter(isOpen), bar = el('div', 'bar'), i = el('i');
+      i.style.width = (all.length ? Math.round((all.length - todo.length) / all.length * 100) : 0) + '%'; bar.append(i); p.textContent = '';
+      p.append(el('b', '', all.length ? (all.length - todo.length) + ' of ' + all.length + ' suggestions reviewed' : 'No suggestions on this ' + ZP.doc), bar);
+      if (todo.length || needs) p.append(btn(needs ? 'Show all rows' : 'Needs review (' + todo.length + ')', 'sm', () => setNeeds(!needs)));
+      if (todo.length) p.append(approveAll(todo));
+    };
+    fill(); live.push(fill); return p;
+  };
+  /* The hero and the deal tiles. */
+  ZP.head = (h) => {
+    H = h || H; const v = D.version || {}, t = String(H.title || ''), i = H.accent ? t.indexOf(H.accent) : -1, h1 = document.getElementById('z-h1');
+    document.title = O.title(); document.getElementById('z-eb').textContent = H.eyebrow || ''; h1.textContent = '';
+    if (i >= 0) h1.append(document.createTextNode(t.slice(0, i)), el('span', 'z-acc', H.accent), document.createTextNode(t.slice(i + H.accent.length))); else h1.textContent = t;
+    if (v.state) h1.append(el('span', 'z-state ' + v.state, STATE[v.state] || v.state));
+    document.getElementById('z-sub').textContent = [v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).join(' \u00B7 ');
+    since();
+  };
+  const TILES = [['Deals', ''], ['Won', 'won'], ['Lost', 'lost']]; /* the tiles shown: [label, outcome]; '' counts every deal */
+  const TILE_WORD = 'deal'; /* the word after the number ("22 deals"); '' shows the number alone */
+  ZP.tiles = () => {
+    const w = el('div', 'z-stats'), all = D.deals || [];
+    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); t.append(el('span', 'k', x[0]), ZP.num(ids.length, TILE_WORD, () => ZP.dealItems(ids))); w.append(t); });
+    return w;
+  };
+  ZP.review = (g) => {
+    const box = el('div'); box.dataset.id = g.id;
+    const send = async (change) => {
+      box.querySelectorAll('button,textarea').forEach((b) => { b.disabled = true; });
+      try { decided(await Z.review(Object.assign({ ids: [g.id] }, change))); draw(); live.forEach((f) => f()); } catch (e) { draw('Not saved. ' + ZP.err(e)); }
+    };
+    const edit = () => {
+      const t = el('textarea'), a = el('div', 'z-rv'); t.value = g.text; t.maxLength = 2000; t.setAttribute('aria-label', 'Edit this line');
+      a.append(btn('Save', 'sm pri', () => { const v = t.value.trim(); if (v && v !== g.text) send({ text: v }); else draw(); }), btn('Cancel', 'sm', () => draw()));
+      box.textContent = ''; box.append(t, a); t.focus();
+    };
+    function draw(note) {
+      const s = g.status || 'pending', p = el('p', 'z-lt'), a = el('div', 'z-rv'), why = ZP.why();
+      const add = (label, fn) => { const b = btn(label, 'sm', fn); b.disabled = !!why; b.title = why; a.append(b); };
+      box.className = 'z-ln' + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : ''); box.textContent = '';
+      p.textContent = g.text;
+      if (D.kind !== 'learning_path') { if (s === 'pending') { add('Approve', () => send({ decision: 'approved' })); add('Reject', () => send({ decision: 'rejected' })); } else add('Undo', () => send({ decision: 'pending' })); }
+      add('Edit', edit);
+      if (note) a.append(el('span', 'z-err', note));
+      box.append(p, a);
+    }
+    box.zDraw = () => draw(); draw(); return box;
+  };
+  /* Row-level lines. A line whose side has no deal on the row keeps its side: it gets that side's label. */
+  const topRow = (...parts) => { const m = el('div', 'z-mr'); m.append(...parts); return m; };
+  ZP.learning = (c, list, label) => {
+    let cur;
+    (list || []).forEach((g) => {
+      const k = SIDE[g.side] ? g.side : '';
+      if (k !== cur) {
+        cur = k;
+        if (k) c.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1]))); else if (label) c.append(el('span', 'z-lh', label));
+      }
+      c.append(ZP.review(g));
+    });
+  };
+
+  /* Row grid: column 1 spans the row, columns 2 to 4 get one cell per side, so every divider is one line.
+     The Won, Lost or Open chip is drawn once per side, in column 2 with the deal count. Column 3 starts with its text
+     and column 4 with its label. */
+  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
+  ZP.row = (r, cols) => {
+    const L = cols || ZP.cols([r]), present = sidesOf(r), e = el('div', 'z-grid z-row'); e.dataset.id = r.id;
+    const cell = (col, i, side) => {
+      const c = el('div', 'z-c z-c' + col + (i ? ' z-nx' : ''));
+      c.dataset.l = L[col - 1]; c.style.gridRow = col === 1 ? '1 / span ' + Math.max(1, present.length) : String(i + 1);
+      if (side) c.dataset.side = side;
+      e.append(c); return c;
+    };
+    const learn = (c, list) => (list || []).forEach((g) => c.append(ZP.review(g)));
+    const c1 = cell(1, 0);
+    /* One tag: the check tag says where the row comes from too. */
+    c1.append(topRow(r.check && CHECK[r.check] ? el('span', 'z-tag ' + CHECK[r.check][1], CHECK[r.check][0]) : el('span', 'z-tag', SRC[r.source] || r.source || '')));
+    c1.append(el('p', 'z-t', r.title || ''));
+    if (r.text) c1.append(ZP.clamp(r.text));
+    if ((r.links || []).some((l) => safe(l.url))) { const d = el('div', 'z-links'); r.links.filter((l) => safe(l.url)).forEach((l) => d.append(link(l.label || l.url.split('/')[2], l.url))); c1.append(d); }
+    if (!present.length) {
+      cell(2, 0).append(ZP.na()); cell(3, 0).append(ZP.na());
+      const c4 = cell(4, 0); ZP.learning(c4, r.learning);
+      if (!(r.learning || []).length) c4.append(ZP.na());
+      return e;
+    }
+    present.forEach((k, i) => {
+      const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), c4 = cell(4, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
+      const last = i === present.length - 1 && (r.learning || []).length;
+      c2.append(topRow(ZP.chip(k), ZP.num(x.deals || 0, 'deal', () => ZP.dealItems(x.dealIds))));
+      if (x.say) c2.append(ZP.clamp(x.say));
+      if (cust.length) c2.append(ZP.voc(cust));
+      if (x.rep && x.rep.text) c3.append(ZP.clamp(x.rep.text)); else if (!reps.length) c3.append(ZP.na());
+      /* Three bars, zeros included. The counts are text: the data names one deal list for the side, not one per state. */
+      if (f) { const fb = el('div', 'z-fb'); FOL.forEach((s) => { const d = el('div', '', s[0]); d.append(el('b', '', plural(f[s[1]] || 0, 'deal'))); fb.append(d); }); c3.append(fb); }
+      if (reps.length) c3.append(ZP.voc(reps));
+      c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
+      learn(c4, x.learning);
+      if (!(x.learning || []).length && !last) c4.append(ZP.na());
+      if (last) ZP.learning(c4, r.learning, 'From all deals');
+    });
+    return e;
+  };
+  ZP.rowGrid = (rows, cols) => {
+    const L = cols || ZP.cols(rows), b = el('div', 'z-blk'), hd = el('div', 'z-grid z-hd');
+    L.forEach((x) => hd.append(el('span', '', x))); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L))); return b;
+  };
+
+  /* Tabs: the open tab is the link hash, so a reload keeps it. */
+  let router = null;
+  ZP.tabs = (tabs, show) => {
+    const nav = document.getElementById('z-nav'); nav.textContent = '';
+    tabs.forEach((t) => { const a = el('a', 'z-tab', t.label); a.href = '#' + t.key; a.dataset.k = t.key; if (t.tag) a.append(el('span', 'z-tag', t.tag)); if (t.n != null) a.append(el('span', 'z-n', String(t.n))); nav.append(a); });
+    const go = (ev) => {
+      let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ''; }
+      if (!tabs.some((t) => t.key === h)) h = tabs[0].key;
+      nav.querySelectorAll('.z-tab').forEach((a) => { if (a.dataset.k === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      /* On a narrow screen the tab bar scrolls sideways: bring the open tab into it. */
+      const cur = nav.querySelector('[aria-current=page]'); if (cur) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - 18;
+      ZP.tab = h; live = []; show(h);
+      if (ev) { const top = nav.getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo(0, top); }
+    };
+    if (router) window.removeEventListener('hashchange', router);
+    router = go; window.addEventListener('hashchange', go); go();
+  };
+
+  /* The one dialog */
+  /* The dialog keeps the keyboard inside it and gives the focus back to the button that opened it. */
+  let opener = null;
+  ZP.closeModal = () => { const m = document.getElementById('z-modal'); if (!m || m.hidden) return; m.hidden = true; if (opener && opener.isConnected) opener.focus(); opener = null; };
+  ZP.modal = (build, wide) => {
+    let m = document.getElementById('z-modal');
+    if (!m) {
+      m = el('div', 'z-modal'); m.id = 'z-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'z-mh'); m.hidden = true; m.append(el('div'));
+      m.onclick = (e) => { if (e.target === m) ZP.closeModal(); };
+      document.addEventListener('keydown', (e) => {
+        if (m.hidden) return; if (e.key === 'Escape') { ZP.closeModal(); return; } if (e.key !== 'Tab') return;
+        const f = [...m.querySelectorAll('button,a[href],textarea,input')].filter((x) => !x.disabled), at = f.indexOf(document.activeElement), edge = e.shiftKey ? 0 : f.length - 1;
+        if (f.length && (at < 0 || at === edge)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      });
+      document.body.append(m);
+    }
+    if (m.hidden) opener = document.activeElement;
+    const b = m.firstChild; b.className = 'z-mbox' + (wide ? ' wide' : ''); b.textContent = ''; build(b); m.hidden = false;
+    const f = b.querySelector('button'); if (f) f.focus();
+  };
+  const head = (b, t, p) => { const h = el('h3', '', t); h.id = 'z-mh'; b.append(h); if (p) b.append(el('p', '', p)); const out = el('div'); b.append(out); return out; };
+  const acts = (b, list) => { const a = el('div', 'z-acts'); list.forEach((x) => a.append(x)); b.append(a); return a; };
+  const put = (out, t) => { out.textContent = ''; if (t) out.append(el('p', '', t)); };
+  const copyBtn = (text, label) => { const c = btn(label, 'pri', () => { try { navigator.clipboard.writeText(text).then(() => { c.textContent = 'Copied'; }, () => { c.textContent = 'Select the text and copy it'; }); } catch (e) { c.textContent = 'Select the text and copy it'; } }); return c; };
+
+  /* Data on screen */
+  function load(d) {
+    if (d !== D) { Object.keys(D).forEach((k) => { delete D[k]; }); Object.assign(D, d); }
+    deals = {}; (D.deals || []).forEach((x) => { deals[x.id] = x; });
+    /* Zime sends deal and call links as paths when it does not know its own address. With links.base they become
+       full links; without it they stay paths and are shown as text. */
+    if (base()) { (D.deals || []).forEach((x) => { x.url = abs(x.url) || x.url; }); (D.sections || []).forEach((s) => (s.rows || []).forEach((r) => SIDES.forEach((k) => ((r[k] && r[k].quotes) || []).forEach((q) => { q.callUrl = abs(q.callUrl) || q.callUrl; })))); }
+  }
+  function banner(n) {
+    let b = document.getElementById('z-banner'); if (b) b.remove(); if (!n) return;
+    b = el('div', 'z-banner', 'Showing version ' + n + '.'); b.id = 'z-banner'; b.append(btn('Back to current', 'sm', () => show(null).catch((e) => ZP.say(ZP.err(e), 'err'))));
+    (document.querySelector('main') || document.body).prepend(b);
+  }
+  async function show(versionId, note) {
+    const d = await Z.get({ versionId });
+    if (!d || !d.sections) throw fail({ message: 'Zime sent no page' });
+    load(d); viewing = versionId; O.render(); banner(versionId && D.version ? D.version.number : 0);
+    ZP.say(note || '', note ? 'ok' : '');
+  }
+  ZP.sync = async () => {
+    if (!mcp || viewing || document.querySelector('.z-ln textarea')) return;
+    const d = await Z.get({ lines: true }); if (!d || !d.sections) return;
+    if (d.version && D.version && D.version.id && d.version.id !== D.version.id) { await show(null); return; }
+    const mark = () => JSON.stringify([D.version, ZP.lines().map((x) => [x.line.status, x.line.by, x.line.text])]), was = mark();
+    if (d.version) D.version = d.version;
+    settle(ZP.lines(d.sections).map((x) => x.line));
+    if (mark() !== was) soft();
+  };
+  /* Draw the review state again where it stands: open quotes, open lists and the scroll place stay as they are. */
+  function soft() {
+    ZP.head(); document.querySelectorAll('.z-ln').forEach((b) => { if (b.zDraw && !b.querySelector('textarea')) b.zDraw(); }); live.forEach((f) => f());
+    ['b-refresh', 'b-hist', 'b-publish'].forEach((id) => { const b = document.getElementById(id), why = wait || !mcp ? ZP.why() : ''; if (b) { b.disabled = !!why; b.title = why; } });
+  }
+
+  /* Version history (D23) */
+  function history() {
+    ZP.modal(async (b) => {
+      const out = head(b, 'Version history'), box = el('div'); b.append(box); acts(b, [btn('Close', '', ZP.closeModal)]);
+      put(out, 'Loading from Zime...');
+      const run = async (t, fn) => { put(box, t); try { await fn(); } catch (e) { put(box, ZP.err(e)); } };
+      try {
+        const list = await Z.versions(); put(out, list.length ? '' : 'Zime has no versions of this ' + ZP.doc + ' yet.');
+        list.forEach((v, i) => {
+          const row = el('div', 'z-vrow'), m = el('div'), a = el('div', 'z-rv'), prev = list[i + 1], shown = D.version && D.version.id === v.id;
+          m.append(el('div', '', v.summary || ''), el('small', '', [STATE[v.state] || v.state, v.by, ZP.fmtDate(v.at), shown ? 'shown' : ''].filter(Boolean).join(', ')));
+          if (!shown) a.append(btn('View', 'sm', () => run('Loading...', async () => { await show(i ? v.id : null); ZP.closeModal(); })));
+          if (prev) a.append(btn('Compare with v' + prev.number, 'sm', () => run('Comparing...', async () => {
+            const d = await Z.diff({ versionId: v.id, baseId: prev.id }), w = el('div', 'z-df'); box.textContent = '';
+            w.append(el('b', '', 'Version ' + prev.number + ' to version ' + v.number + ': ' + d.added.length + ' added, ' + d.removed.length + ' removed, ' + d.changed.length + ' changed, ' + d.unchanged + ' unchanged'));
+            [['Added', d.added], ['Removed', d.removed], ['Changed', d.changed]].forEach((x) => { if (!x[1].length) return; const ul = el('ul'); x[1].slice(0, 40).forEach((t) => ul.append(el('li', '', t))); w.append(el('div', '', x[0]), ul); });
+            box.append(w);
+          })));
+          if (i) a.append(btn('Restore', 'sm', () => {
+            put(box, 'Restore version ' + v.number + '? This makes a new version with the same content. Nothing is deleted.');
+            acts(box, [btn('Restore version ' + v.number, 'pri sm', () => run('Restoring...', async () => { await Z.restore({ versionId: v.id }); await show(null, 'Restored version ' + v.number + ' as a new version.'); ZP.closeModal(); })), btn('Cancel', 'sm', () => put(box, ''))]);
+          }));
+          row.append(el('span', 'z-tag' + (i ? '' : ' ok'), 'v' + v.number), m, a); out.append(row);
+        });
+      } catch (e) { put(out, ZP.err(e)); }
+    }, true);
+  }
+
+  /* Publish (D21) */
+  function publish() {
+    const doc = ZP.doc, whole = D.kind === 'learning_path', said = (e) => (fail(e).case === 'no_right' ? ADMIN : ZP.err(e));
+    if (viewing) { ZP.say('Go back to the current version to publish.', 'err'); return; }
+    ZP.modal(async (b) => {
+      const out = head(b, 'Publish this ' + doc + ' to reps?'), go = btn('Publish to reps', 'pri', null), a = acts(b, [go, btn('Cancel', '', ZP.closeModal)]);
+      go.disabled = true; put(out, 'Checking with Zime...');
+      try {
+        const pre = await Z.publish({ confirm: false }), c = Object.assign({ approved: 0, pending: 0, rejected: 0 }, pre.counts);
+        put(out, whole ? 'The whole learning path is published. It has no review step.'
+          : c.approved + c.pending + c.rejected === 0 ? 'Version ' + ((D.version && D.version.number) || '') + ' has no suggestions to review. Reps see the ' + doc + ' as it is.'
+          : 'Version ' + ((D.version && D.version.number) || '') + ': ' + c.approved + ' approved, ' + c.pending + ' pending, ' + c.rejected + ' rejected. Reps see the ' + doc + ' with the approved lines. Pending and rejected lines are left out.');
+        out.append(el('p', '', 'Reps find it in ' + (pre.where || 'Zime Documents') + '.' + (pre.replaces ? ' It replaces the one published before.' : '')));
+        go.disabled = false;
+        go.onclick = async () => {
+          go.disabled = true; put(out, 'Publishing...');
+          try {
+            const r = await Z.publish({ confirm: true }); if (D.version) Object.assign(D.version, { state: 'published', changedSincePublish: false });
+            put(out, 'Published. Reps now see this ' + doc + '.'); if (safe(r.url)) out.append(link('Open in Zime', r.url));
+            a.textContent = ''; a.append(btn('Close', '', ZP.closeModal)); O.render();
+          } catch (e) { put(out, said(e)); go.disabled = false; }
+        };
+      } catch (e) { put(out, said(e)); go.remove(); }
+    });
+  }
+
+  /* Refresh (D20) */
+  ZP.pollMs = 5000;
+  function refresh() {
+    const doc = ZP.doc;
+    if (viewing) { ZP.say('Go back to the current version to refresh.', 'err'); return; }
+    ZP.modal(async (b) => {
+      const out = head(b, 'Refresh this ' + doc), a = acts(b, [btn('Close', '', ZP.closeModal)]);
+      put(out, 'Checking Zime for new data...');
+      try {
+        const n = await Z.newData(), since = ZP.fmtDate(n.since), p = el('p', '', 'Since ' + since + ': ');
+        if (n.upToDate) { put(out, 'Nothing new since ' + since + '. This ' + doc + ' is up to date.'); return; }
+        out.textContent = '';
+        const bits = n.dealsChanged == null ? [] : [plural(n.dealsChanged, 'deal') + ' changed', plural(n.dealsNew, 'new deal')];
+        if (n.document != null) bits.push('document ' + (n.document ? 'changed' : 'not changed'));
+        if (n.calls != null) p.append(ZP.num(n.calls, 'new call', n.callItems), document.createTextNode(bits.length ? ', ' : '.'));
+        if (bits.length) p.append(document.createTextNode(bits.join(', ') + '.'));
+        if (n.calls != null || bits.length) out.append(p);
+        if (n.calls == null) out.append(el('p', '', 'New calls cannot be counted for this subject: ' + (n.reason || 'Zime has no tag for it in call data') + '. An update still reads them.'));
+        if (D.kind !== 'battle_card') {
+          const cmd = 'Refresh my ' + O.title() + '. Kind: ' + D.kind + '. Version id: ' + (vid() || 'none') + '. Read only what is new since ' + n.since + ', keep the row ids, update the same page and say what changed.';
+          out.append(el('p', '', 'The update runs in your Claude chat. Claude tells you the cost and waits for your yes. ' + (D.kind === 'learning_path' ? 'Rows are kept' : 'Rows and approvals are kept') + ', and the result is saved as a new version.'), el('pre', '', cmd));
+          a.prepend(copyBtn(cmd, 'Copy update steps')); return;
+        }
+        const plan = await Z.build({ confirm: false }), short = plan.credits != null && plan.available != null && plan.available < plan.credits;
+        if (short) { out.append(el('p', '', 'This update can use up to ' + plural(plan.credits, 'credit') + ' and you have ' + plan.available + ' available. Nothing was built or charged. Ask your admin for more credits.')); return; }
+        out.append(el('p', '', (plan.credits != null ? 'The update uses up to ' + plural(plan.credits, 'credit') + (plan.available != null ? '. You have ' + plural(plan.available, 'credit') + ' available' : '') + '. ' : 'The update reads ' + [plan.deals != null ? plural(plan.deals, 'deal') : '', plan.calls != null ? plural(plan.calls, 'call') : ''].filter(Boolean).join(' and ') + '. The cost depends on the questions asked. ') + 'Rows and approvals are kept, and the result is saved as a new version.'));
+        const go = btn('Update now', 'pri', async () => {
+          go.disabled = true; put(out, 'Updating. This can take a few minutes. Keep this page open.');
+          try {
+            const job = await Z.build({ confirm: true }); let s = {};
+            for (let i = 0; i < 240 && !s.done && !s.failed; i += 1) { await new Promise((r) => setTimeout(r, ZP.pollMs)); s = await Z.status({ versionId: job.versionId }); }
+            if (!s.done || s.failed) throw fail({ message: s.failed ? 'the update failed' : 'the update is still running. Press Refresh again later' });
+            await show(null); ZP.closeModal();
+            const v = await Z.versions().then((l) => l.find((x) => x.id === vid()), () => null);
+            ZP.say('Updated to version ' + ((D.version && D.version.number) || '') + (v && v.summary ? ': ' + v.summary : '.'), 'ok');
+          } catch (e) { put(out, ZP.err(e)); go.disabled = false; }
+        });
+        a.prepend(go);
+      } catch (e) { put(out, ZP.err(e)); }
+    });
+  }
+
+  /* Export (D22): one list of blocks from the page, three writers. */
+  const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'at ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
+  ZP.rowBlocks = (sections) => {
+    const B = [], add = (k, t, url) => { if (t) B.push(safe(url) ? { k, t, url } : { k, t }); };
+    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + g.text)); };
+    /* Row-level lines: a line with a side goes under that side's label, the rest under the given one. */
+    const of = (g) => (SIDE[g.side] ? g.side : '');
+    const rowLearn = (label, list) => { let run = []; (list || []).concat(null).forEach((g) => { if (run.length && (!g || of(g) !== of(run[0]))) { learn(of(run[0]) ? SIDE[of(run[0])][1] : label, run); run = []; } if (g) run.push(g); }); };
+    sections.forEach((s) => {
+      add('h2', s.title || s.tab);
+      s.rows.forEach((r) => {
+        const present = sidesOf(r);
+        add('h3', r.title + ' [' + [SRC[r.source], r.check && CHECK[r.check] && CHECK[r.check][0]].filter(Boolean).join(', ') + ']'); add('p', r.text);
+        (r.links || []).forEach((l) => add('li', l.label || l.url, l.url));
+        present.forEach((k, i) => {
+          const x = r[k], cust = custOf(x), reps = repsOf(x);
+          add('p', SIDE[k][0] + ', ' + plural(x.deals || 0, 'deal'));
+          add('p', 'What customers say: ' + (x.say || (cust.length ? '' : 'N/A'))); cust.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
+          add('p', 'How reps respond: ' + ((x.rep && x.rep.text) || (reps.length ? '' : 'N/A')));
+          if (x.rep && x.rep.followed) FOL.forEach((s) => add('li', s[0] + ': ' + plural(x.rep.followed[s[1]] || 0, 'deal')));
+          reps.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
+          learn(SIDE[k][1], x.learning);
+          if (!(x.learning || []).length && !(i === present.length - 1 && (r.learning || []).length)) add('p', SIDE[k][1] + ': N/A');
+        });
+        if (!present.length) { add('p', 'What customers say: N/A'); add('p', 'How reps respond: N/A'); if (!(r.learning || []).length) add('p', 'What Zime suggests: N/A'); }
+        rowLearn(present.length ? 'From all deals' : 'What Zime suggests', r.learning);
+      });
+    });
+    return B;
+  };
+  const toMd = (B) => B.map((b) => (b.k === 'table'
+    ? [b.head, b.head.map(() => '---')].concat(b.rows).map((r) => '| ' + r.map((c) => String(c == null ? '' : c).replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ')).join(' | ') + ' |').join('\n')
+    : ({ h1: '# ', h2: '## ', h3: '### ', li: '- ', q: '> ' }[b.k] || '') + (b.url ? '[' + b.t + '](' + b.url + ')' : b.t))).join('\n\n') + '\n';
+  function toDocx(B) {
+    const esc = (s) => String(s == null ? '' : s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const ST = { h1: { s: 40, b: 1 }, h2: { s: 30, b: 1, gap: 320 }, h3: { s: 24, b: 1, gap: 200 }, p: { s: 21 }, li: { s: 21, ind: 360, pre: '\u2022 ' }, q: { s: 20, i: 1, ind: 720 } };
+    const para = (t, o) => '<w:p><w:pPr><w:spacing w:before="' + (o.gap || 0) + '" w:after="100"/>' + (o.ind ? '<w:ind w:left="' + o.ind + '"/>' : '') + '</w:pPr><w:r><w:rPr>' + (o.b ? '<w:b/>' : '') + (o.i ? '<w:i/>' : '') + '<w:sz w:val="' + o.s + '"/></w:rPr><w:t xml:space="preserve">' + esc((o.pre || '') + t) + '</w:t></w:r></w:p>';
+    const edge = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map((k) => '<w:' + k + ' w:val="single" w:sz="4" w:space="0" w:color="999999"/>').join('');
+    const table = (b) => '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>' + edge + '</w:tblBorders></w:tblPr>'
+      + [b.head].concat(b.rows).map((r, i) => '<w:tr>' + r.map((c) => '<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>' + para(c, { s: 19, b: !i }) + '</w:tc>').join('') + '</w:tr>').join('') + '</w:tbl><w:p/>';
+    const body = B.map((b) => (b.k === 'table' ? table(b) : para(b.t + (b.url ? ' (' + b.url + ')' : ''), ST[b.k] || ST.p))).join('');
+    const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', P = 'http://schemas.openxmlformats.org/';
+    const files = [
+      ['[Content_Types].xml', X + '<Types xmlns="' + P + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + P + 'package/2006/relationships"><Relationship Id="rId1" Type="' + P + 'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/document.xml', X + '<w:document xmlns:w="' + P + 'wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>'],
+    ];
+    /* A zip with stored (not compressed) files. */
+    const T = []; for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+    const crc = (u) => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i += 1) c = T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
+    const rec = (sig, nums, name) => { const u = new Uint8Array(4 + nums.reduce((n, x) => n + x[0], 0) + name.length), v = new DataView(u.buffer); let o = 4; v.setUint32(0, sig, true); nums.forEach((x) => { if (x[0] === 2) v.setUint16(o, x[1], true); else v.setUint32(o, x[1], true); o += x[0]; }); u.set(name, o); return u; };
+    files.forEach((f) => {
+      const name = enc.encode(f[0]), data = enc.encode(f[1]), sum = crc(data), mid = [[2, 20], [2, 0x0800], [2, 0], [2, 0], [2, 0x21], [4, sum], [4, data.length], [4, data.length], [2, name.length], [2, 0]];
+      parts.push(rec(0x04034b50, mid, name), data);
+      dir.push(rec(0x02014b50, [[2, 20]].concat(mid, [[2, 0], [2, 0], [2, 0], [4, 0], [4, at]]), name));
+      at += 30 + name.length + data.length;
+    });
+    const dirLen = dir.reduce((n, u) => n + u.length, 0);
+    const all = parts.concat(dir, [rec(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, dirLen], [4, at], [2, 0]], new Uint8Array(0))]);
+    const out = new Uint8Array(all.reduce((n, u) => n + u.length, 0)); let o = 0; all.forEach((u) => { out.set(u, o); o += u.length; });
+    return out;
+  }
+  const pdfText = (v) => String(v === undefined || v === null ? '' : v).replace(/[\u2018\u2019\u2032]/g, "'").replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/\u2122/g, '(TM)').replace(/[\u00A0\u2009\u202F]/g, ' ').replace(/\u2022/g, '-').replace(/[^\x09\x0A\x20-\x7E\u00A1-\u00FF]/g, '?');
+  function toPdf(B) {
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40, CW = W - 2 * M, TOP = 52, BOT = 44;
+    const INK = [31, 41, 55], BODY = [75, 85, 99], MUTED = [107, 114, 128], LINE = [209, 213, 219], HEAD = [236, 242, 246];
+    const ST = { h1: { s: 20, b: 1, c: INK }, h2: { s: 14, b: 1, c: INK, gap: 16 }, h3: { s: 10.5, b: 1, c: INK, gap: 10 }, p: { s: 9.5, c: BODY, gap: 4 }, li: { s: 9.5, c: BODY, gap: 3, i: 10, pre: '- ' }, q: { s: 9, c: MUTED, gap: 3, i: 18 } };
+    let y = TOP;
+    B.forEach((b) => {
+      if (b.k === 'table') {
+        doc.autoTable({ startY: y + 6, margin: { left: M, right: M, top: TOP, bottom: BOT }, head: [b.head.map(pdfText)], body: b.rows.map((r) => r.map(pdfText)), theme: 'grid', tableWidth: CW,
+          styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 6, textColor: INK, lineColor: LINE, lineWidth: 0.5, valign: 'top', overflow: 'linebreak' }, headStyles: { fillColor: HEAD, textColor: INK, fontStyle: 'bold' } });
+        y = doc.lastAutoTable.finalY + 10; return;
+      }
+      const p = ST[b.k] || ST.p, x = M + (p.i || 0), lh = p.s * 1.38;
+      doc.setFont('helvetica', p.b ? 'bold' : 'normal'); doc.setFontSize(p.s); doc.setTextColor.apply(doc, p.c);
+      y += p.gap || 0;
+      doc.splitTextToSize(pdfText((p.pre || '') + b.t), CW - (p.i || 0)).forEach((l) => {
+        if (y + lh > H - BOT) { doc.addPage(); y = TOP; }
+        doc.text(l, x, y, { baseline: 'top' }); if (b.url) doc.link(x, y, doc.getTextWidth(l), lh, { url: b.url }); y += lh;
+      });
+    });
+    const pages = doc.internal.getNumberOfPages(), title = pdfText(O.title());
+    for (let i = 1; i <= pages; i += 1) {
+      doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5);
+      if (i > 1) { doc.text(title, M, 30); doc.text(cap(ZP.doc), W - M, 30, { align: 'right' }); doc.line(M, 38, W - M, 38); }
+      doc.line(M, H - 30, W - M, H - 30); doc.text('Exported ' + ZP.fmtDate(new Date().toISOString()), M, H - 18); doc.text('Page ' + i + ' of ' + pages, W - M, H - 18, { align: 'right' });
+    }
+    return doc.output('arraybuffer');
+  }
+  ZP.saveFile = async (filename, data, mime) => {
+    const no = () => ZP.say('Could not save ' + filename + '. Saving files is not available in this view.', 'err');
+    /* Inside Claude a file is saved only through Claude: a plain download link is refused there without a sign. */
+    if (window.claude && window.claude.use) {
+      ZP.say('Saving ' + filename + '...'); const d = await dl; if (!d) return no();
+      try { await d.save({ filename, data }); ZP.say('Saved ' + filename + '.', 'ok'); } catch (e) { if (e && e.code === 'declined') ZP.say(''); else no(); }
+      return;
+    }
+    try { const a = el('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = filename; document.body.append(a); a.click(); a.remove(); ZP.say('Saved ' + filename + '.', 'ok'); } catch (e) { no(); }
+  };
+  /* One file name rule: the page title with a hyphen for every run of other characters. */
+  ZP.fileName = () => String(O.title()).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'page';
+  ZP.exportAs = async (fmt) => {
+    const name = ZP.fileName();
+    try {
+      if (fmt === 'md') return await ZP.saveFile(name + '.md', toMd(O.blocks()), 'text/markdown');
+      if (fmt === 'docx') return await ZP.saveFile(name + '.docx', toDocx(O.blocks()).buffer, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) return ZP.say('The PDF library did not load. Reload the page and try again, or export Word or Markdown.', 'err');
+      return await ZP.saveFile(name + '.pdf', toPdf(O.blocks()), 'application/pdf');
+    } catch (e) { return ZP.say('The file could not be made. Reload the page and try again.', 'err'); }
+  };
+  function exportOpen() {
+    ZP.modal((b) => {
+      head(b, 'Export this ' + ZP.doc, 'The file holds every section of the version on screen' + (D.kind === 'learning_path' ? '.' : ', with the review status of each line.'));
+      b.append(el('p', '', 'The PDF shows only Latin characters. Word and Markdown keep every language.'));
+      acts(b, [['PDF', 'pdf', 'pri'], ['Word', 'docx', ''], ['Markdown', 'md', '']].map((x) => btn(x[0], x[2], () => { ZP.closeModal(); ZP.exportAs(x[1]); })).concat(btn('Cancel', '', ZP.closeModal)));
+    });
+  }
+  ZP.dialogs = { refresh, history, exportOpen, publish };
+
+  /* Start. The page is drawn at once. Claude hands over a capability later, sometimes much later, so nothing here
+     waits on a timer: each feature is switched on when its promise resolves. */
+  ZP.init = (opts) => {
+    O = opts; D = ZP.data = opts.data; ZP.doc = DOC[D.kind] || 'page'; load(D);
+    [['b-refresh', refresh], ['b-hist', history], ['b-export', exportOpen], ['b-publish', publish]].forEach((x) => { const b = document.getElementById(x[0]); if (b) b.onclick = x[1]; });
+    const c = window.claude, use = (k) => (c && c.use ? Promise.resolve().then(() => c.use(k)).catch(() => null) : Promise.resolve(null));
+    wait = !!(c && c.use); O.render(); soft();
+    dl = use('downloads');
+    use('mcp').then(async (m) => {
+      mcp = m; wait = false; soft();
+      if (!mcp) { ZP.say(MSG.not_added); return; }
+      try {
+        if (D.kind !== 'battle_card' && D.build_id) { D.version = await Z.save(D, D.change_summary); soft(); }
+        await ZP.sync();
+      } catch (e) { ZP.say(ZP.err(e), 'err'); }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) ZP.sync().catch(() => {}); });
+    });
+  };
+})();
+/* SHARED:END js */
+/* The playbook page. P is the data on screen: ZP swaps its contents in place for a version view, a restore or a refresh. */
+const P = __DATA__;
+const $ = (s) => document.querySelector(s), el = ZP.el, plural = ZP.plural, SRC = ZP.SRC;
+const CHECK_HEAD = { missing: 'Add: calls show it, the document does not', contradicted: 'Change: calls disagree with the document', unused: 'Review: in the document, not heard on calls' };
 const short = (n) => String(n || '').replace(/^\s*\d+\s*[.):-]\s*/, '').replace(/\s*\(.*\)\s*$/, '').trim() || String(n || '');
+const withDoc = () => P.mode === 'document';
+const stageLabel = () => (P.stage && (P.stage.label || short(P.stage.name))) || '';
+const title = () => P.subject.name + (stageLabel() ? ' ' + stageLabel() : '') + ' playbook';
+const dates = () => (P.range ? 'Deals from ' + ZP.fmtDate(P.range.from) + ' to ' + ZP.fmtDate(P.range.to) : '');
 const allRows = () => P.sections.flatMap((s) => s.rows.map((r) => ({ s, r })));
-const changes = () => allRows().filter((x) => x.r.flag && x.r.flag !== 'confirmed');
-/* Review: approve or reject each "What to do" and each add or change line. Saved with the page when it has a database, else kept in this browser. */
-const KINDS = ['play', 'suggestion'], items = [], state = {}; let only = false;
-const SKEY = 'pp-review:' + P.company + ':' + P.product.name + ':' + P.builtAt;
-let saved = {}; try { saved = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { saved = {}; }
-P.sections.forEach((s) => s.rows.forEach((r, i) => { r._k = s.key + ':' + i; KINDS.forEach((k) => { if (!r[k]) return; const id = r._k + ':' + k, base = 'pending'; items.push({ id, r, s, k, base }); state[id] = saved[id] || base; }); }));
-const isPending = (id) => state[id] === 'pending';
-const rowPending = (r) => KINDS.some((k) => r[k] && isPending(r._k + ':' + k));
-let rdb = null; const dkey = (id) => 'reviews/' + id.replace(/[^A-Za-z0-9_-]/g, '_');
-function keep() { try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch (e) { /* kept for this visit only */ } }
-function setState(ids, to) {
-  ids.forEach((id) => { state[id] = to; }); keep(); render();
-  if (!rdb) return;
-  Promise.all(ids.map((id) => { const d = rdb.doc(dkey(id)); return to === 'pending' ? d.delete() : d.set({ id, state: to, at: Date.now() }); }))
-    .catch(() => say('Your choice is kept in this browser only. Saving for everyone needs edit access to this page.', 'err'));
+const sides = (r) => ZP.SIDES.filter((k) => r[k] && (r[k].say || (r[k].quotes || []).length));
+const quotesOf = (r) => sides(r).flatMap((k) => r[k].quotes || []);
+const dealIds = (r) => [...new Set(sides(r).flatMap((k) => r[k].dealIds || []))];
+const changes = () => allRows().filter((x) => x.r.check && x.r.check !== 'confirmed');
+const links = (list) => { const d = el('div', 'z-links'); (list || []).filter((x) => ZP.safe(x.url)).forEach((x) => d.append(ZP.link(x.label || x.url.split('/')[2], x.url))); return d; };
+/* The calls behind the page: the calls list of the build when it has one, plus every call a quote names. */
+function calls() {
+  const by = {}, name = (id) => ((P.deals || []).find((d) => d.id === id) || {}).name;
+  const add = (url, t, id, date) => { if (ZP.safe(url) && !by[url]) by[url] = { t: t || 'Open call', url, sub: [name(id), ZP.fmtDate(date)].filter(Boolean).join(', ') }; };
+  (P.calls || []).forEach((c) => add(c.url, c.name, c.dealId, c.date)); allRows().forEach((x) => quotesOf(x.r).forEach((q) => add(q.callUrl, q.call, q.dealId, q.date)));
+  return Object.values(by);
 }
-function sgBox(r, k, label, cls) {
-  const id = r._k + ':' + k, s = state[id], g = el('div', cls + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : '')), a = el('div', 'rv');
-  g.append(el('span', 'lb', label), el('p', '', r[k]));
-  const mk = (t, to) => { const b = el('button', 'btn sm', t); b.onclick = () => setState([id], to); return b; };
-  if (s === 'pending') a.append(mk('Approve', 'approved'), mk('Reject', 'rejected')); else a.append(el('span', 'tag ' + (s === 'approved' ? 'confirmed' : 'contradicted'), s === 'approved' ? 'Approved' : 'Rejected'), mk('Undo', 'pending'));
-  g.append(a); return g;
-}
-function reviewBar(list, scope) {
-  if (!list.length) return null; const done = list.filter((x) => !isPending(x.id)).length, open = list.filter((x) => isPending(x.id)), d = el('div', 'rbar'), tr = el('div', 'trk'), i = el('i');
-  i.style.width = Math.round(done / list.length * 100) + '%'; tr.append(i); d.append(el('b', '', done + ' of ' + list.length + ' reviewed' + (scope ? ' ' + scope : '')), tr);
-  const f = el('button', 'btn sm' + (only ? ' on' : ''), only ? 'Showing: needs review' : 'Show only needs review'); f.onclick = () => { only = !only; render(); }; d.append(f);
-  if (open.length) { const ap = el('button', 'btn sm', 'Approve all ' + open.length); ap.onclick = () => setState(open.map((x) => x.id), 'approved'); d.append(ap); }
-  return d;
-}
-function say(t, kind) { const m = $('#msg'); m.textContent = t || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
-function quote(x) {
-  const f = el('figure', 'q'); f.append(el('p', '', x.quote)); const by = el('div', 'by');
-  if (x.outcome) by.append(el('span', 'tag ' + x.outcome, x.outcome));
-  by.append(el('span', '', [x.who, x.deal, x.stage && !P.stage ? short(x.stage) + ' stage' : '', x.date ? fmt(x.date) : ''].filter(Boolean).join(' · ')));
-  if (safe(x.url)) { const a = el('a', '', 'Open call'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; by.append(a); }
-  f.append(by); return f;
-}
-function quotes(list, none) { const c = el('div'); if (!list || !list.length) { c.append(el('span', 'na', none || 'N/A')); return c; } list.forEach((x) => c.append(quote(x))); return c; }
-function links(r) { const l = (r.links || []).filter((x) => safe(x.url)); if (!l.length) return null; const d = el('div', 'links'); l.forEach((x) => { const a = el('a', '', x.label || x.url.replace(/^https:\/\//, '').split('/')[0]); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }); return d; }
-function rowEl(r) {
-  const e = el('div', 'grid row'), c1 = el('div'), tags = el('div', 'tags');
-  tags.append(el('span', 'tag src', SRC[r.origin] || r.origin)); if (r.flag) tags.append(el('span', 'tag ' + r.flag, FLAG[r.flag]));
-  c1.append(tags, el('p', 'ft', r.title)); if (r.docLine) c1.append(el('p', 'txt', r.docLine)); if (r.text && r.origin !== 'web') c1.append(el('p', 'txt', r.text)); if (typeof r.deals === 'number') c1.append(el('p', 'note', 'Heard on ' + plural(r.deals, 'deal')));
-  e.append(c1);
-  if (r.origin === 'web') { const w = el('div', 'wide'); w.append(el('p', 'txt', r.text || '')); const l = links(r); if (l) w.append(l); if (r.play) { const g = sgBox(r, 'play', 'What to do', 'sg play'); g.style.marginTop = '12px'; w.append(g); } e.append(w); return e; }
-  if (!(r.buyers || []).length && !(r.reps || []).length && !r.buyerNote && !r.repNote) { const w = el('div', 'wide'); w.append(el('span', 'na', r.flag === 'unused' ? 'Not heard on the calls read.' : 'No call evidence.')); [['play', 'What to do', 'sg play'], ['suggestion', 'Suggested', 'sg']].forEach((x) => { if (r[x[0]]) { const g = sgBox(r, x[0], x[1], x[2]); g.style.marginTop = '12px'; w.append(g); } }); e.append(w); return e; }
-  const b = quotes(r.buyers, 'No buyer quote found on these calls.'), p = quotes(r.reps, 'No rep reply found on these calls.'), s = el('div');
-  if (r.buyerNote) { if (!(r.buyers || []).length) b.textContent = ''; b.prepend(el('p', 'txt', r.buyerNote)); }
-  if (r.repNote) { if (!(r.reps || []).length) p.textContent = ''; p.prepend(el('p', 'txt', r.repNote)); }
-  if (r.publicNote) { const pn = el('div', 'pub'); pn.append(el('span', 'lb', 'Public pages say'), el('p', '', r.publicNote)); const l2 = links(r); if (l2) pn.append(l2); c1.append(pn); } else { const l = links(r); if (l) b.append(l); }
-  if (r.play) s.append(sgBox(r, 'play', 'What to do', 'sg play'));
-  if (r.suggestion) s.append(sgBox(r, 'suggestion', r.flag === 'missing' ? 'Add to playbook' : r.flag === 'contradicted' ? 'Change in playbook' : 'Suggested', 'sg'));
-  if (!r.play && !r.suggestion) s.append(el('span', 'na', r.flag === 'confirmed' ? 'Keep as is. Calls confirm this line.' : 'N/A'));
-  e.append(lab(b, 1), lab(p, 2), lab(s, 3)); return e;
-}
+/* The playbook's own filter: lines from one source. It works with the shared "needs review" filter and resets on reload. */
+let only = '';
+const keep = (r) => ZP.keep(r) && (!only || r.source === only);
+const setOnly = (k) => { only = only === k ? '' : k; show(ZP.tab); };
 function table(rows) {
-  const blk = el('div', 'blk'), hd = el('div', 'grid hd');
-  COLS.forEach((x) => hd.append(el('span', '', x)));
-  const list = only ? rows.filter(rowPending) : rows; if (!list.length) return el('div', 'empty', 'Nothing left to review here.');
-  blk.append(hd); list.forEach((r) => blk.append(rowEl(r))); return blk;
+  const list = rows.filter(keep); if (!list.length) return el('p', 'z-note', rows.length ? 'No line here matches the filter.' : 'N/A');
+  const g = ZP.rowGrid(list);
+  list.forEach((r, i) => { if (!r.publicNote) return; const c1 = g.children[i + 1].firstChild; c1.insertBefore(el('p', 'z-fol', 'Public pages say: ' + r.publicNote), c1.querySelector('.z-links')); });
+  return g;
 }
-function takeBox(s) { if (!(s.takeaways || []).length) return null; const d = el('div', 'take'); d.append(el('span', 'lb', 'Key points')); const ul = el('ul'); s.takeaways.forEach((x) => ul.append(el('li', '', x))); d.append(ul); return d; }
+function filterNote() {
+  if (!SRC[only]) return ''; const n = el('div', 'z-banner', 'Showing only lines tagged "' + SRC[only] + '".');
+  n.append(ZP.btn('Show all lines', 'sm', () => setOnly(only))); return n;
+}
+const box = (label, items, text) => { const d = el('div', 'take'); d.append(el('span', 'lb', label)); if (text) d.append(el('p', '', text)); if ((items || []).length) { const ul = el('ul'); items.forEach((x) => ul.append(el('li', '', x))); d.append(ul); } return d; };
 function sectionView(s) {
-  const f = document.createDocumentFragment(); f.append(el('h2', '', s.tab || s.title));
-  const tk = takeBox(s); if (tk) f.append(tk);
-  const rb = reviewBar(items.filter((x) => x.s === s), 'in this section'); if (rb) f.append(rb);
-  if (s.rows.length) f.append(table(s.rows)); else f.append(el('div', 'empty', s.emptyNote || 'No evidence found for this section.'));
+  const f = document.createDocumentFragment();
+  f.append(ZP.sectionHead(s.title || s.tab, s.rows, withDoc() && s.origin === 'calls' ? 'From calls' : ''), (s.takeaways || []).length ? box('Key points', s.takeaways) : '', ZP.needsNote(), filterNote(), table(s.rows));
   return f;
 }
+function mix() {
+  const n = { doc: 0, calls: 0, web: 0 }; allRows().forEach((x) => { n[x.r.source] += 1; });
+  const tot = n.doc + n.calls + n.web || 1, m = el('div', 'mix'), tr = el('div', 'track'), lg = el('div', 'lg');
+  Object.keys(SRC).forEach((k) => { if (!n[k]) return; const i = el('i', k), b = el('button', 'z-num ' + k, SRC[k] + ': ' + plural(n[k], 'line')); i.style.width = (n[k] / tot * 100) + '%'; b.type = 'button'; b.setAttribute('aria-pressed', String(only === k)); b.onclick = () => setOnly(k); tr.append(i); lg.append(b); });
+  m.append(tr, lg); return m;
+}
+const firstLine = (r) => { const x = ZP.lines([{ rows: [r] }])[0]; return x ? el('p', '', x.line.text) : ''; };
+const topList = (rows, tail) => { const ol = el('ol', 'top'); rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'), r = el('span', 'r', x.s.tab || x.s.title); a.href = '#' + x.s.key; b.append(a); tail(x, r); li.append(b, firstLine(x.r), r); ol.append(li); }); return ol; };
 function overview() {
-  const f = document.createDocumentFragment(), t = el('div', 'tiles'), d = P.deals || {};
-  [[(P.stage && P.stage.name ? 'Deals with calls at this stage' : 'Deals with this product'), (d.won || 0) + (d.lost || 0) + (d.open || 0)], ['Won', d.won], ['Lost', d.lost], ['Calls read', P.calls]].forEach((x) => { const b = el('div', 'tile'); b.append(el('span', 'k', x[0]), el('span', 'v', String(x[1] == null ? 'N/A' : x[1]))); t.append(b); });
-  f.append(t);
-  const rb = reviewBar(items, ''); if (rb) { f.append(rb); const pd = items.filter((x) => isPending(x.id)); if (only && pd.length) { const bySec = P.sections.map((s) => [s, pd.filter((x) => x.s === s).length]).filter((x) => x[1]); const ul0 = el('ul', 'list'); bySec.forEach((x) => { const li = el('li'), a = el('a', '', x[0].title), b = el('b'); a.href = '#' + x[0].key; b.append(a); li.append(b, el('span', '', x[1] + ' to review')); ul0.append(li); }); f.append(ul0); } }
-  const n = { doc: 0, calls: 0, web: 0 }; allRows().forEach((x) => { n[x.r.origin] = (n[x.r.origin] || 0) + 1; }); const tot = n.doc + n.calls + n.web || 1;
-  const mix = el('div', 'mix'); const tr = el('div', 'track'), lg = el('div', 'lg');
-  ['doc', 'calls', 'web'].forEach((k) => { if (!n[k]) return; const i = el('i', k); i.style.width = (n[k] / tot * 100) + '%'; tr.append(i); lg.append(el('span', k, SRC[k] + ': ' + n[k] + ' (' + Math.round(n[k] / tot * 100) + '%)')); });
-  mix.append(tr, lg); f.append(mix);
-  const bb = briefBox(); if (bb) { f.append(el('h2', '', 'The ' + (P.stage.label || short(P.stage.name)) + ' stage in short')); f.append(bb); }
-  const ab = P.product.about, ch = changes();
-  if (P.summary || (ab && ab.text)) { f.append(el('h2', '', 'Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = el('div', 'take'); d.append(el('p', '', ab.text)); const l = links(ab); if (l) d.append(l); f.append(d); } }
-  if (ch.length) { const p = el('p', 'note'); p.style.margin = '16px 0 0'; const a = el('a', '', plural(ch.length, 'line') + ' to add or change'); a.href = '#changes'; p.append(a); f.append(p); }
-  const top = allRows().filter((x) => x.r.play && typeof x.r.deals === 'number').sort((a, b) => b.r.deals - a.r.deals).slice(0, 5);
-  if (top.length) { f.append(el('h2', '', 'Top plays')); const ol = el('ol', 'top'); top.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b, el('p', '', x.r.play), el('span', 'r', (x.s.tab || x.s.title) + ' · heard on ' + plural(x.r.deals, 'deal'))); ol.append(li); }); f.append(ol); }
+  const f = document.createDocumentFragment(), ab = P.product && P.product.about, ch = changes(), br = P.stage && P.stage.brief;
+  f.append(ZP.tiles(), ZP.reviewBar(), mix());
+  if (only) { const ul = el('ul', 'list'); P.sections.forEach((s) => { const n = s.rows.filter(keep).length; if (!n) return; const li = el('li'); li.append(el('b', '', s.tab || s.title), ZP.num(n, 'line', '#' + s.key)); ul.append(li); }); f.append(filterNote(), ul); }
+  if (br) { f.append(ZP.sectionHead('The ' + stageLabel() + ' stage in short')); [['Goal of this stage', null, br.goal], ['Who joins from the buyer', br.joins], ['What must be true to move on', br.exit], ['Next step to ask for', null, br.nextStep]].forEach((x) => { if ((x[1] || []).length || x[2]) f.append(box(x[0], x[1], x[2])); }); }
+  if (P.summary || (ab && ab.text)) { f.append(ZP.sectionHead('Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = box('About ' + P.subject.name, null, ab.text); d.append(links(ab.links)); f.append(d); } }
+  if (ch.length) { const p = el('div', 'z-note'); p.append(ZP.num(ch.length, 'line', '#changes'), ' to add or change in your document.'); f.append(p); }
+  const top = allRows().filter((x) => dealIds(x.r).length && firstLine(x.r)).sort((a, b) => dealIds(b.r).length - dealIds(a.r).length).slice(0, 5);
+  if (top.length) f.append(ZP.sectionHead('Top lines'), topList(top, (x, r) => r.append(ZP.num(dealIds(x.r).length, 'deal', () => ZP.dealItems(dealIds(x.r))))));
   return f;
 }
-const rowStages = (r) => [...new Set((r.buyers || []).concat(r.reps || []).map((q) => q.stage).filter(Boolean))];
+/* By stage: the stage is read from each quote, then from the row. */
+const rowStages = (r) => { const q = [...new Set(quotesOf(r).map((x) => x.stage).filter(Boolean))]; return q.length ? q : r.stage ? [r.stage] : []; };
 function byStage() { if (P.stage || !(P.stages || []).length) return []; return P.stages.map((n) => ({ n, rows: allRows().filter((x) => rowStages(x.r).includes(n)) })).filter((g) => g.rows.length); }
 function stagesView() {
-  const f = document.createDocumentFragment(); f.append(el('h2', '', 'By stage'));
-  byStage().forEach((g) => { const h = el('h3', '', short(g.n) + ' · ' + plural(g.rows.length, 'line')); h.style.margin = '28px 0 0'; f.append(h); const ol = el('ol', 'top'); g.rows.forEach((x) => { const li = el('li'), a = el('a', '', x.r.title), b = el('b'); a.href = '#' + x.s.key; b.append(a); li.append(b); if (x.r.play) li.append(el('p', '', x.r.play)); li.append(el('span', 'r', x.s.tab || x.s.title)); ol.append(li); }); f.append(ol); });
+  const f = document.createDocumentFragment();
+  byStage().forEach((g) => f.append(ZP.sectionHead(short(g.n)), topList(g.rows, (x, r) => sides(x.r).forEach((k) => r.append(ZP.chip(k))))));
   return f;
 }
-function briefBox() {
-  const b = P.stage && P.stage.brief; if (!b) return null; const d = el('div', 'take');
-  const add = (k, v) => { if (!v || (Array.isArray(v) && !v.length)) return; d.append(el('span', 'lb', k)); if (Array.isArray(v)) { const ul = el('ul'); v.forEach((x) => ul.append(el('li', '', x))); ul.style.marginBottom = '12px'; d.append(ul); } else { const p = el('p', '', v); p.style.marginBottom = '12px'; d.append(p); } };
-  add('Goal of this stage', b.goal); add('Who joins from the buyer', b.joins); add('What must be true to move on', b.exit); add('Next step to ask for', b.nextStep); return d;
-}
 function changesView() {
-  const f = document.createDocumentFragment(); f.append(el('h2', '', 'What to add or change'));
-  const rbc = reviewBar(items.filter((x) => x.r.flag && x.r.flag !== 'confirmed'), 'on flagged lines'); if (rbc) f.append(rbc);
-  ['missing', 'contradicted', 'unused'].forEach((k) => { const rows = changes().filter((x) => x.r.flag === k); if (!rows.length) return; const h = el('h3', '', FLAG_HEAD[k] + ' (' + rows.length + ')'); h.style.marginTop = '28px'; f.append(h); f.append(table(rows.map((x) => x.r))); });
+  const f = document.createDocumentFragment(), ch = changes().map((x) => x.r);
+  f.append(ZP.needsNote(), filterNote());
+  Object.keys(CHECK_HEAD).forEach((k) => { const rows = ch.filter((r) => r.check === k); if (rows.length) f.append(ZP.sectionHead(CHECK_HEAD[k], rows), table(rows)); });
   return f;
 }
 function sources() {
-  const f = document.createDocumentFragment(); f.append(el('h2', '', 'Where each line comes from'));
-  const ul = el('ul', 'list'), add = (k, t, r) => { const li = el('li'); li.append(el('b', '', k), el('span', '', t)); if (r) li.append(el('span', 'r', r)); ul.append(li); };
+  const f = document.createDocumentFragment(), ul = el('ul', 'list'), fl = P.filter || {};
+  const add = (k, t, r) => { const li = el('li'); li.append(el('b', '', k), el('span', '', t)); if (r) li.append(el('span', 'r', r)); ul.append(li); };
+  const plain = (h, items) => { if (!(items || []).length) return; const q = el('ul', 'list'); items.forEach((c) => { const li = el('li'); li.append(el('span', '', c)); q.append(li); }); f.append(ZP.sectionHead(h), q); };
+  f.append(ZP.sectionHead('Where each line comes from'));
   if (P.stage) add('Deal stage', 'Only calls held while the deal was in this stage, as named in your CRM.', P.stage.name);
-  if (!withDoc) add('Structure', 'No document was given, so the default playbook sections were used.', '');
-  if (withDoc) add(SRC.doc, 'Lines copied word for word from the document you gave.', P.document && P.document.name);
-  add(SRC.calls, 'What buyers and reps said on recorded calls where this product came up, from Zime.', P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '');
-  add(SRC.web, 'Public pages, each with its link.', 'Read ' + fmt(P.builtAt)); f.append(ul);
-  if ((P.asked || []).length) { const dt = el('details', 'fold'), sm = el('summary', '', plural(P.asked.length, 'question') + ' asked to Ask Zime'); dt.append(sm); const q = el('ul', 'list'); P.asked.forEach((a) => { const li = el('li'); li.append(el('span', '', a)); q.append(li); }); dt.append(q); f.append(dt); }
-  const l = []; allRows().forEach((x) => (x.r.links || []).forEach((y) => { if (safe(y.url) && !l.some((z) => z.url === y.url)) l.push(y); }));
-  if (l.length) { f.append(el('h2', '', 'Public pages linked')); const q = el('ul', 'list'); l.forEach((y) => { const li = el('li'), a = el('a', '', y.label || y.url); a.href = y.url; a.target = '_blank'; a.rel = 'noopener'; li.append(a, el('span', 'r', y.url.replace(/^https:\/\//, '').split('/')[0])); q.append(li); }); f.append(q); }
-  if ((P.checks || []).length) { f.append(el('h2', '', 'Check before reps use this')); const q = el('ul', 'list'); P.checks.forEach((c) => { const li = el('li'); li.append(el('span', '', c)); q.append(li); }); f.append(q); }
+  if (withDoc()) add(SRC.doc, 'Lines copied word for word from your document. Sections tagged "From calls" are not in it.', P.document && P.document.name);
+  else add('Structure', 'No document was given, so the default playbook sections were used.', '');
+  add(SRC.calls, 'What customers and reps said on recorded calls where this product came up, from Zime.', dates());
+  if ((fl.outcomes || []).length) add('Deals used', 'The deals picked for this build: ' + fl.outcomes.join(', ') + ' deals, ' + ((fl.stages || []).length ? 'in ' + fl.stages.map(short).join(', ') : 'any stage') + '.', '');
+  add(SRC.web, 'Public pages, each with its link.', 'Read ' + ZP.fmtDate(P.builtAt)); f.append(ul);
+  const l = []; allRows().forEach((x) => (x.r.links || []).forEach((y) => { if (ZP.safe(y.url) && !l.some((z) => z.url === y.url)) l.push(y); }));
+  if (l.length) { const q = el('ul', 'list'); l.forEach((y) => { const li = el('li'); li.append(links([y]).firstChild, el('span', 'r', y.url.split('/')[2])); q.append(li); }); f.append(ZP.sectionHead('Public pages linked'), q); }
+  plain('Check before reps use this', P.checks); plain(plural((P.asked || []).length, 'question') + ' asked to Ask Zime', P.asked);
   return f;
 }
-function head() {
-  const ST = P.stage && (P.stage.label || short(P.stage.name)); document.title = P.product.name + (ST ? ' ' + ST : '') + ' playbook';
-  $('#eyebrow').textContent = withDoc ? 'Your playbook, checked against Zime calls and public pages' : 'Built from Zime calls and public pages';
-  $('#h1').textContent = (ST || 'Product') + ' playbook'; $('#lede').hidden = true;
-  const fx = $('#facts'); fx.textContent = '';
-  ['Product: ' + P.product.name, P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) : '', withDoc && P.document ? 'Document: ' + P.document.name : '', 'Built ' + fmt(P.builtAt)].filter(Boolean).forEach((t) => fx.append(el('span', '', t)));
+function show(key) {
+  const v = $('#view'), s = P.sections.find((x) => x.key === key); v.textContent = '';
+  v.append(key === 'sources' ? sources() : key === 'changes' ? changesView() : key === 'stages' ? stagesView() : s ? sectionView(s) : overview());
 }
 function render() {
-  head(); const nav = $('#nav'); nav.textContent = '';
-  const tabs = [['overview', 'Overview', null]].concat(P.sections.map((s) => [s.key, s.tab || s.title, s.rows.length]));
-  if (byStage().length) tabs.push(['stages', 'By stage', null]);
-  if (changes().length) tabs.push(['changes', 'Add or change', changes().length]); tabs.push(['sources', 'Sources', null]);
-  if (!tabs.some((t) => t[0] === tab)) tab = 'overview';
-  tabs.forEach((t) => { const a = el('a', '', t[1]); a.href = '#' + t[0]; if (t[0] === tab) a.setAttribute('aria-current', 'page'); if (t[2] !== null) a.append(el('span', 'n', String(t[2]))); nav.append(a); });
-  const m = $('#main'); m.textContent = '';
-  m.append(tab === 'overview' ? overview() : tab === 'sources' ? sources() : tab === 'changes' ? changesView() : tab === 'stages' ? stagesView() : sectionView(P.sections.find((s) => s.key === tab)));
+  ZP.head({ eyebrow: 'Playbook \u00B7 ' + P.company, title: title(), sub: [dates(), withDoc() && P.document ? 'Checked against ' + P.document.name : '', 'Built ' + ZP.fmtDate(P.builtAt)] });
+  const tabs = [{ key: 'overview', label: 'Overview' }].concat(P.sections.map((s) => ({ key: s.key, label: s.tab || s.title, n: s.rows.length, tag: withDoc() && s.origin === 'calls' ? 'From calls' : '' })));
+  if (byStage().length) tabs.push({ key: 'stages', label: 'By stage' });
+  if (changes().length) tabs.push({ key: 'changes', label: 'Add or change', n: changes().length });
+  tabs.push({ key: 'sources', label: 'Sources' });
+  ZP.tabs(tabs, show);
 }
-function route() { const h = (location.hash || '').slice(1); if (h) tab = h; render(); const hr = document.querySelector('.hero'); const top = hr ? hr.getBoundingClientRect().bottom + window.scrollY : 0; if (window.scrollY > top) window.scrollTo(0, top); }
-window.addEventListener('hashchange', route);
-function modal(build) { const m = $('#modal'), b = $('#mbox'); b.textContent = ''; b.className = 'mbox'; build(b); m.hidden = false; const f = b.querySelector('button'); if (f) f.focus(); }
-function closeModal() { $('#modal').hidden = true; }
-$('#modal').onclick = (e) => { if (e.target === $('#modal')) closeModal(); };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-/* Export: a text PDF and a CSV of every line, made in the page. */
-function csv() {
-  const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', j = (l) => (l || []).map((x) => x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')').join(' | ');
-  const L = [['Section', 'Source', 'Check', 'Line', 'Document text', 'Detail', 'Deals', 'What buyers said', 'How reps answered', 'What to do', 'What to do review', 'Add or change', 'Add or change review', 'Links'].map(q).join(',')];
-  allRows().forEach(({ s, r }) => L.push([s.title, SRC[r.origin], r.flag ? FLAG[r.flag] : '', r.title, r.docLine, r.text, r.deals, [r.buyerNote, j(r.buyers)].filter(Boolean).join(' | '), [r.repNote, j(r.reps)].filter(Boolean).join(' | '), r.play, r.play ? state[r._k + ':play'] : '', r.suggestion, r.suggestion ? state[r._k + ':suggestion'] : '', (r.links || []).map((x) => x.url).join(' ')].map(q).join(',')));
-  return L.join('\r\n');
-}
-function pdfLines() {
-  const L = [], add = (t, o) => L.push(Object.assign({ t: String(t == null ? '' : t), s: 10, b: false, i: 0 }, o || {}));
-  add(P.company + ': ' + P.product.name + stageName() + ' playbook', { s: 18, b: true }); add((P.range ? 'Deals ' + fmt(P.range.from) + ' to ' + fmt(P.range.to) + ' · ' : '') + 'built ' + fmt(P.builtAt), { s: 9 }); if (P.summary) add(P.summary, { gap: 6 });
-  P.sections.forEach((s) => { add(s.title, { s: 14, b: true, gap: 14 }); (s.takeaways || []).forEach((x) => add('- ' + x, { i: 8 }));
-    s.rows.forEach((r) => { add(r.title + '  [' + SRC[r.origin] + (r.flag ? ', ' + FLAG[r.flag] : '') + ']', { b: true, i: 8, gap: 5 }); if (r.docLine) add(r.docLine, { i: 8 }); if (r.text) add(r.text, { i: 8 });
-      (r.buyers || []).forEach((x) => add('Buyer: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')', { i: 18, s: 9 }));
-      (r.reps || []).forEach((x) => add('Rep: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')', { i: 18, s: 9 }));
-      if (r.repNote) add('Reps: ' + r.repNote, { i: 18, s: 9 }); const st = (k) => (state[r._k + ':' + k] === 'pending' ? '' : ' [' + state[r._k + ':' + k] + ']'); if (r.play) add('What to do' + st('play') + ': ' + r.play, { i: 18 }); if (r.suggestion) add('Add or change' + st('suggestion') + ': ' + r.suggestion, { i: 18 }); (r.links || []).forEach((x) => add(x.url, { i: 18, s: 8 })); }); });
-  return L;
-}
-function makePdf() {
-  const W = 595, H = 842, M = 48, pages = []; let ops = [], y = H - M;
-  const esc = (t) => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/[^\x20-\x7E\xA0-\xFF]/g, '?').replace(/([\\()])/g, '\\$1');
-  pdfLines().forEach((l) => { const lead = l.s * 1.35, max = Math.max(10, Math.floor((W - 2 * M - l.i) / (l.s * (l.b ? 0.56 : 0.5)))), out = []; let cur = '';
-    l.t.split(/\s+/).forEach((w) => { while (w.length > max) { if (cur) { out.push(cur); cur = ''; } out.push(w.slice(0, max)); w = w.slice(max); } if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
-    out.push(cur); if (l.gap) y -= l.gap;
-    out.forEach((t) => { if (y - lead < M) { pages.push(ops); ops = []; y = H - M; } y -= lead; if (t) ops.push('0.1 0.1 0.1 rg BT /' + (l.b ? 'F2' : 'F1') + ' ' + l.s + ' Tf 1 0 0 1 ' + (M + l.i) + ' ' + y.toFixed(1) + ' Tm (' + esc(t) + ') Tj ET'); }); });
-  pages.push(ops); const objs = [], kids = [];
-  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>'; objs[2] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'; objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
-  pages.forEach((p, i) => { const pn = 5 + i * 2, cn = pn + 1; kids.push(pn + ' 0 R'); p.push('0.45 0.45 0.45 rg BT /F1 8 Tf 1 0 0 1 ' + (W - M - 50) + ' 24 Tm (Page ' + (i + 1) + ' of ' + pages.length + ') Tj ET'); const s = p.join('\n');
-    objs[pn - 1] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cn + ' 0 R >>'; objs[cn - 1] = '<< /Length ' + s.length + ' >>\nstream\n' + s + '\nendstream'; });
-  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pages.length + ' >>';
-  let out = '%PDF-1.4\n'; const off = []; objs.forEach((o, i) => { off[i] = out.length; out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
-  const x = out.length; out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + off.map((n) => String(n).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF';
-  const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255; return bytes;
-}
-const stageName = () => { const s = P.stage && (P.stage.label || short(P.stage.name)); return s ? ' ' + s : ''; };
-const fileBase = () => (P.company + ' ' + P.product.name + stageName() + ' playbook').replace(/[^A-Za-z0-9 ._-]/g, '');
-async function save(name, data, type) {
-  if (!dl) { say('Export is not available in this view. Ask Claude to export the playbook, or open the page from its own link and try again.', 'err'); return; }
-  try { await dl.save({ filename: name, data: new Blob([data], { type }) }); say('Saved ' + name + '.', 'ok'); } catch (e) { say('The file was not saved. If you declined the save, press Export again.', 'err'); }
-}
-function exportOpen() {
-  modal((b) => { const h = el('h3', '', 'Export this playbook'); h.id = 'mh'; b.append(h, el('p', '', 'A PDF of every section, or a spreadsheet with one line per row.'));
-    const a = el('div', 'act'), p = el('button', 'btn pri', 'PDF'), c = el('button', 'btn', 'Spreadsheet (CSV)'), x = el('button', 'btn', 'Close');
-    p.onclick = () => { closeModal(); let bytes; try { bytes = makePdf(); } catch (e) { say('The PDF could not be made. Export the spreadsheet instead.', 'err'); return; } save(fileBase() + '.pdf', bytes, 'application/pdf'); };
-    c.onclick = () => { closeModal(); save(fileBase() + '.csv', csv(), 'text/csv'); }; x.onclick = closeModal; a.append(p, c, x); b.append(a); });
-}
-$('#b-export').onclick = exportOpen;
-/* Refresh: reads the Zime call list for calls since this build. It changes nothing and costs no credits. A rebuild runs in the Claude chat. */
-let mcp = null;
-const sinceDay = () => String(P.builtAt || '').slice(0, 10);
-async function refreshOpen() {
-  const since = sinceDay(), what = P.product.name + stageName() + ' playbook';
-  const cmd = 'Refresh my ' + what + '. Read only calls since ' + since + ', keep my approvals, update this playbook and say what changed.';
-  modal((b) => {
-    const h = el('h3', '', 'Refresh this playbook'); h.id = 'mh'; b.append(h, el('p', '', 'Checks Zime for recorded calls since this build (' + since + '). It reads the call list only. It does not change this page and costs no credits.'));
-    const out = el('div'); out.style.marginTop = '12px'; b.append(out);
-    const box = el('div'); box.style.marginTop = '16px';
-    box.append(el('p', '', 'A rebuild runs in your Claude chat, because it reads transcripts and asks Zime. Paste this there. Your approvals stay and the page says what changed.'), el('pre', '', cmd));
-    const a = el('div', 'act'), cp = el('button', 'btn pri', 'Copy rebuild command'), x = el('button', 'btn', 'Close');
-    cp.onclick = () => { try { navigator.clipboard.writeText(cmd).then(() => { cp.textContent = 'Copied'; }, () => { cp.textContent = 'Select the text and copy it'; }); } catch (e) { cp.textContent = 'Select the text and copy it'; } };
-    x.onclick = closeModal; a.append(cp, x); box.append(a); b.append(box);
-    if (!mcp) { out.append(el('p', '', 'Zime is not connected in this view, so new calls cannot be checked here. Allow the Zime connector and open Refresh again, or paste the command in Claude.')); return; }
-    out.append(el('p', '', 'Checking...'));
-    mcp.callTool('Zime', 'list_meetings', { list: true, recorded: true, query: P.product.name, limit: 100, start_date: since, end_date: new Date().toISOString().slice(0, 10) }, { cache: false, signal: AbortSignal.timeout(100000) }).then((r) => {
-      let items = []; try { const j = JSON.parse(typeof r.payload === 'string' ? r.payload : JSON.stringify(r.payload)); items = j.items || []; } catch (e) { items = []; }
-      out.textContent = '';
-      if (!items.length) { out.append(el('p', '', 'No new recorded calls match ' + P.product.name + ' since ' + since + '. This playbook is current.')); return; }
-      out.append(el('p', '', items.length + ' recorded call' + (items.length === 1 ? '' : 's') + ' since ' + since + ' match "' + P.product.name + '" by title or deal. This matches titles only, so a rebuild finds the real mentions.'));
-      items.slice(0, 8).forEach((c) => out.append(el('p', '', [c.title, (c.start_time || c.date || '').slice(0, 10), c.deal_name].filter(Boolean).join(' · '))));
-    }, (e) => { out.textContent = ''; out.append(el('p', '', 'Could not check Zime (' + ((e && (e.code || e.message)) || 'error') + '). Try again, or paste the command in Claude.')); });
+/* Export: everything the page shows, in page order. The row sections follow the shared export rule. */
+function blocks() {
+  const D = P.deals || [], n = (o) => D.filter((d) => d.outcome === o).length, ab = P.product && P.product.about, br = (P.stage && P.stage.brief) || {};
+  const B = [{ k: 'h1', t: title() }, { k: 'p', t: [P.company, dates(), withDoc() && P.document ? 'Checked against ' + P.document.name : '', 'Built ' + ZP.fmtDate(P.builtAt)].filter(Boolean).join('. ') + '.' },
+    { k: 'p', t: plural(D.length, 'deal') + ': ' + n('won') + ' won, ' + n('lost') + ' lost, ' + n('open') + ' open. ' + plural(calls().length, 'call') + ' read.' }];
+  const list = (h, items) => { if ((items || []).length) { B.push({ k: 'h2', t: h }); items.forEach((t) => B.push({ k: 'li', t })); } };
+  if (P.summary || (ab && ab.text)) { B.push({ k: 'h2', t: 'Summary' }); [P.summary, ab && ab.text].filter(Boolean).forEach((t) => B.push({ k: 'p', t })); ((ab && ab.links) || []).forEach((l) => B.push({ k: 'li', t: l.label || l.url, url: l.url })); }
+  if (br.goal) { B.push({ k: 'h2', t: 'The ' + stageLabel() + ' stage in short' }); [['Goal', br.goal], ['Who joins from the buyer', (br.joins || []).join(', ')], ['What must be true to move on', (br.exit || []).join('; ')], ['Next step to ask for', br.nextStep]].forEach((x) => { if (x[1]) B.push({ k: 'p', t: x[0] + ': ' + x[1] }); }); }
+  P.sections.forEach((s) => {
+    B.push({ k: 'h2', t: (s.title || s.tab) + (withDoc() && s.origin === 'calls' ? ' [From calls]' : '') }); if ((s.takeaways || []).length) B.push({ k: 'p', t: 'Key points' }); (s.takeaways || []).forEach((t) => B.push({ k: 'li', t }));
+    if (!s.rows.length) B.push({ k: 'p', t: 'N/A' });
+    s.rows.forEach((r) => { const b = ZP.rowBlocks([{ rows: [r] }]); if (r.publicNote) b.splice(r.text ? 2 : 1, 0, { k: 'p', t: 'Public pages say: ' + r.publicNote }); b.forEach((x) => B.push(x)); });
   });
+  list('Check before reps use this', P.checks); list('Questions asked to Ask Zime', P.asked);
+  if (D.length) B.push({ k: 'h2', t: 'Deals' }, { k: 'table', head: ['Deal', 'Outcome', 'Stage', 'Closed'], rows: D.map((d) => [d.name, d.outcome, short(d.stage), ZP.fmtDate(d.close)]) });
+  return B;
 }
-$('#b-refresh').onclick = refreshOpen;
-/* Version history: list, view, compare and restore. */
-function verLines(d) {
-  const L = [], st = d.stage && (d.stage.label || d.stage.name); L.push(d.company + ': ' + d.product.name + (st ? ' ' + short(st) : '') + ' playbook'); if (d.summary) L.push(d.summary);
-  (d.sections || []).forEach((s) => { L.push('## ' + s.title); (s.takeaways || []).forEach((x) => L.push('- ' + x));
-    (s.rows || []).forEach((r) => { L.push('### ' + r.title); if (r.docLine) L.push('Document: ' + r.docLine); if (r.text) L.push(r.text);
-      (r.buyers || []).forEach((x) => L.push('Buyer: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')'));
-      (r.reps || []).forEach((x) => L.push('Rep: ' + x.quote + ' (' + [x.who, x.deal, x.outcome].filter(Boolean).join(', ') + ')'));
-      if (r.repNote) L.push('Reps: ' + r.repNote); if (r.play) L.push('What to do: ' + r.play); if (r.suggestion) L.push('Add or change: ' + r.suggestion); }); });
-  return L;
-}
-const vWhen = (v) => { const d = new Date(v.at); return isNaN(d) ? '' : d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
-async function registerBuild() {
-  if (!vdb || vers === null || P !== EMB || !EMB.build_id) return;
-  try { if (VERS.some((v) => v.build_id === EMB.build_id)) return; const n = (VERS.length ? VERS[VERS.length - 1].n : 0) + 1; VERS.push(await vSave(vdb, n, EMB, EMB.change_summary || (n === 1 ? 'First build' : 'Rebuilt'), false)); } catch (e) { /* only editors can save a version */ }
-}
-function histOpen() {
-  modal((b) => {
-    b.classList.add('wide'); const h = el('h3', '', 'Version history'); h.id = 'mh'; b.append(h);
-    if (!vdb || vers === null) { b.append(el('p', '', 'Version history needs the page database. Open this page from its own link in Claude and try again.')); const x = el('button', 'btn', 'Close'); x.onclick = closeModal; b.append(x); return; }
-    if (!VERS.length) { b.append(el('p', '', 'No versions saved yet. The first one is saved when the playbook is published, or when an editor opens this page.')); const x = el('button', 'btn', 'Close'); x.onclick = closeModal; b.append(x); return; }
-    b.append(el('p', '', 'Every build of this playbook is kept here, in this page. Nothing is stored in Zime.'));
-    const list = el('div', 'vlist'), box = el('div'); box.style.marginTop = '14px';
-    const busy = (t) => { box.textContent = ''; box.append(el('p', '', t)); };
-    VERS.slice().reverse().forEach((v, i) => {
-      const row = el('div', 'vrow'); row.append(el('span', 'tag' + (i === 0 ? ' confirmed' : ''), 'v' + v.n));
-      const m = el('div'); m.append(el('div', '', v.summary || ''), el('div', 'by', vWhen(v) + (i === 0 ? ' · current' : ''))); row.append(m);
-      const act = el('div', 'rv'), view = el('button', 'btn sm', 'View');
-      view.onclick = async () => { busy('Loading...'); try { const d = await vData(vdb, v); box.textContent = ''; const w = el('div', 'vtxt'); verLines(d).forEach((l) => w.append(el('p', '', l))); box.append(el('b', '', 'Version ' + v.n), w); } catch (e) { busy('Could not load this version.'); } };
-      act.append(view);
-      if (i < VERS.length - 1) { const prev = VERS[VERS.length - 2 - i], cmp = el('button', 'btn sm', 'Compare with v' + prev.n);
-        cmp.onclick = async () => { busy('Loading...'); try { const [a, c] = await Promise.all([vData(vdb, prev), vData(vdb, v)]); const df = lineDiff(verLines(a), verLines(c)); box.textContent = '';
-          box.append(el('b', '', 'Version ' + prev.n + ' to version ' + v.n + ': ' + df.add.length + ' lines added, ' + df.del.length + ' removed.')); const w = el('div', 'vtxt');
-          df.add.slice(0, 60).forEach((l) => w.append(el('p', 'dadd', 'Added: ' + l.slice(0, 260)))); df.del.slice(0, 60).forEach((l) => w.append(el('p', 'ddel', 'Removed: ' + l.slice(0, 260))));
-          if (!df.add.length && !df.del.length) w.append(el('p', '', 'No line changes between these versions.')); box.append(w); } catch (e) { busy('Could not compare these versions.'); } };
-        act.append(cmp); }
-      if (i > 0) { const rs = el('button', 'btn sm', 'Restore');
-        rs.onclick = async () => { busy('Restoring...'); try { const d = await vData(vdb, v), n = VERS[VERS.length - 1].n + 1; await vSave(vdb, n, d, 'Restored from version ' + v.n, true); location.reload(); } catch (e) { busy('Could not restore. Only editors can restore a version.'); } };
-        act.append(rs); }
-      row.append(act); list.append(row);
-    });
-    const a = el('div', 'act'), x = el('button', 'btn', 'Close'); x.onclick = closeModal; a.append(x); b.append(list, box, a);
-  });
-}
-$('#b-hist').onclick = histOpen;
-/* Publish: saves the approved lines in Zime Documents as a PDF, replacing the earlier file. Company admins only; Zime decides. The first call only counts and writes nothing. */
-const pubData = () => {
-  const d = JSON.parse(JSON.stringify(P, (k, v) => (k === '_k' ? undefined : v)));
-  d.sections.forEach((s, si) => s.rows.forEach((r, ri) => { const src = P.sections[si].rows[ri], dec = {}; KINDS.forEach((k) => { if (src[k]) dec[k] = state[src._k + ':' + k]; }); r.decisions = dec; }));
-  return d;
-};
-const pubReason = (e) => {
-  const raw = String((e && e.message) || e || ''); let j = null;
-  try { j = JSON.parse(raw); } catch (x) { const i = raw.indexOf('{'); if (i >= 0) { try { j = JSON.parse(raw.slice(i)); } catch (y) { j = null; } } }
-  const code = String((j && (j.error || j.code)) || (e && e.code) || '').toUpperCase(), msg = String((j && j.message) || raw), both = code + ' ' + msg;
-  if (/no approved/i.test(msg)) return 'Nothing to publish yet. No line on this page is approved. Click Approve on the lines you want, or Approve all, then press Publish again.';
-  if (/ADMIN_REQUIRED|FORBIDDEN/.test(code) || /admin/i.test(msg)) return "Ask your admin to publish this. You don't have admin rights.";
-  if (/NOT_GRANTED/.test(code) || /not.granted|not allowed/i.test(msg)) return 'Zime access is off for this page. Allow the Zime connector, then publish again.';
-  if (/session|sign.?in|unauthori/i.test(both)) return 'Zime could not tell who you are. Sign in to Zime in this Claude chat and try again.';
-  if (/too.large|too big|payload/i.test(both)) return 'This page is too big to publish in one go.';
-  if (/timeout|abort|timed out/i.test(both)) return 'Zime took too long to answer. Nothing was saved. Try again in a minute.';
-  return 'Publish did not work and nothing was saved. Try again, or ask your admin.';
-};
-const zimeAnswer = (r) => {
-  let j; try { j = JSON.parse(typeof r.payload === 'string' ? r.payload : JSON.stringify(r.payload)); } catch (e) { throw new Error('Zime sent an answer this page could not read.'); }
-  if (j && j.error) throw new Error(j.message || 'Zime could not publish this.'); return (j && j.data) || j;
-};
-async function publishOpen() {
-  await registerBuild();
-  const last = VERS.length ? VERS[VERS.length - 1] : null, st = P.stage && P.stage.name ? (P.stage.label || short(P.stage.name)) : '';
-  const args = { kind: 'playbook', key: st ? { name: P.product.name, stage: st } : { name: P.product.name }, title: P.product.name + stageName() + ' playbook', version: last ? last.n : 1, build_id: P.build_id || P.builtAt, built_at: P.builtAt, data: pubData() };
-  const call = (more) => mcp.callTool('Zime', 'artifact_publish', Object.assign({}, args, more), { cache: false, signal: AbortSignal.timeout(120000) }).then(zimeAnswer);
-  modal((b) => {
-    const h = el('h3', '', 'Publish to Zime'); h.id = 'mh'; b.append(h, el('p', '', 'Saves this playbook in Zime Documents as a PDF. Only approved lines are published. Company admins only.'));
-    const out = el('div'); out.style.marginTop = '12px'; b.append(out);
-    const a = el('div', 'act'), go = el('button', 'btn pri', 'Publish'), x = el('button', 'btn', 'Close'); go.disabled = true; x.onclick = closeModal; a.append(go, x); b.append(a);
-    const fail = (e) => { out.textContent = ''; out.append(el('p', '', pubReason(e))); };
-    if (!mcp) { go.style.display = 'none'; out.append(el('p', '', 'Zime is not connected in this view. Allow the Zime connector and open Publish again.')); return; }
-    out.append(el('p', '', 'Checking...'));
-    call({}).then((j) => {
-      const c = j.counts || {}; out.textContent = '';
-      out.append(el('p', '', plural(c.approved || 0, 'approved line') + ' in ' + plural(c.rows || 0, 'row') + ' will be published. ' + (c.pending || 0) + ' pending and ' + (c.rejected || 0) + ' rejected will not be. ' + (j.replaces_earlier_file ? 'This replaces the earlier file for this playbook.' : 'This is the first file for this playbook.')));
-      go.disabled = false;
-      go.onclick = () => { go.disabled = true; out.textContent = ''; out.append(el('p', '', 'Publishing...')); call({ confirm: true }).then((r) => { out.textContent = ''; out.append(el('p', '', (r.status === 'unchanged' ? 'Already up to date in Zime Documents: ' : r.status === 'replaced' ? 'Replaced in Zime Documents: ' : 'Saved in Zime Documents: ') + r.file_name)); go.style.display = 'none'; }, (e) => { fail(e); go.disabled = false; }); };
-    }, (e) => { go.style.display = 'none'; fail(e); });
-  });
-}
-$('#b-pub').onclick = publishOpen;
-
-(async () => { try { const c = window.claude; if (c && c.use) dl = await c.use('downloads'); } catch (e) { dl = null; } try { const c = window.claude; if (c && c.use) mcp = await c.use('mcp'); } catch (e) { mcp = null; } })();
-/* Reviews saved with the page: everyone who opens it sees the same choices. Without the page database the choices stay in this browser. */
-(async () => {
-  try {
-    const c = window.claude; if (!(c && c.use)) return; const db = await c.use('db'); if (!db) return;
-    const known = new Set(items.map((x) => x.id));
-    db.collection('reviews').onSnapshot((snap) => {
-      if (snap.metadata && snap.metadata.fromCache) return;
-      const next = {}; snap.docs.forEach((d) => { const v = d.data() || {}; if (known.has(v.id) && (v.state === 'approved' || v.state === 'rejected')) next[v.id] = v.state; });
-      let changed = false; items.forEach((x) => { const to = next[x.id] || x.base; if (state[x.id] !== to) { state[x.id] = to; changed = true; } });
-      rdb = db; keep(); if (changed) render();
-    }, () => { rdb = null; });
-  } catch (e) { rdb = null; }
-})();
-route();
-registerBuild();
-}
-Promise.race([pick(), new Promise((r) => setTimeout(() => r({ data: EMB, db: null, vers: null }), 3500))]).then((p) => start(p.data, p.db, p.vers));
+ZP.init({ data: P, render, blocks, title, subject: Object.assign({}, P.subject, { stage: stageLabel() || undefined }) });
 </script>
-</body></html>
+</body>
+</html>
 
 ```
 
