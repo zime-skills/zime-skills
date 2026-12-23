@@ -100,7 +100,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-more{display:block;border:0;background:none;padding:0;margin-top:4px;font:inherit;font-size:12px;color:var(--z-ink);text-decoration:underline;cursor:pointer}
 .z-q{margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--z-line)}.z-q p{color:var(--z-ink)}
 .z-by{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:12px;color:var(--z-muted)}.z-by a{color:var(--z-muted)}
-.z-ln{padding-left:10px;border-left:3px solid var(--z-accent)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}
+.z-ln{padding-left:10px;border-left:3px solid var(--z-accent)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}.z-lt .z-tag{margin-left:8px;vertical-align:1px;text-decoration:none}
 .z-rv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .z-ln textarea{display:block;width:100%;min-height:72px;box-sizing:border-box;padding:6px 8px;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit}
 .z-err{flex-basis:100%;font-size:12px;color:var(--z-loss)}
@@ -122,7 +122,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-seg button:hover{background:var(--z-soft);color:var(--z-ink)}.z-seg button[aria-pressed=true]{background:var(--z-ink);border-color:var(--z-ink);color:var(--z-bg)}
 .z-rp{margin:8px 0 0 12px;padding:8px 10px;background:var(--z-soft);border-radius:6px}.z-rp .z-lh{margin:0 0 2px}.z-rp p{margin:0;color:var(--z-ink)}
 @media(max-width:600px){.z-mbox.dw{width:100%}}
-.z-df{margin-top:12px;padding:10px 12px;max-height:40vh;overflow:auto;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font-size:13px}.z-df ul{margin:4px 0 8px;padding-left:18px}
+.z-df{margin-top:12px;padding:10px 12px;max-height:40vh;overflow:auto;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font-size:13px}.z-df ul{margin:4px 0 8px;padding-left:18px}.z-ch{margin:0 0 8px}.z-ch b{display:block}.z-ch p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--z-ink)}.z-ch .z-lh{display:inline-block;min-width:48px;margin-right:6px}
 @media(max-width:860px){.z-grid{display:block}.z-hd{display:none}.z-row{border-bottom:6px solid var(--z-soft)}.z-c{border-left:0;border-top:0;border-bottom:1px solid var(--z-line)}.z-c:last-child{border-bottom:0}
 .z-c[data-l]::before{content:attr(data-l);display:block;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--z-muted)}
 .z-mr{height:auto;min-height:22px;flex-wrap:wrap;white-space:normal}.z-vrow{grid-template-columns:auto minmax(0,1fr)}.z-vrow .z-rv{grid-column:1/3;justify-content:flex-start}}
@@ -151,7 +151,8 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
      Z.get({versionId, outline, lines})  the page data of one version (the newest one when versionId is left out).
                                       lines: true reads the learning lines with their decisions and no quotes
      Z.versions()                     [{id, number, state, by, at, summary}], newest first
-     Z.diff({versionId, baseId})      {added[], removed[], changed[], unchanged}
+     Z.diff({versionId, baseId})      {added[], removed[], changed[{rowId, what, before, after}], unchanged}: the whole
+                                      text of each change, never cut
      Z.review({ids, decision, text})  decision: approved | rejected | pending; text alone is an edit; {all: true, decision}
                                       decides every pending line. Answers [{id, status, by, at, text}]
      Z.restore({versionId})           makes a new version from an old one
@@ -194,10 +195,13 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
                                       deal count beside the chip open it
      ZP.cut(text, n)                  the text cut to about n characters at a word boundary, with "..."
      ZP.quote(q, withChip)            one quote with speaker, deal link, date and call link
+     ZP.replyOf(q)                    the rep reply of a quote as a quote of its own: "Rep" when the reply names no
+                                      speaker, and no time when the reply has none (never the customer's)
      ZP.num(n, word, list)            a clickable count. list: [{t, url, sub}] or a function giving it (opens under the
                                       count, in the same cell), "#tab" (jumps there) or an https link (opens it)
      ZP.dealItems(ids, bare)          the list for ZP.num from deal ids. bare: without the outcome word
-     ZP.review(line)                  one learning line with Approve, Reject, Edit, Undo (learning path: Edit only)
+     ZP.review(line)                  one learning line with Approve, Reject, Edit, Undo (learning path: Edit only). An
+                                      edited line carries a grey "Edited" tag (line.edited), never who or when
      ZP.learning(cell, lines, label)  row-level lines into a cell: a line with a side gets that side's label, the rest
                                       go under label
      ZP.reviewAll(lines, decision)    one call for many lines, for "Approve all"
@@ -205,7 +209,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
      ZP.why()                         why review and the Zime buttons are off, or ''
      ZP.link(text, url)  ZP.btn(text, cls, fn)  ZP.plural(n, word)  ZP.safe(url)  ZP.cap(text)  ZP.SIDES  ZP.SRC
      ZP.list(words)                   "a, b and c"
-     ZP.sideLabel(side)               "Learning from wins" | "Learning from losses" | "From open deals"
+     ZP.sideLabel(side)               "Learning from wins" | "Learning from losses" | "Learning from open deals"
      ZP.modal(build, wide)  ZP.closeModal()       the one dialog. wide: true for the wide box, 'dw' for the drawer
      ZP.redraw()                      draw the open tab again
      ZP.dialogs                       {refresh, history, exportOpen, publish}
@@ -225,7 +229,7 @@ const Z = {}, ZP = {};
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; };
   const DOC = { battle_card: 'battle card', playbook: 'playbook', learning_path: 'learning path' };
   const SIDES = ['won', 'lost', 'open'];
-  const SIDE = { won: ['Won', 'Learning from wins'], lost: ['Lost', 'Learning from losses'], open: ['Open', 'From open deals'] };
+  const SIDE = { won: ['Won', 'Learning from wins'], lost: ['Lost', 'Learning from losses'], open: ['Open', 'Learning from open deals'] };
   const SRC = { doc: 'Your document', calls: 'From calls', web: 'Public web' };
   const CHECK = { confirmed: ['Confirmed by calls', 'ok'], missing: ['Missing from document', 'warn'], contradicted: ['Calls disagree', 'bad'], unused: ['Not heard on calls', ''] };
   const STATE = { published: 'Published', draft: 'Draft', generating: 'Building', archived: 'Archived' };
@@ -242,7 +246,7 @@ const Z = {}, ZP = {};
     nothing_approved: 'Nothing to publish yet. No line is approved. Click Approve on the lines you want, then press Publish again.',
   };
   const ADMIN = 'Only a company admin can publish. Nothing was published. Ask your admin.';
-  let O = {}, D = null, mcp = null, dl = null, deals = {}, viewing = null, wait = false, needs = false, live = [], H = {};
+  let O = {}, D = null, mcp = null, dl = null, deals = {}, built = {}, viewing = null, wait = false, needs = false, live = [], H = {};
   const safe = (u) => /^https:\/\//.test(u || '');
   const plural = (n, w) => n + (w ? ' ' + w + (n === 1 ? '' : 's') : '');
   const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -260,7 +264,11 @@ const Z = {}, ZP = {};
   const custOf = (x) => (x.quotes || []).filter((q) => q.role !== 'rep');
   /* How far reps followed the line, as three counts: [label, key in rep.followed]. The page and the exports use this one list. */
   const FOL = [['Followed', 'followed'], ['Partially followed', 'partly'], ['Not followed', 'notFollowed']];
-  const repsOf = (x) => (x.quotes || []).flatMap((q) => (q.role === 'rep' ? [q] : q.reply && q.reply.text ? [Object.assign({}, q, q.reply, { reply: null })] : []));
+  /* A rep reply as a quote of its own. It never takes the customer's name or time: with no speaker it is "Rep", with no
+     time of its own it has none. */
+  const REP = 'Rep';
+  const replyOf = (q) => Object.assign({}, q, q.reply, { role: 'rep', speaker: q.reply.speaker || REP, sec: q.reply.sec == null ? null : q.reply.sec, noTime: q.reply.sec == null, reply: null });
+  const repsOf = (x) => (x.quotes || []).flatMap((q) => (q.role === 'rep' ? [q] : q.reply && q.reply.text ? [replyOf(q)] : []));
   /* The deals behind each of the three counts: {followed: [ids], partly: [ids], notFollowed: [ids]}, or null when the data
      does not say. First rep.followed.byState. Else the state Zime puts on each rep reply (reply.followed), the best
      one per deal, as Zime counts. Either is used only when it gives every count its exact number of deals. */
@@ -352,7 +360,7 @@ const Z = {}, ZP = {};
   Z.versions = () => Z.call('versions', {}).then((r) => ((r && r.versions) || []).map(Z.ver).sort((a, b) => b.number - a.number));
   Z.diff = (a) => Z.call('diff', { version_id: a.versionId, against: a.baseId }).then((r) => ({
     added: (r.added || []).map((x) => x.title || x), removed: (r.removed || []).map((x) => x.title || x), unchanged: r.unchanged || 0,
-    changed: (r.changed || []).map((x) => (typeof x === 'string' ? x : x.field + ': ' + String(x.before || '').slice(0, 80) + ' then ' + String(x.after || '').slice(0, 80))) }));
+    changed: (r.changed || []).map((x) => (typeof x === 'string' ? { what: x } : { rowId: x.rowId, what: FIELD[x.field] || cap(String(x.field || 'Text')), before: String(x.before || ''), after: String(x.after || '') })) }));
   Z.review = async (a) => {
     if (a.all) return ((await Z.call('review', { version_id: vid(), all_pending: a.decision === 'rejected' ? 'reject' : 'approve' })) || {}).lines || [];
     const ids = [...new Set(a.ids)], out = [];
@@ -363,6 +371,7 @@ const Z = {}, ZP = {};
     }
     return out;
   };
+  const FIELD = { title: 'Title', text: 'Text' };
   Z.restore = (a) => Z.call('restore', { version_id: a.versionId }).then(Z.ver);
   Z.publish = (a) => Z.call('publish', { version_id: vid(), confirm: a.confirm ? true : undefined }).then((r) => ({ counts: r.counts || {}, where: r.appears_in || '', replaces: !!r.replaces_earlier, url: r.open_in_zime || abs(r.open_path || (a.confirm && D.links && D.links.open_path) || '') }));
   Z.newData = () => Z.call('newData', { version_id: vid() }).then((r) => ({
@@ -393,7 +402,7 @@ const Z = {}, ZP = {};
   Z.status = (a) => Z.call('status', { version_id: a.versionId }).then((r) => ({ failed: r.status === 'failed' || r.status === 'cancelled', done: r.status === 'completed' || r.status === 'partial' }));
 
   /* Small parts */
-  ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut;
+  ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut; ZP.replyOf = replyOf;
   ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
   ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
   ZP.na = () => el('span', 'z-na', 'N/A');
@@ -424,7 +433,7 @@ const Z = {}, ZP = {};
     if (d) by.append(link(d.name, d.url));
     if (q.date) by.append(el('span', '', ZP.fmtDate(q.date)));
     if (q.stage) by.append(el('span', '', q.stage));
-    if (safe(q.callUrl)) by.append(callLink(q));
+    if (safe(q.callUrl) && !q.noTime) by.append(callLink(q));
     f.append(el('p', '', q.text), by); return f;
   };
   /* Each deal is a link to its Pipeline review page in Zime: the deal's own url. */
@@ -449,7 +458,14 @@ const Z = {}, ZP = {};
   ZP.lines = (sections) => (sections || D.sections).flatMap((s) => s.rows.flatMap((row) => SIDES.flatMap((side) => ((row[side] && row[side].learning) || []).map((line) => ({ line, row, side }))).concat((row.learning || []).map((line) => ({ line, row, side: null })))));
   function settle(answer) {
     const by = {}; answer.forEach((a) => { by[a.id] = a; });
-    ZP.lines().forEach((x) => { const a = by[x.line.id]; if (a && a.status) Object.assign(x.line, { status: a.status, by: a.by || '', at: a.at || '', text: a.text || x.line.text }); });
+    ZP.lines().forEach((x) => {
+      const a = by[x.line.id], g = x.line; if (!a || !a.status) return;
+      const text = a.text || g.text;
+      /* Edited: Zime says so (edited on a review answer, original on a page read), or the text is no longer the one this
+         page was built with. Stored in Zime, so the mark is there again after a reload. */
+      const edited = a.edited === true || (a.original != null && a.original !== text) || (built[g.id] !== undefined && text !== built[g.id]) || (a.edited === undefined && a.original === undefined && !!g.edited && text === g.text);
+      Object.assign(g, { status: a.status, by: a.by || '', at: a.at || '', text, edited });
+    });
   }
   /* A decision on the published version is saved, and reps do not see it until Publish is pressed again. The page says so
      in one line under the heading. Zime sends the same fact as version.changedSincePublish. */
@@ -531,7 +547,7 @@ const Z = {}, ZP = {};
       const s = g.status || 'pending', p = el('p', 'z-lt'), a = el('div', 'z-rv'), why = ZP.why();
       const add = (label, fn) => { const b = btn(label, 'sm', fn); b.disabled = !!why; b.title = why; a.append(b); };
       box.className = 'z-ln' + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : ''); box.textContent = '';
-      p.textContent = g.text;
+      p.textContent = g.text; if (g.edited) p.append(el('span', 'z-tag', 'Edited'));
       if (D.kind !== 'learning_path') { if (s === 'pending') { add('Approve', () => send({ decision: 'approved' })); add('Reject', () => send({ decision: 'rejected' })); } else add('Undo', () => send({ decision: 'pending' })); }
       add('Edit', edit);
       if (note) a.append(el('span', 'z-err', note));
@@ -658,10 +674,10 @@ const Z = {}, ZP = {};
     if (q.role === 'rep') f.prepend(el('span', 'z-lh', 'Rep'));
     if (rp) {
       const w = el('div', 'z-rp'), by = el('div', 'z-by'), st = FOL.find((s) => s[1] === rp.followed);
-      if (rp.speaker) by.append(el('span', '', rp.speaker));
+      by.append(el('span', '', rp.speaker || REP));
       if (safe(q.callUrl) && rp.sec != null) by.append(callLink(Object.assign({}, q, { sec: rp.sec })));
       if (st) by.append(el('span', 'z-tag', st[0]));
-      w.append(el('span', 'z-lh', 'Rep reply'), el('p', '', rp.text)); if (by.childNodes.length) w.append(by); f.append(w);
+      w.append(el('span', 'z-lh', 'Rep reply'), el('p', '', rp.text), by); f.append(w);
     }
     return f;
   };
@@ -702,6 +718,9 @@ const Z = {}, ZP = {};
   /* Data on screen */
   function load(d) {
     if (d !== D) { Object.keys(D).forEach((k) => { delete D[k]; }); Object.assign(D, d); }
+    /* The text each learning line had when this page was built, to tell an edited line. A page read from Zime carries
+       the first wording as original. */
+    built = {}; ZP.lines().forEach((x) => { const g = x.line; if (g.original != null && g.original !== g.text) { built[g.id] = g.original; g.edited = true; } else if (!g.edited) built[g.id] = g.text; });
     deals = {}; (D.deals || []).forEach((x) => { deals[x.id] = x; });
     /* Zime sends deal and call links as paths when it does not know its own address. With links.base they become
        full links; without it they stay paths and are shown as text. */
@@ -722,7 +741,7 @@ const Z = {}, ZP = {};
     if (!mcp || viewing || document.querySelector('.z-ln textarea')) return;
     const d = await Z.get({ lines: true }); if (!d || !d.sections) return;
     if (d.version && D.version && D.version.id && d.version.id !== D.version.id) { await show(null); return; }
-    const mark = () => JSON.stringify([D.version, ZP.lines().map((x) => [x.line.status, x.line.by, x.line.text])]), was = mark();
+    const mark = () => JSON.stringify([D.version, ZP.lines().map((x) => [x.line.status, x.line.by, x.line.text, !!x.line.edited])]), was = mark();
     if (d.version) D.version = d.version;
     settle(ZP.lines(d.sections).map((x) => x.line));
     if (mark() !== was) soft();
@@ -748,7 +767,16 @@ const Z = {}, ZP = {};
           if (prev) a.append(btn('Compare with v' + prev.number, 'sm', () => run('Comparing...', async () => {
             const d = await Z.diff({ versionId: v.id, baseId: prev.id }), w = el('div', 'z-df'); box.textContent = '';
             w.append(el('b', '', 'Version ' + prev.number + ' to version ' + v.number + ': ' + d.added.length + ' added, ' + d.removed.length + ' removed, ' + d.changed.length + ' changed, ' + d.unchanged + ' unchanged'));
-            [['Added', d.added], ['Removed', d.removed], ['Changed', d.changed]].forEach((x) => { if (!x[1].length) return; const ul = el('ul'); x[1].slice(0, 40).forEach((t) => ul.append(el('li', '', t))); w.append(el('div', '', x[0]), ul); });
+            /* A changed line shows its whole text before and after, wrapped. */
+            const titles = {}; D.sections.forEach((s) => s.rows.forEach((r) => { titles[r.id] = r.title; }));
+            const item = (t) => {
+              if (typeof t === 'string') return el('li', '', t);
+              const li = el('li', 'z-ch'), name = titles[t.rowId] && t.what !== 'Title' ? titles[t.rowId] + ': ' : '';
+              li.append(el('b', '', name + t.what));
+              [['Before', t.before], ['After', t.after]].forEach((y) => { if (t.before === undefined && t.after === undefined) return; const p = el('p'); p.append(el('span', 'z-lh', y[0]), document.createTextNode(y[1] || 'N/A')); li.append(p); });
+              return li;
+            };
+            [['Added', d.added], ['Removed', d.removed], ['Changed', d.changed]].forEach((x) => { if (!x[1].length) return; const ul = el('ul'); x[1].slice(0, 40).forEach((t) => ul.append(item(t))); w.append(el('div', '', x[0]), ul); });
             box.append(w);
           })));
           if (i) a.append(btn('Restore', 'sm', () => {
@@ -833,7 +861,7 @@ const Z = {}, ZP = {};
   const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'at ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
   ZP.rowBlocks = (sections) => {
     const B = [], add = (k, t, url) => { if (t) B.push(safe(url) ? { k, t, url } : { k, t }); };
-    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + g.text)); };
+    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + g.text + (g.edited ? ' (edited)' : ''))); };
     /* Row-level lines: a line with a side goes under that side's label, the rest under the given one. */
     const of = (g) => (SIDE[g.side] ? g.side : '');
     const rowLearn = (label, list) => { let run = []; (list || []).concat(null).forEach((g) => { if (run.length && (!g || of(g) !== of(run[0]))) { learn(of(run[0]) ? SIDE[of(run[0])][1] : label, run); run = []; } if (g) run.push(g); }); };
@@ -993,7 +1021,7 @@ const dealOf = (id) => list(EMB.deals).find((d) => d.id === id);
 function quotes() {
   const all = [], seen = new Set();
   const add = (q) => { if (!q || !q.text) return; const k = q.callUrl + '|' + q.sec + '|' + q.text; if (!seen.has(k)) { seen.add(k); all.push(q); } };
-  EMB.sections.forEach((s) => s.rows.forEach((r) => SIDES.forEach((k) => list(r[k] && r[k].quotes).forEach((q) => { add(q); if (q.reply && q.reply.text) add(Object.assign({}, q, q.reply, { role: 'rep', reply: null })); }))));
+  EMB.sections.forEach((s) => s.rows.forEach((r) => SIDES.forEach((k) => list(r[k] && r[k].quotes).forEach((q) => { add(q); if (q.reply && q.reply.text) add(ZP.replyOf(q)); }))));
   list(EMB.clips).forEach((c) => { add(c.buyer); add(c.rep); });
   list(EMB.coach).forEach((q) => add(q));
   list(EMB.scenarios).forEach((s) => list(s[4]).forEach((q) => add(q)));
