@@ -175,7 +175,22 @@
       ],
       "quoteTotal": 1,
       "rep": {
-       "text": "Reps showed the per user app list."
+       "text": "Reps showed the per user app list.",
+       "followed": {
+        "followed": 1,
+        "partly": 0,
+        "notFollowed": 0,
+        "dealIds": [
+         "d1"
+        ],
+        "byState": {
+         "followed": [
+          "d1"
+         ],
+         "partly": [],
+         "notFollowed": []
+        }
+       }
       },
       "learning": [
        {
@@ -211,7 +226,22 @@
       ],
       "quoteTotal": 1,
       "rep": {
-       "text": ""
+       "text": "",
+       "followed": {
+        "followed": 0,
+        "partly": 1,
+        "notFollowed": 0,
+        "dealIds": [
+         "d4"
+        ],
+        "byState": {
+         "followed": [],
+         "partly": [
+          "d4"
+         ],
+         "notFollowed": []
+        }
+       }
       },
       "learning": [
        {
@@ -271,7 +301,22 @@
       ],
       "quoteTotal": 1,
       "rep": {
-       "text": ""
+       "text": "",
+       "followed": {
+        "followed": 0,
+        "partly": 0,
+        "notFollowed": 1,
+        "dealIds": [
+         "d6"
+        ],
+        "byState": {
+         "followed": [],
+         "partly": [],
+         "notFollowed": [
+          "d6"
+         ]
+        }
+       }
       },
       "learning": [
        {

@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "22"
-  zime-marketplace-version: 0.1.86
+  zime-skill-version: "23"
+  zime-marketplace-version: 0.1.87
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `22` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `23` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -27,7 +27,7 @@ This is not Zime's Playbooks page, which holds stage checklists that Zime scores
 
 Playbook request: $ARGUMENTS
 
-Several products means one playbook per product, with one yes for all. A named stage ("MQL stage", "at PoC") means a one-stage playbook.
+Several products mean one playbook per product, with one yes for all. A named stage ("MQL stage", "at PoC") means a one-stage playbook.
 
 ## Routing
 
@@ -79,7 +79,7 @@ Ask these in this order, one at a time, with click choices where there is a list
 6. **Cost.** State the counts (deals by outcome, calls) and the cost as "up to N credits" (`cost.credits` is the most the build can use; it often uses fewer), with the credits the user has (`cost.credits_available`, when it is not null), then wait for a clear yes. When `cost.credits_available` is lower than `cost.credits`, say both numbers and that the build cannot start, and do not ask for a yes: Zime refuses that build, and nothing is built or charged. When the answer gives no credit figure, state the counts and say the cost depends on the questions asked.
 7. **Build.**
 
-After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and with suggestions and none approved it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
+After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and when there are suggestions but none is approved, it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
 
 
 
@@ -151,7 +151,7 @@ Depth matters more than speed: a thin playbook is a failed run. Collect by the e
 
 - **Two questions per section** from `references/default-structure.md` (buyer and rep), sent in parallel. Each names the product, the date range and the outcomes picked, and asks for up to 8 distinct points with up to 3 exact quotes each, the speaker's name and role, the deal, the call, the date, the time in the call and the deal stage at that time.
 - **Match every quote to the deal list.** Drop a quote whose deal is not on it. Its side is the deal's outcome on that list.
-- **Rep replies.** For each customer quote kept, read that call with `get_transcript` and take the rep turn that follows as `reply` (`text`, `speaker`, `sec`). Take `sec`, the speaker names and the call link from the transcript and the deal list, not from the Ask Zime summary. When Ask Zime only described what reps did, put that one sentence in `rep.text`.
+- **Rep replies.** For each customer quote kept, read that call with `get_transcript` and take the rep turn that follows as `reply` (`text`, `speaker`, `sec`). Take `sec`, the speaker names and the call link from the transcript and the deal list, not from the Ask Zime summary. When Ask Zime only described what reps did, put that one sentence in `rep.text`. When you count how far the reps did what the row says, write `rep.followed` with the three counts and with `byState`, the deal ids behind each count (see `references/data-schema.md`).
 - **Won and lost apart.** Up to 10 quotes per side, most telling first. If no answer names a lost deal though the list has some, ask once: "On these lost deals: &lt;names&gt;, what did the buyer say about &lt;product&gt; on the last calls?"
 - **Stage on every quote**, spelled as in `stages`. Process rows are one per stage, in pipeline order.
 - **One-stage playbook.** Limit every question to calls held while the deal was in that stage (for a stage before any deal exists, such as MQL: "first calls with leads that had no deal yet or were in &lt;stage&gt;"). Also ask what reps tried to get done, which buyer roles joined, and what differed on deals that moved on against deals that stalled. Use the answers for `stage.brief`. Never fill a stage playbook with quotes from other stages.
