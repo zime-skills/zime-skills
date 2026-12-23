@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
   zime-skill-version: "11"
-  zime-marketplace-version: 0.1.82
+  zime-marketplace-version: 0.1.83
 ---
 
 # Competitive learning path

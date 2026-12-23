@@ -1,237 +1,491 @@
 {
-  "companyName": "Northwind",
-  "competitor": { "entityId": "900001", "name": "Callwise", "short": "Callwise" },
-  "version": {
-    "id": "sample-version",
-    "number": 3,
-    "state": "draft",
-    "origin": "redlined",
-    "sourceName": "callwise-card.md",
-    "createdAt": "2026-12-01T10:00:00.000Z",
-    "publishedAt": null
+ "kind": "battle_card",
+ "company": "Northwind",
+ "subject": {
+  "name": "Callwise",
+  "type": "competitor",
+  "id": "900001"
+ },
+ "mode": "document",
+ "range": {
+  "from": "2026-06-01",
+  "to": "2026-12-01"
+ },
+ "filter": {
+  "outcomes": [
+   "lost",
+   "open",
+   "won"
+  ],
+  "stages": []
+ },
+ "builtAt": "2026-12-01",
+ "version": {
+  "id": "ver-2",
+  "number": 2,
+  "state": "draft",
+  "revision": 0,
+  "createdAt": "2026-12-01T00:00:00.000Z",
+  "publishedAt": null
+ },
+ "closedDeals": {
+  "total": 6,
+  "basis": "closed",
+  "open": 2,
+  "won": 3,
+  "lost": 3,
+  "closeFrom": "2026-06-01T00:00:00.000Z",
+  "closeTo": "2026-12-01T00:00:00.000Z"
+ },
+ "suggestions": {
+  "pending": 0,
+  "approved": 0,
+  "rejected": 0
+ },
+ "deals": [
+  {
+   "id": "d1",
+   "name": "Acme Retail",
+   "outcome": "won",
+   "stage": "Negotiation",
+   "close": "2026-10-02",
+   "owner": "",
+   "account": "Acme Retail",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d1"
   },
-  "closedDeals": {
-    "total": 14,
-    "open": 0,
-    "basis": "closed",
-    "won": 8,
-    "lost": 6,
-    "closeFrom": "2026-06-01T00:00:00.000Z",
-    "closeTo": "2026-12-01T00:00:00.000Z"
+  {
+   "id": "d2",
+   "name": "Borealis Bank",
+   "outcome": "won",
+   "stage": "Proposal",
+   "close": "2026-09-18",
+   "owner": "",
+   "account": "Borealis Bank",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d2"
   },
-  "suggestions": { "pending": 3, "approved": 1, "rejected": 0 },
-  "profile": {
-    "description": "Made-up sample data. Callwise sells call recording and coaching software to mid-market sales teams.",
-    "headquarters": "Austin, Texas",
-    "ceo": "Sample Person",
-    "size": "201 to 500 employees",
-    "products": ["Callwise Record", "Callwise Coach"],
-    "website": "https://example.com",
-    "news": [
+  {
+   "id": "d3",
+   "name": "Cobalt Health",
+   "outcome": "won",
+   "stage": "Demo",
+   "close": "2026-11-05",
+   "owner": "",
+   "account": "Cobalt Health",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d3"
+  },
+  {
+   "id": "d4",
+   "name": "Delta Freight",
+   "outcome": "lost",
+   "stage": "Proposal",
+   "close": "2026-10-21",
+   "owner": "",
+   "account": "Delta Freight",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d4"
+  },
+  {
+   "id": "d5",
+   "name": "Elm Street Media",
+   "outcome": "lost",
+   "stage": "Discovery",
+   "close": "2026-08-30",
+   "owner": "",
+   "account": "Elm Street Media",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d5"
+  },
+  {
+   "id": "d6",
+   "name": "Fjord Energy",
+   "outcome": "lost",
+   "stage": "Demo",
+   "close": "2026-11-12",
+   "owner": "",
+   "account": "Fjord Energy",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d6"
+  },
+  {
+   "id": "d7",
+   "name": "Granite Foods",
+   "outcome": "open",
+   "stage": "Proposal",
+   "close": "",
+   "owner": "",
+   "account": "Granite Foods",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d7"
+  },
+  {
+   "id": "d8",
+   "name": "Harbor Logistics",
+   "outcome": "open",
+   "stage": "Discovery",
+   "close": "",
+   "owner": "",
+   "account": "Harbor Logistics",
+   "url": "https://app.zime.ai/deal/pipeline-review?deal=d8"
+  }
+ ],
+ "sections": [
+  {
+   "key": "objections",
+   "tab": "Objections",
+   "tabKey": "obj",
+   "title": "Objections in your battle card",
+   "origin": "doc",
+   "rows": [
+    {
+     "id": "objections:d9d6e5df0",
+     "title": "We already pay for Callwise",
+     "doc": [
       {
-        "date": "2026-11-12",
-        "text": "Callwise announced a forecasting add-on.",
-        "url": "https://example.com/news/forecasting",
-        "domain": "example.com"
+       "b": "Objection",
+       "t": "We already pay for Callwise"
+      },
+      {
+       "b": "Response",
+       "t": "Northwind works beside the recorder you have. Keep it, and import the calls."
+      },
+      {
+       "li": "Show the import"
+      },
+      {
+       "li": "Name two customers who kept their recorder"
       }
-    ]
-  },
-  "sections": [
-    {
-      "key": "sw",
-      "title": "Strengths and weaknesses",
-      "blocks": [
-        {
-          "id": "strengths",
-          "title": "Strengths",
-          "rows": [
-            {
-              "source": "card",
-              "title": "Known brand in call recording",
-              "text": "Buyers know Callwise from earlier jobs.",
-              "won": {
-                "customerDeals": 3,
-                "customersSay": "Buyers said they had used Callwise before and liked the recorder.",
-                "repDeals": 3,
-                "repsRespond": "Reps agreed and moved the talk to coaching after the call.",
-                "followed": { "followed": 2, "partly": 1, "notFollowed": 0 }
-              },
-              "lost": {
-                "customerDeals": 2,
-                "customersSay": "Buyers said the team already knows Callwise and does not want to retrain.",
-                "repDeals": 2,
-                "repsRespond": "Reps argued about recording quality and did not ask about coaching.",
-                "followed": { "followed": 0, "partly": 1, "notFollowed": 1 }
-              },
-              "suggestions": [
-                {
-                  "id": "rec-s1:add",
-                  "part": "add",
-                  "action": "Add",
-                  "text": "When a buyer says the team already knows Callwise, ask what reps do differently after a recorded call today.",
-                  "status": "pending"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "weaknesses_new",
-          "title": "Weaknesses to add",
-          "rows": [
-            {
-              "source": "new",
-              "title": "No guidance before the call",
-              "sub": "Teams whose managers cannot join every call",
-              "won": {
-                "customerDeals": 4,
-                "customersSay": "Buyers said Callwise tells them what went wrong only after the call.",
-                "repDeals": 4,
-                "repsRespond": "Reps showed the prep note sent before the meeting.",
-                "followed": { "followed": 4, "partly": 0, "notFollowed": 0 }
-              },
-              "suggestions": [
-                {
-                  "id": "rec-w1:add",
-                  "part": "add",
-                  "action": "Add",
-                  "text": "Add this weakness to the card with the prep note as the proof point.",
-                  "status": "approved"
-                }
-              ]
-            }
-          ]
+     ],
+     "source": "doc",
+     "won": {
+      "deals": 2,
+      "dealIds": [
+       "d1",
+       "d3"
+      ],
+      "say": "Buyers asked whether they must replace Callwise.",
+      "quotes": [
+       {
+        "text": "Do we have to rip out Callwise to use you?",
+        "role": "customer",
+        "speaker": "Jane Roe",
+        "dealId": "d1",
+        "callId": 9016,
+        "callUrl": "https://app.zime.ai/recordings/9016",
+        "sec": 754,
+        "date": "2026-09-20",
+        "reply": {
+         "text": "No. Keep it. I will show the import now.",
+         "speaker": "Sam Lee",
+         "sec": 760
         }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": "Reps said to keep it and showed the import.",
+       "deals": 2,
+       "followed": {
+        "followed": 2,
+        "partly": 0,
+        "notFollowed": 0
+       }
+      },
+      "learning": [
+       {
+        "id": "objections:d9d6e5df0:won:add",
+        "action": "Add",
+        "text": "Lead with keeping the recorder and show the import in the first demo.",
+        "status": "pending",
+        "side": "won"
+       }
       ]
+     },
+     "lost": {
+      "deals": 1,
+      "dealIds": [
+       "d4"
+      ],
+      "say": "The buyer said two tools is one too many for the budget.",
+      "quotes": [
+       {
+        "text": "Two tools for calls is one too many for my budget.",
+        "role": "customer",
+        "speaker": "Lena Fischer",
+        "dealId": "d4",
+        "callId": 9017,
+        "callUrl": "https://app.zime.ai/recordings/9017",
+        "sec": 1502,
+        "date": "2026-10-10",
+        "reply": {
+         "text": "We can take ten percent off the first year.",
+         "speaker": "Sam Lee",
+         "sec": 1507
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": "The rep offered a discount and did not show the import.",
+       "deals": 1,
+       "followed": {
+        "followed": 0,
+        "partly": 0,
+        "notFollowed": 1
+       }
+      },
+      "learning": [
+       {
+        "id": "objections:d9d6e5df0:lost:add",
+        "action": "Add",
+        "text": "Do not open with price when the buyer raises budget for two tools.",
+        "status": "pending",
+        "side": "lost"
+       }
+      ]
+     },
+     "learning": [],
+     "keep": false
     },
     {
-      "key": "obj",
-      "title": "Objections",
-      "blocks": [
-        {
-          "id": "objections",
-          "title": "Objections",
-          "rows": [
-            {
-              "source": "card",
-              "title": "We already pay for Callwise",
-              "text": "Answer: Northwind works beside the recorder you have.",
-              "split": true,
-              "won": {
-                "customerDeals": 5,
-                "customersSay": "Buyers asked whether they must replace Callwise.",
-                "repDeals": 5,
-                "repsRespond": "Reps said to keep it and showed the import.",
-                "followed": { "followed": 4, "partly": 1, "notFollowed": 0 }
-              },
-              "lost": {
-                "customerDeals": 3,
-                "customersSay": "Buyers said two tools is one too many for the budget.",
-                "repDeals": 3,
-                "repsRespond": "Reps offered a discount and did not show the import.",
-                "followed": { "followed": 0, "partly": 0, "notFollowed": 3 }
-              },
-              "suggestions": [
-                {
-                  "id": "rec-o1:addWon",
-                  "part": "addWon",
-                  "action": "Add",
-                  "text": "Lead with keeping the recorder and show the import in the first demo.",
-                  "status": "pending"
-                },
-                {
-                  "id": "rec-o1:addLost",
-                  "part": "addLost",
-                  "action": "Add",
-                  "text": "Do not open with price when the buyer raises budget for two tools.",
-                  "status": "pending"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "diff",
-      "title": "Differentiators",
-      "blocks": [
-        {
-          "id": "why",
-          "title": "Why us",
-          "rows": [
-            {
-              "source": "new",
-              "title": "Guidance reaches every rep, not only the recorded ones",
-              "keep": true,
-              "won": {
-                "customerDeals": 3,
-                "customersSay": "Buyers in deals we won said every rep got guidance in the tools they already use.",
-                "repDeals": 3,
-                "repsRespond": "Reps showed guidance in chat and email.",
-                "followed": { "followed": 3, "partly": 0, "notFollowed": 0 }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "analyst",
-      "title": "Analyst perspective",
-      "blocks": [
-        {
-          "id": "web_analyst",
-          "title": "What analysts say",
-          "layout": "sources",
-          "rows": [
-            {
-              "source": "new",
-              "title": "Strong performer for recording",
-              "lines": ["A sample analyst report places Callwise among strong performers for call recording and lower for coaching."],
-              "links": [{ "title": "example.com", "url": "https://example.com/report" }]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "cust",
-      "title": "Customer perspective",
-      "blocks": [
-        {
-          "id": "web_ratings",
-          "title": "Ratings",
-          "layout": "ratings",
-          "rows": [
-            {
-              "source": "new",
-              "title": "Sample review site",
-              "ratings": { "ours": ["Northwind 4.7 (120 reviews)"], "theirs": ["Callwise 4.4 (310 reviews)"] },
-              "links": [
-                { "title": "Northwind", "url": "https://example.com/northwind" },
-                { "title": "Callwise", "url": "https://example.com/callwise" }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "web_reviews",
-          "title": "Reviews",
-          "layout": "sources",
-          "rows": [
-            {
-              "source": "new",
-              "title": "Setup effort",
-              "lines": [
-                "“Setup took our admin about two weeks.” (example.com, sample reviewer)",
-                "“The recorder is solid, the coaching part we never used.” (example.com, sample reviewer)"
-              ],
-              "links": [{ "title": "example.com", "url": "https://example.com/reviews" }]
-            }
-          ]
-        }
-      ]
+     "id": "objections:d41be7c2a",
+     "title": "Our data must stay in region",
+     "doc": [
+      {
+       "b": "Objection",
+       "t": "Our data must stay in region"
+      },
+      {
+       "b": "Response",
+       "t": "Customer data is stored in the region the customer picks."
+      }
+     ],
+     "source": "doc",
+     "learning": [],
+     "keep": true
     }
-  ]
+   ]
+  },
+  {
+   "key": "objections-new",
+   "tab": "Objections",
+   "tabKey": "obj",
+   "title": "Objections not in your battle card",
+   "origin": "calls",
+   "rows": [
+    {
+     "id": "objections-new:two-tools",
+     "title": "Managers will not open a second tool",
+     "text": "Raised on closed deal calls.",
+     "doc": [],
+     "source": "calls",
+     "lost": {
+      "deals": 2,
+      "dealIds": [
+       "d5",
+       "d6"
+      ],
+      "say": "Buyers said managers already live in Callwise and will not open another tool.",
+      "quotes": [
+       {
+        "text": "My managers will not open a second tool, they live in Callwise.",
+        "role": "customer",
+        "speaker": "Marta Ruiz",
+        "dealId": "d5",
+        "callId": 9018,
+        "callUrl": "https://app.zime.ai/recordings/9018",
+        "sec": 640,
+        "date": "2026-08-11"
+       },
+       {
+        "text": "Who is going to log in to two places?",
+        "role": "customer",
+        "speaker": "Kofi Mensah",
+        "dealId": "d6",
+        "callId": 9019,
+        "callUrl": "https://app.zime.ai/recordings/9019",
+        "sec": 1210,
+        "date": "2026-11-02"
+       }
+      ],
+      "quoteTotal": 2,
+      "rep": {
+       "text": "",
+       "deals": 0,
+       "followed": {
+        "followed": 0,
+        "partly": 1,
+        "notFollowed": 1
+       }
+      },
+      "learning": [
+       {
+        "id": "objections-new:two-tools:lost:add",
+        "action": "Add",
+        "text": "Add this objection with the answer: guidance arrives in chat and email, nobody logs in.",
+        "status": "pending",
+        "side": "lost"
+       }
+      ]
+     },
+     "learning": [],
+     "keep": false
+    }
+   ]
+  },
+  {
+   "key": "pricing-traps",
+   "tab": "Pricing traps",
+   "tabKey": "pricing-traps",
+   "title": "Pricing traps",
+   "origin": "doc",
+   "rows": [
+    {
+     "id": "pricing-traps:d8cd1b355",
+     "title": "Callwise list price by plan",
+     "doc": [
+      {
+       "tbl": {
+        "hdr": [
+         "Plan",
+         "Callwise",
+         "Northwind"
+        ],
+        "rows": [
+         [
+          "Recorder",
+          "$60 per seat",
+          "Included"
+         ],
+         [
+          "Coaching",
+          "$45 per seat add-on",
+          "Included"
+         ],
+         [
+          "Forecast",
+          "Not sold",
+          "$20 per seat"
+         ]
+        ]
+       }
+      },
+      "Ask which add-ons are on the Callwise order form before you quote."
+     ],
+     "source": "doc",
+     "won": {
+      "deals": 1,
+      "dealIds": [
+       "d2"
+      ],
+      "say": "The buyer found the coaching add-on on the Callwise order form.",
+      "quotes": [
+       {
+        "text": "I did not know coaching was a separate line on the Callwise quote.",
+        "role": "customer",
+        "speaker": "Omar Haddad",
+        "dealId": "d2",
+        "callId": 9020,
+        "callUrl": "https://app.zime.ai/recordings/9020",
+        "sec": 905,
+        "date": "2026-09-02",
+        "reply": {
+         "text": "Most people miss it. Ask them for the full order form.",
+         "speaker": "Priya Nair",
+         "sec": 911
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": "The rep asked for the Callwise order form.",
+       "deals": 1,
+       "followed": {
+        "followed": 1,
+        "partly": 0,
+        "notFollowed": 0
+       }
+      },
+      "learning": [
+       {
+        "id": "pricing-traps:d8cd1b355:won:add",
+        "action": "Add",
+        "text": "Ask for the Callwise order form on every deal where price comes up.",
+        "status": "pending",
+        "side": "won"
+       }
+      ]
+     },
+     "learning": [],
+     "keep": false
+    }
+   ]
+  },
+  {
+   "key": "offense",
+   "tab": "Messaging",
+   "tabKey": "msg",
+   "title": "Messaging in offense",
+   "origin": "calls",
+   "rows": [
+    {
+     "id": "offense:ask-what-changes",
+     "title": "Ask what changes after a recorded call",
+     "text": "Raised on closed deal calls.",
+     "doc": [],
+     "source": "calls",
+     "won": {
+      "deals": 3,
+      "dealIds": [
+       "d1",
+       "d2",
+       "d3"
+      ],
+      "say": "Buyers could not name what reps do differently after a recorded call.",
+      "quotes": [
+       {
+        "text": "Honestly, after the Callwise recording nothing much happens.",
+        "role": "customer",
+        "speaker": "Tom Baker",
+        "dealId": "d3",
+        "callId": 9021,
+        "callUrl": "https://app.zime.ai/recordings/9021",
+        "sec": 1777,
+        "date": "2026-10-28",
+        "reply": {
+         "text": "That gap is what we close. Here is what a rep gets before the next call.",
+         "speaker": "Sam Lee",
+         "sec": 1787
+        }
+       }
+      ],
+      "quoteTotal": 1,
+      "rep": {
+       "text": "Reps asked the question and showed the prep note.",
+       "deals": 3,
+       "followed": {
+        "followed": 3,
+        "partly": 0,
+        "notFollowed": 0
+       }
+      },
+      "learning": [
+       {
+        "id": "offense:ask-what-changes:won:add",
+        "action": "Add",
+        "text": "Add this question to the card as the opening line against Callwise.",
+        "status": "pending",
+        "side": "won"
+       }
+      ]
+     },
+     "learning": [],
+     "keep": false
+    }
+   ]
+  }
+ ],
+ "unsupportedFilters": [],
+ "links": {
+  "base": "https://app.zime.ai",
+  "open_path": "/winbook/battle-card/900001"
+ },
+ "document": {
+  "name": "callwise-card.docx"
+ }
 }

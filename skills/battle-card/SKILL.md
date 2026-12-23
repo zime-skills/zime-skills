@@ -1,24 +1,24 @@
 ---
 name: battle-card
-description: "Builds or checks a competitor battle card from your closed deals and call transcripts. Three ways: build a new card for a competitor and date range, redline the card already in Zime Documents, or attach your own card and get suggestions. Shows the credit cost first and waits for a yes. Company admins only. Use for \"build a battle card for X\", \"redline our X battle card\", or \"here is my battle card, what should change\". For what customers say about a competitor without a card, use competitive-intelligence."
+description: "Builds or checks a competitor battle card from your deals and call transcripts. Three ways: build a new card from calls, check the card already in Zime Documents, or attach your own card and get suggestions. You pick the date range and the deals to build from (won, lost, open, and stage). Shows the credit cost first and waits for a yes. Anyone can build; a company admin publishes from the page. Use for \"build a battle card for X\", \"redline our X battle card\", or \"here is my battle card, what should change\". For what customers say about a competitor without a card, use competitive-intelligence."
 license: MIT
 metadata:
   zime-skill-id: d067cdfd-2866-4e5d-8578-1829ed5ceda5
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "17"
-  zime-marketplace-version: 0.1.82
+  zime-skill-version: "18"
+  zime-marketplace-version: 0.1.83
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `17` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `18` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
-Builds a competitor battle card from the workspace's closed won and lost deals
-and their call transcripts, or checks an existing card against them. The card
-is built by Zime, the same builder the dashboard's Battle card page
-uses, so every count and sentence here matches that page.
+Builds a competitor battle card from the workspace's deals and their call
+transcripts, or checks an existing card against them. Zime builds the card,
+the same builder the dashboard's Battle card page uses, so every count and
+sentence here matches that page.
 
 ## Usage
 
@@ -30,197 +30,204 @@ Battle card request: $ARGUMENTS
 
 ## The line this skill holds
 
-- The card comes only from the battle card tools. Never write card lines,
-deal counts, customer statements or suggestions from general knowledge, from
-`ask_zime`, or from the attached document alone.
+- The card comes only from the four tools below, always with
+`kind: "battle_card"`: `artifact_subjects`, `artifact_build`,
+`artifact_status`, `artifact_get`. Never write card lines, deal counts,
+customer statements or suggestions from general knowledge, from `ask_zime`,
+or from the attached document alone.
+- The tools drop any argument they do not list, without an error, so a
+misspelled argument is silently not applied. Send only the ones named
+here, spelled as listed.
 - A build spends Zime AI credits. Never start one before the user has seen the
 cost and said yes.
-- If the Zime connector is not connected, or a tool answers `FORBIDDEN` (the
-tools are for company admins), say so and stop. Do not write a card by hand.
-
-## How to ask
-
-Ask every question as a choice the user can click, when the client offers a
-question tool with options. Ask in plain chat text only when it does not.
-One question at a time, with the most likely answer first:
-
-- Mode, when the request does not make it clear: "Build a new card from
-calls", "Check the card in Zime Documents", "Check a card I attach".
-- Date range, when none was given: "Last 6 months", "Last 12 months",
-"This quarter", plus the user's own dates.
-- Competitor or product, when Zime answers with candidates: one option per
-candidate, with its won and lost counts.
-- Cost: "Yes, build it" and "No, stop", after the cost message in step 3.
-
-## Pick the mode
+- Approve, reject, edit, refresh, version history, export and publish all
+happen on the page. Do not do them in chat and do not ask about publishing.
 
 
-| The user                                                                    | Mode      | What you need                                       |
-| --------------------------------------------------------------------------- | --------- | --------------------------------------------------- |
-| wants a new card from data ("build a battle card for Gong, last 6 months")  | `build`   | competitor; date range optional                     |
-| wants the existing card checked ("redline our Gong battle card")            | `redline` | competitor; the card file comes from Zime Documents |
-| attached a card or pasted its text ("here is my card, give me suggestions") | `upload`  | competitor and the document's text                  |
+
+## Before a build
+
+Ask these in this order, one at a time, with click choices where there is a list. Skip a question only when the request already answers it. Start nothing that costs credits before the yes in step 6.
+
+1. **Connector check.** Call `artifact_subjects` with the `kind`. If it fails, tell the user what is wrong in one line, say that nothing was built and nothing was charged, give the numbered steps below, and stop. Do not offer an outline or any other substitute.
+   - Zime is not added (no Zime tools, or "not connected"): 1. Open Claude Settings, Connectors ([https://claude.ai/settings/connectors](https://claude.ai/settings/connectors)) and add Zime. 2. If Zime is not listed, open Zime, Agents, MCP and follow the setup there. 3. Ask again.
+   - Signed out (`UNAUTHORIZED`): 1. Open Claude Settings, Connectors. 2. Reconnect Zime. 3. Ask again.
+   - No right (`FORBIDDEN`, `ADMIN_REQUIRED`): your Zime account cannot do this. Ask your company admin.
+   - Zime does not answer (timeout, server error): try again in a minute.
+2. **Mode.** "Build from calls" (`mode: "build"`), "Check the one in Zime Documents" (`mode: "redline"`), or "Check one I attach". The last two are document mode: the page keeps the document's own sections and lines. An attached document: a battle card sends its text to Zime (`mode: "upload"`); for a playbook or a learning path you read the attachment yourself and send `mode: "build"`, because Zime refuses `upload` for them.
+3. **Date range.** Last 3 months, Last 6 months, Last 12 months, or a custom range. Always ask unless the request states the dates. There is no default.
+4. **Subject.** Offer the `artifact_subjects` list with its counts. It lists competitors for a battle card, the company's products for a playbook, and both for a learning path. A product is listed with 0 won and 0 lost when no deal with it closed in the last 6 months: it can still be built on a wider date range. For a learning path also set the subject type: competitor, product or topic.
+5. **Deals to build from.** Call `artifact_build` without `confirm`. Offer outcome (Won, Lost, Open, any mix) and stage (Any stage, or one or more stages), each option with its deal count from that answer. Stage means the stage the deal was in when the call took place. The choice is the user's: do not narrow or widen it, and send it as `outcomes` (and `stages`) on every later `artifact_build` call, also when it is all three. Say this with the question: the date range is the close date of won and lost deals; an open deal is included when it has a call in the range, and only calls held in the range are read, for every outcome.
+6. **Cost.** State the counts (deals by outcome, calls) and the cost as "up to N credits" (`cost.credits` is the most the build can use; it often uses fewer), with the credits the user has (`cost.credits_available`, when it is not null), then wait for a clear yes. When `cost.credits_available` is lower than `cost.credits`, say both numbers and that the build cannot start, and do not ask for a yes: Zime refuses that build, and nothing is built or charged. When the answer gives no credit figure, state the counts and say the cost depends on the questions asked.
+7. **Build.**
+
+After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and with suggestions and none approved it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
 
 
-If the request does not say which, ask one short question. If a document is
-attached, the mode is `upload`.
 
-Date range: pass `start_date` and `end_date` (YYYY-MM-DD, deal close dates)
-only when the user gave a range; turn "last 6 months" or "this quarter" into
-dates. With no range, send neither: Zime uses the last 6 months.
+## How each step maps to the tools
 
-Product: when the user names one of the company's own products ("a Palo Alto
-battle card for ZTNA"), pass it as `product`. The card then uses only the calls
-where that product was discussed beside the competitor, and counts only their
-deals. If the answer is `no_match`, show the listed products and ask which one.
-Never present a card built without `product` as a card for one product. With
-no product named, send none: the card covers all products.
 
-## Steps
+| Step    | Call                                                                               | What to use from the answer                                                                                                                                                      |
+| ------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 and 4 | `artifact_subjects`                                                                | The competitors, each with `closed_won` and `closed_lost` (last 6 months), `has_published`, `has_draft`, `has_document`, `low_data`. Pass the chosen `subject_id` from here on.  |
+| 2       | none                                                                               | Mode for `artifact_build`: "Build from calls" is `build`, "Check the one in Zime Documents" is `redline`, "Check one I attach" is `upload`. An attached document means `upload`. |
+| 3       | none                                                                               | `start_date` and `end_date` as YYYY-MM-DD. Both are required.                                                                                                                    |
+| 5       | `artifact_build` without `confirm` and without `outcomes`                          | `counts.won`, `counts.lost`, `counts.open` and `counts.by_stage` (deals per stage and outcome). Show each option with its count.                                                 |
+| 6       | `artifact_build` without `confirm`, with the picked `outcomes` and `stages`        | `selection.deals`, `cost.credits` (the most the build can use) and `cost.credits_available` (the credits the user has; null when the plan sets no limit).                        |
+| 7       | `artifact_build` with `confirm: true`, then `artifact_status`, then `artifact_get` | `version_id`, the build step, then the card.                                                                                                                                     |
 
-1. **Competitor.** Call `battle_card_build` with `competitor` set to the name
-the user gave. If the answer is `multiple_matches` or `no_match`, show the
-candidates with their closed won and lost counts and ask which one; then
-use its `competitor_id`. If the user asks what is available, call
-`battle_card_competitors`.
-2. **Card file.**
-   - `upload`: read the whole attached document and pass its text as
-   `card_text`, and the file's name as `card_file_name`. Keep headings, list
-   items and table rows as plain text lines; do not summarise or reorder.
-   The limit is 60,000 characters: if the document is longer, tell the user
-   and ask which part is the battle card.
-   - `redline`: send no file. If the answer lists several card files, ask the
-     user to pick one and send its `document_id`. If Zime says there is no
-     card file, offer `upload` (attach the card) or `build`.
-   - `build`: nothing to send.
-3. **Cost.** The first `battle_card_build` call (no `confirm`) starts nothing.
-It returns `cost.credits` and `closed_deals`. Tell the user, in one short
-message: the competitor, the mode, the date range, closed deals (won and
-lost), and the credits. If `low_data` is true, say the card will be thin.
-If `closed_deals.basis` is `open`, there are no closed deals: say the card
-is built from calls on `open_deals` open early-stage deals plus public
-sources, shows what buyers say now, and is not proof of what wins or
-loses. Otherwise, if `closed_deals.total` is 0, say the card will be built
-from public sources only, with no win or loss counts or call quotes.
-If `read_all_dates` is true, no closed deals closed in the date range, so
-say the card reads closed deals of every date. `deals_on_each_basis` has
-the deals on each basis whatever the range. Send `deals` (`closed` or
-`open`) only when the user asks to read one of them; the default is Auto.
-Ask to confirm.
-4. **Start.** Only after a clear yes, call `battle_card_build` again with the
-same arguments, `confirm: true`, and the `document_id` from step 3 (do not
-send `card_text` again). Keep the `version_id`. If `already_running` is
-true, say a build was already in progress and you are following that one.
-5. **Wait.** Call `battle_card_status` with the `version_id` about once a
-minute. Tell the user the step when it changes. Stop when `status` is
-`completed`, `partial`, `failed` or `cancelled`. A build takes a few
-minutes. On `failed` or `cancelled`, give the `error` text and stop. On
-`partial`, say some sections did not finish.
-6. **Read.** Call `battle_card_get` with the `competitor_id` and the
-`version_id`.
 
-To only read a card that already exists ("show me our Gong battle card"),
-skip to step 6 with no `version_id`. If `version` is null, no card has been
-built: offer to build one.
+The arguments each tool takes, always with `kind: "battle_card"`:
+
+
+| Tool                | Required                                                        | Optional                                                                                                                        |
+| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `artifact_subjects` | `kind`                                                          | `query`                                                                                                                         |
+| `artifact_build`    | `kind`, `start_date`, `end_date`, and `subject_id` or `subject` | `outcomes`, `stages`, `mode` (`build`, `redline`, `upload`), `card_text`, `card_file_name`, `document_id`, `product`, `confirm` |
+| `artifact_status`   | `kind`, `version_id`                                            | none                                                                                                                            |
+| `artifact_get`      | `kind`, and `subject_id` or `subject`                           | `version_id`, `product`, `quotes` (0 to 10)                                                                                     |
+
+
+Details the shared steps do not cover:
+
+- **Deals question.** Offer Won, Lost and Open as a pick of any mix, then
+"Any stage" or one or more stages from `counts.by_stage`. Call
+`artifact_build` again without `confirm` when the pick changes. State the
+deals by outcome and `counts.calls`, the calls that will be read.
+- **Always send `outcomes`** on the cost call and on the confirm call, and
+`stages` when the user picked any, also when the pick is all three. Without
+`outcomes` Zime builds from won, lost and open, which may not be the pick.
+- **Document mode.** `upload`: read the whole attached document and send its
+text as `card_text` and the file name as `card_file_name`. Keep headings,
+list items and table rows as plain text lines; do not summarise or reorder.
+The limit is 60,000 characters: if it is longer, ask which part is the
+battle card. `redline`: send no file. If the answer lists several card
+files, ask the user to pick one and send its `document_id`. If Zime has no
+card file, offer `upload` or `build`. In both, the first answer returns a
+`document_id`: send it on every later call and do not send `card_text`
+again. The card then keeps the sections and lines of that document. A usual
+section the document lacks, and anything from calls that fits no section of
+the document, is added and marked "From calls".
+- **Competitor not clear.** If an answer is `multiple_matches` or `no_match`,
+show the candidates with their counts, ask, and call again with the chosen
+`subject_id`.
+- **Product.** When the user names one of the company's own products ("a
+Callwise card for ZTNA"), pass it as `product` on `artifact_build` and
+`artifact_get`. On `no_match`, show the listed products and ask. Never
+present a card built without `product` as a card for one product.
+- **Cost message.** One short message: competitor, mode, date range, the
+deals picked by outcome and stage, and the cost as "up to N credits" with
+the credits the user has. When `cost.credits_available` is lower than
+`cost.credits`, say both numbers and that the build cannot start, and stop:
+the confirm call is refused, and nothing is built or charged. If `low_data` is true,
+say the card will be thin. If `read_all_dates` is true, no deal closed in
+the range, so the card reads closed deals of every date: say so. If `capped`
+is true, say the build stops at `credit_cap` credits. Then ask "Yes, build
+it" or "No, stop".
+- **Wait.** After the confirm call keep the `version_id`. If `already_running`
+is true, say a build was already running and you are following that one.
+Call `artifact_status` about once a minute and tell the user the step when
+it changes. Stop when `status` is `completed`, `partial`, `failed` or
+`cancelled`. On `failed` or `cancelled` give the `error` text and stop. On
+`partial` say some sections did not finish, then show the card.
+- **Read.** Call `artifact_get` with the `subject_id`, the `version_id` and
+`quotes: 10`. To only show a card that exists ("show me our Callwise battle
+card"), skip the build and call `artifact_get` without `version_id`. If
+`version` is null, nothing has been built: offer to build.
+
+## Get the files
+
+The template and the script come either as real files (`assets/card-template.html`, `scripts/build_card.py`) or packed as `assets/card-template.md` and `scripts/build_card.md`, each holding the file inside one code fence. When the real files exist, use them. When only the `.md` files exist, write the real files with these two commands, run from the skill folder (or give full paths and keep the `assets/` and `scripts/` folders side by side in a folder you can write to):
+
+```
+python3 -c "import re,sys;open(sys.argv[2],'w',encoding='utf-8').write(re.search(r'\n\x60{3}\w+\n(.*)\n\x60{3}\n',open(sys.argv[1],encoding='utf-8').read(),re.S).group(1))" assets/card-template.md assets/card-template.html
+python3 -c "import re,sys;open(sys.argv[2],'w',encoding='utf-8').write(re.search(r'\n\x60{3}\w+\n(.*)\n\x60{3}\n',open(sys.argv[1],encoding='utf-8').read(),re.S).group(1))" scripts/build_card.md scripts/build_card.py
+```
+
+Never retype or shorten either file. Then build with `python3 scripts/build_card.py card.json out.html`.
 
 ## Show the card
 
-Show the card as an artifact, not as chat text, and keep the chat reply to two
-or three lines (what was built, deal counts, credits used). If artifacts are
-not available, show the same content in the chat as tables.
+Show the card as an artifact, never as chat text, and keep the chat reply to
+two or three lines: what was built, the deal counts, the credits used, and
+the one line about the page's buttons from the shared steps.
 
 Build the page with the script. Never type the page yourself:
 
-1. Save the `data` object of the `battle_card_get` answer to `card.json`,
-exactly as it came: every section, block, row and suggestion, word for
-word. Add `"companyName": "<our company>"` only when the data has none.
-2. Copy the fenced code in scripts/build\_card.md into a new file scripts/build\_card.py, and the fenced code in assets/card-template.md into a new file assets/card-template.html, both verbatim, in your working directory. Then Run `python scripts/build_card.py card.json out.html`. It checks the data,
-fills `assets/card-template.html` and writes the page. If it lists
-problems, fix `card.json` from the tool answer and run it again.
+1. Save the `artifact_get` answer to `card.json`, exactly as it came: the
+ `data` object, or the whole answer. Change nothing in it.
+2. Run the build script (see "Get the files"). It checks the data, fills the
+ template and writes the page. Lines that start
+ with `warning:` are about the server's data: the script repairs it or
+ leaves the bad item out (for example a rep reply timed before its quote
+ is dropped and the quote stays), and the page is still built, so do not
+ edit the data to silence them. It says "Not built" only when the file is
+ not a built battle card (not JSON, the old shape, another kind, or no
+ version yet): save the answer again as it came and rerun. If the same
+ problem stays, tell the user the line it printed and stop.
 3. Publish `out.html` as an artifact titled "&lt;our company&gt; vs &lt;competitor&gt;
-battle card". When a page for this competitor already exists in this
-chat, update that page instead of making a new one.
-4. Let the page save files and call Zime: declare its capabilities as
-`{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["battle_card_get", "battle_card_publish", "battle_card_versions", "battle_card_diff"]}]}}`
-(the artifact tool that declares capabilities; it replaces the whole set).
-Without `downloads` Export PDF cannot save inside Claude. Without `mcp`
-Refresh, Version history and Publish stay greyed out. If no such tool
-exists here, say so.
+ battle card". When a page for this competitor already exists in this chat,
+ update that page instead of making a new one.
+4. Declare the page's capabilities after every publish, so it can save files
+ and talk to Zime:
+ `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_get", "artifact_status", "artifact_build", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
+ (the artifact tool that declares capabilities; it replaces the whole set).
+ Without `downloads` Export cannot save inside Claude. Without `mcp` the
+ review buttons, Refresh, Version history and Publish stay off. If no such
+ tool exists here, say so.
 
-`references/sample-card.json` is a made-up card that shows the shape.
-
-If you cannot run code, show the same content in the chat as tables with
-the four columns below. Do not type the page by hand.
+`references/sample-card.json` is a made-up card in the shape `artifact_get`
+returns. If you cannot run code, say so and stop. Do not type the page by
+hand and do not put the card in chat as a substitute.
 
 What the page shows, all of it from the data:
 
-- A section list on the left, and three count tiles that filter rows by won
-or lost.
-- "About &lt;competitor&gt;": the company profile from public pages, when the
-build read any.
-- One table per block (In your battle card | What customers say | How reps
-respond | What Zime suggests), Won and Lost rows with deal counts, the
-three follow-through boxes, and suggestion boxes with Approve and Reject.
-- Analyst perspective and Customer perspective: what analysts say, ratings
-on review sites and public review quotes, each with its source links.
-- Four buttons. They need the Zime connector in the viewer's own Claude; the
-page greys the first three out with a reason when it is missing.
-  - Refresh: reads the card again from Zime and replaces the page.
-  - Version history: lists every version from Zime. View opens one; What
-  changed shows rows added, removed and changed from the version before.
-  - Publish: shows the approved, pending and rejected counts Zime holds, then
-  publishes after the viewer confirms. Company admins only.
-  - Export PDF: saves a designed PDF of the whole card (cover, counts, every
-  section as tables, page numbers). It works without the connector.
-- Approve and Reject on the page are not sent to Zime. When the user
-approves or rejects suggestions, the page shows one line to paste here
-("Approve these battle card suggestions: ..."), and you save them.
+- Tabs from the data, with Overview first. In document mode the tabs are the
+document's own sections.
+- Overview: three deal counts (Deals, Won, Lost), each opening its deal list
+with links to Pipeline review in Zime; review progress; "About
+&lt;competitor&gt;", tagged "Public web" only when it came from public pages
+(`profileSource` is `web`) and "From calls" when it was written from calls.
+- One table per block with four columns: the card line, What customers say,
+How reps respond, What Zime suggests. Each row has one line per outcome
+(Won, Lost, Open), each with its chip shown once, beside the deal count that
+opens the deal list, three lines for how far reps followed the card line
+("Followed", "Partially followed", "Not followed", each with its deal
+count), "See evidence" with three call quotes and the rest behind
+"+N others", and the suggestions under "Learning from wins" or
+"Learning from losses". A quote's time is where the buyer starts to speak;
+its link opens the call 5 seconds earlier, on purpose, so the lead-in is
+heard. A row Zime would keep as it is has no suggestion and is not counted.
+- Approve, Reject, Edit and Undo on every suggestion, and Approve all per
+block. A click is saved in Zime at once and every viewer sees who decided.
+Anyone signed in to Zime can review.
+- Four buttons in the header, each a dialog on the page:
+  - Refresh: checks Zime for new calls, changed deals and a changed document
+  since the build, states the cost, and on a yes runs a new build from the
+  page and loads it as a new version. Rows and approvals are kept where the
+  line is the same.
+  - Version history: every version with state, who, when and summary. View,
+  Compare, and Restore, which makes a new version.
+  - Export: PDF, Word or Markdown of the whole version on screen. It works
+  without the connector.
+  - Publish: shows what will be published and what is left out, then
+  publishes after a confirm. Company admins only.
 
 Rules:
 
-- A side with no data shows `N/A`. Never fill it in yourself. Use the
-numbers exactly as returned. Do not compute a win rate.
-- A section with no rows is not in the answer. Do not add it and do not
-fill it from `ask_zime`, the web or your own knowledge. Say which
-sections the card has, and that a new build reads the calls again.
-- The competitor list (`battle_card_competitors`) and a card count deals by
-the same rule: every closed deal tagged with the competitor. The list
-uses the last 6 months. A card built on another date range shows the
-counts of that range; when the two differ, say this is why.
-
-When the user pastes a line from the page:
-
-- "Read the ... battle card from Zime again and update this page": call
-`battle_card_get` again and rebuild the same artifact.
-- "Approve these battle card suggestions: ...": follow the next section.
-- "Publish the ... battle card": follow the next section. The page's own
-Publish button does the same call for a viewer who has the Zime connector.
-
-Close with: the card is a draft, and the user can approve or reject
-suggestions in the artifact, paste the line it shows back here, and then
-ask you to publish. The call quotes and deal lists behind each count are in Zime under
-Winbook, Battle card (`dashboard_path`). If `unsupportedFilters` is not
-empty, say those filters were not applied.
-
-## Approve, reject and publish
-
-Everything here is saved in Zime, so the dashboard shows the same state.
-
-1. **Approve or reject.** When the user names suggestions, or pastes the
-decisions line from the artifact ("Approve these battle card suggestions:
-..."), call
-`battle_card_review` with `decisions`: one entry per suggestion, with the
-suggestion's `id` from `battle_card_get` and `approve`, `reject` or `undo`.
-If they changed the wording, send it as `edited_text`. Use
-`all_pending` only when the user said all. Never decide a suggestion the
-user did not name.
-2. **Publish.** When the user asks to publish, call `battle_card_publish`
-without `confirm`. Show the approved, pending and rejected counts and say
-that publishing shows the card to reps with the approved suggestions added.
-Ask "Publish it" or "Not yet" as a choice. After a clear yes, call again
-with `confirm: true`.
-3. After either step, call `battle_card_get` again and rebuild the same
-artifact with the script, so its statuses match.
+- An empty side or an empty rep response shows "N/A". Never fill it in
+yourself. Use the numbers exactly as returned. Do not compute a win rate.
+- A section with no rows is not in the answer. Do not add it and do not fill
+it from `ask_zime`, the web or your own knowledge. Say which sections the
+card has, and that a new build reads the calls again.
+- The competitor list counts closed deals of the last 6 months. A card on
+another range or another pick of deals shows other counts; when the two
+differ, say this is why.
+- If `unsupportedFilters` in the answer is not empty, say those filters were
+not applied.
+- When the user asks in chat to approve, reject, publish or refresh, point to
+the button on the page. The page does it with the user's own Zime access.
 
 ## Routing
 
