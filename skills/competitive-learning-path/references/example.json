@@ -119,7 +119,24 @@
       ],
       "quoteTotal": 2,
       "rep": {
-       "text": "Reps asked what was still missing before any claim."
+       "text": "Reps asked what was still missing before any claim.",
+       "followed": {
+        "followed": 2,
+        "partly": 0,
+        "notFollowed": 0,
+        "dealIds": [
+         "d1",
+         "d2"
+        ],
+        "byState": {
+         "followed": [
+          "d1",
+          "d2"
+         ],
+         "partly": [],
+         "notFollowed": []
+        }
+       }
       },
       "learning": [
        {
@@ -166,7 +183,22 @@
       ],
       "quoteTotal": 2,
       "rep": {
-       "text": "The rep claimed better accuracy and offered no proof."
+       "text": "The rep claimed better accuracy and offered no proof.",
+       "followed": {
+        "followed": 0,
+        "partly": 0,
+        "notFollowed": 1,
+        "dealIds": [
+         "d3"
+        ],
+        "byState": {
+         "followed": [],
+         "partly": [],
+         "notFollowed": [
+          "d3"
+         ]
+        }
+       }
       },
       "learning": [
        {

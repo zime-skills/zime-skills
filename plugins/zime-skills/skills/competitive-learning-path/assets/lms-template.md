@@ -9,7 +9,7 @@ Learning path HTML template. The file is inside the code fence below. Write it o
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A seller learning path for one competitor, product or topic, built from real call transcripts and deals: objections, what buyers say, where we win and where we lose with learning from wins and losses, call moments to watch, discovery questions, a 30 day path, role plays, a quiz and a manager view. Dark header and hero, white content.">
+<meta name="claude:search" content="A seller learning path for one competitor, product or topic, built from real call transcripts and deals: objections, what buyers say, where we win and where we lose with learning from wins and losses, call moments to watch, discovery questions, a 30-day path, role plays, a quiz and a manager view. Dark header and hero, white content.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 /* The learning path's own content: deal cards, quote boxes, the path tasks, the quiz and the manager table. The theme is in the shared block. */
@@ -53,7 +53,7 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-off
 .z-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;align-items:start;margin:0 0 16px}
 .z-stat{border:1px solid var(--z-line);border-left:3px solid var(--z-accent);border-radius:10px;padding:14px 16px}.z-stat.won{border-left-color:var(--z-win)}.z-stat.lost{border-left-color:var(--z-loss)}
 .z-stat .k{display:block;margin-bottom:6px;font-size:12px;color:var(--z-body)}.z-stat .z-num{height:auto;padding:0;border:0;border-radius:4px;background:none;font-size:18px;font-weight:700;line-height:1.3;color:var(--z-ink)}.z-stat .z-list{margin:10px 0 0;max-height:260px;overflow:auto}
-.z-prog{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 32px;padding:14px 20px;border:1px solid var(--z-line);border-radius:10px}
+.z-prog{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 24px;padding:14px 20px;border:1px solid var(--z-line);border-radius:10px}.z-prog+.z-sh{margin-top:0}
 .z-prog .bar{flex:1;min-width:160px;height:6px;border-radius:99px;overflow:hidden;background:var(--z-line)}.z-prog .bar i{display:block;height:100%;background:var(--z-win)}
 .z-sh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:24px 0 10px}.z-sh:first-child{margin-top:0}.z-sh .z-cnt{margin-left:auto}
 .z-cnt{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--z-muted);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.z-cnt[aria-pressed=true]{color:var(--z-ink);font-weight:600}
@@ -83,8 +83,9 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-off
 .z-mr{display:flex;align-items:center;gap:6px;height:22px;white-space:nowrap;overflow:hidden}
 .z-c>*{margin:0 0 8px}.z-c>:last-child{margin-bottom:0}.z-c p{margin:0}
 .z-t{font-weight:600;color:var(--z-ink)}.z-fol{font-size:12px;color:var(--z-muted)}
-.z-fb{display:grid;gap:6px}.z-c p+.z-fb{margin-top:8px}.z-fb div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 10px;background:var(--z-soft);border:1px solid var(--z-line);border-left:3px solid color-mix(in srgb,var(--z-muted) 45%,var(--z-line));border-radius:8px;font-size:13px;line-height:20px;color:var(--z-muted)}
-.z-fb b{flex:none;font-weight:600;color:var(--z-ink);white-space:nowrap}
+.z-fb{display:grid;gap:6px}.z-c p+.z-fb{margin-top:8px}.z-fb button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:0;padding:6px 10px;background:var(--z-soft);border:1px solid var(--z-line);border-left:3px solid color-mix(in srgb,var(--z-muted) 45%,var(--z-line));border-radius:8px;font:inherit;font-size:13px;line-height:20px;color:var(--z-muted);text-align:left;cursor:pointer}
+.z-fb button:hover{background:var(--z-bg);border-color:var(--z-ink);color:var(--z-ink)}
+.z-fb b{flex:none;font-weight:600;color:var(--z-ink);white-space:nowrap;text-decoration:underline dotted;text-underline-offset:3px}
 .z-links{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px}.z-c a,.z-mbox a{color:var(--z-ink);text-underline-offset:2px}
 .z-chip{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:600;line-height:1}
 .z-chip.won{background:color-mix(in srgb,var(--z-win) 14%,var(--z-bg));color:var(--z-win)}.z-chip.lost{background:color-mix(in srgb,var(--z-loss) 10%,var(--z-bg));color:var(--z-loss)}
@@ -97,7 +98,6 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-off
 span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{background:var(--z-soft);color:var(--z-ink)}
 .z-list{list-style:none;padding:8px 10px;background:var(--z-soft);border-radius:6px;font-size:12.5px}.z-list li+li{margin-top:4px}.z-list small{color:var(--z-muted);font-size:12px;margin-left:6px}
 .z-more{display:block;border:0;background:none;padding:0;margin-top:4px;font:inherit;font-size:12px;color:var(--z-ink);text-decoration:underline;cursor:pointer}
-.z-voc summary{cursor:pointer;font-size:12.5px;font-weight:500;color:var(--z-ink)}
 .z-q{margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--z-line)}.z-q p{color:var(--z-ink)}
 .z-by{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:12px;color:var(--z-muted)}.z-by a{color:var(--z-muted)}
 .z-ln{padding-left:10px;border-left:3px solid var(--z-accent)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}
@@ -110,6 +110,18 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-mbox pre{margin:12px 0 0;padding:10px;white-space:pre-wrap;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font:13px/1.5 ui-monospace,Menlo,monospace}
 .z-vrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--z-line)}.z-vrow:first-child{border-top:1px solid var(--z-line)}
 .z-vrow small{display:block;font-size:12.5px;color:var(--z-muted)}.z-vrow .z-rv{margin:0;justify-content:flex-end}
+/* The evidence panel: the one dialog, drawn as a full-height drawer on the right. */
+.z-modal.dw{padding:0;justify-content:flex-end;align-items:stretch;overflow:hidden}
+.z-mbox.dw{display:flex;flex-direction:column;width:480px;max-width:100%;height:100%;padding:0;border-radius:0;overflow:hidden}
+.z-dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:20px 24px 14px;border-bottom:1px solid var(--z-line)}.z-dh>div{min-width:0}.z-dh h3{margin:0 0 8px}
+.z-x{flex:none;width:32px;height:32px;padding:0;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}.z-x:hover{background:var(--z-soft)}
+.z-db{flex:1;min-height:0;overflow-y:auto;padding:16px 24px 32px;font-size:13px}.z-db h4{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.4}.z-db h4 small{margin-left:8px;font-size:12px;font-weight:500;color:var(--z-muted)}
+.z-db .z-lh{display:block;margin:18px 0 6px}.z-db .z-list{margin:0;padding:10px 12px}.z-db .z-q{margin:0 0 14px}.z-db .z-note{margin:0 0 8px}
+.z-seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.z-seg button{min-height:28px;padding:0 10px;border:1px solid var(--z-line);border-radius:99px;background:var(--z-bg);color:var(--z-body);font:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer}
+.z-seg button:hover{background:var(--z-soft);color:var(--z-ink)}.z-seg button[aria-pressed=true]{background:var(--z-ink);border-color:var(--z-ink);color:var(--z-bg)}
+.z-rp{margin:8px 0 0 12px;padding:8px 10px;background:var(--z-soft);border-radius:6px}.z-rp .z-lh{margin:0 0 2px}.z-rp p{margin:0;color:var(--z-ink)}
+@media(max-width:600px){.z-mbox.dw{width:100%}}
 .z-df{margin-top:12px;padding:10px 12px;max-height:40vh;overflow:auto;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font-size:13px}.z-df ul{margin:4px 0 8px;padding-left:18px}
 @media(max-width:860px){.z-grid{display:block}.z-hd{display:none}.z-row{border-bottom:6px solid var(--z-soft)}.z-c{border-left:0;border-top:0;border-bottom:1px solid var(--z-line)}.z-c:last-child{border-bottom:0}
 .z-c[data-l]::before{content:attr(data-l);display:block;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--z-muted)}
@@ -168,18 +180,23 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
      ZP.sectionHead(title, rows, tag) a section heading. With rows: "x of y reviewed" (a click shows only the rows that
                                       need review) and "Approve all". A learning path has no review, so no count
      ZP.reviewBar(rows)               "x of y suggestions reviewed", "Needs review (n)", "Approve all". '' when the
-                                      page has no review
+                                      page has no review. ZP.tabs puts it at the top of every tab that did not place it
      ZP.keep(row)  ZP.needsNote()     true when the row passes the needs review filter; the banner shown while it is on
      ZP.cols(rows)                    the four column headings
      ZP.rowGrid(rows, cols)           one table block: heading line plus ZP.row(row, cols) per row
      ZP.row(row, cols)                one four-column row with a line per side (won, lost, open). The side's chip is
-                                      drawn once, in column 2 beside the deal count
+                                      drawn once, in column 2 beside the deal count. Columns 2 and 3 show the side's
+                                      summary; the quotes are in the evidence panel
      ZP.chip(side)  ZP.na()           the Won, Lost, Open chip and the one N/A
-     ZP.voc(quotes)                   "See evidence (N)": 3 quotes, then "+N others". null when empty
+     ZP.panel(row, side, state)       the evidence panel, a drawer on the right: the row title, the side's chip, the deals
+                                      (each a link to its Pipeline review page) and every quote with the rep reply under
+                                      it. state: all | followed | partly | notFollowed. The three "followed" bars and the
+                                      deal count beside the chip open it
+     ZP.cut(text, n)                  the text cut to about n characters at a word boundary, with "..."
      ZP.quote(q, withChip)            one quote with speaker, deal link, date and call link
      ZP.num(n, word, list)            a clickable count. list: [{t, url, sub}] or a function giving it (opens under the
                                       count, in the same cell), "#tab" (jumps there) or an https link (opens it)
-     ZP.dealItems(ids)                the list for ZP.num from deal ids
+     ZP.dealItems(ids, bare)          the list for ZP.num from deal ids. bare: without the outcome word
      ZP.review(line)                  one learning line with Approve, Reject, Edit, Undo (learning path: Edit only)
      ZP.learning(cell, lines, label)  row-level lines into a cell: a line with a side gets that side's label, the rest
                                       go under label
@@ -187,8 +204,10 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
      ZP.lines(sections)               every learning line as {line, row, side}
      ZP.why()                         why review and the Zime buttons are off, or ''
      ZP.link(text, url)  ZP.btn(text, cls, fn)  ZP.plural(n, word)  ZP.safe(url)  ZP.cap(text)  ZP.SIDES  ZP.SRC
+     ZP.list(words)                   "a, b and c"
      ZP.sideLabel(side)               "Learning from wins" | "Learning from losses" | "From open deals"
-     ZP.modal(build, wide)  ZP.closeModal()       the one dialog
+     ZP.modal(build, wide)  ZP.closeModal()       the one dialog. wide: true for the wide box, 'dw' for the drawer
+     ZP.redraw()                      draw the open tab again
      ZP.dialogs                       {refresh, history, exportOpen, publish}
      ZP.err(e)  ZP.say(text, kind)    the message for a failed call; the status line (kind: ok | err)
      ZP.rowBlocks(sections)           export blocks for row sections, following the one export rule
@@ -226,6 +245,13 @@ const Z = {}, ZP = {};
   let O = {}, D = null, mcp = null, dl = null, deals = {}, viewing = null, wait = false, needs = false, live = [], H = {};
   const safe = (u) => /^https:\/\//.test(u || '');
   const plural = (n, w) => n + (w ? ' ' + w + (n === 1 ? '' : 's') : '');
+  const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  /* A summary made from a quote: about n characters, cut at a word boundary. */
+  const cut = (text, n) => {
+    const t = String(text || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t;
+    const s = t.slice(0, n + 1), i = s.lastIndexOf(' ');
+    return (i > n * 0.6 ? s.slice(0, i) : s.slice(0, n)).replace(/[\s.,;:!?-]+$/, '') + '...';
+  };
   const day = (d) => String(d || '').slice(0, 10);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const link = (t, u) => { if (!safe(u)) return el('span', '', t); const a = el('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
@@ -235,6 +261,18 @@ const Z = {}, ZP = {};
   /* How far reps followed the line, as three counts: [label, key in rep.followed]. The page and the exports use this one list. */
   const FOL = [['Followed', 'followed'], ['Partially followed', 'partly'], ['Not followed', 'notFollowed']];
   const repsOf = (x) => (x.quotes || []).flatMap((q) => (q.role === 'rep' ? [q] : q.reply && q.reply.text ? [Object.assign({}, q, q.reply, { reply: null })] : []));
+  /* The deals behind each of the three counts: {followed: [ids], partly: [ids], notFollowed: [ids]}, or null when the data
+     does not say. First rep.followed.byState. Else the state Zime puts on each rep reply (reply.followed), the best
+     one per deal, as Zime counts. Either is used only when it gives every count its exact number of deals. */
+  const RANK = { followed: 3, partly: 2, notFollowed: 1 };
+  const splitOf = (x) => {
+    const f = x.rep && x.rep.followed; if (!f) return null;
+    const ok = (m) => (m && typeof m === 'object' && FOL.every((s) => Array.isArray(m[s[1]]) && m[s[1]].length === (f[s[1]] || 0)) ? m : null);
+    const best = {}, m = { followed: [], partly: [], notFollowed: [] };
+    (x.quotes || []).forEach((q) => { const c = q.reply && q.reply.followed; if (RANK[c] && !(RANK[best[q.dealId]] >= RANK[c])) best[q.dealId] = c; });
+    Object.keys(best).forEach((id) => m[best[id]].push(id));
+    return ok(f.byState) || ok(m);
+  };
 
   /* Zime tools */
   function fail(e) {
@@ -355,7 +393,7 @@ const Z = {}, ZP = {};
   Z.status = (a) => Z.call('status', { version_id: a.versionId }).then((r) => ({ failed: r.status === 'failed' || r.status === 'cancelled', done: r.status === 'completed' || r.status === 'partial' }));
 
   /* Small parts */
-  ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC;
+  ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut;
   ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
   ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
   ZP.na = () => el('span', 'z-na', 'N/A');
@@ -389,15 +427,9 @@ const Z = {}, ZP = {};
     if (safe(q.callUrl)) by.append(callLink(q));
     f.append(el('p', '', q.text), by); return f;
   };
-  ZP.voc = (quotes) => {
-    if (!quotes || !quotes.length) return null;
-    const d = el('details', 'z-voc'), rest = quotes.length - 3;
-    d.append(el('summary', '', 'See evidence (' + quotes.length + ')'));
-    quotes.slice(0, 3).forEach((q) => d.append(ZP.quote(q)));
-    if (rest > 0) { const m = el('button', 'z-more', '+' + rest + (rest === 1 ? ' other' : ' others')); m.type = 'button'; m.onclick = () => { quotes.slice(3).forEach((q) => m.before(ZP.quote(q))); m.remove(); }; d.append(m); }
-    return d;
-  };
-  ZP.dealItems = (ids) => (ids || []).map((id) => deals[id]).filter(Boolean).map((d) => ({ t: d.name, url: d.url, sub: [SIDE[d.outcome] && SIDE[d.outcome][0], d.stage, ZP.fmtDate(d.close)].filter(Boolean).join(', ') }));
+  /* Each deal is a link to its Pipeline review page in Zime: the deal's own url. */
+  ZP.dealItems = (ids, bare) => (ids || []).map((id) => deals[id]).filter(Boolean).map((d) => ({ t: d.name, url: d.url, sub: [!bare && SIDE[d.outcome] && SIDE[d.outcome][0], d.stage, ZP.fmtDate(d.close)].filter(Boolean).join(', ') }));
+  const dealList = (items) => { const box = el('ul', 'z-list'); items.forEach((x) => { const li = el('li'); li.append(link(x.t, x.url)); if (x.sub) li.append(el('small', '', x.sub)); box.append(li); }); return box; };
   ZP.num = (n, word, list) => {
     const t = plural(n, word);
     if (!n || !list) return el('span', 'z-num', t);
@@ -405,8 +437,7 @@ const Z = {}, ZP = {};
     const b = el('button', 'z-num', t); let box = null; b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.onclick = () => {
       if (box) { box.remove(); box = null; } else {
-        box = el('ul', 'z-list');
-        (typeof list === 'function' ? list() : list).forEach((x) => { const li = el('li'); li.append(link(x.t, x.url)); if (x.sub) li.append(el('small', '', x.sub)); box.append(li); });
+        box = dealList(typeof list === 'function' ? list() : list);
         (b.closest('.z-mr') || b).after(box);
       }
       b.setAttribute('aria-expanded', String(!!box));
@@ -444,7 +475,7 @@ const Z = {}, ZP = {};
     if (s) location.hash = '#' + (s.tabKey || s.key); else O.render();
   };
   ZP.needsNote = () => { if (!needs) return ''; const n = el('div', 'z-banner', 'Showing only rows that need review.'); n.append(btn('Show all rows', 'sm', () => setNeeds(false))); return n; };
-  const approveAll = (todo) => { const b = btn('Approve all ' + todo.length, 'sm', () => ZP.reviewAll(todo, 'approved')), why = ZP.why(); b.disabled = !!why; b.title = why; return b; };
+  const approveAll = (todo) => { const b = btn(todo.length === 1 ? 'Approve 1' : 'Approve all ' + todo.length, 'sm', () => ZP.reviewAll(todo, 'approved')), why = ZP.why(); b.disabled = !!why; b.title = why; return b; };
   ZP.sectionHead = (title, rows, tag) => {
     const h = el('div', 'z-sh'), tail = el('span');
     tail.style.display = 'contents'; h.append(el('h2', '', title)); if (tag) h.append(el('span', 'z-tag', tag)); h.append(tail);
@@ -463,7 +494,7 @@ const Z = {}, ZP = {};
     const fill = () => {
       const all = linesIn(rows), todo = all.filter(isOpen), bar = el('div', 'bar'), i = el('i');
       i.style.width = (all.length ? Math.round((all.length - todo.length) / all.length * 100) : 0) + '%'; bar.append(i); p.textContent = '';
-      p.append(el('b', '', all.length ? (all.length - todo.length) + ' of ' + all.length + ' suggestions reviewed' : 'No suggestions on this ' + ZP.doc), bar);
+      p.append(el('b', '', all.length ? (all.length - todo.length) + ' of ' + plural(all.length, 'suggestion') + ' reviewed' : 'No suggestions on this ' + ZP.doc), bar);
       if (todo.length || needs) p.append(btn(needs ? 'Show all rows' : 'Needs review (' + todo.length + ')', 'sm', () => setNeeds(!needs)));
       if (todo.length) p.append(approveAll(todo));
     };
@@ -550,13 +581,23 @@ const Z = {}, ZP = {};
     present.forEach((k, i) => {
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), c4 = cell(4, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
-      c2.append(topRow(ZP.chip(k), ZP.num(x.deals || 0, 'deal', () => ZP.dealItems(x.dealIds))));
-      if (x.say) c2.append(ZP.clamp(x.say));
-      if (cust.length) c2.append(ZP.voc(cust));
-      if (x.rep && x.rep.text) c3.append(ZP.clamp(x.rep.text)); else if (!reps.length) c3.append(ZP.na());
-      /* Three bars, zeros included. The counts are text: the data names one deal list for the side, not one per state. */
-      if (f) { const fb = el('div', 'z-fb'); FOL.forEach((s) => { const d = el('div', '', s[0]); d.append(el('b', '', plural(f[s[1]] || 0, 'deal'))); fb.append(d); }); c3.append(fb); }
-      if (reps.length) c3.append(ZP.voc(reps));
+      /* The deal count opens the evidence panel with every deal and quote of the side. */
+      const n = x.deals || 0, count = el(n ? 'button' : 'span', 'z-num', plural(n, 'deal'));
+      if (n) { count.type = 'button'; count.dataset.state = 'all'; count.setAttribute('aria-haspopup', 'dialog'); count.title = 'Open the deals and evidence'; count.onclick = () => ZP.panel(r, k, 'all'); }
+      c2.append(topRow(ZP.chip(k), count));
+      /* Columns 2 and 3 show the summary. With no summary text, the first quote stands in, cut short. */
+      c2.append(x.say ? ZP.clamp(x.say) : cust.length ? el('p', '', '"' + cut(cust[0].text, 160) + '"') : ZP.na());
+      c3.append(x.rep && x.rep.text ? ZP.clamp(x.rep.text) : reps.length ? el('p', '', '"' + cut(reps[0].text, 160) + '"') : ZP.na());
+      /* Three bars, zeros included. Each opens the evidence panel on its state. */
+      if (f) {
+        const fb = el('div', 'z-fb');
+        FOL.forEach((s) => {
+          const d = el('button', '', s[0]), t = plural(f[s[1]] || 0, 'deal');
+          d.type = 'button'; d.dataset.state = s[1]; d.setAttribute('aria-haspopup', 'dialog'); d.setAttribute('aria-label', s[0] + ', ' + t + '. Open the deals and evidence');
+          d.append(el('b', '', t)); d.onclick = () => ZP.panel(r, k, s[1]); fb.append(d);
+        });
+        c3.append(fb);
+      }
       c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
       learn(c4, x.learning);
       if (!(x.learning || []).length && !last) c4.append(ZP.na());
@@ -581,11 +622,14 @@ const Z = {}, ZP = {};
       /* On a narrow screen the tab bar scrolls sideways: bring the open tab into it. */
       const cur = nav.querySelector('[aria-current=page]'); if (cur) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - 18;
       ZP.tab = h; live = []; show(h);
+      /* The review bar is on every tab: a tab that did not place it gets it at the top. */
+      const v = document.getElementById('view'); if (v && reviews() && !v.querySelector('.z-prog')) v.prepend(ZP.reviewBar());
       if (ev) { const top = nav.getBoundingClientRect().top + window.scrollY; if (window.scrollY > top) window.scrollTo(0, top); }
     };
     if (router) window.removeEventListener('hashchange', router);
     router = go; window.addEventListener('hashchange', go); go();
   };
+  ZP.redraw = () => { if (router) router(); };
 
   /* The one dialog */
   /* The dialog keeps the keyboard inside it and gives the focus back to the button that opened it. */
@@ -604,8 +648,51 @@ const Z = {}, ZP = {};
       document.body.append(m);
     }
     if (m.hidden) opener = document.activeElement;
-    const b = m.firstChild; b.className = 'z-mbox' + (wide ? ' wide' : ''); b.textContent = ''; build(b); m.hidden = false;
+    const b = m.firstChild; b.className = 'z-mbox' + (wide === 'dw' ? ' dw' : wide ? ' wide' : ''); m.classList.toggle('dw', wide === 'dw'); b.textContent = ''; build(b); m.hidden = false;
     const f = b.querySelector('button'); if (f) f.focus();
+  };
+  /* The evidence panel. Everything for one row and side: the deals, each a link to its Pipeline review page, and the
+     quotes with the rep reply under each. A state shows its own deals when the data says which they are (splitOf). */
+  const evidence = (q) => {
+    const f = ZP.quote(q), rp = q.reply && q.reply.text ? q.reply : null;
+    if (q.role === 'rep') f.prepend(el('span', 'z-lh', 'Rep'));
+    if (rp) {
+      const w = el('div', 'z-rp'), by = el('div', 'z-by'), st = FOL.find((s) => s[1] === rp.followed);
+      if (rp.speaker) by.append(el('span', '', rp.speaker));
+      if (safe(q.callUrl) && rp.sec != null) by.append(callLink(Object.assign({}, q, { sec: rp.sec })));
+      if (st) by.append(el('span', 'z-tag', st[0]));
+      w.append(el('span', 'z-lh', 'Rep reply'), el('p', '', rp.text)); if (by.childNodes.length) w.append(by); f.append(w);
+    }
+    return f;
+  };
+  ZP.panel = (r, side, state) => {
+    const x = r[side] || {}, f = x.rep && x.rep.followed, split = splitOf(x), quotes = x.quotes || [];
+    const tabs = [['All', 'all', x.deals || 0]].concat(f ? FOL.map((s) => [s[0], s[1], f[s[1]] || 0]) : []);
+    let cur = tabs.some((t) => t[1] === state) ? state : 'all';
+    ZP.modal((b) => {
+      const hd = el('div', 'z-dh'), tw = el('div'), h = el('h3', '', r.title || ''), close = el('button', 'z-x', '\u00D7'), body = el('div', 'z-db'), seg = el('div', 'z-seg'), out = el('div');
+      h.id = 'z-mh'; close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.onclick = ZP.closeModal;
+      tw.append(h, topRow(ZP.chip(side), el('span', 'z-fol', plural(x.deals || 0, 'deal')))); hd.append(tw, close);
+      seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show');
+      const draw = () => {
+        const t = tabs.find((y) => y[1] === cur), whole = cur === 'all' || !split, ids = whole ? x.dealIds || [] : split[cur], has = {}, h4 = el('h4', '', cur === 'all' ? 'All deals and evidence' : t[0]);
+        ids.forEach((id) => { has[id] = 1; });
+        const items = ZP.dealItems(ids, true), qs = whole ? quotes : quotes.filter((q) => has[q.dealId]);
+        seg.textContent = ''; out.textContent = ''; out.dataset.state = cur;
+        tabs.forEach((y) => { const s = el('button', '', y[0] + ' (' + y[2] + ')'); s.type = 'button'; s.dataset.state = y[1]; s.setAttribute('aria-pressed', String(y[1] === cur)); s.onclick = () => { cur = y[1]; draw(); seg.querySelector('[aria-pressed=true]').focus(); }; seg.append(s); });
+        if (cur !== 'all') h4.append(el('small', '', plural(t[2], 'deal')));
+        out.append(h4);
+        if (cur !== 'all' && !split) out.append(el('p', 'z-note', 'Deals are not split by state for this row.'));
+        out.append(el('span', 'z-lh', 'Deals'), items.length ? dealList(items) : el('p', 'z-note', whole ? 'No deals.' : 'No deals in this state.'));
+        out.append(el('span', 'z-lh', 'Evidence'));
+        if (!qs.length) out.append(el('p', 'z-note', whole ? 'No quotes.' : !ids.length ? 'No quotes.' : ids.length === 1 ? 'No quote from this deal.' : 'No quotes from these deals.'));
+        qs.forEach((q) => out.append(evidence(q)));
+        if (whole && x.quoteTotal > quotes.length && quotes.length) out.append(el('p', 'z-note', 'Showing ' + quotes.length + ' of ' + plural(x.quoteTotal, 'quote') + '.'));
+        body.scrollTop = 0;
+      };
+      if (tabs.length > 1) body.append(seg);
+      body.append(out); b.append(hd, body); draw();
+    }, 'dw');
   };
   const head = (b, t, p) => { const h = el('h3', '', t); h.id = 'z-mh'; b.append(h); if (p) b.append(el('p', '', p)); const out = el('div'); b.append(out); return out; };
   const acts = (b, list) => { const a = el('div', 'z-acts'); list.forEach((x) => a.append(x)); b.append(a); return a; };
@@ -713,7 +800,7 @@ const Z = {}, ZP = {};
         if (n.upToDate) { put(out, 'Nothing new since ' + since + '. This ' + doc + ' is up to date.'); return; }
         out.textContent = '';
         const bits = n.dealsChanged == null ? [] : [plural(n.dealsChanged, 'deal') + ' changed', plural(n.dealsNew, 'new deal')];
-        if (n.document != null) bits.push('document ' + (n.document ? 'changed' : 'not changed'));
+        if (n.document != null) bits.push('document ' + (n.document ? 'changed' : 'unchanged'));
         if (n.calls != null) p.append(ZP.num(n.calls, 'new call', n.callItems), document.createTextNode(bits.length ? ', ' : '.'));
         if (bits.length) p.append(document.createTextNode(bits.join(', ') + '.'));
         if (n.calls != null || bits.length) out.append(p);
@@ -759,8 +846,9 @@ const Z = {}, ZP = {};
         present.forEach((k, i) => {
           const x = r[k], cust = custOf(x), reps = repsOf(x);
           add('p', SIDE[k][0] + ', ' + plural(x.deals || 0, 'deal'));
-          add('p', 'What customers say: ' + (x.say || (cust.length ? '' : 'N/A'))); cust.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
-          add('p', 'How reps respond: ' + ((x.rep && x.rep.text) || (reps.length ? '' : 'N/A')));
+          /* The summary, then the followed counts, then the quotes. With quotes and no summary the label stands alone. */
+          add('p', 'What customers say' + (x.say ? ': ' + x.say : cust.length ? ':' : ': N/A')); cust.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
+          add('p', 'How reps respond' + (x.rep && x.rep.text ? ': ' + x.rep.text : reps.length ? ':' : ': N/A'));
           if (x.rep && x.rep.followed) FOL.forEach((s) => add('li', s[0] + ': ' + plural(x.rep.followed[s[1]] || 0, 'deal')));
           reps.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
           learn(SIDE[k][1], x.learning);
@@ -851,7 +939,7 @@ const Z = {}, ZP = {};
     try {
       if (fmt === 'md') return await ZP.saveFile(name + '.md', toMd(O.blocks()), 'text/markdown');
       if (fmt === 'docx') return await ZP.saveFile(name + '.docx', toDocx(O.blocks()).buffer, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-      if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) return ZP.say('The PDF library did not load. Reload the page and try again, or export Word or Markdown.', 'err');
+      if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) return ZP.say('The PDF library did not load. Reload the page and try again, or export as Word or Markdown.', 'err');
       return await ZP.saveFile(name + '.pdf', toPdf(O.blocks()), 'application/pdf');
     } catch (e) { return ZP.say('The file could not be made. Reload the page and try again.', 'err'); }
   };
@@ -924,13 +1012,13 @@ const qbox = (q) => { const b = el('div', 'qb ' + (q.role || '')); b.append(el('
 const pairs = (v, lst) => { lst.forEach(([lead, text]) => { const li = el('li'); li.append(el('b', '', lead + ' '), document.createTextNode(text)); v.append(li); }); return v; };
 function scope() {
   const r = EMB.range || {}, f = EMB.filter || {}, o = list(f.outcomes), st = list(f.stages);
-  return 'Built from ' + (o.length ? o.join(', ') : 'all') + ' deals, ' + ZP.fmtDate(r.from) + ' to ' + ZP.fmtDate(r.to) + ', ' + (st.length ? 'stage at call time: ' + st.join(', ') : 'any stage') + '.'
+  return 'Built from ' + (o.length ? o.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'all') + ' deals, ' + ZP.fmtDate(r.from) + ' to ' + ZP.fmtDate(r.to) + ', ' + (st.length ? 'stage at call time: ' + st.join(', ') : 'any stage') + '.'
     + (EMB.subject.type === 'topic' ? ' Zime has no tag for a topic in call data, so the counts cover only the deals whose calls were read.' : '')
     + (EMB.mode === 'document' && EMB.document && EMB.document.name ? ' Checked against ' + EMB.document.name + '.' : '');
 }
 
 /* Tabs come from the data: Deals, one tab per section, then the course tabs. */
-const FIXED = { watch: 'Watch', discovery: 'Discovery', path: '30 day path', practice: 'Practice', quiz: 'Quiz', ask: 'Ask', manager: 'Manager view', sources: 'Sources' };
+const FIXED = { watch: 'Watch', discovery: 'Discovery', path: '30-day path', practice: 'Practice', quiz: 'Quiz', ask: 'Ask', manager: 'Manager view', sources: 'Sources' };
 function tabs() {
   const doc = EMB.mode === 'document', skip = { watch: !list(EMB.clips).length, practice: !list(EMB.scenarios).length };
   return [{ key: 'deals', label: 'Deals', n: list(EMB.deals).length }].concat(
@@ -955,7 +1043,7 @@ const DRAW = {
       g.append(c);
     });
     v.append(g.children.length ? g : ZP.na());
-    if (bare) v.append(el('p', 'z-note', plural(bare, 'deal') + ' in this build had no quote on ' + (bare === 1 ? 'its' : 'their') + ' calls and ' + (bare === 1 ? 'is' : 'are') + ' not shown as a card.'));
+    if (bare) v.append(el('p', 'z-note', plural(bare, 'deal') + ' in this build had no quote on ' + (bare === 1 ? 'its' : 'their') + ' calls and ' + (bare === 1 ? 'is' : 'are') + ' not shown as ' + (bare === 1 ? 'a card.' : 'cards.')));
   },
   watch(v) {
     v.append(head('Watch'));
@@ -971,7 +1059,7 @@ const DRAW = {
     const setBar = () => { const p = pctOf(state, me); pct.textContent = p + '% of your path is complete' + (me && signed[me] ? '. Signed off by your manager.' : '.'); fill.style.width = p + '%'; };
     start.type = 'date'; start.id = 'start'; start.style.width = 'auto'; start.value = state.start; lab.htmlFor = 'start'; note.id = 'saved'; pct.setAttribute('aria-live', 'polite');
     start.onchange = () => { if (start.value) { state.start = start.value; save(); paint('path'); } };
-    bar.append(fill); ctl.append(lab, start, note); v.append(head('Your 30 day path'), ctl, pct, bar);
+    bar.append(fill); ctl.append(lab, start, note); v.append(head('Your 30-day path'), ctl, pct, bar);
     list(EMB.path).forEach((ph) => { v.append(head(ph.title)); list(ph.tasks).forEach((t) => {
       const id = t.id, row = el('div', 'task'), c = el('input'), body = el('div'), l = el('label', '', t.title);
       c.type = 'checkbox'; c.id = 'c-' + id; c.checked = isDone(state, id, me); c.disabled = !ready || id === 'qz' || id === 'so'; l.htmlFor = c.id;
@@ -1030,15 +1118,15 @@ const DRAW = {
     v.append(head('Team progress'), el('p', '', 'Visible to the page owner and editors. Sign off once you have heard a rep run the discovery questions and handle two objections.'), box);
     if (!db) { box.append(el('p', 'z-note', 'Team progress appears when reps open this page in Claude and are signed in.')); return; }
     if (!mgr) { box.append(el('p', 'z-note', 'Only the page owner and editors can see team progress.')); return; }
-    if (!team.length) { box.append(el('p', 'z-note', 'No rep has saved progress yet. Share the page and they will appear here.')); return; }
+    if (!team.length) { box.append(el('p', 'z-note', 'No rep has saved progress yet. Share the page, and reps will appear here.')); return; }
     Promise.resolve(user.profiles(team.map((r) => r.id))).then((ps) => {
       const w = el('div', 'scroll'), tb = el('table'), hr = el('tr'); box.textContent = '';
-      ['Rep', 'Progress', 'Quiz', 'Written answer', 'Assignments', 'Sign off'].forEach((h) => hr.append(el('th', '', h))); tb.append(hr);
+      ['Rep', 'Progress', 'Quiz', 'Written answer', 'Assignments', 'Sign-off'].forEach((h) => hr.append(el('th', '', h))); tb.append(hr);
       team.forEach((r) => { const d = r.d, tr = el('tr'), tries = list(d.tries), lt = tries[tries.length - 1], ac = el('td'), sc = el('td'), on = !!signed[r.id];
         tr.append(el('td', '', (ps[r.id] && ps[r.id].name) || 'Someone'), el('td', 'nw', pctOf(d, r.id) + '%'), el('td', 'nw', lt && Array.isArray(lt.a) ? score(lt.a) + ' of ' + QZ.length : 'Not taken'), el('td', '', lt ? String(lt.text || '') : ''));
         all.filter((t) => t.assignment).forEach((t) => { const u = d.links && d.links[t.id]; if (safe(u)) ac.append(out(t.title, u), el('br')); }); if (!ac.childNodes.length) ac.append(ZP.na()); tr.append(ac);
         if (on) sc.append(el('p', 'ok', 'Signed off'));
-        sc.append(btn(on ? 'Remove sign off' : 'Sign off', 'sm', () => { const ref = db.doc('signoffs/' + r.id); (on ? ref.delete() : ref.set({ at: new Date().toISOString() })).catch(() => { sc.append(el('p', 'z-note', 'Not saved. Try again.')); }); }));
+        sc.append(btn(on ? 'Remove sign-off' : 'Sign off', 'sm', () => { const ref = db.doc('signoffs/' + r.id); (on ? ref.delete() : ref.set({ at: new Date().toISOString() })).catch(() => { sc.append(el('p', 'z-note', 'Not saved. Try again.')); }); }));
         tr.append(sc); tb.append(tr); });
       w.append(tb); box.append(w);
     });
@@ -1094,7 +1182,7 @@ function blocks() {
   if (list(EMB.clips).length) { add('h2', 'Watch'); EMB.clips.forEach((c) => { add('h3', c.title); add('p', c.line); add('q', qLine(c.buyer), qUrl(c.buyer)); add('q', qLine(c.rep), qUrl(c.rep)); }); }
   add('h2', 'Discovery questions'); list(EMB.discovery).forEach((x) => add('li', x));
   add('h2', 'Coaching'); list(EMB.coach).forEach((q) => add('q', qLine(q), qUrl(q))); if (!list(EMB.coach).length) add('p', 'N/A');
-  add('h2', '30 day path'); list(EMB.path).forEach((ph) => { add('h3', ph.title); list(ph.tasks).forEach((t) => add('li', t.title + (t.day != null ? ' (day ' + t.day + ')' : '') + (t.hint ? ': ' + t.hint : ''), t.url)); });
+  add('h2', '30-day path'); list(EMB.path).forEach((ph) => { add('h3', ph.title); list(ph.tasks).forEach((t) => add('li', t.title + (t.day != null ? ' (day ' + t.day + ')' : '') + (t.hint ? ': ' + t.hint : ''), t.url)); });
   if (list(EMB.scenarios).length) { add('h2', 'Role plays'); EMB.scenarios.forEach((s) => { add('h3', s[1]); add('p', s[2]); list(s[3]).forEach((x) => add('li', 'Good looks like: ' + x)); list(s[4]).forEach((q) => add('q', qLine(q), qUrl(q))); }); }
   add('h2', 'Quiz'); list(EMB.quiz).forEach((q, i) => { add('h3', (i + 1) + '. ' + q[0]); q[1].forEach((o) => add('li', o)); }); add('p', EMB.quizPrompt);
   add('h2', 'Check before reps use this'); list(EMB.checks).forEach(([b, x]) => add('li', b + ' ' + x));

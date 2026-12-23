@@ -1,23 +1,23 @@
 ---
 name: competitive-learning-path
-description: "Builds a learning path (seller course) for one subject from Zime calls and deals, as a page in Claude: a competitor, one of your products, or a topic. It shows objections, what buyers say, where we win and where we lose with learning from wins and losses, call moments to watch, a 30 day path, role plays, a quiz and a manager view. It can also check a learning path document you already have against calls. Use for \"build my learning path for Gong\", \"learning path for our ZTNA product\", \"a course on handling security reviews\", \"check our enablement guide against calls\", or the refresh line copied from a learning path page."
+description: "Builds a learning path (seller course) for one subject from Zime calls and deals, as a page in Claude: a competitor, one of your products, or a topic. It shows objections, what buyers say, where we win and where we lose with learning from wins and losses, call moments to watch, a 30-day path, role plays, a quiz and a manager view. It can also check a learning path document you already have against calls. Use for \"build my learning path for Gong\", \"learning path for our ZTNA product\", \"a course on handling security reviews\", \"check our enablement guide against calls\", or the refresh line copied from a learning path page."
 license: MIT
 metadata:
   zime-skill-id: b2335d0f-37f3-4f03-8cd6-3129eb1251a6
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "12"
-  zime-marketplace-version: 0.1.87
+  zime-skill-version: "13"
+  zime-marketplace-version: 0.1.88
 ---
 
 # Competitive learning path
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `12` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `13` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
-A course built from what buyers and reps said on recorded calls, for one subject: a competitor, one of the company's products, or a topic. The seller is the user's company. The page has Deals, one tab per section (Objections, What buyers say, Where we win, Where we lose, plus the sections of the user's document in document mode), Watch, Discovery, 30 day path, Practice, Quiz, Ask, Manager view and Sources.
+A course built from what buyers and reps said on recorded calls, for one subject: a competitor, one of the company's products, or a topic. The seller is the user's company. The page has Deals, one tab per section (Objections, What buyers say, Where we win, Where we lose, plus the sections of the user's document in document mode), Watch, Discovery, 30-day path, Practice, Quiz, Ask, Manager view and Sources.
 
-`references/data-schema.md` is the data file. `references/example.json` is a made up sample that shows its shape. `assets/lms-template.html` is the page: do not restyle it or add sections.
+`references/data-schema.md` describes the data file. `references/example.json` is a made-up sample that shows its shape. `assets/lms-template.html` is the page: do not restyle it or add sections.
 
 ## The line this skill holds
 
@@ -67,7 +67,7 @@ Ask these in this order, one at a time, with click choices where there is a list
 6. **Cost.** State the counts (deals by outcome, calls) and the cost as "up to N credits" (`cost.credits` is the most the build can use; it often uses fewer), with the credits the user has (`cost.credits_available`, when it is not null), then wait for a clear yes. When `cost.credits_available` is lower than `cost.credits`, say both numbers and that the build cannot start, and do not ask for a yes: Zime refuses that build, and nothing is built or charged. When the answer gives no credit figure, state the counts and say the cost depends on the questions asked.
 7. **Build.**
 
-After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and with suggestions and none approved it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
+After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and when there are suggestions but none is approved, it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
 
 
 
@@ -122,7 +122,7 @@ Tell the user the scope in one line at the start. Send findings that change the 
 1. **Questions.** Run "Before a build" above. The subject type is asked with the subject. In document mode the document's own sections become the tabs.
 2. **Deals.** Work only from the deal list of the confirmed `artifact_build`. Copy each deal's `id`, `name`, `outcome`, `stage`, `close`, `owner` and `path` (as `url`). For a topic, where Zime returns no list, ask `ask_zime` which deals in the range had calls about the topic, with outcome, and build the list from that answer.
 3. **Calls.** Read the calls of those deals with `get_transcript`. These are customer calls: mark every quote from them `callType: external`. Ask `ask_zime` for internal or training calls on the subject: their quotes are `callType: internal` and go in `coach` only, never in a row.
-4. **Rows.** For each objection, buyer statement, win and loss, collect the buyer quotes from won deals and from lost deals as separate sides, and open deals only if the user picked Open. After each buyer quote take the rep turn that follows on the same call as `reply`. One speaker is on one side everywhere in the file.
+4. **Rows.** For each objection, buyer statement, win and loss, collect the buyer quotes from won deals and from lost deals as separate sides, and open deals only if the user picked Open. After each buyer quote take the rep turn that follows on the same call as `reply`. When you count how far the reps did what the row says, write `rep.followed` with the three counts and with `byState`, the deal ids behind each count (see `references/data-schema.md`). One speaker is on one side everywhere in the file.
 5. **Sections.** Objections, What buyers say (`buyers-say`), Where we win (`win`, rows with a won side) and Where we lose (`lose`, rows with a lost side) are always present; a section with nothing found keeps empty `rows`. In document mode keep the document's sections and lines first (`origin: doc`, `source: doc`, with `check`), add any of the four it lacks with `origin: calls`, and put call content that fits no document section in a new section with `origin: calls`. Add public pages only as `source: web` rows with their link.
 6. **Course.** `clips`: a buyer line and the rep reply from the same call. `coach`: internal quotes. `discovery`, `path` (a task that sends the rep to a call has the recording link with `?t=` in `url`), `scenarios`, `quiz` (right option in varied positions), `checks`.
 7. **Write the data file** following `references/data-schema.md`. Copy is short and plain, with no em or en dashes. Titles are plain labels of 1 to 6 words. Leave a field out when Zime does not have it. Put every doubt in `checks`.
