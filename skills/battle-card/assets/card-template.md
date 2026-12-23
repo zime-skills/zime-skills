@@ -22,7 +22,7 @@ Battle card HTML template. The file is inside the code fence below. Write it out
 /* SHARED:BEGIN v1 css */
 /* Shared page parts: the one theme, header, hero, tab bar, deal tiles, section heading, review bar, row table and dialogs
    of the three pages. A template adds only the classes of its own content, and takes every colour from the --z-* variables. */
-:root{color-scheme:light;--z-bg:#fff;--z-soft:#f9fafb;--z-line:#d1d5db;--z-ink:#161714;--z-body:#4b5563;--z-muted:#6b7280;--z-accent:#fe7f50;--z-win:#1f6b3a;--z-loss:#b91c1c}
+:root{color-scheme:light;--z-bg:#fff;--z-soft:#f9fafb;--z-line:#d1d5db;--z-ink:#161714;--z-body:#4b5563;--z-muted:#6b7280;--z-accent:#fe7f50;--z-win:#1f6b3a;--z-loss:#b91c1c;--z-rep:#2f7a78}
 *{box-sizing:border-box}
 body{margin:0;background:var(--z-bg);color:var(--z-ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}@media(max-width:700px){.wrap{padding:0 18px}}
@@ -40,7 +40,7 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-off
 #z-nav{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;color:#c3c6bb}@media(max-width:860px){#z-nav{flex-wrap:nowrap;overflow-x:auto}}
 .z-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;align-items:start;margin:0 0 16px}
 .z-stat{border:1px solid var(--z-line);border-left:3px solid var(--z-accent);border-radius:10px;padding:14px 16px}.z-stat.won{border-left-color:var(--z-win)}.z-stat.lost{border-left-color:var(--z-loss)}
-.z-stat .k{display:block;margin-bottom:6px;font-size:12px;color:var(--z-body)}.z-stat .z-num{height:auto;padding:0;border:0;border-radius:4px;background:none;font-size:18px;font-weight:700;line-height:1.3;color:var(--z-ink)}.z-stat .z-list{margin:10px 0 0;max-height:260px;overflow:auto}
+.z-stat .k{display:block;margin-bottom:6px;font-size:12px;color:var(--z-body)}.z-stat .z-num{height:auto;padding:0;border:0;border-radius:4px;background:none;font-size:18px;font-weight:700;line-height:1.3;color:var(--z-ink)}
 .z-prog{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 24px;padding:14px 20px;border:1px solid var(--z-line);border-radius:10px}.z-prog+.z-sh{margin-top:0}
 .z-prog .bar{flex:1;min-width:160px;height:6px;border-radius:99px;overflow:hidden;background:var(--z-line)}.z-prog .bar i{display:block;height:100%;background:var(--z-win)}
 .z-sh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:24px 0 10px}.z-sh:first-child{margin-top:0}.z-sh .z-cnt{margin-left:auto}
@@ -88,7 +88,9 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-more{display:block;border:0;background:none;padding:0;margin-top:4px;font:inherit;font-size:12px;color:var(--z-ink);text-decoration:underline;cursor:pointer}
 .z-q{margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--z-line)}.z-q p{color:var(--z-ink)}
 .z-by{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:12px;color:var(--z-muted)}.z-by a{color:var(--z-muted)}
-.z-ln{padding-left:10px;border-left:3px solid var(--z-accent)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}.z-lt .z-tag{margin-left:8px;vertical-align:1px;text-decoration:none}
+/* A suggestion is a small card: a colour border on the left, the action label, the text, the buttons. */
+.z-ln{padding:8px 10px 9px 11px;background:var(--z-bg);border:1px solid var(--z-line);border-left:3px solid var(--z-accent);border-radius:8px}.z-ln.rep{border-left-color:var(--z-rep)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}
+.z-la{display:block;margin:0 0 3px;font-size:10.5px;font-weight:700;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--z-accent) 62%,#000)}.z-ln.rep .z-la{color:var(--z-rep)}.z-ln.rej .z-la{color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}.z-lt .z-tag{margin-left:8px;vertical-align:1px;text-decoration:none}
 .z-rv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .z-ln textarea{display:block;width:100%;min-height:72px;box-sizing:border-box;padding:6px 8px;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit}
 .z-err{flex-basis:100%;font-size:12px;color:var(--z-loss)}
@@ -104,7 +106,8 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:20px 24px 14px;border-bottom:1px solid var(--z-line)}.z-dh>div{min-width:0}.z-dh h3{margin:0 0 8px}
 .z-x{flex:none;width:32px;height:32px;padding:0;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}.z-x:hover{background:var(--z-soft)}
 .z-db{flex:1;min-height:0;overflow-y:auto;padding:16px 24px 32px;font-size:13px}.z-db h4{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.4}.z-db h4 small{margin-left:8px;font-size:12px;font-weight:500;color:var(--z-muted)}
-.z-db .z-lh{display:block;margin:18px 0 6px}.z-db .z-list{margin:0;padding:10px 12px}.z-db .z-q{margin:0 0 14px}.z-db .z-note{margin:0 0 8px}
+.z-db .z-lh{display:block;margin:18px 0 6px}.z-db .z-list{margin:0;padding:10px 12px}.z-db .z-list li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.z-db .z-list small{margin-left:0}
+.z-fi{display:block;width:100%;min-height:34px;margin:0 0 10px;padding:0 10px;border:1px solid var(--z-line);border-radius:6px;background:var(--z-bg);color:var(--z-ink);font:inherit;font-size:13px}.z-db .z-more{margin-top:10px}.z-db .z-q{margin:0 0 14px}.z-db .z-note{margin:0 0 8px}
 .z-seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
 .z-seg button{min-height:28px;padding:0 10px;border:1px solid var(--z-line);border-radius:99px;background:var(--z-bg);color:var(--z-body);font:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer}
 .z-seg button:hover{background:var(--z-soft);color:var(--z-ink)}.z-seg button[aria-pressed=true]{background:var(--z-ink);border-color:var(--z-ink);color:var(--z-bg)}
@@ -167,7 +170,13 @@ const EMB = __CARD__;
      ZP.head({eyebrow, title, accent, sub})  the hero: eyebrow, heading with the state pill, and one line made of the
                                       version number and the sub parts. render() calls it.
      ZP.tabs([{key, label, n, tag}], show)   hash tabs. show(key) draws the tab. The tab stays in the link.
-     ZP.tiles()                       the deal count tiles: Deals, Won and Lost (TILES names them; TILE_WORD puts "deals" after the number)
+     ZP.tiles()                       the deal count tiles: Deals, Won and Lost (TILES names them; TILE_WORD puts "deals" after
+                                      the number). A tile's number opens its deals in the side panel
+     ZP.dealCount(n, word, title, ids)  a count that opens ZP.dealsPanel(title, ids). No deal list is drawn inside the page
+     ZP.dealsPanel(title, ids)        the side panel with a deal list: name (a link to Pipeline review), outcome, stage and
+                                      close date. 100 deals at a time with "Show more", and a name filter above 20 deals
+     ZP.actionLabel(line)             what approving the line does: "Add to battle card", "Ask reps to do this better"...
+                                      (ACT maps line.action). '' on a learning path, which has no review
      ZP.sectionHead(title, rows, tag) a section heading. With rows: "x of y reviewed" (a click shows only the rows that
                                       need review) and "Approve all". A learning path has no review, so no count
      ZP.reviewBar(rows)               "x of y suggestions reviewed", "Needs review (n)", "Approve all". '' when the
@@ -193,7 +202,8 @@ const EMB = __CARD__;
      ZP.review(line)                  one learning line with Approve, Reject, Edit, Undo (learning path: Edit only). An
                                       edited line carries a grey "Edited" tag (line.edited), never who or when
      ZP.learning(cell, lines, label)  row-level lines into a cell: a line with a side gets that side's label, the rest
-                                      go under label
+                                      go under label when one is given (the row grid gives none: the card's own
+                                      action label says what the line is)
      ZP.reviewAll(lines, decision)    one call for many lines, for "Approve all"
      ZP.lines(sections)               every learning line as {line, row, side}
      ZP.why()                         why review and the Zime buttons are off, or ''
@@ -202,6 +212,7 @@ const EMB = __CARD__;
      ZP.sideLabel(side)               "Learning from wins" | "Learning from losses" | "Learning from open deals"
      ZP.modal(build, wide)  ZP.closeModal()       the one dialog. wide: true for the wide box, 'dw' for the drawer
      ZP.redraw()                      draw the open tab again
+     ZP.reload()                      read ZP.data again after it was changed in place (deals, links), then draw the page
      ZP.dialogs                       {refresh, history, exportOpen, publish}
      ZP.err(e)  ZP.say(text, kind)    the message for a failed call; the status line (kind: ok | err)
      ZP.rowBlocks(sections)           export blocks for row sections, following the one export rule
@@ -515,15 +526,24 @@ const Z = {}, ZP = {};
     document.getElementById('z-sub').textContent = [v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).join(' \u00B7 ');
     since();
   };
-  const TILES = [['Deals', ''], ['Won', 'won'], ['Lost', 'lost']]; /* the tiles shown: [label, outcome]; '' counts every deal */
+  const TILES = [['Deals', '', 'Deals'], ['Won', 'won', 'Won deals'], ['Lost', 'lost', 'Lost deals']]; /* the tiles shown: [label, outcome, panel title]; '' counts every deal */
   const TILE_WORD = 'deal'; /* the word after the number ("22 deals"); '' shows the number alone */
   ZP.tiles = () => {
     const w = el('div', 'z-stats'), all = D.deals || [];
-    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); t.append(el('span', 'k', x[0]), ZP.num(ids.length, TILE_WORD, () => ZP.dealItems(ids))); w.append(t); });
+    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); t.append(el('span', 'k', x[0]), ZP.dealCount(ids.length, TILE_WORD, x[2], ids)); w.append(t); });
     return w;
   };
+  ZP.dealCount = (n, word, title, ids) => {
+    const t = plural(n, word); if (!n) return el('span', 'z-num', t);
+    const b = el('button', 'z-num', t); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); b.title = 'Open the deal list'; b.onclick = () => ZP.dealsPanel(title, ids); return b;
+  };
+  /* What approving a line does, from its action. A learning path has no review, so its lines carry no label. */
+  const ACT = { add: ['Add to ', 1], change: ['Change in ', 1], remove: ['Remove from ', 1], ask: ['Ask reps to do this better', 0], do: ['Ask reps to do this', 0], dont: ['Ask reps to avoid this', 0] };
+  const actOf = (g) => ACT[String((g && g.action) || '').toLowerCase().replace(/[^a-z]/g, '')];
+  ZP.actionLabel = (g) => { const a = reviews() && actOf(g); return a ? a[0] + (a[1] ? ZP.doc : '') : ''; };
   ZP.review = (g) => {
     const box = el('div'); box.dataset.id = g.id;
+    const label = () => { const t = ZP.actionLabel(g); return t ? el('span', 'z-la', t) : ''; };
     const send = async (change) => {
       box.querySelectorAll('button,textarea').forEach((b) => { b.disabled = true; });
       try { decided(await Z.review(Object.assign({ ids: [g.id] }, change))); draw(); live.forEach((f) => f()); } catch (e) { draw('Not saved. ' + ZP.err(e)); }
@@ -531,17 +551,17 @@ const Z = {}, ZP = {};
     const edit = () => {
       const t = el('textarea'), a = el('div', 'z-rv'); t.value = g.text; t.maxLength = 2000; t.setAttribute('aria-label', 'Edit this line');
       a.append(btn('Save', 'sm pri', () => { const v = t.value.trim(); if (v && v !== g.text) send({ text: v }); else draw(); }), btn('Cancel', 'sm', () => draw()));
-      box.textContent = ''; box.append(t, a); t.focus();
+      box.textContent = ''; box.append(label(), t, a); t.focus();
     };
     function draw(note) {
       const s = g.status || 'pending', p = el('p', 'z-lt'), a = el('div', 'z-rv'), why = ZP.why();
       const add = (label, fn) => { const b = btn(label, 'sm', fn); b.disabled = !!why; b.title = why; a.append(b); };
-      box.className = 'z-ln' + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : ''); box.textContent = '';
+      box.className = 'z-ln' + (ZP.actionLabel(g) && !actOf(g)[1] ? ' rep' : '') + (s === 'approved' ? ' ok' : s === 'rejected' ? ' rej' : ''); box.textContent = '';
       p.textContent = g.text; if (g.edited) p.append(el('span', 'z-tag', 'Edited'));
       if (D.kind !== 'learning_path') { if (s === 'pending') { add('Approve', () => send({ decision: 'approved' })); add('Reject', () => send({ decision: 'rejected' })); } else add('Undo', () => send({ decision: 'pending' })); }
       add('Edit', edit);
       if (note) a.append(el('span', 'z-err', note));
-      box.append(p, a);
+      box.append(label(), p, a);
     }
     box.zDraw = () => draw(); draw(); return box;
   };
@@ -607,7 +627,7 @@ const Z = {}, ZP = {};
       c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
       learn(c4, x.learning);
       if (!(x.learning || []).length && !last) c4.append(ZP.na());
-      if (last) ZP.learning(c4, r.learning, 'From all deals');
+      if (last) ZP.learning(c4, r.learning);
     });
     return e;
   };
@@ -636,6 +656,7 @@ const Z = {}, ZP = {};
     router = go; window.addEventListener('hashchange', go); go();
   };
   ZP.redraw = () => { if (router) router(); };
+  ZP.reload = () => { load(D); O.render(); };
 
   /* The one dialog */
   /* The dialog keeps the keyboard inside it and gives the focus back to the button that opened it. */
@@ -670,6 +691,25 @@ const Z = {}, ZP = {};
       w.append(el('span', 'z-lh', 'Rep reply'), el('p', '', rp.text), by); f.append(w);
     }
     return f;
+  };
+  /* A deal list in the side panel. Made for some 500 deals: 100 are drawn at a time, and a filter by name is there above 20. */
+  const STEP = 100;
+  ZP.dealsPanel = (title, ids) => {
+    const all = ZP.dealItems(ids);
+    ZP.modal((b) => {
+      const hd = el('div', 'z-dh'), tw = el('div'), h = el('h3', '', title || 'Deals'), close = el('button', 'z-x', '\u00D7'), body = el('div', 'z-db'), cnt = el('span', 'z-fol', plural(all.length, 'deal')), out = el('div');
+      let shown = STEP, find = null;
+      h.id = 'z-mh'; close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.onclick = ZP.closeModal;
+      tw.append(h, topRow(cnt)); hd.append(tw, close);
+      const draw = () => {
+        const q = find ? find.value.trim().toLowerCase() : '', hit = q ? all.filter((x) => String(x.t).toLowerCase().indexOf(q) >= 0) : all, rest = hit.length - shown;
+        cnt.textContent = q ? hit.length + ' of ' + plural(all.length, 'deal') : plural(all.length, 'deal'); out.textContent = '';
+        out.append(hit.length ? dealList(hit.slice(0, shown)) : el('p', 'z-note', all.length ? 'No deal matches this name.' : 'No deals.'));
+        if (rest > 0) { const m = el('button', 'z-more', 'Show ' + Math.min(STEP, rest) + ' more (' + rest + ' left)'); m.type = 'button'; m.onclick = () => { shown += STEP; draw(); const n = out.querySelector('.z-more') || close; n.focus(); }; out.append(m); }
+      };
+      if (all.length > 20) { find = el('input', 'z-fi'); find.type = 'search'; find.placeholder = 'Filter by deal name'; find.setAttribute('aria-label', 'Filter by deal name'); find.oninput = () => { shown = STEP; draw(); }; body.append(find); }
+      body.append(out); b.append(hd, body); draw();
+    }, 'dw');
   };
   ZP.panel = (r, side, state) => {
     const x = r[side] || {}, f = x.rep && x.rep.followed, split = splitOf(x), quotes = x.quotes || [];
@@ -849,9 +889,11 @@ const Z = {}, ZP = {};
 
   /* Export (D22): one list of blocks from the page, three writers. */
   const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'at ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
+  /* A learning line in an export: its status, what approving it does, the text, and "(edited)". */
+  ZP.exportLine = (g) => (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + (ZP.actionLabel(g) ? ZP.actionLabel(g) + ': ' : '') + g.text + (g.edited ? ' (edited)' : '');
   ZP.rowBlocks = (sections) => {
     const B = [], add = (k, t, url) => { if (t) B.push(safe(url) ? { k, t, url } : { k, t }); };
-    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + g.text + (g.edited ? ' (edited)' : ''))); };
+    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', ZP.exportLine(g))); };
     /* Row-level lines: a line with a side goes under that side's label, the rest under the given one. */
     const of = (g) => (SIDE[g.side] ? g.side : '');
     const rowLearn = (label, list) => { let run = []; (list || []).concat(null).forEach((g) => { if (run.length && (!g || of(g) !== of(run[0]))) { learn(of(run[0]) ? SIDE[of(run[0])][1] : label, run); run = []; } if (g) run.push(g); }); };
@@ -873,7 +915,7 @@ const Z = {}, ZP = {};
           if (!(x.learning || []).length && !(i === present.length - 1 && (r.learning || []).length)) add('p', SIDE[k][1] + ': N/A');
         });
         if (!present.length) { add('p', 'What customers say: N/A'); add('p', 'How reps respond: N/A'); if (!(r.learning || []).length) add('p', 'What Zime suggests: N/A'); }
-        rowLearn(present.length ? 'From all deals' : 'What Zime suggests', r.learning);
+        rowLearn(present.length ? '' : 'What Zime suggests', r.learning);
       });
     });
     return B;
@@ -1091,7 +1133,7 @@ function blocks() {
       if (r.ratings) { const a = r.ratings.ours || [], b = r.ratings.theirs || []; B.push({ k: 'table', head: [EMB.company || 'Us', comp()], rows: Array.from({ length: Math.max(a.length, b.length, 1) }, (x, i) => [a[i] || (i ? '' : 'N/A'), b[i] || (i ? '' : 'N/A')]) }); }
       if (r.text) B.push({ k: 'p', t: r.text });
       (r.links || []).forEach((l) => B.push({ k: 'li', t: l.label || 'Source', url: l.url }));
-      (r.learning || []).forEach((g) => B.push({ k: 'li', t: '[' + ZP.cap(g.status || 'pending') + '] ' + (ZP.sideLabel(g.side) ? ZP.sideLabel(g.side) + ': ' : '') + g.text + (g.edited ? ' (edited)' : '') }));
+      (r.learning || []).forEach((g) => B.push({ k: 'li', t: (ZP.sideLabel(g.side) ? ZP.sideLabel(g.side) + ': ' : '') + ZP.exportLine(g) }));
     });
   }));
   if (deals.length) B.push({ k: 'h2', t: 'Deals' }, { k: 'table', head: ['Deal', 'Outcome', 'Stage', 'Closed'], rows: deals.map((d) => [d.name, d.outcome, d.stage || '', ZP.fmtDate(d.close)]) });

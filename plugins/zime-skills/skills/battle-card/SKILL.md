@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "20"
-  zime-marketplace-version: 0.1.91
+  zime-skill-version: "21"
+  zime-marketplace-version: 0.1.92
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `20` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `21` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -188,7 +188,7 @@ document's own sections.
 - Review progress ("x of y suggestions reviewed", Needs review, Approve all)
 at the top of every tab.
 - Overview: three deal counts (Deals, Won, Lost), each opening its deal list
-with links to Pipeline review in Zime; "About
+in a side panel, with links to Pipeline review in Zime; "About
 &lt;competitor&gt;", tagged "Public web" only when it came from public pages
 (`profileSource` is `web`) and "From calls" when it was written from calls.
 - One table per block with four columns: the card line, What customers say,
@@ -198,7 +198,8 @@ summary of what customers said and of how reps responded (the first quote,
 cut short, when Zime gave no summary); three bars for how far reps followed
 the card line ("Followed", "Partially followed", "Not followed", each with
 its deal count); and the suggestions under "Learning from wins" or
-"Learning from losses". A click on a bar, or on the deal count, opens a side
+"Learning from losses", each a small card labelled with what approving it
+does ("Add to battle card" or "Ask reps to do this better"). A click on a bar, or on the deal count, opens a side
 panel for that row and outcome: the deals, each a link to its Pipeline
 review page in Zime, and every call quote with the rep reply under it. A
 bar's panel lists that state's own deals when the data says which they are;
