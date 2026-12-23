@@ -22,13 +22,13 @@ Product playbook HTML template. The file is inside the code fence below. Write i
 /* SHARED:BEGIN v1 css */
 /* Shared page parts: the one theme, header, hero, tab bar, deal tiles, section heading, review bar, row table and dialogs
    of the three pages. A template adds only the classes of its own content, and takes every colour from the --z-* variables. */
-:root{color-scheme:light;--z-bg:#fff;--z-soft:#f9fafb;--z-line:#d1d5db;--z-ink:#161714;--z-body:#4b5563;--z-muted:#6b7280;--z-accent:#fe7f50;--z-win:#1f6b3a;--z-loss:#b91c1c;--z-rep:#2f7a78}
+:root{color-scheme:light;--z-bg:#fff;--z-soft:#f9fafb;--z-line:#d1d5db;--z-ink:#161714;--z-body:#4b5563;--z-muted:#6b7280;--z-accent:#fe7f50;--z-win:#1f6b3a;--z-loss:#b91c1c;--z-rep:#2f7a78;--z-link:#1d4ed8;--z-part:#b45309}
 *{box-sizing:border-box}
 body{margin:0;background:var(--z-bg);color:var(--z-ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}@media(max-width:700px){.wrap{padding:0 18px}}
 main.wrap{min-width:0;padding-top:24px;padding-bottom:96px}
 main h2{margin:0;font-size:16px;font-weight:700;line-height:1.4}main h3{margin:0;font-size:14px;font-weight:600;line-height:1.4}
-main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-offset:2px}
+main p{margin:0;color:var(--z-body)}main a{color:var(--z-link);text-decoration:underline;text-underline-offset:2px}
 :focus-visible{outline:2px solid var(--z-accent);outline-offset:2px}
 .z-dark{background:#161714;color:#fff;font-family:"Instrument Sans",Inter,system-ui,sans-serif}
 .z-hero{padding-top:40px;padding-bottom:32px}
@@ -63,7 +63,7 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-off
 .z-banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:10px 14px;background:var(--z-soft);border:1px solid var(--z-line);border-radius:8px;font-size:13px;color:var(--z-ink)}
 .z-blk{background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;overflow:hidden;margin:0 0 20px}
 .z-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
-.z-hd{background:var(--z-soft);border-bottom:1px solid var(--z-line)}.z-hd span{padding:12px 20px;font-size:12px;font-weight:600;color:var(--z-ink)}.z-hd span+span{border-left:1px solid var(--z-line)}
+.z-hd{background:var(--z-soft);border-bottom:1px solid var(--z-line)}.z-hd .z-tag{padding:0 8px;margin-left:8px;vertical-align:middle;background:var(--z-bg)}.z-sub a{color:#fff;text-decoration:underline;text-underline-offset:2px}a.z-num{color:var(--z-link)}.z-qn{margin-left:2px}.z-hd span{padding:12px 20px;font-size:12px;font-weight:600;color:var(--z-ink)}.z-hd span+span{border-left:1px solid var(--z-line)}
 .z-row{border-bottom:1px solid var(--z-line)}.z-row:last-child{border-bottom:0}
 .z-c{min-width:0;padding:18px 20px;font-size:13px;line-height:20px;color:var(--z-body);overflow-wrap:anywhere}
 .z-c1{grid-column:1}.z-c2{grid-column:2}.z-c3{grid-column:3}.z-c4{grid-column:4}
@@ -73,8 +73,12 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-ink);text-underline-off
 .z-t{font-weight:600;color:var(--z-ink)}.z-fol{font-size:12px;color:var(--z-muted)}
 .z-fb{display:grid;gap:6px}.z-c p+.z-fb{margin-top:8px}.z-fb button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:0;padding:6px 10px;background:var(--z-soft);border:1px solid var(--z-line);border-left:3px solid color-mix(in srgb,var(--z-muted) 45%,var(--z-line));border-radius:8px;font:inherit;font-size:13px;line-height:20px;color:var(--z-muted);text-align:left;cursor:pointer}
 .z-fb button:hover{background:var(--z-bg);border-color:var(--z-ink);color:var(--z-ink)}
+.z-fb button[data-state=followed]{background:color-mix(in srgb,var(--z-win) 9%,var(--z-bg));border-color:color-mix(in srgb,var(--z-win) 35%,var(--z-bg));border-left-color:var(--z-win);color:var(--z-ink)}.z-fb button[data-state=followed] b{color:var(--z-win)}
+.z-fb button[data-state=partly]{background:color-mix(in srgb,var(--z-part) 9%,var(--z-bg));border-color:color-mix(in srgb,var(--z-part) 35%,var(--z-bg));border-left-color:var(--z-part);color:var(--z-ink)}.z-fb button[data-state=partly] b{color:var(--z-part)}
+.z-fb button[data-state=notFollowed]{background:color-mix(in srgb,var(--z-loss) 9%,var(--z-bg));border-color:color-mix(in srgb,var(--z-loss) 35%,var(--z-bg));border-left-color:var(--z-loss);color:var(--z-ink)}.z-fb button[data-state=notFollowed] b{color:var(--z-loss)}
+.z-fb button[data-state]:hover{border-color:var(--z-ink)}
 .z-fb b{flex:none;font-weight:600;color:var(--z-ink);white-space:nowrap;text-decoration:underline dotted;text-underline-offset:3px}
-.z-links{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px}.z-c a,.z-mbox a{color:var(--z-ink);text-underline-offset:2px}
+.z-links{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px}.z-c a,.z-mbox a{color:var(--z-link);text-decoration:underline;text-underline-offset:2px}
 .z-chip{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:600;line-height:1}
 .z-chip.won{background:color-mix(in srgb,var(--z-win) 14%,var(--z-bg));color:var(--z-win)}.z-chip.lost{background:color-mix(in srgb,var(--z-loss) 10%,var(--z-bg));color:var(--z-loss)}
 .z-chip.open{background:color-mix(in srgb,var(--z-accent) 16%,var(--z-bg));color:color-mix(in srgb,var(--z-accent) 62%,#000)}
@@ -87,7 +91,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-list{list-style:none;padding:8px 10px;background:var(--z-soft);border-radius:6px;font-size:12.5px}.z-list li+li{margin-top:4px}.z-list small{color:var(--z-muted);font-size:12px;margin-left:6px}
 .z-more{display:block;border:0;background:none;padding:0;margin-top:4px;font:inherit;font-size:12px;color:var(--z-ink);text-decoration:underline;cursor:pointer}
 .z-q{margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--z-line)}.z-q p{color:var(--z-ink)}
-.z-by{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:12px;color:var(--z-muted)}.z-by a{color:var(--z-muted)}
+.z-by{display:flex;gap:2px 8px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:12px;color:var(--z-muted)}.z-by a{color:var(--z-link)}
 /* A suggestion is a small card: a colour border on the left, the action label, the text, the buttons. */
 .z-ln{padding:8px 10px 9px 11px;background:var(--z-bg);border:1px solid var(--z-line);border-left:3px solid var(--z-accent);border-radius:8px}.z-ln.rep{border-left-color:var(--z-rep)}.z-ln.ok{border-left-color:var(--z-win)}.z-ln.rej{border-left-color:var(--z-muted)}
 .z-la{display:block;margin:0 0 3px;font-size:10.5px;font-weight:700;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--z-accent) 62%,#000)}.z-ln.rep .z-la{color:var(--z-rep)}.z-ln.rej .z-la{color:var(--z-muted)}.z-ln.rej .z-lt{color:var(--z-muted);text-decoration:line-through}.z-lt .z-tag{margin-left:8px;vertical-align:1px;text-decoration:none}
@@ -114,7 +118,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-rp{margin:8px 0 0 12px;padding:8px 10px;background:var(--z-soft);border-radius:6px}.z-rp .z-lh{margin:0 0 2px}.z-rp p{margin:0;color:var(--z-ink)}
 @media(max-width:600px){.z-mbox.dw{width:100%}}
 .z-df{margin-top:12px;padding:10px 12px;max-height:40vh;overflow:auto;background:var(--z-soft);border:1px solid var(--z-line);border-radius:6px;font-size:13px}.z-df ul{margin:4px 0 8px;padding-left:18px}.z-ch{margin:0 0 8px}.z-ch b{display:block}.z-ch p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--z-ink)}.z-ch .z-lh{display:inline-block;min-width:48px;margin-right:6px}
-@media(max-width:860px){.z-grid{display:block}.z-hd{display:none}.z-row{border-bottom:6px solid var(--z-soft)}.z-c{border-left:0;border-top:0;border-bottom:1px solid var(--z-line)}.z-c:last-child{border-bottom:0}
+@media(max-width:860px){.z-grid{display:block}.z-hd span+span{display:none}.z-row{border-bottom:6px solid var(--z-soft)}.z-c{border-left:0;border-top:0;border-bottom:1px solid var(--z-line)}.z-c:last-child{border-bottom:0}
 .z-c[data-l]::before{content:attr(data-l);display:block;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--z-muted)}
 .z-mr{height:auto;min-height:22px;flex-wrap:wrap;white-space:normal}.z-vrow{grid-template-columns:auto minmax(0,1fr)}.z-vrow .z-rv{grid-column:1/3;justify-content:flex-start}}
 @media(max-width:480px){.z-tools{display:grid;grid-template-columns:1fr 1fr;width:100%}}
@@ -229,7 +233,8 @@ const Z = {}, ZP = {};
   const DOC = { battle_card: 'battle card', playbook: 'playbook', learning_path: 'learning path' };
   const SIDES = ['won', 'lost', 'open'];
   const SIDE = { won: ['Won', 'Learning from wins'], lost: ['Lost', 'Learning from losses'], open: ['Open', 'Learning from open deals'] };
-  const SRC = { doc: 'Your document', calls: 'From calls', web: 'Public web' };
+  /* A row from calls carries no source tag: the column heading says it. */
+  const SRC = { doc: 'Your document', calls: '', web: 'Public web' };
   const CHECK = { confirmed: ['Confirmed by calls', 'ok'], missing: ['Missing from document', 'warn'], contradicted: ['Calls disagree', 'bad'], unused: ['Not heard on calls', ''] };
   const STATE = { published: 'Published', draft: 'Draft', generating: 'Building', archived: 'Archived' };
   const MSG = {
@@ -407,7 +412,7 @@ const Z = {}, ZP = {};
   ZP.na = () => el('span', 'z-na', 'N/A');
   ZP.chip = (side) => el('span', 'z-chip ' + side, SIDE[side][0]);
   ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
-  ZP.ts = (sec) => { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = String(sec % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s; };
+  ZP.ts = (sec) => Math.floor(sec / 60) + 'm ' + String(Math.floor(sec % 60)).padStart(2, '0') + 's';
   ZP.err = (e) => fail(e).message;
   ZP.say = (t, kind) => {
     let m = document.getElementById('z-msg');
@@ -424,7 +429,7 @@ const Z = {}, ZP = {};
   /* The label is the time of the quote and the link opens at that same second: a "t" already in the link is set to it. */
   /* The label is the time the quote starts. The link opens the call LEAD seconds earlier, on purpose, so the lead-in is heard: the same rule as Zime's own call links. */
   const LEAD = 5;
-  const callLink = (q) => { const u = String(q.callUrl), t = Math.max(0, q.sec - LEAD); return q.sec == null ? link('Open call', u) : link(ZP.ts(q.sec), /[?&]t=\d+/.test(u) ? u.replace(/([?&])t=\d+/, '$1t=' + t) : u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + t); };
+  const callLink = (q) => { const u = String(q.callUrl), t = Math.max(0, q.sec - LEAD); return q.sec == null ? link('Open call', u) : link('Evidence ' + ZP.ts(q.sec), /[?&]t=\d+/.test(u) ? u.replace(/([?&])t=\d+/, '$1t=' + t) : u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + t); };
   ZP.quote = (q, withChip) => {
     const f = el('figure', 'z-q'), by = el('div', 'z-by'), d = deals[q.dealId];
     if (withChip && d) by.append(ZP.chip(d.outcome));
@@ -521,22 +526,58 @@ const Z = {}, ZP = {};
     document.title = O.title(); document.getElementById('z-eb').textContent = H.eyebrow || ''; h1.textContent = '';
     if (i >= 0) h1.append(document.createTextNode(t.slice(0, i)), el('span', 'z-acc', H.accent), document.createTextNode(t.slice(i + H.accent.length))); else h1.textContent = t;
     if (v.state) h1.append(el('span', 'z-state ' + v.state, STATE[v.state] || v.state));
-    document.getElementById('z-sub').textContent = [v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).join(' \u00B7 ');
+    const sub = document.getElementById('z-sub'); sub.textContent = '';
+    /* A part is a text, or {text, label, url}: the text, then the label as a link. */
+    [v.number ? 'Version ' + v.number : ''].concat(H.sub || []).filter(Boolean).forEach((x, n) => { if (n) sub.append(' \u00B7 '); if (typeof x === 'string') sub.append(x); else sub.append(x.text || '', link(x.label, x.url)); });
     since();
   };
   const TILES = [['Deals', '', 'Deals'], ['Won', 'won', 'Won deals'], ['Lost', 'lost', 'Lost deals']]; /* the tiles shown: [label, outcome, panel title]; '' counts every deal */
   const TILE_WORD = 'deal'; /* the word after the number ("22 deals"); '' shows the number alone */
   ZP.tiles = () => {
     const w = el('div', 'z-stats'), all = D.deals || [];
-    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); t.append(el('span', 'k', x[0]), ZP.dealCount(ids.length, TILE_WORD, x[2], ids)); w.append(t); });
+    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); t.append(el('span', 'k', x[0]), ZP.dealCount(ids.length, TILE_WORD, x[2], ids, x[1])); w.append(t); });
     return w;
   };
-  ZP.dealCount = (n, word, title, ids) => {
+  /* Pipeline review with its filters in the link, the way Winbook builds it (/accounts/pipeline-review?filterValues=).
+     A short list of deals is named one by one. A list too long for a link can only be told as "this competitor, closed in
+     the card's dates", plus the stage categories when the data carries them (stageCategories.won / .lost). */
+  const REVIEW = '/accounts/pipeline-review', MAX_URL = 4000;
+  const origin = () => {
+    const b = String((D.links && D.links.base) || '').replace(/\/+$/, ''); if (safe(b)) return b;
+    const u = (D.deals || []).map((d) => d.url).find(safe); return u ? u.split('/').slice(0, 3).join('/') : '';
+  };
+  const reviewUrl = (filters) => origin() + REVIEW + '?filterValues=' + encodeURIComponent(JSON.stringify(filters)) + '&role=all_access';
+  const byCompetitor = (cats) => {
+    const s = D.subject || {}, c = D.closedDeals || {};
+    if (!origin() || s.type !== 'competitor' || !s.name || c.basis === 'open' || !c.closeFrom || !c.closeTo) return '';
+    /* No outcome asked: every closed category, when the data names them. */
+    const all = D.stageCategories || {}, use = cats || (all.won && all.lost ? all.won.concat(all.lost) : null);
+    const f = { competition_name: [s.name] }; if (use && use.length) f.deal_stage_category = use;
+    f.deal_close_date = { from: c.closeFrom, to: c.closeTo };
+    return reviewUrl(f);
+  };
+  /* The link that lists exactly these deals, or '' when no link can say that. */
+  ZP.reportUrl = (ids, outcome) => {
+    const found = (ids || []).map((id) => deals[id]).filter(Boolean);
+    if (!origin() || !found.length || found.length !== ids.length) return '';
+    /* Deal names repeat across years: the card's close dates keep a same-named older deal out of the list. */
+    const c = D.closedDeals || {}, named = { deal_name: [...new Set(found.map((d) => d.name))] };
+    if (c.basis !== 'open' && c.closeFrom && c.closeTo) named.deal_close_date = { from: c.closeFrom, to: c.closeTo };
+    const own = outcome ? (D.stageCategories || {})[outcome] : null; if (own && own.length) named.deal_stage_category = own;
+    const byName = reviewUrl(named);
+    if (byName.length <= MAX_URL) return byName;
+    if (found.length !== (D.deals || []).filter((d) => !outcome || d.outcome === outcome).length) return '';
+    const cats = outcome ? (D.stageCategories || {})[outcome] : null;
+    return outcome && !(cats && cats.length) ? '' : byCompetitor(cats);
+  };
+  const countLink = (t, url) => { const a = link(t, url); a.className = 'z-num'; a.title = 'Open in Pipeline review'; return a; };
+  ZP.dealCount = (n, word, title, ids, outcome) => {
     const t = plural(n, word); if (!n) return el('span', 'z-num', t);
+    const url = ZP.reportUrl(ids, outcome); if (url) return countLink(t, url);
     const b = el('button', 'z-num', t); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); b.title = 'Open the deal list'; b.onclick = () => ZP.dealsPanel(title, ids); return b;
   };
   /* What approving a line does, from its action. A learning path has no review, so its lines carry no label. */
-  const ACT = { add: ['Add to ', 1], change: ['Change in ', 1], remove: ['Remove from ', 1], ask: ['Ask reps to do this better', 0], do: ['Ask reps to do this', 0], dont: ['Ask reps to avoid this', 0] };
+  const ACT = { add: ['Add to your ', 1], change: ['Add to your ', 1], remove: ['Remove from your ', 1], ask: ['Ask reps to do this better', 0], do: ['Ask reps to do this', 0], dont: ['Ask reps to avoid this', 0] };
   const actOf = (g) => ACT[String((g && g.action) || '').toLowerCase().replace(/[^a-z]/g, '')];
   ZP.actionLabel = (g) => { const a = reviews() && actOf(g); return a ? a[0] + (a[1] ? ZP.doc : '') : ''; };
   ZP.review = (g) => {
@@ -580,8 +621,8 @@ const Z = {}, ZP = {};
   /* Row grid: column 1 spans the row, columns 2 to 4 get one cell per side, so every divider is one line.
      The Won, Lost or Open chip is drawn once per side, in column 2 with the deal count. Column 3 starts with its text
      and column 4 with its label. */
-  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
-  ZP.row = (r, cols) => {
+  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : D.kind === 'playbook' ? 'Add to your ' + ZP.doc : D.mode === 'document' ? 'Not in your ' + ZP.doc : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
+  ZP.row = (r, cols, tagged) => {
     const L = cols || ZP.cols([r]), present = sidesOf(r), e = el('div', 'z-grid z-row'); e.dataset.id = r.id;
     const cell = (col, i, side) => {
       const c = el('div', 'z-c z-c' + col + (i ? ' z-nx' : ''));
@@ -592,7 +633,8 @@ const Z = {}, ZP = {};
     const learn = (c, list) => (list || []).forEach((g) => c.append(ZP.review(g)));
     const c1 = cell(1, 0);
     /* One tag: the check tag says where the row comes from too. */
-    c1.append(topRow(r.check && CHECK[r.check] ? el('span', 'z-tag ' + CHECK[r.check][1], CHECK[r.check][0]) : el('span', 'z-tag', SRC[r.source] || r.source || '')));
+    const src = r.source in SRC ? SRC[r.source] : r.source, tag = r.check && CHECK[r.check] ? el('span', 'z-tag ' + CHECK[r.check][1], CHECK[r.check][0]) : !tagged && src ? el('span', 'z-tag', src) : null;
+    if (tag) c1.append(topRow(tag));
     c1.append(el('p', 'z-t', r.title || ''));
     if (r.text) c1.append(ZP.clamp(r.text));
     if ((r.links || []).some((l) => safe(l.url))) { const d = el('div', 'z-links'); r.links.filter((l) => safe(l.url)).forEach((l) => d.append(link(l.label || l.url.split('/')[2], l.url))); c1.append(d); }
@@ -606,12 +648,15 @@ const Z = {}, ZP = {};
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), c4 = cell(4, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
       /* The deal count opens the evidence panel with every deal and quote of the side. */
-      const n = x.deals || 0, count = el(n ? 'button' : 'span', 'z-num', plural(n, 'deal'));
-      if (n) { count.type = 'button'; count.dataset.state = 'all'; count.setAttribute('aria-haspopup', 'dialog'); count.title = 'Open the deals and evidence'; count.onclick = () => ZP.panel(r, k, 'all'); }
-      c2.append(topRow(ZP.chip(k), count));
+      /* The deal count opens Pipeline review on those deals; the quote count opens the evidence panel. */
+      const n = x.deals || 0, url = n && (x.dealIds || []).length === n ? ZP.reportUrl(x.dealIds, k) : '', quoted = (x.quotes || []).length;
+      const open = (label, cls) => { const q = el('button', 'z-num' + cls, label); q.type = 'button'; q.dataset.state = 'all'; q.setAttribute('aria-haspopup', 'dialog'); q.title = 'Open the deals and evidence'; q.onclick = () => ZP.panel(r, k, 'all'); return q; };
+      const count = url ? countLink(plural(n, 'deal'), url) : n ? open(plural(n, 'deal'), '') : el('span', 'z-num', plural(n, 'deal'));
+      c2.append(topRow(ZP.chip(k), count, url && quoted ? open(plural(x.quoteTotal || quoted, 'quote'), ' z-qn') : ''));
       /* Columns 2 and 3 show the summary. With no summary text, the first quote stands in, cut short. */
       c2.append(x.say ? ZP.clamp(x.say) : cust.length ? el('p', '', '"' + cut(cust[0].text, 160) + '"') : ZP.na());
-      c3.append(x.rep && x.rep.text ? ZP.clamp(x.rep.text) : reps.length ? el('p', '', '"' + cut(reps[0].text, 160) + '"') : ZP.na());
+      /* Column 3 is the rep's answer in full, with the speaker's name; N/A when no rep reply was read. */
+      c3.append(x.rep && x.rep.text ? ZP.clamp(x.rep.text) : reps.length && reps[0].text ? ZP.clamp((reps[0].speaker || REP) + ': "' + reps[0].text + '"') : ZP.na());
       /* Three bars, zeros included. Each opens the evidence panel on its state. */
       if (f) {
         const fb = el('div', 'z-fb');
@@ -629,9 +674,13 @@ const Z = {}, ZP = {};
     });
     return e;
   };
+  /* The source label every row shares, or ''. It then stands once, in the table heading. */
+  const oneSource = (rows) => (rows.length && rows.every((r) => r.source === rows[0].source) ? SRC[rows[0].source] || '' : '');
+  ZP.oneSource = oneSource;
   ZP.rowGrid = (rows, cols) => {
     const L = cols || ZP.cols(rows), b = el('div', 'z-blk'), hd = el('div', 'z-grid z-hd');
-    L.forEach((x) => hd.append(el('span', '', x))); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L))); return b;
+    const one = oneSource(rows);
+    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one))); return b;
   };
 
   /* Tabs: the open tab is the link hash, so a reload keeps it. */
@@ -706,6 +755,8 @@ const Z = {}, ZP = {};
         if (rest > 0) { const m = el('button', 'z-more', 'Show ' + Math.min(STEP, rest) + ' more (' + rest + ' left)'); m.type = 'button'; m.onclick = () => { shown += STEP; draw(); const n = out.querySelector('.z-more') || close; n.focus(); }; out.append(m); }
       };
       if (all.length > 20) { find = el('input', 'z-fi'); find.type = 'search'; find.placeholder = 'Filter by deal name'; find.setAttribute('aria-label', 'Filter by deal name'); find.oninput = () => { shown = STEP; draw(); }; body.append(find); }
+      const whole = byCompetitor();
+      if (whole) { const p = el('p', 'z-note'); p.append(link('Open all ' + D.subject.name + ' deals in Pipeline review', whole), ' (not filtered by outcome).'); body.prepend(p); }
       body.append(out); b.append(hd, body); draw();
     }, 'dw');
   };
@@ -886,7 +937,7 @@ const Z = {}, ZP = {};
   }
 
   /* Export (D22): one list of blocks from the page, three writers. */
-  const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'at ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
+  const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'Evidence ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
   /* A learning line in an export: its status, what approving it does, the text, and "(edited)". */
   ZP.exportLine = (g) => (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + (ZP.actionLabel(g) ? ZP.actionLabel(g) + ': ' : '') + g.text + (g.edited ? ' (edited)' : '');
   ZP.rowBlocks = (sections) => {
@@ -896,10 +947,11 @@ const Z = {}, ZP = {};
     const of = (g) => (SIDE[g.side] ? g.side : '');
     const rowLearn = (label, list) => { let run = []; (list || []).concat(null).forEach((g) => { if (run.length && (!g || of(g) !== of(run[0]))) { learn(of(run[0]) ? SIDE[of(run[0])][1] : label, run); run = []; } if (g) run.push(g); }); };
     sections.forEach((s) => {
-      add('h2', s.title || s.tab);
+      const one = oneSource(s.rows);
+      add('h2', (s.title || s.tab) + (one ? ' [' + one + ']' : ''));
       s.rows.forEach((r) => {
-        const present = sidesOf(r);
-        add('h3', r.title + ' [' + [SRC[r.source], r.check && CHECK[r.check] && CHECK[r.check][0]].filter(Boolean).join(', ') + ']'); add('p', r.text);
+        const present = sidesOf(r), tags = [one ? '' : SRC[r.source], r.check && CHECK[r.check] && CHECK[r.check][0]].filter(Boolean).join(', ');
+        add('h3', r.title + (tags ? ' [' + tags + ']' : '')); add('p', r.text);
         (r.links || []).forEach((l) => add('li', l.label || l.url, l.url));
         present.forEach((k, i) => {
           const x = r[k], cust = custOf(x), reps = repsOf(x);
@@ -1033,7 +1085,7 @@ const Z = {}, ZP = {};
 /* The playbook page. P is the data on screen: ZP swaps its contents in place for a version view, a restore or a refresh. */
 const P = __DATA__;
 const $ = (s) => document.querySelector(s), el = ZP.el, plural = ZP.plural, SRC = ZP.SRC;
-const CHECK_HEAD = { missing: 'Add: calls show it, the document does not', contradicted: 'Change: calls disagree with the document', unused: 'Review: in the document, not heard on calls' };
+const CHECK_HEAD = { missing: 'Add to your playbook: calls show it, the document does not', contradicted: 'Add to your playbook: calls disagree with the document', unused: 'Review: in the document, not heard on calls' };
 const short = (n) => String(n || '').replace(/^\s*\d+\s*[.):-]\s*/, '').replace(/\s*\(.*\)\s*$/, '').trim() || String(n || '');
 const withDoc = () => P.mode === 'document';
 const stageLabel = () => (P.stage && (P.stage.label || short(P.stage.name))) || '';
@@ -1061,7 +1113,7 @@ function table(rows) {
 const box = (label, items, text) => { const d = el('div', 'take'); d.append(el('span', 'lb', label)); if (text) d.append(el('p', '', text)); if ((items || []).length) { const ul = el('ul'); items.forEach((x) => ul.append(el('li', '', x))); d.append(ul); } return d; };
 function sectionView(s) {
   const f = document.createDocumentFragment();
-  f.append(ZP.sectionHead(s.title || s.tab, s.rows, withDoc() && s.origin === 'calls' ? 'From calls' : ''), (s.takeaways || []).length ? box('Key points', s.takeaways) : '', ZP.needsNote(), table(s.rows));
+  f.append(ZP.sectionHead(s.title || s.tab, s.rows), (s.takeaways || []).length ? box('Key points', s.takeaways) : '', ZP.needsNote(), table(s.rows));
   return f;
 }
 const firstLine = (r) => { const x = ZP.lines([{ rows: [r] }])[0]; return x ? el('p', '', x.line.text) : ''; };
@@ -1071,7 +1123,7 @@ function overview() {
   f.append(ZP.tiles(), ZP.reviewBar());
   if (br) { f.append(ZP.sectionHead('The ' + stageLabel() + ' stage in short')); [['Goal of this stage', null, br.goal], ['Who joins from the buyer', br.joins], ['What must be true to move on', br.exit], ['Next step to ask for', null, br.nextStep]].forEach((x) => { if ((x[1] || []).length || x[2]) f.append(box(x[0], x[1], x[2])); }); }
   if (P.summary || (ab && ab.text)) { f.append(ZP.sectionHead('Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = box('About ' + P.subject.name, null, ab.text); d.append(links(ab.links)); f.append(d); } }
-  if (ch.length) { const p = el('div', 'z-note'); p.append(ZP.num(ch.length, 'line', '#changes'), ' to add or change in your document.'); f.append(p); }
+  if (ch.length) { const p = el('div', 'z-note'); p.append(ZP.num(ch.length, 'line', '#changes'), ' to add to your playbook.'); f.append(p); }
   const top = allRows().filter((x) => dealIds(x.r).length && firstLine(x.r)).sort((a, b) => dealIds(b.r).length - dealIds(a.r).length).slice(0, 5);
   if (top.length) f.append(ZP.sectionHead('Top lines'), topList(top, (x, r) => r.append(ZP.dealCount(dealIds(x.r).length, 'deal', x.r.title, dealIds(x.r)))));
   return f;
@@ -1096,9 +1148,9 @@ function sources() {
   const plain = (h, items) => { if (!(items || []).length) return; const q = el('ul', 'list'); items.forEach((c) => { const li = el('li'); li.append(el('span', '', c)); q.append(li); }); f.append(ZP.sectionHead(h), q); };
   f.append(ZP.sectionHead('Where each line comes from'));
   if (P.stage) add('Deal stage', 'Only calls held while the deal was in this stage, as named in your CRM.', P.stage.name);
-  if (withDoc()) add(SRC.doc, 'Lines copied word for word from your document. Sections tagged "From calls" are not in it.', P.document && P.document.name);
+  if (withDoc()) add(SRC.doc, 'Lines copied word for word from your document. Everything else comes from calls or public pages.', P.document && P.document.name);
   else add('Structure', 'No document was given, so the default playbook sections were used.', '');
-  add(SRC.calls, 'What customers and reps said on recorded calls where this product came up, from Zime.', dates());
+  add('Your calls', 'What customers and reps said on recorded calls where this product came up, from Zime.', dates());
   if ((fl.outcomes || []).length) add('Deals used', 'The deals picked for this build: ' + fl.outcomes.join(', ').replace(/, ([^,]*)$/, ' and $1') + ' deals, ' + ((fl.stages || []).length ? 'in ' + fl.stages.map(short).join(', ') : 'any stage') + '.', '');
   add(SRC.web, 'Public pages, each with its link.', 'Read ' + ZP.fmtDate(P.builtAt)); f.append(ul);
   const l = []; allRows().forEach((x) => (x.r.links || []).forEach((y) => { if (ZP.safe(y.url) && !l.some((z) => z.url === y.url)) l.push(y); }));
@@ -1112,9 +1164,9 @@ function show(key) {
 }
 function render() {
   ZP.head({ eyebrow: 'Playbook \u00B7 ' + P.company, title: title(), sub: [dates(), withDoc() && P.document ? 'Checked against ' + P.document.name : '', 'Built ' + ZP.fmtDate(P.builtAt)] });
-  const tabs = [{ key: 'overview', label: 'Overview' }].concat(P.sections.map((s) => ({ key: s.key, label: s.tab || s.title, n: s.rows.length, tag: withDoc() && s.origin === 'calls' ? 'From calls' : '' })));
+  const tabs = [{ key: 'overview', label: 'Overview' }].concat(P.sections.map((s) => ({ key: s.key, label: s.tab || s.title, n: s.rows.length })));
   if (byStage().length) tabs.push({ key: 'stages', label: 'By stage' });
-  if (changes().length) tabs.push({ key: 'changes', label: 'Add or change', n: changes().length });
+  if (changes().length) tabs.push({ key: 'changes', label: 'Add to your playbook', n: changes().length });
   tabs.push({ key: 'sources', label: 'Sources' });
   ZP.tabs(tabs, show);
 }
@@ -1127,7 +1179,7 @@ function blocks() {
   if (P.summary || (ab && ab.text)) { B.push({ k: 'h2', t: 'Summary' }); [P.summary, ab && ab.text].filter(Boolean).forEach((t) => B.push({ k: 'p', t })); ((ab && ab.links) || []).forEach((l) => B.push({ k: 'li', t: l.label || l.url, url: l.url })); }
   if (br.goal) { B.push({ k: 'h2', t: 'The ' + stageLabel() + ' stage in short' }); [['Goal', br.goal], ['Who joins from the buyer', (br.joins || []).join(', ')], ['What must be true to move on', (br.exit || []).join('; ')], ['Next step to ask for', br.nextStep]].forEach((x) => { if (x[1]) B.push({ k: 'p', t: x[0] + ': ' + x[1] }); }); }
   P.sections.forEach((s) => {
-    B.push({ k: 'h2', t: (s.title || s.tab) + (withDoc() && s.origin === 'calls' ? ' [From calls]' : '') }); if ((s.takeaways || []).length) B.push({ k: 'p', t: 'Key points' }); (s.takeaways || []).forEach((t) => B.push({ k: 'li', t }));
+    B.push({ k: 'h2', t: s.title || s.tab }); if ((s.takeaways || []).length) B.push({ k: 'p', t: 'Key points' }); (s.takeaways || []).forEach((t) => B.push({ k: 'li', t }));
     if (!s.rows.length) B.push({ k: 'p', t: 'N/A' });
     s.rows.forEach((r) => { const b = ZP.rowBlocks([{ rows: [r] }]); if (r.publicNote) b.splice(r.text ? 2 : 1, 0, { k: 'p', t: 'Public pages say: ' + r.publicNote }); b.forEach((x) => B.push(x)); });
   });

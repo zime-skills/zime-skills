@@ -306,6 +306,15 @@ def check_model(d, err, warn, strict=True):
     for path, v in list(_strings(sections, "sections")) + list(_strings(d.get("deals") or [], "deals")):  # 7
         if Z_PLACEHOLDER.fullmatch(v):
             soft.append("%s holds the placeholder %r: leave it empty" % (path, v.strip()))
+    for s in sections:  # 13: a suggestion must be an action for reps, not the quote again
+        for r in s.get("rows") or []:
+            for holder in [r] + [r.get(k) or {} for k in Z_SIDES]:
+                quoted = [set(_norm(q.get("text", "")).split()) for q in holder.get("quotes") or [] if isinstance(q, dict)]
+                for g in holder.get("learning") or []:
+                    words = set(_norm(g.get("text", "")).split()) if isinstance(g, dict) else set()
+                    if len(words) >= 4 and any(words <= q for q in quoted):
+                        msg = "%s / %s: learning line %r only repeats its quote. Write what the rep should do" % (s.get("key"), r.get("title"), g.get("id"))
+                        (err if strict else soft).append(msg)
     if rows > 500 and not server:
         err.append("%d rows. Zime saves at most 500 rows in one page: merge rows that say the same thing" % rows)
     if cust_sides and no_reply * 2 > cust_sides:  # 9
@@ -336,6 +345,28 @@ def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     safe_title = title.replace("&", "&amp;").replace("<", "&lt;")
     # The data goes in last, so a token inside the data's own text is never replaced.
     return template.replace(title_token, safe_title).replace(data_token, data)
+
+
+def carry_ids(d, prev):
+    """Give a row the id it had in the last build when the title and section match, so approvals and version compare carry over.
+    Learning line ids start with their row id, so they are renamed with it. Only ids change: no text or decision is copied."""
+    old = {}
+    for s in prev.get("sections") or []:
+        for r in s.get("rows") or []:
+            old[(s.get("key"), _norm(r.get("title", "")))] = r.get("id")
+    taken = set()
+    for s in d.get("sections") or []:
+        for r in s.get("rows") or []:
+            new_id, old_id = r.get("id"), old.get((s.get("key"), _norm(r.get("title", ""))))
+            if not old_id or old_id in taken or old_id == new_id:
+                continue
+            taken.add(old_id)
+            r["id"] = old_id
+            for holder in [r] + [r.get(k) or {} for k in Z_SIDES]:
+                for g in holder.get("learning") or []:
+                    if isinstance(g, dict) and str(g.get("id", "")).startswith(str(new_id) + ":"):
+                        g["id"] = str(old_id) + str(g["id"])[len(str(new_id)):]
+    return d
 
 
 def diff_prev(d, prev):
@@ -424,6 +455,59 @@ def texts(d):
                 yield "%s %s rep.text" % (where, k), (x.get("rep") or {}).get("text"), False
                 for g in x.get("learning") or []:
                     yield "%s %s learning" % (where, k), g.get("text"), False
+
+
+STOP = set("about after again also asked asks before being between both came come does each every from have heard here into "
+           "lost more most name named only open other over same say says side sides some than that their them then there "
+           "these they this those when where which while will with without won deal deals call calls buyer buyers "
+           "customer customers rep reps team teams".split())
+
+
+def _stems(text):
+    """The words of a text that carry meaning, cut to five letters so 'price' meets 'pricing'."""
+    return {w[:5] for w in _norm(text).split() if len(w) > 3 and w not in STOP}
+
+
+def _row_text(r):
+    out = [r.get("title"), r.get("text"), r.get("publicNote")] + [g.get("text") for g in r.get("learning") or []]
+    for k in Z_SIDES:
+        x = r.get(k) or {}
+        out += [x.get("say"), (x.get("rep") or {}).get("text")] + [g.get("text") for g in x.get("learning") or []]
+        for q in x.get("quotes") or []:
+            out += [q.get("text"), (q.get("reply") or {}).get("text")]
+    return " ".join(str(v) for v in out if v)
+
+
+def check_trace(d, err, warn):
+    """Every key point and the summary rest on rows: a competitor named there is in a row, and most words are too."""
+    every = [r for s in d["sections"] for r in s.get("rows") or []]
+    sets = [("%s key points" % s.get("key"), t, s.get("rows") or []) for s in d["sections"] for t in s.get("takeaways") or []]
+    sets += [("summary", t, every) for t in re.split(r"(?<=[.!?])\s+", str(d.get("summary") or "")) if t.strip()]
+    for where, line, rows in sets:
+        have = " ".join(_row_text(r) for r in rows)
+        for name in d.get("competitors") or []:
+            if isinstance(name, str) and _norm(name) in _norm(line) and _norm(name) not in _norm(have):
+                err.append("%s: '%s' names %s, but no row there does. Write key points and the summary from rows only" % (where, line, name))
+        words = _stems(line)
+        if words and len(words & _stems(have)) * 2 < len(words):
+            warn.append("%s: '%s' is mostly not in the rows behind it. Rewrite it from a row, or drop it" % (where, line))
+
+
+def check_depth(d, warn):
+    """Evidence that is there but not written up: the page would then show raw quote fragments and no followed bars."""
+    for s in d["sections"]:
+        for r in s.get("rows") or []:
+            for k in Z_SIDES:
+                x = r.get(k) or {}
+                quotes = x.get("quotes") or []
+                rep = x.get("rep") or {}
+                replied = any((q.get("reply") or {}).get("text") or q.get("role") == "rep" for q in quotes)
+                missing = [n for n, gap in (("say", quotes and not str(x.get("say", "")).strip()),
+                                            ("rep.text", replied and not str(rep.get("text", "")).strip()),
+                                            ("rep.followed", any((q.get("reply") or {}).get("text") for q in quotes) and not rep.get("followed"))) if gap]
+                if missing:
+                    warn.append("%s / %s, %s side: the calls give evidence but %s is empty. Write it from the quotes shown"
+                                % (s.get("key"), r.get("title"), k, ", ".join(missing)))
 
 
 def check_playbook(d, err):
@@ -551,6 +635,8 @@ def main(src, out, prev=None):
     d["kind"] = "playbook"
     d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
     err, warn = [], []
+    if prev:
+        d = carry_ids(d, read_json(prev))
     if not isinstance(d.get("deals"), list):
         err.append("deals must be the deal list that artifact_build returned: [{id, name, outcome, url, stage, close}], not counts")
         d["deals"] = []
@@ -558,6 +644,8 @@ def main(src, out, prev=None):
     if not isinstance(d.get("sections"), list) or not d["sections"]:
         stop(err or ["sections must be a list with at least one section"])
     check_playbook(d, err)
+    check_trace(d, err, warn)
+    check_depth(d, warn)
     if err:
         stop(err)
     lab = (d.get("stage") or {}).get("label")

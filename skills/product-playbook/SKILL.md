@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "26"
-  zime-marketplace-version: 0.1.94
+  zime-skill-version: "27"
+  zime-marketplace-version: 0.1.95
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `26` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `27` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -142,7 +142,7 @@ Follow "Before a build", with these points:
 
 ### Step 2: the base
 
-- **Document mode.** Split the document into lines: one claim, question, objection or proof point each, in its own words. Keep every section of the document, with its own title and order (`origin: "doc"`), using a key of `references/default-structure.md` when a section matches one. Then add every default section the document lacks, and a section for call content that fits none (`origin: "calls"`): the page tags these "From calls".
+- **Document mode.** Split the document into lines: one claim, question, objection or proof point each, in its own words. Keep every section of the document, with its own title and order (`origin: "doc"`), using a key of `references/default-structure.md` when a section matches one. Then add every default section the document lacks, and a section for call content that fits none (`origin: "calls"`). The page puts no source tag on them.
 - **Build from calls.** Use the sections of `references/default-structure.md` as they are. Set `mode` to `default`.
 
 ### Step 3: call evidence
@@ -153,6 +153,7 @@ Depth matters more than speed: a thin playbook is a failed run. Collect by the e
 - **Match every quote to the deal list.** Drop a quote whose deal is not on it. Its side is the deal's outcome on that list.
 - **Rep replies.** For each customer quote kept, read that call with `get_transcript` and take the rep turn that follows as `reply` (`text`, `speaker`, `sec`). Take `sec`, the speaker names and the call link from the transcript and the deal list, not from the Ask Zime summary. When Ask Zime only described what reps did, put that one sentence in `rep.text`. When you count how far the reps did what the row says, write `rep.followed` with the three counts and with `byState`, the deal ids behind each count (see `references/data-schema.md`).
 - **Won and lost apart.** Up to 10 quotes per side, most telling first. If no answer names a lost deal though the list has some, ask once: "On these lost deals: &lt;names&gt;, what did the buyer say about &lt;product&gt; on the last calls?"
+- **Verbatim pass.** An Ask Zime answer often paraphrases. Never drop a point for that reason alone: open the call it names with `get_transcript`, find the exact words and quote them. Do this for every point of an answer before you call a section thin, and read at least one call of every deal the answers name, lost deals first. A quote is a whole sentence: never cut it where the transcript only breaks a line.
 - **Stage on every quote**, spelled as in `stages`. Process rows are one per stage, in pipeline order.
 - **One-stage playbook.** Limit every question to calls held while the deal was in that stage (for a stage before any deal exists, such as MQL: "first calls with leads that had no deal yet or were in &lt;stage&gt;"). Also ask what reps tried to get done, which buyer roles joined, and what differed on deals that moved on against deals that stalled. Use the answers for `stage.brief`. Never fill a stage playbook with quotes from other stages.
 - **Second pass** for every section under 4 points: ask again with the same deals and dates, naming the deals the first answer did not use. Never widen the dates or outcomes. Say in `checks` which sections stayed thin.
@@ -172,16 +173,16 @@ Write the rows as `references/data-schema.md` says. Read `references/example.jso
 
 
 - **Title:** the point in five words or fewer, no colon.
-- **Each side** (`open` only when the user picked Open): `deals`, `dealIds`, the quotes, `say` and `rep.text` when they add to the quotes.
+- **Each side** (`open` only when the user picked Open): `deals`, `dealIds`, the quotes, `say` on every side with a quote (one sentence that sums up what customers said), `rep.text` on every side where a rep replied, and `rep.followed` with `byState` on every side with a rep reply. Without them the page shows raw quote fragments and no followed bars.
 - **Learning.** Every side with evidence gets at least one line: a won side says what to repeat (`Do`), a lost side what to change or ask (`Change`, `Ask`). One sentence of 20 words or fewer, starting with a verb. In document mode a `missing` row needs an `Add` line and a `contradicted` row a `Change` line.
 - A document line no call touched, and a public row, have no sides. Set `keep: true` on a document line that should stay as it is.
-- **Per section:** `takeaways`, 2 to 3 points of 12 words or fewer (needed from 2 rows up). Aim for 3 to 5 rows, the points heard on the most deals. A section with no evidence keeps `rows: []` and is named in `checks`.
+- **Per section:** `takeaways`, 2 to 3 points of 12 words or fewer (needed from 2 rows up). Aim for 3 to 5 rows, the points heard on the most deals. A section with no evidence keeps `rows: []` and is named in `checks`. Every key point and every sentence of the summary must come from a row on the page (the summary from any row, a key point from a row of its section): name no competitor, feature or number that no row holds. The script stops on a competitor no row names and warns on the rest.
 - **Public pages, on every run:** the company's own product, pricing and customer story pages; review and analyst pages that name the product; the public pages of each competitor buyers named. A `source: web` row for a point the calls did not raise; `publicNote` (with the page in `links`) on a row a page speaks to; `product.about` from the company's product page. Our words, at most one short quote per page. A review-site complaint is a public objection, never proof of what our buyers said. No page or no web search tool: say so in `checks`.
 - **Page level:** `calls`, `competitors` (most frequent first), `summary` (two sentences of 25 words or fewer, only from rows in the page), `asked` (every Ask Zime question exactly as sent), `checks`.
 
 ### Step 5: build and publish
 
-1. Write `playbook.json` and run the build script (see "Get the files"). It stops on every broken rule and says what to fix. Fix the data, never the script, and run it again.
+1. Write `playbook.json` and run the build script (see "Get the files"). It stops on every broken rule and says what to fix. Fix the data, never the script, and run it again. Also fix every "Read again" line it prints, unless the calls hold nothing to fill it with: then name it in `checks`.
 2. Publish `out.html` with the artifact tool: title "&lt;product&gt; playbook", or "&lt;product&gt; &lt;stage label&gt; playbook" for one stage, icon `book`. First search the user's artifacts for that exact title and republish to it when it exists, so the link stays.
 3. Declare the page's capabilities after every publish, in one call (it replaces the whole set):
  `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
