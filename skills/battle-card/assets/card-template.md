@@ -127,11 +127,10 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 @media print{.z-head,.z-nav,.z-prog,.z-modal,.z-rv,.z-msg,.z-banner,.z-more,.z-sh .z-btn{display:none!important}.z-dark{background:#fff;color:#161714}.z-hero{padding-top:0}.z-sub{color:#4b5563}.z-state{border-color:#6b7280}.z-row{break-inside:avoid}}
 /* The export preview: a full screen over the page with its choices on the left and the document on the right. */
 .z-ex{position:fixed;inset:0;z-index:25;overflow:auto;background:var(--z-soft)}.z-ex[hidden]{display:none}
-.z-exh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--z-bg);border-bottom:1px solid var(--z-line)}.z-exh h2{margin:0 auto 0 4px;font-size:14px;font-weight:600}.z-exh .z-msg{flex-basis:100%;margin:0}.z-exh .z-seg{margin:0}
-.z-exh #z-exr[hidden]{display:none}.z-exb{max-width:880px;margin:0 auto;padding:12px 16px 40px}.z-exh #z-exback{border:0;background:none;font-size:18px;padding:2px 8px}
-.z-exn{margin:0 0 10px;color:var(--z-muted);font-size:12px;text-align:center}
-.z-exs{position:relative;font-size:13px}.z-exs summary{list-style:none;cursor:pointer;padding:6px 12px;border:1px solid var(--z-line);border-radius:999px}.z-exs summary::-webkit-details-marker{display:none}
-.z-exs div{position:absolute;right:0;top:calc(100% + 6px);z-index:3;width:270px;max-height:60vh;overflow:auto;padding:8px 12px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.z-exs label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.z-exh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;background:var(--z-bg);border-bottom:1px solid var(--z-line)}.z-exh h2{margin:0 auto 0 6px;font-size:16px}.z-exh .z-msg{flex-basis:100%;margin:0}
+.z-exb{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px}
+.z-exa{align-self:start;position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto;padding:16px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;font-size:13px}
+.z-exa h3{margin:18px 0 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--z-muted)}.z-exa h3:first-child{margin-top:0}.z-exa p{margin:6px 0;color:var(--z-muted);font-size:12px}.z-exa .z-seg{margin:0}.z-exa label{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
 .z-sheet{min-width:0;padding:32px 56px 56px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:4px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
 .z-sheet h1{margin:0 0 8px;font-size:26px;line-height:1.2}.z-sheet h2{margin:36px 0 12px;font-size:21px;color:#0a7cc4;scroll-margin-top:80px}.z-sheet h3{margin:20px 0 6px;font-size:15px}
 .z-sheet p{margin:6px 0;color:var(--z-body);white-space:pre-wrap}.z-sheet ul{margin:6px 0;padding-left:20px;color:var(--z-body)}.z-sheet li{margin:6px 0;white-space:pre-wrap}.z-sheet li b{color:var(--z-ink)}.z-sheet blockquote{display:inline-block;margin:4px 0;padding-left:12px;border-left:3px solid var(--z-line);color:var(--z-muted);font-style:italic}
@@ -141,7 +140,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-toc{columns:2;padding-left:20px}.z-toc button{padding:0;border:0;background:none;font:inherit;color:var(--z-link);cursor:pointer;text-align:left}
 .z-sheet .z-lk{color:var(--z-link);text-decoration:underline}.z-ed{border-radius:3px;outline:none}.z-ed:hover{background:rgba(254,127,80,.1)}.z-ed:focus{box-shadow:0 0 0 2px var(--z-accent)}.z-ed.changed{background:#fff3bf;color:var(--z-ink)}.z-sheet .z-add{background:#e8f7df;color:var(--z-ink)}.z-sheet .z-add.changed{background:#fff3bf}
 .z-rm{border:0;background:none;padding:0 6px;color:var(--z-muted);font-size:16px;line-height:1;cursor:pointer;opacity:0}li:hover>.z-rm,tr:hover .z-rm,.z-exq:hover>.z-rm,.z-rm:focus-visible{opacity:1}@media(hover:none){.z-rm{opacity:1}}
-@media(max-width:860px){.z-exb{padding:8px}.z-sheet{padding:20px 16px 32px}.z-cover{margin:-20px -16px 20px;padding:48px 16px}.z-toc{columns:1}.z-exh h2{display:none}.z-exh #z-exback{margin-right:auto}}
+@media(max-width:860px){.z-exb{display:block;padding:12px}.z-exa{position:static;max-height:none;margin-bottom:12px}.z-sheet{padding:20px 16px 32px}.z-cover{margin:-20px -16px 20px;padding:48px 16px}.z-toc{columns:1}}
 /* SHARED:END css */
 </style>
 </head>
@@ -239,7 +238,8 @@ const EMB = __CARD__;
      ZP.reload()                      read ZP.data again after it was changed in place (deals, links), then draw the page
      ZP.dialogs                       {refresh, history, exportOpen, publish}
      ZP.err(e)  ZP.say(text, kind)    the message for a failed call; the status line (kind: ok | err)
-     ZP.rowBlocks(sections)           export blocks for row sections, following the one export rule
+     ZP.coverBlocks, ZP.section, ZP.docRows, ZP.approved, ZP.sayable, ZP.clean, ZP.webLinks
+                                      the parts of the exported document that blocks() is built from
      ZP.exportAs(fmt)                 pdf | docx | md, made from blocks(), or from the export preview while it is open
      The Export button opens a preview of blocks(): file type, sections, edits and removals, then the download
      ZP.saveFile(name, data, mime)    save through Claude, or a plain download when the page is a local file
@@ -977,38 +977,51 @@ const Z = {}, ZP = {};
     });
   }
 
-  /* Export (D22): the blocks of a playbook and a learning path, then the preview and the three writers. */
-  const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'Evidence ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
-  /* A learning line in an export: its status, what approving it does, the text, and "(edited)". */
-  ZP.exportLine = (g) => (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + (ZP.actionLabel(g) ? ZP.actionLabel(g) + ': ' : '') + g.text + (g.edited ? ' (edited)' : '');
-  ZP.rowBlocks = (sections) => {
-    const B = [], add = (k, t, url) => { if (t) B.push(safe(url) ? { k, t, url } : { k, t }); };
-    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', ZP.exportLine(g))); };
-    /* Row-level lines: a line with a side goes under that side's label, the rest under the given one. */
-    const of = (g) => (SIDE[g.side] ? g.side : '');
-    const rowLearn = (label, list) => { let run = []; (list || []).concat(null).forEach((g) => { if (run.length && (!g || of(g) !== of(run[0]))) { learn(of(run[0]) ? SIDE[of(run[0])][1] : label, run); run = []; } if (g) run.push(g); }); };
-    sections.forEach((s) => {
-      /* The playbook asks for one row at a time under its own heading: rows with no section name get none. */
-      const name = s.title || s.tab, one = name ? oneSource(s.rows) : '';
-      if (name) add('h2', name + (one ? ' [' + one + ']' : ''));
-      s.rows.forEach((r) => {
-        const present = sidesOf(r), tags = [one ? '' : SRC[r.source], r.check && CHECK[r.check] && CHECK[r.check][0]].filter(Boolean).join(', ');
-        add('h3', r.title + (tags ? ' [' + tags + ']' : '')); add('p', r.text);
-        (r.links || []).forEach((l) => add('li', l.label || l.url, l.url));
-        present.forEach((k, i) => {
-          const x = r[k], cust = custOf(x), reps = repsOf(x);
-          add('p', SIDE[k][0] + ', ' + plural(x.deals || 0, 'deal'));
-          /* The summary, then the followed counts, then the quotes. With quotes and no summary the label stands alone. */
-          add('p', 'What customers say' + (x.say ? ': ' + x.say : cust.length ? ':' : ': N/A')); cust.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
-          add('p', 'How reps respond' + (x.rep && x.rep.text ? ': ' + x.rep.text : reps.length ? ':' : ': N/A'));
-          if (x.rep && x.rep.followed) FOL.forEach((s) => add('li', s[0] + ': ' + plural(x.rep.followed[s[1]] || 0, 'deal')));
-          reps.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
-          learn(SIDE[k][1], x.learning);
-          if (!(x.learning || []).length && !(i === present.length - 1 && (r.learning || []).length)) add('p', SIDE[k][1] + ': N/A');
-        });
-        if (!present.length) { add('p', 'What customers say: N/A'); add('p', 'How reps respond: N/A'); if (!(r.learning || []).length) add('p', 'What Zime suggests: N/A'); }
-        rowLearn(present.length ? '' : 'What Zime suggests', r.learning);
-      });
+  /* Export (D22): the parts of the document the three templates write, then the preview and the three writers. The
+     file reads as a document a seller can hand over: a cover, contents and one headed section per subject. It never
+     holds deal names, call quotes or links, deal or follow counts, review status or a writer's notes to themselves. */
+  ZP.clean = (s) => String(s == null ? '' : s)
+    .replace(/\[[^\]]*\b(verify|unverified|todo|tbd|internal note)\b[^\]]*\]/gi, (m) => (/paraphras/i.test(m) ? '(paraphrased)' : ''))
+    .replace(/\s*\([^()]*\bgates? full quote text\b[^()]*\)/gi, '').replace(/\((verify|todo|tbd|internal note)\b[^()]*\)/gi, '')
+    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').trim();
+  /* The approved suggestions of a row, as their words. */
+  ZP.approved = (r) => SIDES.flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => ZP.clean(g.text)).filter(Boolean);
+  ZP.coverBlocks = (title, sub, company, builtAt) => [{ k: 'cover', title, sub, by: [company, String(builtAt || '').slice(0, 4)].filter(Boolean).join(' | ') }, { k: 'toc' }];
+  /* A section is written only when it holds something. */
+  ZP.section = (B, title, body) => { if (body.length) B.push({ k: 'h2', t: title }, ...body); };
+  /* Words Zime wrote go in only when they name no deal and repeat no call quote. The user's own document is never
+     filtered: the templates do not pass its lines through here. */
+  const flat = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  ZP.sayable = () => {
+    const names = (D.deals || []).flatMap((d) => [d.name, String(d.name || '').split(/\s+[-|:]\s+/)[0]]).filter((n) => n && n.length > 2);
+    const said = [];
+    const walk = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (typeof o.text === 'string' && (o.speaker || o.callUrl) && flat(o.text).length > 24) said.push(flat(o.text));
+      Object.values(o).forEach(walk);
+    };
+    walk(D);
+    const named = names.map((n) => new RegExp('(^|[^\\p{L}\\p{N}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}\\p{N}])', 'u'));
+    return (t) => { const c = ZP.clean(t); if (!c || named.some((x) => x.test(c))) return ''; const f = flat(c); return said.some((q) => f.indexOf(q) >= 0) ? '' : c; };
+  };
+  /* A row's public pages. A link into a call or a deal is never one. */
+  ZP.webLinks = (r) => (r.links || []).filter((l) => ZP.safe(l.url) && !/\/\/app\.zime\.ai\/|\/(recordings|calls)\//i.test(l.url)).map((l) => ({ label: l.label || l.url.split('/')[2], url: l.url }));
+  /* Rows as the document says them. entry(row) gives null or {head, said, adds, links}: said are plain lines, adds are
+     approved suggestions. With columns, the rows are a table and the public findings follow as bullets. Two columns are the
+     head and the words; with three, x.heard (what buyers say) is the middle one. */
+  ZP.docRows = (rows, entry, columns) => {
+    const B = [], items = rows.map((r) => ({ r, x: entry(r) })).filter((i) => i.x);
+    const tabled = columns ? items.filter((i) => i.r.source !== 'web') : [];
+    const three = !!columns && columns.length === 3;
+    if (tabled.length) B.push({ k: 'table', head: columns, w: three ? [24, 28, 48] : [32, 68], rows: tabled.map((i) => {
+      const x = i.x, cell = x.said.map((t) => ({ t })).concat(x.adds.map((t) => ({ t, add: true })), x.links.map((l) => ({ t: l.label, url: l.url })));
+      const or = (c) => (c.length ? c : [{ t: '-' }]);
+      return [[{ t: x.head, b: true }]].concat(three ? [or((x.heard || []).map((t) => ({ t })))] : [], [or(cell)]);
+    }) });
+    items.filter((i) => tabled.indexOf(i) < 0).forEach((i) => {
+      const x = i.x, stop = (t) => t.replace(/([^.!?:"')\]])$/, '$1.'), body = x.said.length > 1 ? x.said.map(stop).join(' ') : x.said[0] || '';
+      const more = body ? x.adds : x.adds.slice(1), t = body || x.adds[0] || '';
+      B.push({ k: 'li', lead: t ? x.head : '', t: t || x.head, add: !body && x.adds.length > 0, links: x.links, more });
     });
     return B;
   };
@@ -1254,9 +1267,9 @@ const Z = {}, ZP = {};
   /* Characters the PDF writer cannot print, after its own replacements. */
   const PDF_LOST = /[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF\u2018\u2019\u2032\u201C\u201D\u2033\u2013\u2014\u2212\u2026\u2122\u2009\u202F\u2022\u2265\u2264\u2192\u2605]/;
   function exCount() {
-    const n = document.getElementById('z-exn'), r = document.getElementById('z-exr'); if (r) r.hidden = !(EX.edits || EX.removed); if (!n) return;
+    const n = document.getElementById('z-exn'); if (!n) return;
     const approved = ZP.lines().filter((x) => x.line.status === 'approved').length, analysis = EX.B.some((b) => b.k === 'cover');
-    n.textContent = ['Click text to edit, hover to remove', analysis && approved ? plural(approved, 'approved suggestion') + ' in green' : '', EX.edits ? EX.edits + ' edited' : '', EX.removed ? EX.removed + ' removed' : '', EX.fmt === 'pdf' && PDF_LOST.test(JSON.stringify(output())) ? 'Some characters show as ? in PDF. Use Word to keep them' : ''].filter(Boolean).join(' \u00B7 ');
+    n.textContent = [analysis && approved ? approved + ' approved in green' : '', EX.edits ? EX.edits + ' edited' : '', EX.removed ? EX.removed + ' removed' : '', EX.fmt === 'pdf' && PDF_LOST.test(JSON.stringify(output())) ? 'Some characters show as ? in PDF. Use Word' : ''].filter(Boolean).join(' \u00B7 ') || 'Click text to edit, \u00D7 to remove';
   }
   function exSheet(sheet) {
     const B = output(); let ul = null;
@@ -1301,14 +1314,18 @@ const Z = {}, ZP = {};
     });
   }
   function exDraw() {
-    const s = exScreen(), top = s.scrollTop, seg = s.querySelector('#z-exf'), list = s.querySelector('#z-exsl');
-    seg.textContent = ''; list.textContent = '';
+    const s = exScreen(), side = s.querySelector('.z-exa'), top = s.scrollTop;
+    side.textContent = '';
+    const seg = el('div', 'z-seg'); seg.id = 'z-exf';
     Object.keys(EXT).forEach((f) => { const b = el('button', '', EXT[f]); b.type = 'button'; b.dataset.v = f; b.setAttribute('aria-pressed', String(EX.fmt === f)); b.onclick = () => { EX.fmt = f; exDraw(); }; seg.append(b); });
+    side.append(el('h3', '', 'File type'), seg, el('h3', '', 'Sections'));
     EX.B.filter((b) => b.k === 'h2').forEach((b) => {
       const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !EX.off[b.sec];
       c.onchange = () => { EX.off[b.sec] = !c.checked; exSheet(s.querySelector('.z-sheet')); };
-      l.append(c, document.createTextNode(b.sec)); list.append(l);
+      l.append(c, document.createTextNode(b.sec)); side.append(l);
     });
+    const n = el('p'); n.id = 'z-exn'; side.append(n);
+    s.querySelector('#z-exdl').textContent = 'Download ' + EXT[EX.fmt];
     exCount(); exSheet(s.querySelector('.z-sheet')); s.scrollTop = top;
   }
   function exClose() {
@@ -1322,14 +1339,8 @@ const Z = {}, ZP = {};
       s = el('div', 'z-ex'); s.id = 'z-ex'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-label', 'Export preview');
       const h = el('div', 'z-exh'), m = el('p', 'z-msg'), body = el('div', 'z-exb'), go = btn('Download', 'pri', () => ZP.exportAs(EX.fmt));
       go.id = 'z-exdl'; m.id = 'z-exm'; m.setAttribute('role', 'status');
-      const back = btn('\u2190', '', exClose); back.id = 'z-exback'; back.title = 'Back to the ' + ZP.doc; back.setAttribute('aria-label', back.title);
-      const seg = el('div', 'z-seg'); seg.id = 'z-exf';
-      const sec = el('details', 'z-exs'), list = el('div'); list.id = 'z-exsl'; sec.append(el('summary', '', 'Sections \u25BE'), list);
-      const reset = btn('Reset', '', () => { EX.source = null; fresh(); exDraw(); }); reset.id = 'z-exr';
-      h.append(back, el('h2', '', 'Export'), seg, sec, reset, go, m);
-      const note = el('p', 'z-exn'); note.id = 'z-exn';
-      body.append(note, el('div', 'z-sheet'));
-      s.addEventListener('click', (e) => { if (!sec.contains(e.target)) sec.open = false; });
+      h.append(btn('Back to the ' + ZP.doc, '', exClose), el('h2', '', 'Export this ' + ZP.doc), btn('Reset edits', '', () => { EX.source = null; fresh(); exDraw(); }), go, m);
+      body.append(el('aside', 'z-exa'), el('div', 'z-sheet'));
       s.append(h, body); document.body.append(s);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && exOpen()) exClose(); });
     }
@@ -1477,12 +1488,7 @@ function render() { head(); ZP.tabs(tabsOf(), show); }
    names, call quotes or links, deal or follow counts, review status or the writer's verify notes. Of the lines Zime
    suggests only the approved ones go in. Sections are told apart by their block id and by the shape of their rows, so a
    section with any other name is written too: its rows as bullets, or as tables when its rows hold labels or tables. */
-/* Notes of a writer to the writer, left in a card file: a "please check this" in brackets. */
-const clean = (s) => String(s == null ? '' : s)
-  .replace(/\[[^\]]*\b(verify|unverified|todo|tbd|internal note)\b[^\]]*\]/gi, (m) => (/paraphras/i.test(m) ? '(paraphrased)' : ''))
-  .replace(/\s*\([^()]*\bgates? full quote text\b[^()]*\)/gi, '').replace(/\((verify|todo|tbd|internal note)\b[^()]*\)/gi, '')
-  .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').trim();
-const approved = (r) => ['won', 'lost', 'open'].flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => clean(g.text)).filter(Boolean);
+const clean = ZP.clean, approved = ZP.approved;
 /* A row found in calls is in the file only once one of its suggestions is approved, and then as the approved words. */
 const inFile = (r) => r.source !== 'calls' || approved(r).length > 0;
 const adds = (r) => (r.source === 'calls' ? [] : approved(r));
@@ -1632,8 +1638,8 @@ function overviewBlocks(B) {
   B.push({ k: 'table', head: used.map((i) => comp() + (i ? ' weaknesses' : ' strengths')), w: used.map(() => 100 / used.length), rows: Array.from({ length: Math.max(...used.map((i) => columns[i].length)) }, (x, n) => used.map((i) => cell(columns[i][n]))) });
 }
 function blocks() {
-  const p = EMB.profile || {}, year = String(EMB.builtAt || '').slice(0, 4);
-  const B = [{ k: 'cover', title: comp(), sub: 'Competitive Analysis', by: [EMB.company, year].filter(Boolean).join(' | ') }, { k: 'toc' }];
+  const p = EMB.profile || {};
+  const B = ZP.coverBlocks(comp(), 'Competitive Analysis', EMB.company, EMB.builtAt);
   overviewBlocks(B);
   if ((p.news || []).length) {
     B.push({ k: 'h2', t: 'Recent announcements' });
@@ -1662,7 +1668,7 @@ function blocks() {
         if (at && body.length > at) body.splice(at, 0, { k: 'h3', t: heading(s.title || s.tab) });
       });
     } else writeRows(body, g.secs.flatMap((s) => s.rows).filter(inFile), g.role);
-    if (body.length) B.push({ k: 'h2', t: g.title }, ...body);
+    ZP.section(B, g.title, body);
   });
   return B;
 }
