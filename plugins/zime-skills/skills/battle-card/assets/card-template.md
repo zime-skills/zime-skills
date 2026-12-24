@@ -127,10 +127,11 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 @media print{.z-head,.z-nav,.z-prog,.z-modal,.z-rv,.z-msg,.z-banner,.z-more,.z-sh .z-btn{display:none!important}.z-dark{background:#fff;color:#161714}.z-hero{padding-top:0}.z-sub{color:#4b5563}.z-state{border-color:#6b7280}.z-row{break-inside:avoid}}
 /* The export preview: a full screen over the page with its choices on the left and the document on the right. */
 .z-ex{position:fixed;inset:0;z-index:25;overflow:auto;background:var(--z-soft)}.z-ex[hidden]{display:none}
-.z-exh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px;background:var(--z-bg);border-bottom:1px solid var(--z-line)}.z-exh h2{margin:0 auto 0 6px;font-size:16px}.z-exh .z-msg{flex-basis:100%;margin:0}
-.z-exb{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px}
-.z-exa{align-self:start;position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto;padding:16px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;font-size:13px}
-.z-exa h3{margin:18px 0 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--z-muted)}.z-exa h3:first-child{margin-top:0}.z-exa p{margin:6px 0;color:var(--z-muted);font-size:12px}.z-exa .z-seg{margin:0}.z-exa label{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
+.z-exh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--z-bg);border-bottom:1px solid var(--z-line)}.z-exh h2{margin:0 auto 0 4px;font-size:14px;font-weight:600}.z-exh .z-msg{flex-basis:100%;margin:0}.z-exh .z-seg{margin:0}
+.z-exh #z-exr[hidden]{display:none}.z-exb{max-width:880px;margin:0 auto;padding:12px 16px 40px}.z-exh #z-exback{border:0;background:none;font-size:18px;padding:2px 8px}
+.z-exn{margin:0 0 10px;color:var(--z-muted);font-size:12px;text-align:center}
+.z-exs{position:relative;font-size:13px}.z-exs summary{list-style:none;cursor:pointer;padding:6px 12px;border:1px solid var(--z-line);border-radius:999px}.z-exs summary::-webkit-details-marker{display:none}
+.z-exs div{position:absolute;right:0;top:calc(100% + 6px);z-index:3;width:270px;max-height:60vh;overflow:auto;padding:8px 12px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.z-exs label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
 .z-sheet{min-width:0;padding:32px 56px 56px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:4px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
 .z-sheet h1{margin:0 0 8px;font-size:26px;line-height:1.2}.z-sheet h2{margin:36px 0 12px;font-size:21px;color:#0a7cc4;scroll-margin-top:80px}.z-sheet h3{margin:20px 0 6px;font-size:15px}
 .z-sheet p{margin:6px 0;color:var(--z-body);white-space:pre-wrap}.z-sheet ul{margin:6px 0;padding-left:20px;color:var(--z-body)}.z-sheet li{margin:6px 0;white-space:pre-wrap}.z-sheet li b{color:var(--z-ink)}.z-sheet blockquote{display:inline-block;margin:4px 0;padding-left:12px;border-left:3px solid var(--z-line);color:var(--z-muted);font-style:italic}
@@ -140,7 +141,7 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-toc{columns:2;padding-left:20px}.z-toc button{padding:0;border:0;background:none;font:inherit;color:var(--z-link);cursor:pointer;text-align:left}
 .z-sheet .z-lk{color:var(--z-link);text-decoration:underline}.z-ed{border-radius:3px;outline:none}.z-ed:hover{background:rgba(254,127,80,.1)}.z-ed:focus{box-shadow:0 0 0 2px var(--z-accent)}.z-ed.changed{background:#fff3bf;color:var(--z-ink)}.z-sheet .z-add{background:#e8f7df;color:var(--z-ink)}.z-sheet .z-add.changed{background:#fff3bf}
 .z-rm{border:0;background:none;padding:0 6px;color:var(--z-muted);font-size:16px;line-height:1;cursor:pointer;opacity:0}li:hover>.z-rm,tr:hover .z-rm,.z-exq:hover>.z-rm,.z-rm:focus-visible{opacity:1}@media(hover:none){.z-rm{opacity:1}}
-@media(max-width:860px){.z-exb{display:block;padding:12px}.z-exa{position:static;max-height:none;margin-bottom:12px}.z-sheet{padding:20px 16px 32px}.z-cover{margin:-20px -16px 20px;padding:48px 16px}.z-toc{columns:1}}
+@media(max-width:860px){.z-exb{padding:8px}.z-sheet{padding:20px 16px 32px}.z-cover{margin:-20px -16px 20px;padding:48px 16px}.z-toc{columns:1}.z-exh h2{display:none}.z-exh #z-exback{margin-right:auto}}
 /* SHARED:END css */
 </style>
 </head>
@@ -1250,7 +1251,13 @@ const Z = {}, ZP = {};
   }
   const remover = (item) => { const x = el('button', 'z-rm', '\u00D7'); x.type = 'button'; x.title = 'Remove'; x.setAttribute('aria-label', 'Remove this line from the file'); x.onclick = () => { item.gone = true; EX.removed += 1; exDraw(); }; return x; };
   const outLink = (l) => { const a = link(l.label, l.url); a.className = 'z-exl'; return a; };
-  function exCount() { const c = document.getElementById('z-exn'); if (c) c.textContent = EX.edits + ' edited, ' + EX.removed + ' removed.'; }
+  /* Characters the PDF writer cannot print, after its own replacements. */
+  const PDF_LOST = /[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF\u2018\u2019\u2032\u201C\u201D\u2033\u2013\u2014\u2212\u2026\u2122\u2009\u202F\u2022\u2265\u2264\u2192\u2605]/;
+  function exCount() {
+    const n = document.getElementById('z-exn'), r = document.getElementById('z-exr'); if (r) r.hidden = !(EX.edits || EX.removed); if (!n) return;
+    const approved = ZP.lines().filter((x) => x.line.status === 'approved').length, analysis = EX.B.some((b) => b.k === 'cover');
+    n.textContent = ['Click text to edit, hover to remove', analysis && approved ? plural(approved, 'approved suggestion') + ' in green' : '', EX.edits ? EX.edits + ' edited' : '', EX.removed ? EX.removed + ' removed' : '', EX.fmt === 'pdf' && PDF_LOST.test(JSON.stringify(output())) ? 'Some characters show as ? in PDF. Use Word to keep them' : ''].filter(Boolean).join(' \u00B7 ');
+  }
   function exSheet(sheet) {
     const B = output(); let ul = null;
     sheet.textContent = '';
@@ -1294,24 +1301,14 @@ const Z = {}, ZP = {};
     });
   }
   function exDraw() {
-    const s = exScreen(), side = s.querySelector('.z-exa'), top = s.scrollTop;
-    const analysis = EX.B.some((b) => b.k === 'cover'), approved = ZP.lines().filter((x) => x.line.status === 'approved').length;
-    side.textContent = '';
-    const seg = el('div', 'z-seg');
+    const s = exScreen(), top = s.scrollTop, seg = s.querySelector('#z-exf'), list = s.querySelector('#z-exsl');
+    seg.textContent = ''; list.textContent = '';
     Object.keys(EXT).forEach((f) => { const b = el('button', '', EXT[f]); b.type = 'button'; b.dataset.v = f; b.setAttribute('aria-pressed', String(EX.fmt === f)); b.onclick = () => { EX.fmt = f; exDraw(); }; seg.append(b); });
-    side.append(el('h3', '', 'File type'), seg);
-    if (EX.fmt === 'pdf') side.append(el('p', '', 'The PDF shows only Latin characters. Word and Markdown keep every language.'));
-    side.append(el('h3', '', 'Sections'));
     EX.B.filter((b) => b.k === 'h2').forEach((b) => {
       const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !EX.off[b.sec];
       c.onchange = () => { EX.off[b.sec] = !c.checked; exSheet(s.querySelector('.z-sheet')); };
-      l.append(c, document.createTextNode(b.sec)); side.append(l);
+      l.append(c, document.createTextNode(b.sec)); list.append(l);
     });
-    if (analysis) side.append(el('h3', '', 'Suggestions from Zime'), el('p', '', approved ? plural(approved, 'approved suggestion') + ' included, marked green here. Pending and rejected ones are left out.' : 'No suggestion is approved, so none goes into the file. Rows found only in calls are left out until one of their suggestions is approved.'));
-    const n = el('p'); n.id = 'z-exn';
-    side.append(el('h3', '', 'Edit before download'), el('p', '', 'Click any text and type. Point at a row or a bullet and press \u00D7 to remove it. Changes apply to the file only. Nothing is saved to Zime.'), n);
-    if (analysis) side.append(el('h3', '', 'Left out of the file'), el('p', '', 'Deal names, call quotes, call links, deal counts, follow counts and review status.'));
-    s.querySelector('#z-exdl').textContent = 'Download ' + EXT[EX.fmt];
     exCount(); exSheet(s.querySelector('.z-sheet')); s.scrollTop = top;
   }
   function exClose() {
@@ -1325,13 +1322,19 @@ const Z = {}, ZP = {};
       s = el('div', 'z-ex'); s.id = 'z-ex'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-label', 'Export preview');
       const h = el('div', 'z-exh'), m = el('p', 'z-msg'), body = el('div', 'z-exb'), go = btn('Download', 'pri', () => ZP.exportAs(EX.fmt));
       go.id = 'z-exdl'; m.id = 'z-exm'; m.setAttribute('role', 'status');
-      h.append(btn('Back to the ' + ZP.doc, '', exClose), el('h2', '', 'Export this ' + ZP.doc), btn('Reset edits', '', () => { EX.source = null; fresh(); exDraw(); }), go, m);
-      body.append(el('aside', 'z-exa'), el('div', 'z-sheet'));
+      const back = btn('\u2190', '', exClose); back.id = 'z-exback'; back.title = 'Back to the ' + ZP.doc; back.setAttribute('aria-label', back.title);
+      const seg = el('div', 'z-seg'); seg.id = 'z-exf';
+      const sec = el('details', 'z-exs'), list = el('div'); list.id = 'z-exsl'; sec.append(el('summary', '', 'Sections \u25BE'), list);
+      const reset = btn('Reset', '', () => { EX.source = null; fresh(); exDraw(); }); reset.id = 'z-exr';
+      h.append(back, el('h2', '', 'Export'), seg, sec, reset, go, m);
+      const note = el('p', 'z-exn'); note.id = 'z-exn';
+      body.append(note, el('div', 'z-sheet'));
+      s.addEventListener('click', (e) => { if (!sec.contains(e.target)) sec.open = false; });
       s.append(h, body); document.body.append(s);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && exOpen()) exClose(); });
     }
     fresh(); s.hidden = false; document.body.style.overflow = 'hidden';
-    s.querySelector('#z-exm').textContent = ''; exDraw(); s.scrollTop = 0; s.querySelector('.z-exh button').focus();
+    s.querySelector('#z-exm').textContent = ''; exDraw(); s.scrollTop = 0; s.querySelector('.z-exh button').focus({ preventScroll: true });
   }
   ZP.dialogs = { refresh, history, exportOpen, publish };
 
