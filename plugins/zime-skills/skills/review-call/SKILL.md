@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,se,cs
   zime-visibility: global
   zime-skill-version: "1"
-  zime-marketplace-version: 0.1.105
+  zime-marketplace-version: 0.1.106
 ---
 
 # Review Call
