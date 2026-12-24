@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "31"
-  zime-marketplace-version: 0.1.102
+  zime-skill-version: "32"
+  zime-marketplace-version: 0.1.103
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `31` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `32` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -198,6 +198,12 @@ The pasted line names the kind, the title and the version id. Follow "Refresh fr
 - After the yes, `artifact_build` with `confirm: true` gives the deal list as it is now. Replace `deals` with it and set `range.to` to today. A deal that changed outcome moves its quotes to the new side. Ask the section questions for the new calls only.
 - Before the build, remove `status`, `by` and `at` from every learning line, and `version`, `build_id`, `suggestions` and `links` from the top of the data file.
 - Build with `--prev prev.json`, quote the line after "Against the last build" in the reply, and republish to the same artifact.
+
+## Export
+
+Export on the page opens a preview of the file. The user picks Word, PDF or Markdown, unticks sections, clicks any text to edit it, removes a row or a bullet with x, uses Reset to undo those, then downloads. Edits change the file only and are never saved in Zime.
+
+The file is a document a seller can hand over: a cover ("&lt;product&gt;", "Sales Playbook", company and year), contents, what the product is, the stage in short for a one-stage playbook, then the playbook's sections in the page's order, with objections and answers as a table. Every line of the user's document and every public finding is in it, with its source link. Of what calls show and Zime suggests, only approved suggestions are in it, in the approved words, so a row found in calls appears once one of its suggestions is approved. Left out: deal names and tables, call quotes and links, deal and follow counts, review status, key points, the summary, the checks and the questions asked. The PDF shows only Latin characters.
 
 ## Reply
 
