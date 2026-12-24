@@ -717,7 +717,7 @@ const Z = {}, ZP = {};
   ZP.rowGrid = (rows, cols) => {
     const L = cols || ZP.cols(rows), b = el('div', 'z-blk'), hd = el('div', 'z-grid z-hd');
     const one = oneSource(rows);
-    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one))); return b;
+    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); if (!i && /^(Not in your |Found in calls$|Add to your )/.test(x)) h.append(el('span', 'z-tag warn', 'New')); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one))); return b;
   };
 
   /* Tabs: the open tab is the link hash, so a reload keeps it. */
