@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "18"
-  zime-marketplace-version: 0.1.103
+  zime-skill-version: "19"
+  zime-marketplace-version: 0.1.104
 ---
 
 # Competitive learning path
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `18` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `b2335d0f-37f3-4f03-8cd6-3129eb1251a6`, skill_version `19` and skill_slug `competitive-learning-path`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 A course built from what buyers and reps said on recorded calls, for one subject: a competitor, one of the company's products, or a topic. The seller is the user's company. The page has Deals, one tab per section (Objections, What buyers say, Where we win, Where we lose, plus the sections of the user's document in document mode), Watch, Discovery, 30-day path, Practice, Quiz, Ask, Manager view and Sources.
 
@@ -140,6 +140,12 @@ Tell the user the scope in one line at the start. Send findings that change the 
 10. **Reply** in three or four lines: what was built (deals by outcome, calls, quotes), the `checks` to resolve before reps use it, the page link, that the page has Refresh, Version history, Export and Publish, and that the manager shares it from the page's Share menu and pastes each Zime role play link on the Practice tab. A learning path has no approve or reject: a line can be edited on the page, and Publish, by a company admin, publishes the whole path.
 
 For a refresh, follow "Refresh from the page" above, then steps 8 and 9 with `--prev prev.json`, where `prev.json` is the last data file or the `artifact_get` answer for the current version.
+
+## Export
+
+Export on the page opens a preview of the file. The user picks Word, PDF or Markdown, unticks sections, clicks any text to edit it, removes a row or a bullet with x, uses Reset to undo those, then downloads. Edits change the file only and are never saved in Zime.
+
+The file is a document a seller can hand over: a cover ("&lt;subject&gt;", "Learning Path", company and year), contents, objections and answers, what buyers say (summarised), where we win, where we lose, discovery questions, the 30-day plan as tables, practice and the quiz questions without the answers, then the document's own sections. A learning path has no review, so its course lines are in it as written. Left out: deal names and tables, call quotes and links, moments to watch, deal and follow counts, coaching quotes, the calls list, the checks, the manager view and anyone's progress. A line Zime wrote that names a deal or repeats a quote is left out; a line of the user's document never is. The quiz answers are not in the file. The PDF shows only Latin characters.
 
 ## When evidence is thin
 

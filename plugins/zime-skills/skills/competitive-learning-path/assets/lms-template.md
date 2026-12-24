@@ -135,6 +135,23 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
 .z-mr{height:auto;min-height:22px;flex-wrap:wrap;white-space:normal}.z-vrow{grid-template-columns:auto minmax(0,1fr)}.z-vrow .z-rv{grid-column:1/3;justify-content:flex-start}}
 @media(max-width:480px){.z-tools{display:grid;grid-template-columns:1fr 1fr;width:100%}}
 @media print{.z-head,.z-nav,.z-prog,.z-modal,.z-rv,.z-msg,.z-banner,.z-more,.z-sh .z-btn{display:none!important}.z-dark{background:#fff;color:#161714}.z-hero{padding-top:0}.z-sub{color:#4b5563}.z-state{border-color:#6b7280}.z-row{break-inside:avoid}}
+/* The export preview: a full screen over the page with its choices on the left and the document on the right. */
+.z-ex{position:fixed;inset:0;z-index:25;overflow:auto;background:var(--z-soft)}.z-ex[hidden]{display:none}
+.z-exh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--z-bg);border-bottom:1px solid var(--z-line)}.z-exh h2{margin:0 auto 0 4px;font-size:14px;font-weight:600}.z-exh .z-msg{flex-basis:100%;margin:0}.z-exh .z-seg{margin:0}
+.z-exh #z-exr[hidden]{display:none}.z-exb{max-width:880px;margin:0 auto;padding:12px 16px 40px}.z-exh #z-exback{border:0;background:none;font-size:18px;padding:2px 8px}
+.z-exn{margin:0 0 10px;color:var(--z-muted);font-size:12px;text-align:center}
+.z-exs{position:relative;font-size:13px}.z-exs summary{list-style:none;cursor:pointer;padding:6px 12px;border:1px solid var(--z-line);border-radius:999px}.z-exs summary::-webkit-details-marker{display:none}
+.z-exs div{position:absolute;right:0;top:calc(100% + 6px);z-index:3;width:270px;max-height:60vh;overflow:auto;padding:8px 12px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.z-exs label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.z-sheet{min-width:0;padding:32px 56px 56px;background:var(--z-bg);border:1px solid var(--z-line);border-radius:4px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.z-sheet h1{margin:0 0 8px;font-size:26px;line-height:1.2}.z-sheet h2{margin:36px 0 12px;font-size:21px;color:#0a7cc4;scroll-margin-top:80px}.z-sheet h3{margin:20px 0 6px;font-size:15px}
+.z-sheet p{margin:6px 0;color:var(--z-body);white-space:pre-wrap}.z-sheet ul{margin:6px 0;padding-left:20px;color:var(--z-body)}.z-sheet li{margin:6px 0;white-space:pre-wrap}.z-sheet li b{color:var(--z-ink)}.z-sheet blockquote{display:inline-block;margin:4px 0;padding-left:12px;border-left:3px solid var(--z-line);color:var(--z-muted);font-style:italic}
+.z-sheet a,.z-sheet .z-exl{margin-right:6px;color:var(--z-link);text-decoration:underline}
+.z-exw{overflow-x:auto}.z-sheet table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}.z-sheet th{padding:7px 10px;background:#0a7cc4;border:1px solid #0a7cc4;color:#fff;text-align:left}.z-sheet td{padding:8px 10px;border:1px solid var(--z-line);vertical-align:top;color:var(--z-body);white-space:pre-wrap}.z-sheet td b{color:var(--z-ink);display:block}
+.z-cover{margin:-32px -56px 28px;padding:90px 56px 80px;background:linear-gradient(135deg,#06243f,#0a7cc4 70%,#5aa832)}.z-sheet .z-cover h1,.z-sheet .z-cover p{margin:0;color:#fff;font-size:38px;font-weight:400;line-height:1.2}.z-sheet .z-cover p:last-child{margin-top:26px;font-size:16px}
+.z-toc{columns:2;padding-left:20px}.z-toc button{padding:0;border:0;background:none;font:inherit;color:var(--z-link);cursor:pointer;text-align:left}
+.z-sheet .z-lk{color:var(--z-link);text-decoration:underline}.z-ed{border-radius:3px;outline:none}.z-ed:hover{background:rgba(254,127,80,.1)}.z-ed:focus{box-shadow:0 0 0 2px var(--z-accent)}.z-ed.changed{background:#fff3bf;color:var(--z-ink)}.z-sheet .z-add{background:#e8f7df;color:var(--z-ink)}.z-sheet .z-add.changed{background:#fff3bf}
+.z-rm{border:0;background:none;padding:0 6px;color:var(--z-muted);font-size:16px;line-height:1;cursor:pointer;opacity:0}li:hover>.z-rm,tr:hover .z-rm,.z-exq:hover>.z-rm,.z-rm:focus-visible{opacity:1}@media(hover:none){.z-rm{opacity:1}}
+@media(max-width:860px){.z-exb{padding:8px}.z-sheet{padding:20px 16px 32px}.z-cover{margin:-20px -16px 20px;padding:48px 16px}.z-toc{columns:1}.z-exh h2{display:none}.z-exh #z-exback{margin-right:auto}}
 /* SHARED:END css */
 </style>
 </head>
@@ -230,8 +247,10 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
      ZP.reload()                      read ZP.data again after it was changed in place (deals, links), then draw the page
      ZP.dialogs                       {refresh, history, exportOpen, publish}
      ZP.err(e)  ZP.say(text, kind)    the message for a failed call; the status line (kind: ok | err)
-     ZP.rowBlocks(sections)           export blocks for row sections, following the one export rule
-     ZP.exportAs(fmt)                 pdf | docx | md, made from blocks()
+     ZP.coverBlocks, ZP.section, ZP.docRows, ZP.approved, ZP.sayable, ZP.clean, ZP.webLinks
+                                      the parts of the exported document that blocks() is built from
+     ZP.exportAs(fmt)                 pdf | docx | md, made from blocks(), or from the export preview while it is open
+     The Export button opens a preview of blocks(): file type, sections, edits and removals, then the download
      ZP.saveFile(name, data, mime)    save through Claude, or a plain download when the page is a local file
      ZP.sync()                        read the decisions from Zime again; redraws only what changed
      ZP.fmtDate(d)  ZP.ts(sec)  ZP.el(tag, cls, text)  ZP.clamp(text)
@@ -431,6 +450,7 @@ const Z = {}, ZP = {};
     let m = document.getElementById('z-msg');
     if (!m) { m = el('p'); m.id = 'z-msg'; m.setAttribute('role', 'status'); (document.querySelector('main') || document.body).prepend(m); }
     m.textContent = t || ''; m.className = 'z-msg' + (kind ? ' ' + kind : '');
+    const x = document.getElementById('z-exm'); if (x) { x.textContent = m.textContent; x.className = m.className; }
   };
   const open = {};
   ZP.clamp = (text) => {
@@ -966,58 +986,107 @@ const Z = {}, ZP = {};
     });
   }
 
-  /* Export (D22): one list of blocks from the page, three writers. */
-  const quoteLine = (q) => '"' + q.text + '" ' + [q.speaker, deals[q.dealId] && deals[q.dealId].name, ZP.fmtDate(q.date), q.sec != null ? 'Evidence ' + ZP.ts(q.sec) : ''].filter(Boolean).join(', ');
-  /* A learning line in an export: its status, what approving it does, the text, and "(edited)". */
-  ZP.exportLine = (g) => (D.kind === 'learning_path' ? '' : '[' + cap(g.status || 'pending') + '] ') + (ZP.actionLabel(g) ? ZP.actionLabel(g) + ': ' : '') + g.text + (g.edited ? ' (edited)' : '');
-  ZP.rowBlocks = (sections) => {
-    const B = [], add = (k, t, url) => { if (t) B.push(safe(url) ? { k, t, url } : { k, t }); };
-    const learn = (label, list) => { if (!(list || []).length) return; add('p', label); list.forEach((g) => add('li', ZP.exportLine(g))); };
-    /* Row-level lines: a line with a side goes under that side's label, the rest under the given one. */
-    const of = (g) => (SIDE[g.side] ? g.side : '');
-    const rowLearn = (label, list) => { let run = []; (list || []).concat(null).forEach((g) => { if (run.length && (!g || of(g) !== of(run[0]))) { learn(of(run[0]) ? SIDE[of(run[0])][1] : label, run); run = []; } if (g) run.push(g); }); };
-    sections.forEach((s) => {
-      const one = oneSource(s.rows);
-      add('h2', (s.title || s.tab) + (one ? ' [' + one + ']' : ''));
-      s.rows.forEach((r) => {
-        const present = sidesOf(r), tags = [one ? '' : SRC[r.source], r.check && CHECK[r.check] && CHECK[r.check][0]].filter(Boolean).join(', ');
-        add('h3', r.title + (tags ? ' [' + tags + ']' : '')); add('p', r.text);
-        (r.links || []).forEach((l) => add('li', l.label || l.url, l.url));
-        present.forEach((k, i) => {
-          const x = r[k], cust = custOf(x), reps = repsOf(x);
-          add('p', SIDE[k][0] + ', ' + plural(x.deals || 0, 'deal'));
-          /* The summary, then the followed counts, then the quotes. With quotes and no summary the label stands alone. */
-          add('p', 'What customers say' + (x.say ? ': ' + x.say : cust.length ? ':' : ': N/A')); cust.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
-          add('p', 'How reps respond' + (x.rep && x.rep.text ? ': ' + x.rep.text : reps.length ? ':' : ': N/A'));
-          if (x.rep && x.rep.followed) FOL.forEach((s) => add('li', s[0] + ': ' + plural(x.rep.followed[s[1]] || 0, 'deal')));
-          reps.slice(0, 3).forEach((q) => add('q', quoteLine(q)));
-          learn(SIDE[k][1], x.learning);
-          if (!(x.learning || []).length && !(i === present.length - 1 && (r.learning || []).length)) add('p', SIDE[k][1] + ': N/A');
-        });
-        if (!present.length) { add('p', 'What customers say: N/A'); add('p', 'How reps respond: N/A'); if (!(r.learning || []).length) add('p', 'What Zime suggests: N/A'); }
-        rowLearn(present.length ? '' : 'What Zime suggests', r.learning);
-      });
+  /* Export (D22): the parts of the document the three templates write, then the preview and the three writers. The
+     file reads as a document a seller can hand over: a cover, contents and one headed section per subject. It never
+     holds deal names, call quotes or links, deal or follow counts, review status or a writer's notes to themselves. */
+  ZP.clean = (s) => String(s == null ? '' : s)
+    .replace(/\[[^\]]*\b(verify|unverified|todo|tbd|internal note)\b[^\]]*\]/gi, (m) => (/paraphras/i.test(m) ? '(paraphrased)' : ''))
+    .replace(/\s*\([^()]*\bgates? full quote text\b[^()]*\)/gi, '').replace(/\((verify|todo|tbd|internal note)\b[^()]*\)/gi, '')
+    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').trim();
+  /* The approved suggestions of a row, as their words. */
+  ZP.approved = (r) => SIDES.flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => ZP.clean(g.text)).filter(Boolean);
+  ZP.coverBlocks = (title, sub, company, builtAt) => [{ k: 'cover', title, sub, by: [company, String(builtAt || '').slice(0, 4)].filter(Boolean).join(' | ') }, { k: 'toc' }];
+  /* A section is written only when it holds something. */
+  ZP.section = (B, title, body) => { if (body.length) B.push({ k: 'h2', t: title }, ...body); };
+  /* Words Zime wrote go in only when they name no deal and repeat no call quote. The user's own document is never
+     filtered: the templates do not pass its lines through here. */
+  const flat = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  ZP.sayable = () => {
+    const names = (D.deals || []).flatMap((d) => [d.name, String(d.name || '').split(/\s+[-|:]\s+/)[0]]).filter((n) => n && n.length > 2);
+    const said = [];
+    const walk = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (typeof o.text === 'string' && (o.speaker || o.callUrl) && flat(o.text).length > 24) said.push(flat(o.text));
+      Object.values(o).forEach(walk);
+    };
+    walk(D);
+    const named = names.map((n) => new RegExp('(^|[^\\p{L}\\p{N}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}\\p{N}])', 'u'));
+    return (t) => { const c = ZP.clean(t); if (!c || named.some((x) => x.test(c))) return ''; const f = flat(c); return said.some((q) => f.indexOf(q) >= 0) ? '' : c; };
+  };
+  /* A row's public pages. A link into a call or a deal is never one. */
+  ZP.webLinks = (r) => (r.links || []).filter((l) => ZP.safe(l.url) && !/\/\/app\.zime\.ai\/|\/(recordings|calls)\//i.test(l.url)).map((l) => ({ label: l.label || l.url.split('/')[2], url: l.url }));
+  /* Rows as the document says them. entry(row) gives null or {head, said, adds, links}: said are plain lines, adds are
+     approved suggestions. With columns, the rows are a table and the public findings follow as bullets. Two columns are the
+     head and the words; with three, x.heard (what buyers say) is the middle one. */
+  ZP.docRows = (rows, entry, columns) => {
+    const B = [], items = rows.map((r) => ({ r, x: entry(r) })).filter((i) => i.x);
+    const tabled = columns ? items.filter((i) => i.r.source !== 'web') : [];
+    const three = !!columns && columns.length === 3;
+    if (tabled.length) B.push({ k: 'table', head: columns, w: three ? [24, 28, 48] : [32, 68], rows: tabled.map((i) => {
+      const x = i.x, cell = x.said.map((t) => ({ t })).concat(x.adds.map((t) => ({ t, add: true })), x.links.map((l) => ({ t: l.label, url: l.url })));
+      const or = (c) => (c.length ? c : [{ t: '-' }]);
+      return [[{ t: x.head, b: true }]].concat(three ? [or((x.heard || []).map((t) => ({ t })))] : [], [or(cell)]);
+    }) });
+    items.filter((i) => tabled.indexOf(i) < 0).forEach((i) => {
+      const x = i.x, stop = (t) => t.replace(/([^.!?:"')\]])$/, '$1.'), body = x.said.length > 1 ? x.said.map(stop).join(' ') : x.said[0] || '';
+      const more = body ? x.adds : x.adds.slice(1), t = body || x.adds[0] || '';
+      B.push({ k: 'li', lead: t ? x.head : '', t: t || x.head, add: !body && x.adds.length > 0, links: x.links, more });
     });
     return B;
   };
-  const toMd = (B) => B.map((b) => (b.k === 'table'
-    ? [b.head, b.head.map(() => '---')].concat(b.rows).map((r) => '| ' + r.map((c) => String(c == null ? '' : c).replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ')).join(' | ') + ' |').join('\n')
-    : ({ h1: '# ', h2: '## ', h3: '### ', li: '- ', q: '> ' }[b.k] || '') + (b.url ? '[' + b.t + '](' + b.url + ')' : b.t))).join('\n\n') + '\n';
-  function toDocx(B) {
-    const esc = (s) => String(s == null ? '' : s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const ST = { h1: { s: 40, b: 1 }, h2: { s: 30, b: 1, gap: 320 }, h3: { s: 24, b: 1, gap: 200 }, p: { s: 21 }, li: { s: 21, ind: 360, pre: '\u2022 ' }, q: { s: 20, i: 1, ind: 720 } };
-    const para = (t, o) => '<w:p><w:pPr><w:spacing w:before="' + (o.gap || 0) + '" w:after="100"/>' + (o.ind ? '<w:ind w:left="' + o.ind + '"/>' : '') + '</w:pPr><w:r><w:rPr>' + (o.b ? '<w:b/>' : '') + (o.i ? '<w:i/>' : '') + '<w:sz w:val="' + o.s + '"/></w:rPr><w:t xml:space="preserve">' + esc((o.pre || '') + t) + '</w:t></w:r></w:p>';
-    const edge = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map((k) => '<w:' + k + ' w:val="single" w:sz="4" w:space="0" w:color="999999"/>').join('');
-    const table = (b) => '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>' + edge + '</w:tblBorders></w:tblPr>'
-      + [b.head].concat(b.rows).map((r, i) => '<w:tr>' + r.map((c) => '<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>' + para(c, { s: 19, b: !i }) + '</w:tc>').join('') + '</w:tr>').join('') + '</w:tbl><w:p/>';
-    const body = B.map((b) => (b.k === 'table' ? table(b) : para(b.t + (b.url ? ' (' + b.url + ')' : ''), ST[b.k] || ST.p))).join('');
-    const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', P = 'http://schemas.openxmlformats.org/';
-    const files = [
-      ['[Content_Types].xml', X + '<Types xmlns="' + P + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
-      ['_rels/.rels', X + '<Relationships xmlns="' + P + 'package/2006/relationships"><Relationship Id="rId1" Type="' + P + 'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-      ['word/document.xml', X + '<w:document xmlns:w="' + P + 'wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>'],
-    ];
-    /* A zip with stored (not compressed) files. */
+  /* The export: one list of blocks from the page, a preview of it that can be edited, and three writers of what the
+     preview shows. A block is {k, ...}: cover {title, sub, by}, toc, h1, h2, h3, p, q {t, url}, li {lead, t, url, links,
+     more} and table {head, rows, w}. A table cell is a text, or a list of parts {t, b, add, url}. add and more mark
+     approved suggestions. Edits and removals change only this list, never the page or what Zime stores. */
+  const str = (v) => String(v === undefined || v === null ? '' : v);
+  const partsIn = (c) => (Array.isArray(c) ? c : [{ t: str(c) }]).filter((p) => str(p.t).trim());
+  const EXT = { docx: 'Word', pdf: 'PDF', md: 'Markdown' };
+  let EX = null;
+  /* The list is made again when the page holds something else than it did; until then the edits stay. */
+  function fresh() {
+    const source = JSON.stringify(O.blocks());
+    if (!EX || EX.source !== source) {
+      EX = { source, B: JSON.parse(source), fmt: (EX && EX.fmt) || 'docx', off: (EX && EX.off) || {}, edits: 0, removed: 0, changed: new WeakMap() };
+      EX.B.forEach((b) => { if (b.k === 'h2') b.sec = b.t; });
+    }
+    return EX;
+  }
+  /* What the preview shows and the files hold: without the unchecked sections and the removed lines. */
+  function output() {
+    const B = []; let on = true;
+    EX.B.forEach((b) => {
+      if (b.k === 'h2') on = !EX.off[b.sec];
+      if (!on || b.gone) return;
+      if (b.k === 'table') { const rows = b.rows.filter((r) => !r.gone); if (rows.length) B.push(Object.assign({}, b, { rows, all: b.rows })); return; }
+      if (b.k === 'li' ? !(str(b.t) || str(b.lead)).trim() : /^(h1|h2|h3|p|q)$/.test(b.k) && !str(b.t).trim()) return;
+      B.push(b);
+    });
+    return B.map((b) => (b.k === 'toc' ? { k: 'toc', items: B.filter((x) => x.k === 'h2').map((x) => x.t) } : b));
+  }
+  const runningTitle = (B) => (B[0] && B[0].k === 'cover' ? B[0].title + ': ' + B[0].sub : str(O.title()));
+
+  /* Markdown */
+  function toMd(B) {
+    const cellMd = (c) => partsIn(c).map((p) => (p.url && safe(p.url) ? '[' + p.t + '](' + p.url + ')' : p.b ? '**' + p.t + '**' : str(p.t)).replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ')).join('<br>');
+    const out = []; let inList = false;
+    B.forEach((b) => {
+      let s;
+      if (b.k === 'cover') s = '# ' + b.title + ': ' + b.sub + '\n\n' + b.by;
+      else if (b.k === 'toc') s = '## Contents\n\n' + b.items.map((x, i) => (i + 1) + '. ' + x).join('\n');
+      else if (b.k === 'table') s = [b.head.map(cellMd), b.head.map(() => '---')].concat(b.rows.map((r) => r.map(cellMd))).map((r) => '| ' + r.join(' | ') + ' |').join('\n');
+      else {
+        const t = b.url && safe(b.url) ? '[' + b.t + '](' + b.url + ')' : str(b.t);
+        s = ({ h1: '# ', h2: '## ', h3: '### ', li: '- ', q: '> ' }[b.k] || '') + (b.lead ? '**' + b.lead + ':** ' : '') + t
+          + (b.links || []).map((l) => ' ([' + l.label + '](' + l.url + '))').join('') + (b.more || []).filter(Boolean).map((m) => '\n  - ' + m).join('');
+      }
+      if (b.k === 'li' && inList) out[out.length - 1] += '\n' + s; else out.push(s);
+      inList = b.k === 'li';
+    });
+    return out.join('\n\n') + '\n';
+  }
+
+  /* Word: a zip of XML files, stored without compression. */
+  function zip(files) {
     const T = []; for (let n = 0; n < 256; n += 1) { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
     const crc = (u) => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i += 1) c = T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
     const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
@@ -1033,31 +1102,129 @@ const Z = {}, ZP = {};
     const out = new Uint8Array(all.reduce((n, u) => n + u.length, 0)); let o = 0; all.forEach((u) => { out.set(u, o); o += u.length; });
     return out;
   }
-  const pdfText = (v) => String(v === undefined || v === null ? '' : v).replace(/[\u2018\u2019\u2032]/g, "'").replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/\u2122/g, '(TM)').replace(/[\u00A0\u2009\u202F]/g, ' ').replace(/\u2022/g, '-').replace(/[^\x09\x0A\x20-\x7E\u00A1-\u00FF]/g, '?');
+  function toDocx(B) {
+    const esc = (s) => str(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', P = 'http://schemas.openxmlformats.org/';
+    const W = 'xmlns:w="' + P + 'wordprocessingml/2006/main" xmlns:r="' + P + 'officeDocument/2006/relationships"';
+    const links = [];
+    const run = (t, rp) => '<w:r>' + (rp ? '<w:rPr>' + rp + '</w:rPr>' : '') + str(t).split('\n').map((x) => '<w:t xml:space="preserve">' + esc(x) + '</w:t>').join('<w:br/>') + '</w:r>';
+    const linked = (t, url, rp) => { if (!safe(url)) return run(t, rp); links.push(url); return '<w:hyperlink r:id="l' + links.length + '">' + run(t, (rp || '') + '<w:color w:val="1D4ED8"/><w:u w:val="single"/>') + '</w:hyperlink>'; };
+    const para = (style, inner, extra) => '<w:p><w:pPr>' + (style ? '<w:pStyle w:val="' + style + '"/>' : '') + (extra || '') + '</w:pPr>' + inner + '</w:p>';
+    const cover = B[0] && B[0].k === 'cover';
+    const table = (b) => {
+      const widths = (b.w || b.head.map(() => 100 / b.head.length)).map((p) => Math.floor(9638 * p / 100));
+      const tc = (inner, i, fill) => '<w:tc><w:tcPr><w:tcW w:w="' + widths[i] + '" w:type="dxa"/>' + (fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/>' : '') + '</w:tcPr>' + inner + '</w:tc>';
+      return '<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/><w:tblW w:w="9638" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + widths.map((w) => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>'
+        + '<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>' + b.head.map((h, i) => tc(para('Cell', run(h, '<w:b/><w:color w:val="FFFFFF"/>')), i, '0A7CC4')).join('') + '</w:tr>'
+        + b.rows.map((r) => '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + b.head.map((h, i) => tc(partsIn(r[i]).map((p) => para('Cell', linked(p.t, p.url, p.b ? '<w:b/>' : ''))).join('') || para('Cell', ''), i)).join('') + '</w:tr>').join('') + '</w:tbl>' + para('', '');
+    };
+    const body = B.map((b) => {
+      if (b.k === 'cover') return para('Title', run(b.title), '<w:spacing w:before="3600"/>') + para('Title', run(b.sub)) + para('Subtitle', run(b.by)) + '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      if (b.k === 'toc') return para('Heading1', run('Contents')) + b.items.map((t, i) => para('', run((i + 1) + '.  ' + t))).join('');
+      if (b.k === 'table') return table(b);
+      const text = linked(b.t, b.url);
+      if (b.k === 'li') return para('Bullet', (b.lead ? run(b.lead + ': ', '<w:b/>') : '') + text + (b.links || []).map((l) => run(' ') + linked(l.label, l.url)).join(''), '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>')
+        + (b.more || []).filter(Boolean).map((m) => para('Bullet', run(m), '<w:ind w:left="720"/>')).join('');
+      return para({ h1: 'Title', h2: 'Heading1', h3: 'Heading2', q: 'Quote' }[b.k] || '', text);
+    }).join('');
+    const st = (id, name, rp, pp) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/>' + (id === 'Normal' ? '' : '<w:basedOn w:val="Normal"/><w:next w:val="Normal"/>') + '<w:pPr>' + pp + '</w:pPr><w:rPr>' + rp + '</w:rPr></w:style>';
+    const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map((s) => '<w:' + s + ' w:val="single" w:sz="4" w:space="0" w:color="D8DDE3"/>').join('');
+    const mar = ['top', 'left', 'bottom', 'right'].map((s, i) => '<w:' + s + ' w:w="' + (i % 2 ? 100 : 60) + '" w:type="dxa"/>').join('');
+    const styles = X + '<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="21"/></w:rPr></w:rPrDefault></w:docDefaults>'
+      + st('Normal', 'Normal', '', '<w:spacing w:after="120" w:line="264" w:lineRule="auto"/>') + st('Title', 'Title', '<w:color w:val="0A7CC4"/><w:sz w:val="' + (cover ? 64 : 40) + '"/>', '<w:spacing w:after="0"/>') + st('Subtitle', 'Subtitle', '<w:color w:val="6B7280"/><w:sz w:val="28"/>', '<w:spacing w:before="360"/>')
+      + st('Heading1', 'heading 1', '<w:b/><w:color w:val="0A7CC4"/><w:sz w:val="32"/>', '<w:keepNext/><w:spacing w:before="480" w:after="200"/><w:outlineLvl w:val="0"/>') + st('Heading2', 'heading 2', '<w:b/><w:sz w:val="24"/>', '<w:keepNext/><w:spacing w:before="240"/><w:outlineLvl w:val="1"/>')
+      + st('Bullet', 'List Bullet', '', '<w:spacing w:after="80"/>') + st('Quote', 'Quote', '<w:i/><w:color w:val="6B7280"/>', '<w:ind w:left="720"/>') + st('Cell', 'Table Text', '<w:sz w:val="17"/>', '<w:spacing w:after="40" w:line="240" w:lineRule="auto"/>')
+      + '<w:style w:type="table" w:styleId="Grid"><w:name w:val="Table Grid"/><w:tblPr><w:tblBorders>' + bd + '</w:tblBorders><w:tblCellMar>' + mar + '</w:tblCellMar></w:tblPr></w:style></w:styles>';
+    const numbering = X + '<w:numbering ' + W + '><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="\u2022"/><w:pPr><w:ind w:left="360" w:hanging="240"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>';
+    const header = X + '<w:hdr ' + W + '>' + para('', run(runningTitle(B), '<w:color w:val="6B7280"/><w:sz w:val="16"/>'), '<w:jc w:val="right"/>') + '</w:hdr>';
+    const footer = X + '<w:ftr ' + W + '><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:fldSimple w:instr=" PAGE ">' + run('1') + '</w:fldSimple></w:p></w:ftr>';
+    const R = P + 'officeDocument/2006/relationships/', CT = 'application/vnd.openxmlformats-officedocument.wordprocessingml.';
+    const rel = (id, type, target, ext) => '<Relationship Id="' + id + '" Type="' + R + type + '" Target="' + esc(target) + '"' + (ext ? ' TargetMode="External"' : '') + '/>';
+    const part = (p, t) => '<Override PartName="/word/' + p + '.xml" ContentType="' + CT + t + '+xml"/>';
+    const doc = X + '<w:document ' + W + '><w:body>' + body + '<w:sectPr><w:headerReference w:type="default" r:id="hd"/><w:footerReference w:type="default" r:id="ft"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>' + (cover ? '<w:titlePg/>' : '') + '</w:sectPr></w:body></w:document>';
+    return zip([
+      ['[Content_Types].xml', X + '<Types xmlns="' + P + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' + part('document', 'document.main') + part('styles', 'styles') + part('numbering', 'numbering') + part('header1', 'header') + part('footer1', 'footer') + '</Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + P + 'package/2006/relationships">' + rel('d', 'officeDocument', 'word/document.xml') + '</Relationships>'],
+      ['word/_rels/document.xml.rels', X + '<Relationships xmlns="' + P + 'package/2006/relationships">' + rel('s', 'styles', 'styles.xml') + rel('n', 'numbering', 'numbering.xml') + rel('hd', 'header', 'header1.xml') + rel('ft', 'footer', 'footer1.xml') + links.map((u, i) => rel('l' + (i + 1), 'hyperlink', u, true)).join('') + '</Relationships>'],
+      ['word/styles.xml', styles], ['word/numbering.xml', numbering], ['word/header1.xml', header], ['word/footer1.xml', footer], ['word/document.xml', doc]]);
+  }
+
+  /* PDF. The built-in fonts hold Latin characters only. */
+  const pdfText = (v) => str(v).replace(/[\u2018\u2019\u2032]/g, "'").replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/\u2122/g, '(TM)').replace(/[\u00A0\u2009\u202F]/g, ' ').replace(/\u2022/g, '-')
+    .replace(/\u2265/g, '>=').replace(/\u2264/g, '<=').replace(/\u2192/g, '->').replace(/\u2605/g, ' stars').replace(/[^\x09\x0A\x20-\x7E\u00A1-\u00FF]/g, '?');
   function toPdf(B) {
     const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40, CW = W - 2 * M, TOP = 52, BOT = 44;
-    const INK = [31, 41, 55], BODY = [75, 85, 99], MUTED = [107, 114, 128], LINE = [209, 213, 219], HEAD = [236, 242, 246];
-    const ST = { h1: { s: 20, b: 1, c: INK }, h2: { s: 14, b: 1, c: INK, gap: 16 }, h3: { s: 10.5, b: 1, c: INK, gap: 10 }, p: { s: 9.5, c: BODY, gap: 4 }, li: { s: 9.5, c: BODY, gap: 3, i: 10, pre: '- ' }, q: { s: 9, c: MUTED, gap: 3, i: 18 } };
+    const INK = [31, 41, 55], BODY = [75, 85, 99], MUTED = [107, 114, 128], LINE = [209, 213, 219], BLUE = [10, 124, 196], LINK = [29, 78, 216], WHITE = [255, 255, 255];
+    const ST = { h1: { s: 20, b: 1, c: INK }, h2: { s: 16, b: 1, c: BLUE, gap: 18, keep: 60 }, h3: { s: 11, b: 1, c: INK, gap: 10, keep: 40 }, p: { s: 9.5, c: BODY, gap: 4 }, li: { s: 9.5, c: BODY, gap: 3, i: 10 }, q: { s: 9, c: MUTED, gap: 3, i: 18 } };
     let y = TOP;
-    B.forEach((b) => {
+    const text = (t, p, url) => {
+      const x = M + (p.i || 0), lh = p.s * 1.38;
+      doc.setFont('helvetica', p.b ? 'bold' : 'normal'); doc.setFontSize(p.s); doc.setTextColor.apply(doc, url ? LINK : p.c);
+      doc.splitTextToSize(pdfText(t), CW - (p.i || 0)).forEach((l) => {
+        if (y + lh > H - BOT) { doc.addPage(); y = TOP; }
+        doc.text(l, x, y, { baseline: 'top' }); if (url && safe(url)) doc.link(x, y, doc.getTextWidth(l), lh, { url }); y += lh;
+      });
+    };
+    const room = (h) => { if (y + h > H - BOT) { doc.addPage(); y = TOP; } };
+    /* A cell of parts is wrapped here, so that the title lines can be drawn bold: autoTable styles a whole cell only. */
+    const PAD = 5, SIZE = 8.5, LH = SIZE * 1.15;
+    const cellFor = (c, width) => {
+      const parts = partsIn(c);
+      if (!parts.some((p) => p.b || p.url)) return pdfText(parts.map((p) => p.t).join('\n'));
+      if (parts.every((p) => p.b)) return { content: pdfText(parts.map((p) => p.t).join('\n')), styles: { fontStyle: 'bold', textColor: INK } };
+      const bold = [], urls = {}, lines = [];
+      doc.setFontSize(SIZE);
+      parts.forEach((p) => {
+        doc.setFont('helvetica', p.b ? 'bold' : 'normal');
+        doc.splitTextToSize(pdfText(p.t), width - 2 * PAD).forEach((l) => { lines.push(l); if (p.b) bold.push(l); if (p.url && safe(p.url)) urls[l] = p.url; });
+      });
+      return { content: lines.join('\n'), marked: { bold, urls } };
+    };
+    /* The height a table needs to start: its heading row and its first row, which is never cut. */
+    const startOf = (t) => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(SIZE);
+      const widths = (t.w || t.head.map(() => 100 / t.head.length)).map((p) => CW * p / 100);
+      const lines = (c, i) => partsIn(c).reduce((n, p) => n + doc.splitTextToSize(pdfText(p.t), widths[i] - 2 * PAD).length, 0);
+      return Math.min(H - TOP - BOT - 80, (Math.max(1, ...t.head.map((h, i) => lines(t.rows[0][i], i))) + 1) * LH + 4 * PAD + 8);
+    };
+    B.forEach((b, at) => {
+      if (b.k === 'cover') {
+        doc.setFillColor(6, 36, 63); doc.rect(0, 0, W, H, 'F'); y = 300;
+        text(b.title, { s: 30, b: 1, c: WHITE }); text(b.sub, { s: 30, c: WHITE }); y += 24; text(b.by, { s: 13, c: WHITE }); doc.addPage(); y = TOP; return;
+      }
+      if (b.k === 'toc') { text('Contents', ST.h2); y += 6; b.items.forEach((t, i) => { text((i + 1) + '.  ' + t, { s: 11, c: BODY }); y += 3; }); return; }
       if (b.k === 'table') {
-        doc.autoTable({ startY: y + 6, margin: { left: M, right: M, top: TOP, bottom: BOT }, head: [b.head.map(pdfText)], body: b.rows.map((r) => r.map(pdfText)), theme: 'grid', tableWidth: CW,
-          styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 6, textColor: INK, lineColor: LINE, lineWidth: 0.5, valign: 'top', overflow: 'linebreak' }, headStyles: { fillColor: HEAD, textColor: INK, fontStyle: 'bold' } });
+        const widths = (b.w || b.head.map(() => 100 / b.head.length)).map((p) => CW * p / 100);
+        room(startOf(b));
+        doc.autoTable({ startY: y + 6, margin: { left: M, right: M, top: TOP, bottom: BOT }, head: [b.head.map(pdfText)], body: b.rows.map((r) => b.head.map((h, i) => cellFor(r[i], widths[i]))), theme: 'grid', tableWidth: CW, rowPageBreak: 'avoid',
+          columnStyles: Object.fromEntries(widths.map((w, i) => [i, { cellWidth: w }])),
+          styles: { font: 'helvetica', fontSize: SIZE, cellPadding: PAD, textColor: BODY, lineColor: LINE, lineWidth: 0.5, valign: 'top', overflow: 'linebreak' }, headStyles: { fillColor: BLUE, textColor: WHITE, fontStyle: 'bold' },
+          willDrawCell: (d) => { if (d.cell.raw && d.cell.raw.marked) { d.cell.kept = d.cell.text; d.cell.text = []; } },
+          didDrawCell: (d) => {
+            const m = d.cell.raw && d.cell.raw.marked; if (!m || !d.cell.kept) return;
+            d.cell.kept.forEach((l, i) => {
+              const bold = m.bold.indexOf(l) >= 0, url = m.urls[l], x = d.cell.x + PAD, top = d.cell.y + PAD + i * LH;
+              doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(SIZE); doc.setTextColor.apply(doc, url ? LINK : bold ? INK : BODY);
+              doc.text(l, x, top, { baseline: 'top' }); if (url) doc.link(x, top, doc.getTextWidth(l), LH, { url });
+            });
+          } });
         y = doc.lastAutoTable.finalY + 10; return;
       }
-      const p = ST[b.k] || ST.p, x = M + (p.i || 0), lh = p.s * 1.38;
-      doc.setFont('helvetica', p.b ? 'bold' : 'normal'); doc.setFontSize(p.s); doc.setTextColor.apply(doc, p.c);
-      y += p.gap || 0;
-      doc.splitTextToSize(pdfText((p.pre || '') + b.t), CW - (p.i || 0)).forEach((l) => {
-        if (y + lh > H - BOT) { doc.addPage(); y = TOP; }
-        doc.text(l, x, y, { baseline: 'top' }); if (b.url) doc.link(x, y, doc.getTextWidth(l), lh, { url: b.url }); y += lh;
-      });
+      const p = ST[b.k] || ST.p;
+      const next = B[at + 1], under = next && next.k === 'h3' ? B[at + 2] : next;
+      y += p.gap || 0; room(b.k === 'li' && b.lead ? p.s * 1.38 * 3 : p.keep && under && under.k === 'table' ? startOf(under) + (under === next ? 34 : 58) : p.keep || p.s * 1.38);
+      if (b.k !== 'li') { text(b.t, p, b.url); return; }
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(p.s); doc.setTextColor.apply(doc, p.c); doc.text('-', M, y, { baseline: 'top' });
+      if (b.lead) text(b.lead, Object.assign({}, p, { b: 1, c: INK }));
+      text(b.t, p, b.url);
+      (b.links || []).forEach((l) => text(l.label, { s: 8.5, i: p.i }, l.url));
+      (b.more || []).filter(Boolean).forEach((m) => text(m, Object.assign({}, p, { i: 22 })));
     });
-    const pages = doc.internal.getNumberOfPages(), title = pdfText(O.title());
-    for (let i = 1; i <= pages; i += 1) {
+    const pages = doc.internal.getNumberOfPages(), cover = B[0] && B[0].k === 'cover', title = pdfText(runningTitle(B));
+    for (let i = cover ? 2 : 1; i <= pages; i += 1) {
       doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5);
-      if (i > 1) { doc.text(title, M, 30); doc.text(cap(ZP.doc), W - M, 30, { align: 'right' }); doc.line(M, 38, W - M, 38); }
+      if (i > 1) { doc.text(title, M, 30); if (!cover) doc.text(cap(ZP.doc), W - M, 30, { align: 'right' }); doc.line(M, 38, W - M, 38); }
       doc.line(M, H - 30, W - M, H - 30); doc.text('Exported ' + ZP.fmtDate(new Date().toISOString()), M, H - 18); doc.text('Page ' + i + ' of ' + pages, W - M, H - 18, { align: 'right' });
     }
     return doc.output('arraybuffer');
@@ -1074,21 +1241,122 @@ const Z = {}, ZP = {};
   };
   /* One file name rule: the page title with a hyphen for every run of other characters. */
   ZP.fileName = () => String(O.title()).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'page';
+  const exScreen = () => document.getElementById('z-ex');
+  const exOpen = () => !!exScreen() && !exScreen().hidden;
+  /* With the preview on screen the file holds what it shows; without it, what the page holds now. */
   ZP.exportAs = async (fmt) => {
     const name = ZP.fileName();
     try {
-      if (fmt === 'md') return await ZP.saveFile(name + '.md', toMd(O.blocks()), 'text/markdown');
-      if (fmt === 'docx') return await ZP.saveFile(name + '.docx', toDocx(O.blocks()).buffer, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      if (exOpen()) { if (document.activeElement && exScreen().contains(document.activeElement)) document.activeElement.blur(); } else fresh();
+      const B = output();
+      if (fmt === 'md') return await ZP.saveFile(name + '.md', toMd(B), 'text/markdown');
+      if (fmt === 'docx') return await ZP.saveFile(name + '.docx', toDocx(B).buffer, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
       if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) return ZP.say('The PDF library did not load. Reload the page and try again, or export as Word or Markdown.', 'err');
-      return await ZP.saveFile(name + '.pdf', toPdf(O.blocks()), 'application/pdf');
+      return await ZP.saveFile(name + '.pdf', toPdf(B), 'application/pdf');
     } catch (e) { return ZP.say('The file could not be made. Reload the page and try again.', 'err'); }
   };
-  function exportOpen() {
-    ZP.modal((b) => {
-      head(b, 'Export this ' + ZP.doc, 'The file holds every section of the version on screen' + (D.kind === 'learning_path' ? '.' : ', with the review status of each line.'));
-      b.append(el('p', '', 'The PDF shows only Latin characters. Word and Markdown keep every language.'));
-      acts(b, [['PDF', 'pdf', 'pri'], ['Word', 'docx', ''], ['Markdown', 'md', '']].map((x) => btn(x[0], x[2], () => { ZP.closeModal(); ZP.exportAs(x[1]); })).concat(btn('Cancel', '', ZP.closeModal)));
+
+  /* The preview screen */
+  function editable(tag, obj, key, cls) {
+    const marked = () => (EX.changed.get(obj) || {})[key];
+    const n = el(tag, 'z-ed' + (cls ? ' ' + cls : '') + (marked() ? ' changed' : ''), str(obj[key]));
+    n.contentEditable = 'true'; n.spellcheck = false;
+    n.onblur = () => {
+      const v = n.textContent.replace(/\u00A0/g, ' ').trim(); if (v === str(obj[key]).trim()) return;
+      if (!marked()) { EX.changed.set(obj, Object.assign({}, EX.changed.get(obj), { [key]: true })); EX.edits += 1; }
+      obj[key] = v; n.classList.add('changed');
+      /* The page is not drawn again here: a click that ends the edit must still reach its button. */
+      exCount();
+    };
+    n.onkeydown = (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); n.blur(); } };
+    return n;
+  }
+  const remover = (item) => { const x = el('button', 'z-rm', '\u00D7'); x.type = 'button'; x.title = 'Remove'; x.setAttribute('aria-label', 'Remove this line from the file'); x.onclick = () => { item.gone = true; EX.removed += 1; exDraw(); }; return x; };
+  const outLink = (l) => { const a = link(l.label, l.url); a.className = 'z-exl'; return a; };
+  /* Characters the PDF writer cannot print, after its own replacements. */
+  const PDF_LOST = /[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF\u2018\u2019\u2032\u201C\u201D\u2033\u2013\u2014\u2212\u2026\u2122\u2009\u202F\u2022\u2265\u2264\u2192\u2605]/;
+  function exCount() {
+    const n = document.getElementById('z-exn'), r = document.getElementById('z-exr'); if (r) r.hidden = !(EX.edits || EX.removed); if (!n) return;
+    const approved = ZP.lines().filter((x) => x.line.status === 'approved').length;
+    n.textContent = ['Click text to edit, hover to remove', approved ? plural(approved, 'approved suggestion') + ' in green' : '', EX.edits ? EX.edits + ' edited' : '', EX.removed ? EX.removed + ' removed' : '', EX.fmt === 'pdf' && PDF_LOST.test(JSON.stringify(output())) ? 'Some characters show as ? in PDF. Use Word to keep them' : ''].filter(Boolean).join(' \u00B7 ');
+  }
+  function exSheet(sheet) {
+    const B = output(); let ul = null;
+    sheet.textContent = '';
+    B.forEach((b) => {
+      if (b.k !== 'li') ul = null;
+      if (b.k === 'cover') { const c = el('div', 'z-cover'); c.append(editable('h1', b, 'title'), editable('p', b, 'sub', 'z-cs'), editable('p', b, 'by')); sheet.append(c); return; }
+      if (b.k === 'toc') {
+        const o = el('ol', 'z-toc');
+        b.items.forEach((t, i) => { const li = el('li'), go = el('button', '', t); go.type = 'button'; go.onclick = () => { const h = sheet.querySelectorAll('h2.z-ed')[i]; if (h && h.scrollIntoView) h.scrollIntoView({ block: 'start' }); }; li.append(go); o.append(li); });
+        sheet.append(el('h2', '', 'Contents'), o); return;
+      }
+      if (b.k === 'table') {
+        const wrap = el('div', 'z-exw'), t = el('table'), h = el('tr');
+        b.head.forEach((c, i) => { const th = el('th'); if (b.w) th.style.width = b.w[i] + '%'; th.append(editable('span', b.head, i)); h.append(th); }); t.append(h);
+        b.rows.forEach((r) => {
+          const tr = el('tr');
+          b.head.forEach((x, i) => {
+            const td = el('td');
+            if (Array.isArray(r[i])) r[i].forEach((p) => { const d = el('div'); if (p.url) d.append(outLink({ label: p.t, url: p.url })); else if (str(p.t).trim()) d.append(editable(p.b ? 'b' : 'span', p, 't', p.add ? 'z-add' : '')); td.append(d); });
+            else td.append(editable('span', r, i));
+            if (i === b.head.length - 1) td.append(remover(r));
+            tr.append(td);
+          });
+          t.append(tr);
+        });
+        wrap.append(t); sheet.append(wrap); return;
+      }
+      if (b.k === 'li') {
+        if (!ul) { ul = el('ul'); sheet.append(ul); }
+        const li = el('li');
+        if (b.lead) li.append(editable('b', b, 'lead'), document.createTextNode(': '));
+        li.append(editable('span', b, 't', b.add ? 'z-add' : b.url && safe(b.url) ? 'z-lk' : ''));
+        (b.links || []).forEach((l) => li.append(' ', outLink(l)));
+        li.append(remover(b));
+        (b.more || []).forEach((m, i) => { if (!m) return; const d = el('div'); d.append(editable('span', b.more, i, 'z-add')); li.append(d); });
+        ul.append(li); return;
+      }
+      const n = editable(b.k === 'q' ? 'blockquote' : b.k, b, 't', b.url && safe(b.url) ? 'z-lk' : '');
+      if (b.k === 'q') { const d = el('div', 'z-exq'); d.append(n, remover(b)); sheet.append(d); return; }
+      sheet.append(n);
     });
+  }
+  function exDraw() {
+    const s = exScreen(), top = s.scrollTop, seg = s.querySelector('#z-exf'), list = s.querySelector('#z-exsl');
+    seg.textContent = ''; list.textContent = '';
+    Object.keys(EXT).forEach((f) => { const b = el('button', '', EXT[f]); b.type = 'button'; b.dataset.v = f; b.setAttribute('aria-pressed', String(EX.fmt === f)); b.onclick = () => { EX.fmt = f; exDraw(); }; seg.append(b); });
+    EX.B.filter((b) => b.k === 'h2').forEach((b) => {
+      const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !EX.off[b.sec];
+      c.onchange = () => { EX.off[b.sec] = !c.checked; exSheet(s.querySelector('.z-sheet')); };
+      l.append(c, document.createTextNode(b.sec)); list.append(l);
+    });
+    exCount(); exSheet(s.querySelector('.z-sheet')); s.scrollTop = top;
+  }
+  function exClose() {
+    const s = exScreen(); if (!s || s.hidden) return;
+    s.hidden = true; document.body.style.overflow = '';
+    const b = document.getElementById('b-export'); if (b) b.focus();
+  }
+  function exportOpen() {
+    let s = exScreen();
+    if (!s) {
+      s = el('div', 'z-ex'); s.id = 'z-ex'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-label', 'Export preview');
+      const h = el('div', 'z-exh'), m = el('p', 'z-msg'), body = el('div', 'z-exb'), go = btn('Download', 'pri', () => ZP.exportAs(EX.fmt));
+      go.id = 'z-exdl'; m.id = 'z-exm'; m.setAttribute('role', 'status');
+      const back = btn('\u2190', '', exClose); back.id = 'z-exback'; back.title = 'Back to the ' + ZP.doc; back.setAttribute('aria-label', back.title);
+      const seg = el('div', 'z-seg'); seg.id = 'z-exf';
+      const sec = el('details', 'z-exs'), list = el('div'); list.id = 'z-exsl'; sec.append(el('summary', '', 'Sections \u25BE'), list);
+      const reset = btn('Reset', '', () => { EX.source = null; fresh(); exDraw(); }); reset.id = 'z-exr';
+      h.append(back, el('h2', '', 'Export'), seg, sec, reset, go, m);
+      const note = el('p', 'z-exn'); note.id = 'z-exn';
+      body.append(note, el('div', 'z-sheet'));
+      s.addEventListener('click', (e) => { if (!sec.contains(e.target)) sec.open = false; });
+      s.append(h, body); document.body.append(s);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && exOpen()) exClose(); });
+    }
+    fresh(); s.hidden = false; document.body.style.overflow = 'hidden';
+    s.querySelector('#z-exm').textContent = ''; exDraw(); s.scrollTop = 0; s.querySelector('.z-exh button').focus({ preventScroll: true });
   }
   ZP.dialogs = { refresh, history, exportOpen, publish };
 
@@ -1147,7 +1415,6 @@ function calls() {
 /* The call opens 5 seconds before the quote, so the lead-in is heard: the same rule as the shared call link. */
 const qUrl = (q) => q.callUrl + (q.sec == null ? '' : (String(q.callUrl).indexOf('?') < 0 ? '?' : '&') + 't=' + Math.max(0, q.sec - 5));
 const qItem = (q) => ({ t: '"' + q.text + '"', url: qUrl(q), sub: [q.speaker, ZP.fmtDate(q.date), q.sec == null ? '' : 'Evidence ' + ZP.ts(q.sec)].filter(Boolean).join(', ') });
-const qLine = (q) => '"' + q.text + '" ' + [LAB[q.role], q.speaker, (dealOf(q.dealId) || {}).name, ZP.fmtDate(q.date), q.sec == null ? '' : 'Evidence ' + ZP.ts(q.sec)].filter(Boolean).join(', ');
 const qbox = (q) => { const b = el('div', 'qb ' + (q.role || '')); b.append(el('span', 'lab', LAB[q.role] || ''), ZP.quote(q, true)); return b; };
 const pairs = (v, lst) => { lst.forEach(([lead, text]) => { const li = el('li'); li.append(el('b', '', lead + ' '), document.createTextNode(text)); v.append(li); }); return v; };
 function scope() {
@@ -1310,24 +1577,59 @@ function render() {
   ZP.tabs(tabs(), show);
 }
 
-/* Export: the whole path in page order. It never holds personal progress, answers given, or which quiz option is right. */
+/* Export: the path as a document: cover, contents, objections and answers, what buyers say, where we win and lose,
+   discovery, the 30-day plan, practice and quiz without the answers, then the document's own sections. Rules in the shared
+   code. A learning path has no review, so its lines go in as written; quotes, deals, moments to watch, the manager
+   view and personal progress stay on the page. */
 function blocks() {
-  const n = names(), H = EMB.hero || {}, B = [], all = quotes(), cs = calls();
-  const add = (k, t, url) => { if (t != null && String(t) !== '') B.push(safe(url) ? { k, t: String(t), url } : { k, t: String(t) }); };
-  add('h1', n.title); add('p', H.title); add('p', H.lede); add('p', 'Built ' + ZP.fmtDate(EMB.builtAt) + '. ' + scope());
-  add('h2', 'Deals');
-  if (list(EMB.deals).length) B.push({ k: 'table', head: ['Deal', 'Outcome', 'Stage', 'Close date', 'Quotes'], rows: EMB.deals.map((d) => [d.name, cap(d.outcome), d.stage || '', ZP.fmtDate(d.close), String(all.filter((q) => q.dealId === d.id).length)]) }); else add('p', 'N/A');
-  list(EMB.deals).forEach((d) => { if (d.story || d.reason) add('li', d.name + ': ' + [d.reason ? 'Recorded reason: ' + d.reason : '', d.story].filter(Boolean).join(' ')); });
-  ZP.rowBlocks(EMB.sections).forEach((b) => B.push(b));
-  if (list(EMB.clips).length) { add('h2', 'Watch'); EMB.clips.forEach((c) => { add('h3', c.title); add('p', c.line); add('q', qLine(c.buyer), qUrl(c.buyer)); add('q', qLine(c.rep), qUrl(c.rep)); }); }
-  add('h2', 'Discovery questions'); list(EMB.discovery).forEach((x) => add('li', x));
-  add('h2', 'Coaching'); list(EMB.coach).forEach((q) => add('q', qLine(q), qUrl(q))); if (!list(EMB.coach).length) add('p', 'N/A');
-  add('h2', '30-day path'); list(EMB.path).forEach((ph) => { add('h3', ph.title); list(ph.tasks).forEach((t) => add('li', t.title + (t.day != null ? ' (day ' + t.day + ')' : '') + (t.hint ? ': ' + t.hint : ''), t.url)); });
-  if (list(EMB.scenarios).length) { add('h2', 'Role plays'); EMB.scenarios.forEach((s) => { add('h3', s[1]); add('p', s[2]); list(s[3]).forEach((x) => add('li', 'Good looks like: ' + x)); list(s[4]).forEach((q) => add('q', qLine(q), qUrl(q))); }); }
-  add('h2', 'Quiz'); list(EMB.quiz).forEach((q, i) => { add('h3', (i + 1) + '. ' + q[0]); q[1].forEach((o) => add('li', o)); }); add('p', EMB.quizPrompt);
-  add('h2', 'Check before reps use this'); list(EMB.checks).forEach(([b, x]) => add('li', b + ' ' + x));
-  add('h2', 'Calls used');
-  if (cs.length) B.push({ k: 'table', head: ['Date', 'Call', 'Deal', 'Outcome', 'Quotes'], rows: cs.map((c) => { const d = dealOf(c.dealId); return [ZP.fmtDate(c.date), c.title || 'Call', d ? d.name : c.internal ? 'Internal' : '', d ? cap(d.outcome) : c.internal ? 'Internal coaching' : '', String(c.qs.length)]; }) }); else add('p', 'N/A');
+  const n = names(), ok = ZP.sayable();
+  const B = ZP.coverBlocks(n.name, 'Learning Path', EMB.company, EMB.builtAt);
+  /* In the objections table what buyers say has a column of its own. */
+  const entry = (r, apart) => {
+    const doc = r.source === 'doc', head = doc ? ZP.clean(r.title) : ok(r.title);
+    if (!head) return null;
+    const sides = SIDES.map((k) => [k, r[k]]).filter((x) => x[1]), text = doc ? ZP.clean(r.text) : ok(r.text);
+    /* What reps did on lost deals is a note about those deals: the lesson from them is in the learning lines.
+       A line about a document line that no call touched is a note on the check, not course content. */
+    const heard = [...new Set(sides.map((x) => ok(x[1].say)).filter(Boolean))];
+    const said = [text === head ? '' : text].concat(apart ? [] : heard, sides.filter((x) => x[0] !== 'lost').map((x) => ok((x[1].rep || {}).text)), ok(r.publicNote),
+      sides.flatMap((x) => x[1].learning || []).concat(r.check === 'unused' ? [] : r.learning || []).map((g) => ok(g.text)));
+    return { head, heard, said: [...new Set(said.filter(Boolean))], adds: [], links: ZP.webLinks(r) };
+  };
+  const rest = EMB.sections.slice();
+  const take = (re) => rest.filter((s) => re.test(s.key)).map((s) => { rest.splice(rest.indexOf(s), 1); return s; });
+  const write = (s, title, columns) => ZP.section(B, title || s.title || s.tab, ZP.docRows(s.rows, (r) => entry(r, !!columns), columns));
+  take(/objection/i).forEach((s) => write(s, s.origin === 'doc' ? '' : 'Objections and answers', ['Objection', 'What buyers say', 'How to answer']));
+  [/^buyers-say$/, /^win$/, /^lose$/].forEach((re) => take(re).forEach((s) => write(s)));
+
+  ZP.section(B, 'Discovery questions', list(EMB.discovery).map(ok).filter(Boolean).map((t) => ({ k: 'li', t }))
+    .concat(take(/^discovery-/).flatMap((s) => ZP.docRows(s.rows, (r) => entry(r)))));
+
+  /* A task that sends the rep to a call, a deal or the manager view is left out, and so is a hint about the page. */
+  const toCall = (u) => /\/\/app\.zime\.ai\/|\/(recordings|calls)\//i.test(u || '') || quotes().some((q) => q.callUrl && String(u || '').indexOf(q.callUrl) === 0);
+  const hint = (t) => ok(String(t || '').split(/(?<=[.!?])\s+/).filter((x) => !/\b(tabs?|manager view|ticks?|quotes?|recording|deals and|paste a)\b/i.test(x)).join(' '));
+  const plan = [];
+  list(EMB.path).forEach((ph) => {
+    const rows = list(ph.tasks).filter((t) => t.tab !== 'deals' && !toCall(t.url) && ok(t.title))
+      .map((t) => [t.day == null ? '' : String(t.day), ok(t.title), [{ t: hint(t.hint) }].concat(safe(t.url) ? [{ t: 'Open', url: t.url }] : [])]);
+    if (rows.length) plan.push({ k: 'h3', t: ZP.clean(ph.title) }, { k: 'table', head: ['Day', 'Task', 'Details'], w: [10, 38, 52], rows });
+  });
+  ZP.section(B, '30-day plan', plan);
+
+  const practice = [];
+  list(EMB.scenarios).forEach((s) => {
+    const setup = ok(s[2]);
+    if (!ok(s[1]) || !setup) return;
+    practice.push({ k: 'h3', t: ok(s[1]) }, { k: 'p', t: setup }, ...list(s[3]).map(ok).filter(Boolean).map((t) => ({ k: 'li', lead: 'Good looks like', t })));
+  });
+  /* A question that names a deal or repeats a quote is left out whole: without that part it has no sense. */
+  const quiz = list(EMB.quiz).filter((q) => ok(q[0]) && q[1].every(ok));
+  if (quiz.length) practice.push({ k: 'h3', t: 'Quiz' });
+  quiz.forEach((q, i) => practice.push({ k: 'p', t: (i + 1) + '. ' + ok(q[0]) }, ...q[1].map((o) => ({ k: 'li', t: ok(o) }))));
+  if (ok(EMB.quizPrompt)) practice.push({ k: 'p', t: 'Write your answer: ' + ok(EMB.quizPrompt) });
+  ZP.section(B, 'Practice and quiz', practice);
+
+  rest.forEach((s) => write(s));
   return B;
 }
 
