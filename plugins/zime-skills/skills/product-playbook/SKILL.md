@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "30"
-  zime-marketplace-version: 0.1.99
+  zime-skill-version: "31"
+  zime-marketplace-version: 0.1.100
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `30` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `31` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". The team's own document is the base when there is one. Real calls in Zime are the check, and the source for what the document lacks. The result is one page built from a template file.
 
@@ -147,13 +147,13 @@ Follow "Before a build", with these points:
 
 ### Step 3: call evidence
 
-Depth matters more than speed: a thin playbook is a failed run. Collect by the evidence rules above, plus:
+Build every playbook, even thin ones. Never stop to ask whether to build from less evidence. Say which sections are thin in the reply and in `checks`. Collect by the evidence rules above, plus:
 
 - **Two questions per section** from `references/default-structure.md` (buyer and rep), sent in parallel. Each names the product, the date range and the outcomes picked, and asks for up to 8 distinct points with up to 3 exact quotes each, the speaker's name and role, the deal, the call, the date, the time in the call and the deal stage at that time.
 - **Match every quote to the deal list.** Drop a quote whose deal is not on it. Its side is the deal's outcome on that list.
 - **Rep replies.** For each customer quote kept, read that call with `get_transcript` and take the rep turn that follows as `reply` (`text`, `speaker`, `sec`). Take `sec`, the speaker names and the call link from the transcript and the deal list, not from the Ask Zime summary. When Ask Zime only described what reps did, put that one sentence in `rep.text`. When you count how far the reps did what the row says, write `rep.followed` with the three counts and with `byState`, the deal ids behind each count (see `references/data-schema.md`).
-- **Won and lost apart.** Up to 10 quotes per side as guidance, most telling first. More is allowed when the calls support it: the script warns, it does not stop. If no answer names a lost deal though the list has some, ask once: "On these lost deals: &lt;names&gt;, what did the buyer say about &lt;product&gt; on the last calls?"
-- **Verbatim pass.** An Ask Zime answer often paraphrases. Never drop a point for that reason alone: open the call it names with `get_transcript`, find the exact words and quote them. Do this for every point of an answer before you call a section thin, and read at least one call of every deal the answers name, lost deals first. A quote is a whole sentence: never cut it where the transcript only breaks a line.
+- **Won and lost apart.** Up to 10 quotes per side as guidance, most telling first. More is allowed when the calls support it: the script warns, it does not stop. If no answer names a lost deal though the list has some, run one more question for those lost deals: "On these lost deals: &lt;names&gt;, what did the buyer say about &lt;product&gt; on the last calls?" Do not ask the user.
+- **Verbatim pass.** An Ask Zime answer often paraphrases. Never drop a point for that reason alone: open the call it names with `get_transcript`, find the exact words and quote them. Check each point against its transcript as far as the calls allow; read at least one call of every deal the answers name, lost deals first. A point you could not check word for word is marked unverified in `checks` and does not count toward a section's depth; never drop it for that reason alone. A quote is a whole sentence: never cut it where the transcript only breaks a line.
 - **Stage on every quote**, spelled as in `stages`. Process rows are one per stage, in pipeline order.
 - **One-stage playbook.** Limit every question to calls held while the deal was in that stage (for a stage before any deal exists, such as MQL: "first calls with leads that had no deal yet or were in &lt;stage&gt;"). Also ask what reps tried to get done, which buyer roles joined, and what differed on deals that moved on against deals that stalled. Use the answers for `stage.brief`. Never fill a stage playbook with quotes from other stages.
 - **Second pass** for every section under 4 points: ask again with the same deals and dates, naming the deals the first answer did not use. If the section is still thin, widen its dates by 12 months and drop the won/lost filter for it; open deals stay in the list. Say in `checks` which sections were widened and which stayed thin.
