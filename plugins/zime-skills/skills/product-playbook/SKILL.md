@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
   zime-skill-version: "33"
-  zime-marketplace-version: 0.1.107
+  zime-marketplace-version: 0.1.108
 ---
 
 # Product playbook
