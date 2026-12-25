@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "29"
-  zime-marketplace-version: 0.1.111
+  zime-skill-version: "30"
+  zime-marketplace-version: 0.1.112
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `29` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `30` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -233,8 +233,8 @@ Anyone signed in to Zime can review.
   written as a competitive analysis: cover, contents, overview, news, how we
   differ, messaging, objections, product issues and features, analyst and
   customer views, and any other section of the card. Only approved
-  suggestions go in, so a row found only in calls appears once one of its
-  suggestions is approved. Deal names, call quotes and links, deal and
+  suggestions go in. Rows found only in calls, and notes on strengths and
+  weaknesses, go under a last section, Sales tips, once approved. Deal names, call quotes and links, deal and
   follow counts and review status are left out; public quotes and source
   links stay. The PDF shows only Latin characters. Export works without the
   connector, and then holds only the approvals that came with the page.

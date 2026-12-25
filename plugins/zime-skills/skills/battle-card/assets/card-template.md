@@ -983,7 +983,7 @@ const Z = {}, ZP = {};
   ZP.clean = (s) => String(s == null ? '' : s)
     .replace(/\[[^\]]*\b(verify|unverified|todo|tbd|internal note)\b[^\]]*\]/gi, (m) => (/paraphras/i.test(m) ? '(paraphrased)' : ''))
     .replace(/\s*\([^()]*\bgates? full quote text\b[^()]*\)/gi, '').replace(/\((verify|todo|tbd|internal note)\b[^()]*\)/gi, '')
-    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').trim();
+    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').replace(/\s+[-\u2013\u2014]\s*\)/g, ')').trim();
   /* The approved suggestions of a row, as their words. */
   ZP.approved = (r) => SIDES.flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => ZP.clean(g.text)).filter(Boolean);
   ZP.coverBlocks = (title, sub, company, builtAt) => [{ k: 'cover', title, sub, by: [company, String(builtAt || '').slice(0, 4)].filter(Boolean).join(' | ') }, { k: 'toc' }];
@@ -1490,8 +1490,21 @@ function render() { head(); ZP.tabs(tabsOf(), show); }
    section with any other name is written too: its rows as bullets, or as tables when its rows hold labels or tables. */
 const clean = ZP.clean, approved = ZP.approved;
 /* A row found in calls is in the file only once one of its suggestions is approved, and then as the approved words. */
-const inFile = (r) => r.source !== 'calls' || approved(r).length > 0;
-const adds = (r) => (r.source === 'calls' ? [] : approved(r));
+/* Findings from calls and notes on the strengths and weaknesses are advice, not the document: they go under Sales tips. */
+const inFile = (r) => r.source !== 'calls';
+/* A buyer's words are never set as a quote in the file. */
+const unquoted = (t) => String(t).replace(/[\u201c"]([^\u201c\u201d"]+)[\u201d"]/g, '$1');
+const adds = (r) => (r.source === 'calls' ? [] : approved(r).map(unquoted));
+function tipBlocks(B) {
+  const body = [];
+  EMB.sections.forEach((s) => {
+    const rows = s.rows.map((r) => ({ r, t: r.source === 'calls' || strength(s) >= 0 ? approved(r).map(unquoted) : [] })).filter((x) => x.t.length);
+    if (!rows.length) return;
+    body.push({ k: 'h3', t: strength(s) >= 0 ? comp() + (strength(s) ? ' weaknesses' : ' strengths') : heading(s.title || s.tab || s.key).replace(/\s+to add to your battle card$/i, '') });
+    rows.forEach((x) => body.push({ k: 'li', lead: cap1(clean(x.r.title)), t: x.t.join(' '), add: true, links: [], more: [] }));
+  });
+  ZP.section(B, 'Sales tips', body);
+}
 const firstWord = (t) => plain(t).split(' ')[0] || '';
 const names = (text, who) => { const w = firstWord(who); return !!w && (' ' + plain(text) + ' ').indexOf(' ' + w + ' ') >= 0; };
 /* "Palo Alto" and "Palo Alto Networks" name the same side. */
@@ -1526,10 +1539,11 @@ function told(r) {
 const cap1 = (t) => (t ? ZP.cap(t) : t);
 const extra = (r) => adds(r).map((t) => ({ t, add: true }));
 const part = (t, b, add) => (t ? [{ t, b, add }] : []);
-const linkParts = (r) => linksOf(r).filter((l) => ZP.safe(l.url)).map((l) => ({ t: l.label, url: l.url }));
+const webOf = (r) => linksOf(r).filter((l, i, all) => ZP.safe(l.url) && all.findIndex((x) => x.label === l.label) === i);
+const linkParts = (r) => webOf(r).map((l) => ({ t: l.label, url: l.url }));
 const bullet = (r) => {
   const x = told(r);
-  return { k: 'li', lead: x.body ? x.head : '', t: x.body || x.head, add: r.source === 'calls', links: linksOf(r).filter((l) => ZP.safe(l.url)), more: adds(r) };
+  return { k: 'li', lead: x.body ? x.head : '', t: x.body || x.head, add: r.source === 'calls', links: webOf(r), more: adds(r) };
 };
 /* A row with a table of its own: its name, the table, then the rest of its lines. */
 function tableRow(B, r) {
@@ -1545,7 +1559,7 @@ function tableRow(B, r) {
     if (p.b && /^source$/i.test(p.b)) B.push({ k: 'p', t: 'Source: ' + clean(p.t) });
     else B.push({ k: 'li', t: clean(typeof p === 'string' ? p : p.li || (p.b ? p.b + ': ' + p.t : p.t)), links: [], more: [] });
   });
-  linksOf(r).filter((l) => ZP.safe(l.url)).forEach((l) => B.push({ k: 'li', t: l.label, url: l.url }));
+  webOf(r).forEach((l) => B.push({ k: 'li', t: l.label, url: l.url }));
   if (r.text) B.push({ k: 'p', t: clean(r.text) });
   adds(r).forEach((t) => B.push({ k: 'li', t, links: [], more: [] }));
 }
@@ -1633,9 +1647,12 @@ function overviewBlocks(B) {
   const cell = (r) => {
     if (!r) return [];
     const x = told(r), tables = partsOf(r).filter((q) => q.tbl).flatMap((q) => [q.tbl.hdr || []].concat(q.tbl.rows || []).map((y) => y.map(clean).join(' | ')));
-    return part(x.head, true).concat(part(x.body, false, r.source === 'calls'), tables.map((t) => ({ t })), linkParts(r), extra(r));
+    return part(x.head, true).concat(part(x.body), tables.map((t) => ({ t })), linkParts(r));
   };
-  B.push({ k: 'table', head: used.map((i) => comp() + (i ? ' weaknesses' : ' strengths')), w: used.map(() => 100 / used.length), rows: Array.from({ length: Math.max(...used.map((i) => columns[i].length)) }, (x, n) => used.map((i) => cell(columns[i][n]))) });
+  const table = (which) => B.push({ k: 'table', head: which.map((i) => comp() + (i ? ' weaknesses' : ' strengths')), w: which.map(() => 100 / which.length), rows: Array.from({ length: Math.max(...which.map((i) => columns[i].length)) }, (x, n) => which.map((i) => cell(columns[i][n]))) });
+  /* Lists of very different length are written one after the other, so that no column stands half empty. */
+  if (used.length === 2 && Math.abs(columns[0].length - columns[1].length) >= 3) used.forEach((i) => table([i]));
+  else table(used);
 }
 function blocks() {
   const p = EMB.profile || {};
@@ -1670,6 +1687,7 @@ function blocks() {
     } else writeRows(body, g.secs.flatMap((s) => s.rows).filter(inFile), g.role);
     ZP.section(B, g.title, body);
   });
+  tipBlocks(B);
   return B;
 }
 ZP.init({ data: EMB, render, blocks, title: () => title() + ' battle card' });
