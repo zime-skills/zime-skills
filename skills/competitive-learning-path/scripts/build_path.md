@@ -11,6 +11,7 @@ Exits 1 and lists every problem if the data does not pass. Fix the data and run 
 --prev names the data file of the last build: the script then says which row and learning ids
 are reused, new and dropped, and puts that line in the page as the change summary.
 """
+import copy
 import datetime
 import pathlib
 import sys
@@ -19,6 +20,7 @@ import uuid
 # SHARED:BEGIN v1 check
 # Shared checks. Edit only in skill-shared/shared_check.py, then run sync.py.
 #   check_model(d, err, warn, strict=True)  checks 1 to 10 of the shared row model (see skill-shared/row-model.md)
+#   check_build(d, err)                     the three things that stop every build, server data included
 #   inject(template, title, d, ...)         checks 11 and 12, then returns the finished page text
 #   diff_prev(d, prev)                      which row and learning ids are reused, new and dropped against the last build
 #   cli(argv, usage), read_json(path), stop(err)   the command line, a UTF-8 JSON file, and the one error heading
@@ -324,6 +326,32 @@ def check_model(d, err, warn, strict=True):
                         % (no_reply, _count(cust_sides, "side"), "has" if cust_sides == 1 else "have"))
 
 
+def check_build(d, err):
+    """What stops every build: a row id used twice (Zime refuses it), a side with no customer quote, and rep speech
+    given as the customer's. Run after check_model, on the data that goes into the page."""
+    seen = set()
+    for s in d.get("sections") or []:
+        for r in s.get("rows") or []:
+            where = "%s / %s" % (s.get("key"), r.get("title") or r.get("id"))
+            if r.get("id") in seen:
+                err.append("%s: id %s appears twice" % (where, r.get("id")))
+            seen.add(r.get("id"))
+            for side in Z_SIDES:
+                x = r.get(side)
+                if not x:
+                    continue
+                at = "%s, %s side" % (where, side)
+                quotes = [q for q in x.get("quotes") or [] if isinstance(q, dict)]
+                if not any(q.get("role") == "customer" for q in quotes):
+                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
+                reps = [q for q in quotes if q.get("role") == "rep"] + [dict(q["reply"], dealId=q.get("dealId")) for q in quotes if q.get("reply")]
+                names = {(q.get("dealId"), _norm(q.get("speaker") or "")) for q in reps} - {(q.get("dealId"), "") for q in reps}
+                words = {_norm(q.get("text") or "") for q in reps} - {""}
+                for q in quotes:
+                    if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words):
+                        err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
+
+
 def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     """Return the page: the template with the title and the data put in. Raises ValueError with the reason (checks 11 and 12)."""
     sub, company = d.get("subject") or {}, str(d.get("company") or "").strip()
@@ -432,6 +460,25 @@ COURSE = ("deals", "watch", "discovery", "path", "practice", "quiz", "ask", "man
 def _n(n, word):
     """A count and its noun: 1 deal, 2 deals."""
     return "%d %s%s" % (n, word, "" if n == 1 else "s")
+
+
+def from_zime(d):
+    """An artifact_get answer made ready: review state comes off the learning lines, because the page reads it from Zime.
+    Returns (data, built by the server). A server build also gets its first wording back, so the page's save finds
+    the stored version and adds none."""
+    if "sections" not in d and isinstance(d.get("data"), dict):
+        d = d["data"]
+    server = bool(d.get("server_build"))
+    if server or isinstance(d.get("version"), dict):
+        for s in d.get("sections") or []:
+            for r in s.get("rows") or []:
+                for holder in [r] + [r.get(k) or {} for k in Z_SIDES]:
+                    for g in holder.get("learning") or []:
+                        if server and "original" in g:
+                            g["text"] = g.pop("original")
+                        for k in ("status", "by", "at", "edited"):
+                            g.pop(k, None)
+    return d, server
 
 
 def names(d):
@@ -575,16 +622,26 @@ def check_path(d, err, warn):
 
 def main(argv):
     src, out, prev = cli(argv, __doc__)
-    d = read_json(src)
+    d, server = from_zime(read_json(src))
+    zime = d if server else None
+    if server:  # the checks run on a copy: the page gets Zime's rows as they are
+        d = copy.deepcopy(d)
     err, warn = [], []
     check_path(d, err, warn)
     check_model(d, err, warn, strict=False)
+    check_build(d, err)
+    # A server build: nobody can fix what the server sent, so only data that is not a whole page stops it.
+    if server and not any(e.startswith(("missing key", "sections is missing")) for e in err):
+        if (d["sections"], d["deals"]) != (zime["sections"], zime["deals"]):
+            warn.append("some of Zime's rows break the page rules (see the other notes). The page keeps them as Zime sent them")
+        warn, err, d = warn + err, [], zime
     for w in warn:
-        print("warning: " + w)
+        print(("Note: " if server else "warning: ") + w)
     if err:
         stop(err)
-    d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
-    d["change_summary"] = diff_prev(d, read_json(prev))["summary"] if prev else "First build"
+    if not (server and d.get("build_id")):
+        d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
+    d["change_summary"] = diff_prev(d, from_zime(read_json(prev))[0])["summary"] if prev else "First build"
     print(("Against the last build: " if prev else "") + d["change_summary"])
     try:
         page = inject(TEMPLATE.read_text(encoding="utf-8"), names(d), d)
