@@ -647,8 +647,9 @@ def check_playbook(d, err, warn):
                     err.append(where + ": a public web row has no call quotes")
             if chk in ("confirmed", "contradicted") and not quotes:
                 err.append(where + ": check %s needs the call quote that shows it" % chk)
-            if chk in ("missing", "contradicted") and not any(g.get("action") in ("Add", "Change") for g in lines):
-                err.append(where + ": check %s needs a learning line with action Add or Change" % chk)
+            allowed = ("Add", "Change", "Remove") if chk == "contradicted" else ("Add", "Change")
+            if chk in ("missing", "contradicted") and not any(g.get("action") in allowed for g in lines):
+                err.append(where + ": check %s needs a learning line with action Add or Change, or Remove on a line the calls disagree with" % chk)
             if r.get("publicNote") and not r.get("links"):
                 err.append(where + ": publicNote needs the link of the page it came from")
             # Stage: on every quote, spelled as in stages. Process rows follow the pipeline order.
