@@ -23,6 +23,7 @@ import sys
 # SHARED:BEGIN v1 check
 # Shared checks. Edit only in skill-shared/shared_check.py, then run sync.py.
 #   check_model(d, err, warn, strict=True)  checks 1 to 10 of the shared row model (see skill-shared/row-model.md)
+#   check_build(d, err)                     the three things that stop every build, server data included
 #   inject(template, title, d, ...)         checks 11 and 12, then returns the finished page text
 #   diff_prev(d, prev)                      which row and learning ids are reused, new and dropped against the last build
 #   cli(argv, usage), read_json(path), stop(err)   the command line, a UTF-8 JSON file, and the one error heading
@@ -328,6 +329,32 @@ def check_model(d, err, warn, strict=True):
                         % (no_reply, _count(cust_sides, "side"), "has" if cust_sides == 1 else "have"))
 
 
+def check_build(d, err):
+    """What stops every build: a row id used twice (Zime refuses it), a side with no customer quote, and rep speech
+    given as the customer's. Run after check_model, on the data that goes into the page."""
+    seen = set()
+    for s in d.get("sections") or []:
+        for r in s.get("rows") or []:
+            where = "%s / %s" % (s.get("key"), r.get("title") or r.get("id"))
+            if r.get("id") in seen:
+                err.append("%s: id %s appears twice" % (where, r.get("id")))
+            seen.add(r.get("id"))
+            for side in Z_SIDES:
+                x = r.get(side)
+                if not x:
+                    continue
+                at = "%s, %s side" % (where, side)
+                quotes = [q for q in x.get("quotes") or [] if isinstance(q, dict)]
+                if not any(q.get("role") == "customer" for q in quotes):
+                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
+                reps = [q for q in quotes if q.get("role") == "rep"] + [dict(q["reply"], dealId=q.get("dealId")) for q in quotes if q.get("reply")]
+                names = {(q.get("dealId"), _norm(q.get("speaker") or "")) for q in reps} - {(q.get("dealId"), "") for q in reps}
+                words = {_norm(q.get("text") or "") for q in reps} - {""}
+                for q in quotes:
+                    if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words):
+                        err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
+
+
 def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     """Return the page: the template with the title and the data put in. Raises ValueError with the reason (checks 11 and 12)."""
     sub, company = d.get("subject") or {}, str(d.get("company") or "").strip()
@@ -525,6 +552,7 @@ def main(argv):
         absolute(card)
         by_state(card)
         check_model(card, err, warn, strict=False)
+        check_build(card, err)
     page = ""
     if not err:
         company = str(card.get("company") or "").strip()
