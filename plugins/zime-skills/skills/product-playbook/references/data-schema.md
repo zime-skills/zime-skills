@@ -70,7 +70,7 @@
 | `calls` | A point from calls | at least one side with a quote | `missing` |
 | `web` | A finding from a public page | `text` in our words and at least one link; no sides | none |
 
-**Sides.** `won`, `lost` and `open` hold the evidence from deals with that outcome. Leave a side out when it has none: a side with no `say` and no quote stops the build.
+**Sides.** `won`, `lost` and `open` hold the evidence from deals with that outcome. Leave a side out when it has none: a side with no `say` and no quote stops the build. So does a side with no `customer` quote, a `customer` quote that holds rep speech (its speaker or words are a rep's on that deal), and a row id used twice.
 
 - `deals` and `dealIds`: the deals of that outcome that raised the point. `deals` equals the number of ids.
 - `quotes`: at most 10, most telling first; `quoteTotal` is the full count. The page shows them in the side panel that opens from the deal count and from the followed bars.

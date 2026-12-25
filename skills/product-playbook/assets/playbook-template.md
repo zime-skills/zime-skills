@@ -37,7 +37,7 @@ main p{margin:0;color:var(--z-body)}main a{color:var(--z-link);text-decoration:u
 .z-sub{margin:14px 0 0;max-width:90ch;font-size:15.5px;color:#c3c6bb}.z-sub:empty,.z-eyebrow:empty{display:none}
 .z-state{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:12px;border:1px solid rgba(255,255,255,.3);border-radius:99px;font:600 11.5px Inter,sans-serif;letter-spacing:0;vertical-align:middle}.z-state.published{border-color:#4ade80;color:#4ade80}
 .z-nav{position:sticky;top:0;z-index:5;border-top:1px solid rgba(255,255,255,.18)}
-#z-nav{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;color:#c3c6bb}@media(max-width:860px){#z-nav{flex-wrap:nowrap;overflow-x:auto}}
+#z-nav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding-top:10px;padding-bottom:10px;color:#c3c6bb}
 .z-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;align-items:start;margin:0 0 16px}
 .z-stat{border:1px solid var(--z-line);border-left:3px solid var(--z-accent);border-radius:10px;padding:14px 16px}.z-stat.won{border-left-color:var(--z-win)}.z-stat.lost{border-left-color:var(--z-loss)}
 .z-stat .k{display:block;margin-bottom:6px;font-size:12px;color:var(--z-body)}.z-stat .z-num{height:auto;padding:0;border:0;border-radius:4px;background:none;font-size:18px;font-weight:700;line-height:1.3;color:var(--z-ink)}
@@ -225,6 +225,9 @@ span.z-num{text-decoration:none;cursor:default}.z-num[aria-expanded=true]{backgr
                                       action label says what the line is)
      ZP.reviewAll(lines, decision)    one call for many lines, for "Approve all"
      ZP.lines(sections)               every learning line as {line, row, side}
+     ZP.shown(row)                    false for a playbook or learning path row that only repeats an earlier one
+     ZP.reader(text)                  a note for the Sources tab without build talk; '' when nothing is left
+     ZP.dealList(items)               the deal list component, from ZP.dealItems
      ZP.why()                         why review and the Zime buttons are off, or ''
      ZP.link(text, url)  ZP.btn(text, cls, fn)  ZP.plural(n, word)  ZP.safe(url)  ZP.cap(text)  ZP.SIDES  ZP.SRC
      ZP.list(words)                   "a, b and c"
@@ -281,6 +284,27 @@ const Z = {}, ZP = {};
   };
   const day = (d) => String(d || '').slice(0, 10);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  /* Document tags and wording (check tags, "New", "Add to your ...") are used only when the page was checked against one. */
+  const hasDoc = () => /^(document|redline|upload)$/.test(D.mode || '') || (D.sections || []).some((s) => (s.rows || []).some((r) => r.source === 'doc'));
+  /* A playbook or learning path row that repeats an earlier one (same title, no new deal, quote or suggestion) is not
+     drawn. Its suggestions stay tied to the lines of the row that is drawn (line.also), so one decision covers both. */
+  let twins = new Set();
+  const same = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const findTwins = () => {
+    twins = new Set(); if (D.kind === 'battle_card') return;
+    const first = new Map();
+    const lines = (r) => SIDES.flatMap((k) => ((r[k] && r[k].learning) || []).map((g) => [k + ' ' + same(g.text), g])).concat((r.learning || []).map((g) => ['row ' + same(g.text), g]));
+    const facts = (r) => SIDES.flatMap((k) => (r[k] ? (r[k].dealIds || []).map((i) => k + ' d ' + i).concat((r[k].quotes || []).map((q) => k + ' q ' + same(q.text))) : []));
+    (D.sections || []).forEach((s) => (s.rows || []).forEach((r) => {
+      const a = first.get(same(r.title)); if (!a) { first.set(same(r.title), r); return; }
+      const has = new Set(facts(a)), by = new Map(lines(a));
+      if (r.source === 'doc' || !facts(r).every((x) => has.has(x)) || !lines(r).every((x) => by.has(x[0]))) return;
+      twins.add(r);
+      /* Not enumerable: the page data that is saved to Zime stays as it was. */
+      lines(r).forEach((x) => { const g = by.get(x[0]); if (!g.also) Object.defineProperty(g, 'also', { value: [], configurable: true, writable: true }); if (g.also.indexOf(x[1].id) < 0) g.also.push(x[1].id); });
+    }));
+  };
+  const idsOf = (lines) => lines.flatMap((g) => [g.id].concat(g.also || []));
   const link = (t, u) => { if (!safe(u)) return el('span', '', t); const a = el('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
   const btn = (t, cls, fn) => { const b = el('button', 'z-btn ' + (cls || ''), t); b.type = 'button'; b.onclick = fn; return b; };
   const sidesOf = (r) => SIDES.filter((k) => r[k] && (r[k].say || (r[k].quotes || []).length || (r[k].rep && r[k].rep.followed)));
@@ -433,6 +457,10 @@ const Z = {}, ZP = {};
   ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   ZP.ts = (sec) => Math.floor(sec / 60) + 'm ' + String(Math.floor(sec % 60)).padStart(2, '0') + 's';
   ZP.err = (e) => fail(e).message;
+  /* A note written for the reader of the Sources tab: sentences about the build (tool and field names, hand-read times)
+     are left out, and a date written as 2026-10-02 reads like every other date on the page. */
+  const INTERNAL = /\b(rep\.(followed|text)|byState|repRepliesChecked|get_transcript|ask_zime|get_contact|prep_note|list_(deals|meetings|accounts)|artifact_[a-z_]+|dealIds?|callUrl|callType|quoteTotal|publicNote|build_id|build script|asked list|hand[- ]?(read|timed)|read by hand|[a-z_]+\.json)\b/i;
+  ZP.reader = (t) => String(t || '').split(/(?<=[.!?])\s+/).filter((x) => !INTERNAL.test(x)).join(' ').replace(/\b\d{4}-\d{2}-\d{2}\b/g, (d) => ZP.fmtDate(d) || d).trim();
   ZP.say = (t, kind) => {
     let m = document.getElementById('z-msg');
     if (!m) { m = el('p'); m.id = 'z-msg'; m.setAttribute('role', 'status'); (document.querySelector('main') || document.body).prepend(m); }
@@ -463,6 +491,7 @@ const Z = {}, ZP = {};
   /* Each deal is a link to its Pipeline review page in Zime: the deal's own url. */
   ZP.dealItems = (ids, bare) => (ids || []).map((id) => deals[id]).filter(Boolean).map((d) => ({ t: d.name, url: d.url, sub: [!bare && SIDE[d.outcome] && SIDE[d.outcome][0], d.stage, ZP.fmtDate(d.close)].filter(Boolean).join(', ') }));
   const dealList = (items) => { const box = el('ul', 'z-list'); items.forEach((x) => { const li = el('li'); li.append(link(x.t, x.url)); if (x.sub) li.append(el('small', '', x.sub)); box.append(li); }); return box; };
+  ZP.dealList = dealList;
   ZP.num = (n, word, list) => {
     const t = plural(n, word);
     if (!n || !list) return el('span', 'z-num', t);
@@ -501,13 +530,14 @@ const Z = {}, ZP = {};
   /* A battle card changes for reps only by an approved line; a playbook or a learning path by any decision or edit. */
   const decided = (answer) => { const v = D.version; settle(answer); if (v && v.state === 'published' && answer.length && (!card() || answer.some((a) => a.status === 'approved'))) v.changedSincePublish = true; since(); };
   ZP.reviewAll = async (lines, decision) => {
-    try { decided(await Z.review({ ids: lines.map((g) => g.id), decision })); O.render(); } catch (e) { ZP.say('Not saved. ' + ZP.err(e), 'err'); }
+    try { decided(await Z.review({ ids: idsOf(lines), decision })); O.render(); } catch (e) { ZP.say('Not saved. ' + ZP.err(e), 'err'); }
   };
   /* Review progress. One filter, "needs review", shared by the bar and by every section heading. It resets on reload. */
   const isOpen = (g) => (g.status || 'pending') === 'pending';
   const reviews = () => D.kind !== 'learning_path';
-  const linesIn = (rows) => ZP.lines(rows ? [{ rows }] : null).map((x) => x.line);
-  ZP.keep = (r) => !needs || linesIn([r]).some(isOpen);
+  const linesIn = (rows) => ZP.lines(rows ? [{ rows }] : null).filter((x) => !twins.has(x.row)).map((x) => x.line);
+  ZP.shown = (r) => !twins.has(r);
+  ZP.keep = (r) => ZP.shown(r) && (!needs || linesIn([r]).some(isOpen));
   const setNeeds = (on) => {
     needs = on;
     /* Turned on where no row table is on screen (an overview): go to the first tab that has a row to review. */
@@ -561,7 +591,8 @@ const Z = {}, ZP = {};
   const TILE_WORD = 'deal'; /* the word after the number ("22 deals"); '' shows the number alone */
   ZP.tiles = () => {
     const w = el('div', 'z-stats'), all = D.deals || [];
-    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); t.append(el('span', 'k', x[0]), ZP.dealCount(ids.length, TILE_WORD, x[2], ids, x[1])); w.append(t); });
+    const picked = (D.kind !== 'battle_card' && D.filter && D.filter.outcomes) || [];
+    TILES.forEach((x) => { const ids = all.filter((d) => !x[1] || d.outcome === x[1]).map((d) => d.id), t = el('div', 'z-stat ' + x[1]); if (x[1] && !ids.length && picked.length && picked.indexOf(x[1]) < 0) return; t.append(el('span', 'k', x[0]), ZP.dealCount(ids.length, TILE_WORD, x[2], ids, x[1])); w.append(t); });
     return w;
   };
   /* Pipeline review with its filters in the link, the way Winbook builds it (/accounts/pipeline-review?filterValues=).
@@ -612,13 +643,13 @@ const Z = {}, ZP = {};
   /* What approving a line does, from its action. A learning path has no review, so its lines carry no label. */
   const ACT = { add: ['Add to your ', 1], change: ['Add to your ', 1], remove: ['Remove from your ', 1], ask: ['Ask reps to do this better', 0], do: ['Ask reps to do this', 0], dont: ['Ask reps to avoid this', 0] };
   const actOf = (g) => ACT[String((g && g.action) || '').toLowerCase().replace(/[^a-z]/g, '')];
-  ZP.actionLabel = (g) => { const a = reviews() && actOf(g); return a ? a[0] + (a[1] ? ZP.doc : '') : ''; };
+  ZP.actionLabel = (g) => { const a = reviews() && actOf(g); return !a ? '' : !a[1] ? a[0] : hasDoc() ? a[0] + ZP.doc : 'Found in calls'; };
   ZP.review = (g) => {
     const box = el('div'); box.dataset.id = g.id;
     const label = () => { const t = ZP.actionLabel(g); return t ? el('span', 'z-la', t) : ''; };
     const send = async (change) => {
       box.querySelectorAll('button,textarea').forEach((b) => { b.disabled = true; });
-      try { decided(await Z.review(Object.assign({ ids: [g.id] }, change))); draw(); live.forEach((f) => f()); } catch (e) { draw('Not saved. ' + ZP.err(e)); }
+      try { decided(await Z.review(Object.assign({ ids: idsOf([g]) }, change))); draw(); live.forEach((f) => f()); } catch (e) { draw('Not saved. ' + ZP.err(e)); }
     };
     const edit = () => {
       const t = el('textarea'), a = el('div', 'z-rv'); t.value = g.text; t.maxLength = 2000; t.setAttribute('aria-label', 'Edit this line');
@@ -654,7 +685,7 @@ const Z = {}, ZP = {};
   /* Row grid: column 1 spans the row, columns 2 to 4 get one cell per side, so every divider is one line.
      The Won, Lost or Open chip is drawn once per side, in column 2 with the deal count. Column 3 starts with its text
      and column 4 with its label. */
-  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : D.kind === 'playbook' ? 'Add to your ' + ZP.doc : D.mode === 'document' ? 'Not in your ' + ZP.doc : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
+  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : !hasDoc() ? 'Found in calls' : D.kind === 'playbook' ? 'Add to your ' + ZP.doc : D.mode === 'document' ? 'Not in your ' + ZP.doc : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
   ZP.row = (r, cols, tagged) => {
     const L = cols || ZP.cols([r]), present = sidesOf(r), e = el('div', 'z-grid z-row'); e.dataset.id = r.id;
     const cell = (col, i, side) => {
@@ -666,7 +697,7 @@ const Z = {}, ZP = {};
     const learn = (c, list) => (list || []).forEach((g) => c.append(ZP.review(g)));
     const c1 = cell(1, 0);
     /* One tag: the check tag says where the row comes from too. */
-    const src = r.source in SRC ? SRC[r.source] : r.source, tag = r.check && CHECK[r.check] ? el('span', 'z-tag ' + CHECK[r.check][1], CHECK[r.check][0]) : !tagged && src ? el('span', 'z-tag', src) : null;
+    const src = r.source in SRC ? SRC[r.source] : r.source, tag = r.check && CHECK[r.check] && hasDoc() ? el('span', 'z-tag ' + CHECK[r.check][1], CHECK[r.check][0]) : !tagged && src ? el('span', 'z-tag', src) : null;
     if (tag) c1.append(topRow(tag));
     c1.append(el('p', 'z-t', r.title || ''));
     if (r.text) c1.append(ZP.clamp(r.text));
@@ -714,16 +745,34 @@ const Z = {}, ZP = {};
   /* The source label every row shares, or ''. It then stands once, in the table heading. */
   const oneSource = (rows) => (rows.length && rows.every((r) => r.source === rows[0].source) ? SRC[rows[0].source] || '' : '');
   ZP.oneSource = oneSource;
+  /* A column that is N/A or empty in every row of the table is left out, heading and cells. */
+  const WIDTH = ['1.1fr', '1fr', '1fr', '1.2fr'];
+  const dropEmpty = (b) => {
+    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => !/^(N\/A)?$/.test(c.textContent.trim())));
+    if (keep.length === 4) return;
+    const cols = keep.map((n) => 'minmax(0,' + WIDTH[n - 1] + ')').join(' ');
+    [...b.children].forEach((g) => {
+      g.style.gridTemplateColumns = cols;
+      const cells = [...g.children];
+      cells.forEach((c, i) => {
+        const n = g.classList.contains('z-hd') ? i + 1 : Number((c.className.match(/z-c([1-4])/) || [])[1]);
+        if (keep.indexOf(n) < 0) c.remove(); else if (!g.classList.contains('z-hd')) c.style.gridColumn = String(keep.indexOf(n) + 1);
+      });
+    });
+  };
   ZP.rowGrid = (rows, cols) => {
     const L = cols || ZP.cols(rows), b = el('div', 'z-blk'), hd = el('div', 'z-grid z-hd');
     const one = oneSource(rows);
-    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); if (!i && /^(Not in your |Found in calls$|Add to your )/.test(x)) h.append(el('span', 'z-tag warn', 'New')); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one))); return b;
+    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); if (!i && hasDoc() && /^(Not in your |Found in calls$|Add to your )/.test(x)) h.append(el('span', 'z-tag warn', 'New')); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one)));
+    if (D.kind !== 'battle_card') dropEmpty(b);
+    return b;
   };
 
   /* Tabs: the open tab is the link hash, so a reload keeps it. */
   let router = null;
   ZP.tabs = (tabs, show) => {
     const nav = document.getElementById('z-nav'); nav.textContent = '';
+    tabs = tabs.filter((t) => t.n !== 0);
     tabs.forEach((t) => { const a = el('a', 'z-tab', t.label); a.href = '#' + t.key; a.dataset.k = t.key; if (t.tag) a.append(el('span', 'z-tag', t.tag)); if (t.n != null) a.append(el('span', 'z-n', String(t.n))); nav.append(a); });
     const go = (ev) => {
       let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ''; }
@@ -838,6 +887,7 @@ const Z = {}, ZP = {};
        the first wording as original. */
     built = {}; ZP.lines().forEach((x) => { const g = x.line; if (g.original != null && g.original !== g.text) { built[g.id] = g.original; g.edited = true; } else if (!g.edited) built[g.id] = g.text; });
     deals = {}; (D.deals || []).forEach((x) => { deals[x.id] = x; });
+    findTwins();
     /* Zime sends deal and call links as paths when it does not know its own address. With links.base they become
        full links; without it they stay paths and are shown as text. */
     if (base()) { (D.deals || []).forEach((x) => { x.url = abs(x.url) || x.url; }); (D.sections || []).forEach((s) => (s.rows || []).forEach((r) => SIDES.forEach((k) => ((r[k] && r[k].quotes) || []).forEach((q) => { q.callUrl = abs(q.callUrl) || q.callUrl; })))); }
@@ -979,7 +1029,7 @@ const Z = {}, ZP = {};
   ZP.clean = (s) => String(s == null ? '' : s)
     .replace(/\[[^\]]*\b(verify|unverified|todo|tbd|internal note)\b[^\]]*\]/gi, (m) => (/paraphras/i.test(m) ? '(paraphrased)' : ''))
     .replace(/\s*\([^()]*\bgates? full quote text\b[^()]*\)/gi, '').replace(/\((verify|todo|tbd|internal note)\b[^()]*\)/gi, '')
-    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').trim();
+    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').replace(/\s+[-\u2013\u2014]\s*\)/g, ')').trim();
   /* The approved suggestions of a row, as their words. */
   ZP.approved = (r) => SIDES.flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => ZP.clean(g.text)).filter(Boolean);
   ZP.coverBlocks = (title, sub, company, builtAt) => [{ k: 'cover', title, sub, by: [company, String(builtAt || '').slice(0, 4)].filter(Boolean).join(' | ') }, { k: 'toc' }];
@@ -1357,7 +1407,9 @@ const Z = {}, ZP = {};
       mcp = m; wait = false; soft();
       if (!mcp) { ZP.say(MSG.not_added); return; }
       try {
-        if (D.kind !== 'battle_card' && D.build_id) { D.version = await Z.save(D, D.change_summary); soft(); }
+        /* A lean page was built from a small copy of a stored version: it reads the whole one, and saves nothing. */
+        if (D.lean) await show(null);
+        else if (D.kind !== 'battle_card' && D.build_id) { D.version = await Z.save(D, D.change_summary); soft(); }
         await ZP.sync();
       } catch (e) { ZP.say(ZP.err(e), 'err'); }
       document.addEventListener('visibilitychange', () => { if (!document.hidden) ZP.sync().catch(() => {}); });
@@ -1378,7 +1430,9 @@ const allRows = () => P.sections.flatMap((s) => s.rows.map((r) => ({ s, r })));
 const sides = (r) => ZP.SIDES.filter((k) => r[k] && (r[k].say || (r[k].quotes || []).length));
 const quotesOf = (r) => sides(r).flatMap((k) => r[k].quotes || []);
 const dealIds = (r) => [...new Set(sides(r).flatMap((k) => r[k].dealIds || []))];
-const changes = () => allRows().filter((x) => x.r.check && x.r.check !== 'confirmed');
+const changes = () => (withDoc() ? allRows().filter((x) => x.r.check && x.r.check !== 'confirmed' && ZP.shown(x.r)) : []);
+/* One entry per point in the lists that cross sections. */
+const once = (list) => { const seen = new Set(); return list.filter((x) => { const k = String(x.r.title || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); return !seen.has(k) && seen.add(k); }); };
 const links = (list) => { const d = el('div', 'z-links'); (list || []).filter((x) => ZP.safe(x.url)).forEach((x) => d.append(ZP.link(x.label || x.url.split('/')[2], x.url))); return d; };
 /* The calls behind the page: the calls list of the build when it has one, plus every call a quote names. */
 function calls() {
@@ -1407,16 +1461,25 @@ function overview() {
   if (br) { f.append(ZP.sectionHead('The ' + stageLabel() + ' stage in short')); [['Goal of this stage', null, br.goal], ['Who joins from the buyer', br.joins], ['What must be true to move on', br.exit], ['Next step to ask for', null, br.nextStep]].forEach((x) => { if ((x[1] || []).length || x[2]) f.append(box(x[0], x[1], x[2])); }); }
   if (P.summary || (ab && ab.text)) { f.append(ZP.sectionHead('Summary')); if (P.summary) f.append(el('p', '', P.summary)); if (ab && ab.text) { const d = box('About ' + P.subject.name, null, ab.text); d.append(links(ab.links)); f.append(d); } }
   if (ch.length) { const p = el('div', 'z-note'); p.append(ZP.num(ch.length, 'line', '#changes'), ' to add to your playbook.'); f.append(p); }
-  const top = allRows().filter((x) => dealIds(x.r).length && firstLine(x.r)).sort((a, b) => dealIds(b.r).length - dealIds(a.r).length).slice(0, 5);
+  const top = once(allRows().filter((x) => ZP.shown(x.r) && dealIds(x.r).length && firstLine(x.r)).sort((a, b) => dealIds(b.r).length - dealIds(a.r).length)).slice(0, 5);
   if (top.length) f.append(ZP.sectionHead('Top lines'), topList(top, (x, r) => r.append(ZP.dealCount(dealIds(x.r).length, 'deal', x.r.title, dealIds(x.r)))));
   return f;
 }
 /* By stage: the stage is read from each quote, then from the row. */
 const rowStages = (r) => { const q = [...new Set(quotesOf(r).map((x) => x.stage).filter(Boolean))]; return q.length ? q : r.stage ? [r.stage] : []; };
-function byStage() { if (P.stage || !(P.stages || []).length) return []; return P.stages.map((n) => ({ n, rows: allRows().filter((x) => rowStages(x.r).includes(n)) })).filter((g) => g.rows.length); }
+function byStage() { if (P.stage || !(P.stages || []).length) return []; return P.stages.map((n) => ({ n, rows: once(allRows().filter((x) => ZP.shown(x.r) && rowStages(x.r).includes(n))) })).filter((g) => g.rows.length); }
+/* A long stage shows its first lines; the rest open on a click. The choice stays while the page is open. */
+const STAGE_ROWS = 5, opened = {};
 function stagesView() {
   const f = document.createDocumentFragment();
-  byStage().forEach((g) => f.append(ZP.sectionHead(short(g.n)), topList(g.rows, (x, r) => sides(x.r).forEach((k) => r.append(ZP.chip(k))))));
+  byStage().forEach((g) => {
+    const ol = topList(g.rows, (x, r) => sides(x.r).forEach((k) => r.append(ZP.chip(k))));
+    f.append(ZP.sectionHead(short(g.n)), ol);
+    if (g.rows.length <= STAGE_ROWS + 1) return;
+    const rest = [...ol.children].slice(STAGE_ROWS), more = el('button', 'z-more'); more.type = 'button'; more.style.margin = '-10px 0 20px';
+    const set = () => { rest.forEach((li) => { li.style.display = opened[g.n] ? '' : 'none'; }); more.textContent = opened[g.n] ? 'Show less' : 'Show ' + rest.length + ' more'; more.setAttribute('aria-expanded', String(!!opened[g.n])); };
+    more.onclick = () => { opened[g.n] = !opened[g.n]; set(); }; set(); f.append(more);
+  });
   return f;
 }
 function changesView() {
@@ -1428,7 +1491,7 @@ function changesView() {
 function sources() {
   const f = document.createDocumentFragment(), ul = el('ul', 'list'), fl = P.filter || {};
   const add = (k, t, r) => { const li = el('li'); li.append(el('b', '', k), el('span', '', t)); if (r) li.append(el('span', 'r', r)); ul.append(li); };
-  const plain = (h, items) => { if (!(items || []).length) return; const q = el('ul', 'list'); items.forEach((c) => { const li = el('li'); li.append(el('span', '', c)); q.append(li); }); f.append(ZP.sectionHead(h), q); };
+  const plain = (h, list, head) => { const items = (list || []).map(ZP.reader).filter(Boolean); if (!items.length) return; const q = el('ul', 'list'); items.forEach((c) => { const li = el('li'); li.append(el('span', '', c)); q.append(li); }); f.append(ZP.sectionHead(head ? head(items.length) : h), q); };
   f.append(ZP.sectionHead('Where each line comes from'));
   if (P.stage) add('Deal stage', 'Only calls held while the deal was in this stage, as named in your CRM.', P.stage.name);
   if (withDoc()) add(SRC.doc, 'Lines copied word for word from your document. Everything else comes from calls or public pages.', P.document && P.document.name);
@@ -1438,7 +1501,7 @@ function sources() {
   add(SRC.web, 'Public pages, each with its link.', 'Read ' + ZP.fmtDate(P.builtAt)); f.append(ul);
   const l = []; allRows().forEach((x) => (x.r.links || []).forEach((y) => { if (ZP.safe(y.url) && !l.some((z) => z.url === y.url)) l.push(y); }));
   if (l.length) { const q = el('ul', 'list'); l.forEach((y) => { const li = el('li'); li.append(links([y]).firstChild, el('span', 'r', y.url.split('/')[2])); q.append(li); }); f.append(ZP.sectionHead('Public pages linked'), q); }
-  plain('Check before reps use this', P.checks); plain(plural((P.asked || []).length, 'question') + ' asked to Ask Zime', P.asked);
+  plain('Check before reps use this', P.checks); plain('', P.asked, (n) => plural(n, 'question') + ' asked to Ask Zime');
   return f;
 }
 function show(key) {
@@ -1447,7 +1510,7 @@ function show(key) {
 }
 function render() {
   ZP.head({ eyebrow: 'Playbook \u00B7 ' + P.company, title: title(), sub: [dates(), withDoc() && P.document ? 'Checked against ' + P.document.name : '', 'Built ' + ZP.fmtDate(P.builtAt)] });
-  const tabs = [{ key: 'overview', label: 'Overview' }].concat(P.sections.map((s) => ({ key: s.key, label: s.tab || s.title, n: s.rows.length })));
+  const tabs = [{ key: 'overview', label: 'Overview' }].concat(P.sections.map((s) => ({ key: s.key, label: s.tab || s.title, n: s.rows.filter(ZP.shown).length })));
   if (byStage().length) tabs.push({ key: 'stages', label: 'By stage' });
   if (changes().length) tabs.push({ key: 'changes', label: 'Add to your playbook', n: changes().length });
   tabs.push({ key: 'sources', label: 'Sources' });
@@ -1476,7 +1539,7 @@ function blocks() {
   [['Goal', [br.goal]], ['Who joins from the buyer', br.joins], ['What must be true to move on', br.exit], ['Next step to ask for', [br.nextStep]]]
     .forEach((x) => { const t = (x[1] || []).map(ok).filter(Boolean).join('; '); if (t) stage.push({ k: 'li', lead: x[0], t }); });
   ZP.section(B, 'The ' + stageLabel() + ' stage in short', stage);
-  P.sections.forEach((s) => ZP.section(B, s.title || s.tab, ZP.docRows(s.rows, entry, /objection/i.test(s.key) ? ['Objection', 'Answer'] : null)));
+  P.sections.forEach((s) => ZP.section(B, s.title || s.tab, ZP.docRows(s.rows.filter(ZP.shown), entry, /objection/i.test(s.key) ? ['Objection', 'Answer'] : null)));
   return B;
 }
 ZP.init({ data: P, render, blocks, title, subject: Object.assign({}, P.subject, { stage: stageLabel() || undefined }) });

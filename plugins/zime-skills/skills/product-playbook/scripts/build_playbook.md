@@ -13,6 +13,7 @@ Fix the data and run again. Never edit the template or this script to make a fil
 --prev takes the data (or the artifact_get outline) of the last build and reports which rows
 and learning lines are kept, new and dropped. It copies nothing: approvals live in Zime.
 """
+import copy
 import datetime
 import hashlib
 import pathlib
@@ -22,6 +23,7 @@ import uuid
 # SHARED:BEGIN v1 check
 # Shared checks. Edit only in skill-shared/shared_check.py, then run sync.py.
 #   check_model(d, err, warn, strict=True)  checks 1 to 10 of the shared row model (see skill-shared/row-model.md)
+#   check_build(d, err)                     the three things that stop every build, server data included
 #   inject(template, title, d, ...)         checks 11 and 12, then returns the finished page text
 #   diff_prev(d, prev)                      which row and learning ids are reused, new and dropped against the last build
 #   cli(argv, usage), read_json(path), stop(err)   the command line, a UTF-8 JSON file, and the one error heading
@@ -327,6 +329,32 @@ def check_model(d, err, warn, strict=True):
                         % (no_reply, _count(cust_sides, "side"), "has" if cust_sides == 1 else "have"))
 
 
+def check_build(d, err):
+    """What stops every build: a row id used twice (Zime refuses it), a side with no customer quote, and rep speech
+    given as the customer's. Run after check_model, on the data that goes into the page."""
+    seen = set()
+    for s in d.get("sections") or []:
+        for r in s.get("rows") or []:
+            where = "%s / %s" % (s.get("key"), r.get("title") or r.get("id"))
+            if r.get("id") in seen:
+                err.append("%s: id %s appears twice" % (where, r.get("id")))
+            seen.add(r.get("id"))
+            for side in Z_SIDES:
+                x = r.get(side)
+                if not x:
+                    continue
+                at = "%s, %s side" % (where, side)
+                quotes = [q for q in x.get("quotes") or [] if isinstance(q, dict)]
+                if not any(q.get("role") == "customer" for q in quotes):
+                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
+                reps = [q for q in quotes if q.get("role") == "rep"] + [dict(q["reply"], dealId=q.get("dealId")) for q in quotes if q.get("reply")]
+                names = {(q.get("dealId"), _norm(q.get("speaker") or "")) for q in reps} - {(q.get("dealId"), "") for q in reps}
+                words = {_norm(q.get("text") or "") for q in reps} - {""}
+                for q in quotes:
+                    if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words):
+                        err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
+
+
 def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     """Return the page: the template with the title and the data put in. Raises ValueError with the reason (checks 11 and 12)."""
     sub, company = d.get("subject") or {}, str(d.get("company") or "").strip()
@@ -434,6 +462,25 @@ WEB_KEYS = ("buyers", "pains", "value", "proof", "competitors", "pricing")
 def _n(n, word):
     """A count and its noun: 1 deal, 2 deals."""
     return "%d %s%s" % (n, word, "" if n == 1 else "s")
+
+
+def from_zime(d):
+    """An artifact_get answer made ready: review state comes off the learning lines, because the page reads it from Zime.
+    Returns (data, built by the server). A server build also gets its first wording back, so the page's save finds
+    the stored version and adds none."""
+    if "sections" not in d and isinstance(d.get("data"), dict):
+        d = d["data"]
+    server = bool(d.get("server_build"))
+    if server or isinstance(d.get("version"), dict):
+        for s in d.get("sections") or []:
+            for r in s.get("rows") or []:
+                for holder in [r] + [r.get(k) or {} for k in Z_SIDES]:
+                    for g in holder.get("learning") or []:
+                        if server and "original" in g:
+                            g["text"] = g.pop("original")
+                        for k in ("status", "by", "at", "edited"):
+                            g.pop(k, None)
+    return d, server
 
 
 def texts(d):
@@ -633,28 +680,37 @@ def check_playbook(d, err, warn):
 
 
 def main(src, out, prev=None):
-    d = read_json(src)
+    d, server = from_zime(read_json(src))
     d["kind"] = "playbook"
-    d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
+    if not (server and d.get("build_id")):
+        d["build_id"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
     err, warn = [], []
-    if prev:
+    if prev and not server:  # a server build keeps Zime's own ids
         d = carry_ids(d, read_json(prev))
     if not isinstance(d.get("deals"), list):
         err.append("deals must be the deal list that artifact_build returned: [{id, name, outcome, url, stage, close}], not counts")
         d["deals"] = []
+    zime = d if server else None
+    if server:  # the checks run on a copy: the page gets Zime's rows as they are
+        d = copy.deepcopy(d)
     check_model(d, err, warn, strict=False)
     if not isinstance(d.get("sections"), list) or not d["sections"]:
         stop(err or ["sections must be a list with at least one section"])
     check_playbook(d, err, warn)
     check_trace(d, err, warn)
     check_depth(d, warn)
+    check_build(d, err)
+    if server:  # nobody can fix what the server sent, so a broken rule is told and does not stop the page
+        if (d["sections"], d["deals"]) != (zime["sections"], zime["deals"]):
+            warn.append("some of Zime's rows break the page rules (see the other notes). The page keeps them as Zime sent them")
+        warn, err, d = warn + err, [], zime
     if err:
         stop(err)
     lab = (d.get("stage") or {}).get("label")
     title = "%s %splaybook" % (d["subject"]["name"], lab + " " if lab else "")
     d["change_summary"] = "First build"
     if prev:
-        diff = diff_prev(d, read_json(prev))
+        diff = diff_prev(d, from_zime(read_json(prev))[0])
         d["change_summary"] = diff["summary"]
     try:
         page = inject(TEMPLATE.read_text(encoding="utf-8"), title, d)
@@ -669,7 +725,7 @@ def main(src, out, prev=None):
     for s in d["sections"]:
         print("  %-14s %3d %s" % (s["key"], len(s["rows"]), "line" if len(s["rows"]) == 1 else "lines"))
     for w in warn:
-        print("Read again: " + w)
+        print(("Note: " if server else "Read again: ") + w)
     print("Against the last build: " + diff["summary"] if prev else "First build")
     if prev:
         for part in ("rows", "lines"):
@@ -677,23 +733,23 @@ def main(src, out, prev=None):
                 if diff[part][k]:
                     print("  %s %s: %s" % (k, part, ", ".join(diff[part][k])))
     with_calls = sum(1 for s in d["sections"] if any(r["source"] == "calls" for r in s["rows"]))
-    if len(d.get("asked") or []) < 2 * with_calls:
+    if not server and len(d.get("asked") or []) < 2 * with_calls:
         print("asked lists %s for %s with call lines. The skill sends two per section: check that none is missing." % (_n(len(d.get("asked") or []), "question"), _n(with_calls, "section")))
     if d["mode"] == "document":
         n = {k: sum(1 for r in rows if r.get("check") == k) for k in CHECKS}
         print("Document check: %d missing, %d calls disagree, %d not heard on calls, %d confirmed. The reply must use these numbers." % (n["missing"], n["contradicted"], n["unused"], n["confirmed"]))
     print("Lines by source: " + ", ".join("%s %d (%d%%)" % (k, v, round(v * 100 / (len(rows) or 1))) for k, v in count.items()))
     noweb = [s["title"] for s in d["sections"] if s["key"] in WEB_KEYS and not any(r["source"] == "web" or r.get("publicNote") for r in s["rows"])]
-    if noweb:
+    if noweb and not server:
         print("No public page content in: " + "; ".join(noweb) + ". Run the public research in SKILL.md for these, or name them in checks as 'no public page found'.")
-    if not (d.get("product") or {}).get("about"):
+    if not server and not (d.get("product") or {}).get("about"):
         print("product.about is missing: add what the product is, from the company's own product page, with its link.")
     stage = (d.get("stage") or {}).get("name")
     off = sorted({q["stage"] for q in quotes if stage and q["stage"] != stage})
     if off:
         print("Quotes from other stages in a %s playbook: %s. Keep them only where the row says so in text, and name it in checks." % (stage, ", ".join(off)))
     thin = [s["title"] for s in d["sections"] if 0 < len(s["rows"]) < 3]
-    if thin:
+    if thin and not server:
         print("Thin sections (under 3 lines): " + "; ".join(thin) + ". Run the second pass in SKILL.md for these.")
     empty = [s["title"] for s in d["sections"] if not s["rows"]]
     if empty:
