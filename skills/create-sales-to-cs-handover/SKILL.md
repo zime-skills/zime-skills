@@ -67,7 +67,7 @@ exists to provide.
 /create-sales-to-cs-handover <deal or account name>
 ```
 
-Build the handover for: $ARGUMENTS
+Build the handover for what the user's message asks for.
 
 ## Routing
 

@@ -60,7 +60,7 @@ cheaper."
 /competitive-intelligence <competitor> [+ scope] [+ when]
 ```
 
-Competitive intel on: $ARGUMENTS
+Competitive intel on what the user's message asks for.
 
 ## Routing
 

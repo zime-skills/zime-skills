@@ -62,7 +62,7 @@ an agent. This one inverts that:
 /account-research <company name or domain>
 ```
 
-Research the prospect: $ARGUMENTS
+Research the prospect what the user's message asks for.
 
 ## Routing
 

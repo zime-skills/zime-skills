@@ -46,7 +46,7 @@ whoever seems likely.
 /actions-commitments <call, deal, or account> [+ when]
 ```
 
-Show open commitments for: $ARGUMENTS
+Show open commitments for what the user's message asks for.
 
 ## Routing
 

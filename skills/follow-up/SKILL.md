@@ -47,7 +47,7 @@ lines and next steps are real rather than plausible.
 /follow-up <company or call> [+ when]
 ```
 
-Draft the follow-up for: $ARGUMENTS
+Draft the follow-up for what the user's message asks for.
 
 ## Routing
 

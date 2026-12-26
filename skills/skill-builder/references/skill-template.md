@@ -53,7 +53,7 @@ branch).*
 
     /<slug> <what the user types> [+ optional hint]
 
-<One imperative line that ends with: $ARGUMENTS>
+<One imperative line that points to what the user's message asks for>
 
 ## Routing
 

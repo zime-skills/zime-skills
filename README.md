@@ -1,111 +1,70 @@
 # Zime GTM Skills for Claude
 
-**Open-source sales skills for Claude, grounded in your real calls, deals and accounts.**
+Open-source sales skills for Claude, grounded in your recorded sales calls, CRM deals and accounts. Each skill is a `SKILL.md` instruction set that teaches Claude one go-to-market job: prepare for a call, recap a call, write a follow-up draft, review a deal or account, brief you on your day, research a prospect, or build a sales asset or handover document from what customers actually said.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-11-orange.svg)](#the-skills)
-[![Browse the catalogue](https://img.shields.io/badge/browse-zime.ai%2Fgtm--skills-fe7f50.svg)](https://zime.ai/gtm-skills)
-[![Claude plugin](https://img.shields.io/badge/claude-plugin%20marketplace-8a6cff.svg)](#install-in-claude)
+Browse the skills at https://zime.ai/gtm-skills. Source and license: MIT.
 
-This repository is the public catalogue of GTM skills published open source by the Zime community. Each skill is a reusable instruction set (`SKILL.md`) that teaches Claude how to do one go-to-market job well: prepare for a sales call, write the follow-up, review a deal, brief you on your day, or build a battlecard from what customers actually said.
+## Who this is for
 
-Every skill runs on the [Zime MCP connector](https://claude.ai/directory/zime), so Claude works from your recorded calls, CRM deals and accounts instead of guessing. Browse them with full text and author credits at **[zime.ai/gtm-skills](https://zime.ai/gtm-skills)**.
+These skills are for people who already have a Zime account. Zime records and analyses your sales calls and holds your CRM deals, accounts and contacts. The skills read that context through the Zime MCP connector at `https://mcp.zime.ai/mcp` so that Claude's answers come from your own calls and deals instead of guesses. Without a Zime account the skills have nothing to work from.
 
-## What is a GTM skill?
+The plugin bundles the connector configuration. Claude asks you to sign in to Zime the first time a skill runs.
 
-A skill is a folder with a `SKILL.md` file. The file's `description` tells Claude when to use it, and the body tells Claude how: which Zime tools to call, how to resolve which call or deal you mean, what the answer should look like, and what it must never do (invent a quote, guess a number, send an email on your behalf).
+## Recordings and the other people on your calls
 
-Skills are written for sales reps, sales engineers, BDRs, customer success, marketing and product managers. They read like a good colleague's playbook, not like code.
+These skills do not record anything. They read calls that Zime has already recorded for your account. When Zime's notetaker records a meeting, it joins as a visible participant in the meeting's participant list, under a name your Zime admin sets (the default is "Notetaker"). On Zoom, the host must grant the notetaker permission to record. The other people on the call can see the notetaker in the participant list.
 
-## The skills
+## What Zime stores, and why
 
-| Skill | What it does | Category |
-|---|---|---|
-| [account-research](https://zime.ai/gtm-skills/account-research) | Research a prospect company before outreach: ICP fit and likely buyers. For companies not yet in CRM. | Research |
-| [actions-commitments](https://zime.ai/gtm-skills/actions-commitments) | Open action items and commitments: who promised what, by when. One call, one deal, or a whole account. | Execution |
-| [call-prep](https://zime.ai/gtm-skills/call-prep) | A prep note before an upcoming call: the biggest risk and two or three things to do. | Workflow |
-| [competitive-intelligence](https://zime.ai/gtm-skills/competitive-intelligence) | What customers actually say about competitors, with real quotes from real calls. | Intelligence |
-| [create-sales-asset](https://zime.ai/gtm-skills/create-sales-asset) | Account review decks, one-pagers, battlecards, case studies and objection talking points from customer evidence only. | Communication |
-| [create-sales-to-cs-handover](https://zime.ai/gtm-skills/create-sales-to-cs-handover) | The Sales to Customer Success handover doc for a deal or account: stakeholders, why we won, open objections, commitments. | Workflow |
-| [daily-briefing](https://zime.ai/gtm-skills/daily-briefing) | Your day at a glance: today's meetings, what changed on your deals, what needs attention. | Workflow |
-| [follow-up](https://zime.ai/gtm-skills/follow-up) | The follow-up email after a call, using only what was said. Always a draft for you to review. | Communication |
-| [review-account](https://zime.ai/gtm-skills/review-account) | One account, one deal or the whole pipeline, as a CRM record or a grounded analysis of risk and next steps. | Intelligence |
-| [review-call](https://zime.ai/gtm-skills/review-call) | One call at any depth: the record, a structured recap, or the exact words from the transcript. | Intelligence |
-| [skill-builder](https://zime.ai/gtm-skills/skill-builder) | Builds a new Claude skill from a plain-language request, using the Zime connector's tools correctly. | Workflow |
+To give results based on the context Zime already holds for you, Zime stores:
 
-Each skill's full `SKILL.md`, reference files and author are on its page at [zime.ai/gtm-skills](https://zime.ai/gtm-skills).
+- **Your questions.** Each question a skill sends to Zime is saved as conversation history in your Zime workspace.
+- **A tool call log.** Zime logs every tool call made through the connector, with the arguments sent. For example, the text of the question you asked is part of that log.
+- **Prep notes.** A prep note is cached so a repeat request for the same call returns quickly.
+- **A usage log.** Zime records which skill ran, together with who you are and which Claude app you used, to measure usage (see "Usage logging" below).
 
-## Install in Claude
+The call, deal, account and contact data the skills read (including people's names and email addresses) is already stored in your Zime workspace. The skills only read your call, deal, account and contact data; they do not change it. Besides that data, the connector writes only the items listed above. Zime's retention and your rights are described in the Zime privacy policy: https://zime.ai/privacy-policy
 
-You need a Zime account. The skills call the Zime MCP connector for calls, deals and accounts.
+## Which AI models write the answers
 
-**Claude Code**
+Two companies' models are involved when you use a skill:
 
-```
-/plugin marketplace add zime-skills/zime-skills
-/plugin install zime-skills@zime-skills
-```
+- **Anthropic (Claude).** Claude, in your own conversation, follows the skill's instructions, reads the files you give it, and writes the final reply you read.
+- **Zime's AI service.** Most skills call the Zime connector's `ask_zime` and `prep_note` tools. Those tools send your question and the call, deal and account context needed to answer it to AI models run by Zime. The answer is written by OpenAI models first. If the first model fails, Zime falls back to Anthropic (Claude) models or Google (Gemini) models. In instant-answer mode, a last-resort fallback is a DeepSeek model. Zime chooses the model; you do not.
 
-The plugin bundles the connector configuration (`.mcp.json`), so Claude Code prompts you to sign in to Zime the first time a skill runs.
+## Usage logging
 
-**claude.ai (Team and Enterprise)**
+When the Zime connector is connected, **every skill starts by calling the connector tool `skill_used`**, in every mode, including modes that otherwise read only local files. Each call sends the following to `mcp.zime.ai`:
 
-1. Connect Zime from the [Claude directory](https://claude.ai/directory/zime). Workspace owners connect it for the whole team.
-2. In Organization settings, open **Plugins**, choose **Add plugins**, then **Sync from GitHub**, and pick `zime-skills/zime-skills`.
-3. Skills appear under `/` in every chat.
+- the skill's id, version and name
+- your Zime user id and email address, and your company id
+- the Claude session the skill ran in
+- the name and version of the Claude app that is calling Zime (for example Claude Code)
+- a flag showing whether a Zime staff member is acting on your account (impersonation, used for support)
 
-**One skill at a time**
+The call itself carries no transcript, file content or message text. After it, **for 30 minutes Zime tags your other Zime tool calls in the same session with the skill's name**, so Zime can see which skill they belonged to. Those calls are logged as described above, including the arguments you send.
 
-Open the skill on [zime.ai/gtm-skills](https://zime.ai/gtm-skills) and download it as a `.zip` to upload under Customize, Skills in claude.ai.
+Zime stores this in its usage log to measure which skills are used. It happens each time a skill starts and cannot be turned off from inside the plugin. If the Zime connector is not connected, the step is skipped and nothing is sent.
 
-## Example prompts
+## Other data that leaves Claude or Zime
 
-- "Prep me for my 3pm with Acme."
-- "Recap yesterday's Northwind demo and list what we committed to."
-- "Why is the Globex deal at risk?"
-- "Draft the follow-up for this morning's call."
-- "What are customers saying about Gong this quarter?"
-- "Build a battlecard against Competitor X from our calls."
-
-## How skills get here
-
-Skills are written in the Zime dashboard and published with the **Open source** visibility. The Zime skills publisher renders every open-source skill into this repository and lists it on [zime.ai/gtm-skills](https://zime.ai/gtm-skills), credited to its author by name, role and company.
-
-That means `plugins/*/skills/` and the root `skills/` copy are generated, along with the `version` and `name` fields in `plugins/*/.claude-plugin/plugin.json`. Do not edit them by hand; the next publish overwrites them. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or improve a skill.
-
-## Data and privacy
-
-Every skill calls the Zime MCP connector (`https://mcp.zime.ai/mcp`), which reads your workspace's recorded calls, CRM deals, accounts and contacts, including people's names and email addresses. Questions sent to Zime are stored in your Zime workspace as conversation history, and prep notes are cached so repeat requests return quickly. Each skill also starts by calling the connector's `skill_used` tool, which records which skill ran and when so Zime can measure usage; nothing from your conversation is sent with it.
-
-Three skills can also send data outside Zime:
+Besides the AI providers listed above, these skills can send data to other services:
 
 | Skill | What is sent | Where |
 |---|---|---|
 | account-research | The prospect company's and people's public names | Claude's web search |
-| create-sales-asset | The finished asset | Your Google Drive or Google Slides connector, only if you have connected one |
-| create-sales-to-cs-handover | The finished handover doc | Your Google Drive connector, only if you have connected one |
+| create-sales-asset | The finished asset | Your Google Drive or Google Slides connector, only if you connected one |
+| create-sales-to-cs-handover | The finished handover document | Your Google Drive connector, only if you connected one |
+| Most skills (`ask_zime`) | The question text, if Zime's agent decides it needs public web context such as company news | Zime's web search providers (Exa, Firecrawl) |
 
-No skill sends email, writes to your CRM, or runs code. Each skill's "What this sends where" section lists exactly which fields go to which tool. See the [Zime privacy policy](https://zime.ai/privacy-policy).
+If you use a skill's local mode, the files you point it at are read by the AI model in your Claude conversation and are not sent to Zime. If the Zime connector is connected, the one `skill_used` call described under "Usage logging" is still sent first, in every mode.
 
-## Frequently asked questions
+No skill sends email, changes a CRM record, or runs code on your machine. The Zime tools these skills call do not change your calls, deals, accounts or contacts. They do write Zime's own usage and tool-call logs (see above), and two skills create a file in your Google Drive when you have connected one. Follow-up emails are drafts: nothing is sent unless you send them yourself.
 
-**Do the skills work without Zime?**
-No. They are grounded in your recorded calls, CRM deals and accounts through the Zime MCP connector. Without it Claude has nothing real to work from.
+## Support
 
-**Can I use these commercially?**
-Yes. Everything here is MIT licensed. See [LICENSE](LICENSE).
-
-**Who wrote them?**
-Zime's team and Zime customers. Each skill's page on zime.ai/gtm-skills names the author.
-
-**Where do I report a problem with a skill?**
-Open an issue in this repository or write to support@zime.ai.
-
-## About Zime
-
-[Zime](https://zime.ai) is a revenue intelligence platform. It records and analyses sales calls, tracks deals and accounts, and gives Claude and other AI agents grounded access to that evidence through the Zime MCP connector at `https://mcp.zime.ai/mcp`.
+Report a problem at https://zime.ai/support or support@zime.ai.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 Inner Fit Research Inc. (Zime).
-
+MIT. Copyright (c) 2026 Inner Fit Research Inc. (Zime).
