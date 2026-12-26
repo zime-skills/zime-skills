@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "33"
-  zime-marketplace-version: 0.1.121
+  zime-skill-version: "34"
+  zime-marketplace-version: 0.1.122
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `33` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `34` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -161,7 +161,8 @@ Build the page with the script. Never type the page yourself:
  template and writes the page. Lines that start
  with `warning:` are about the server's data: the script repairs it or
  leaves the bad item out (for example a rep reply timed before its quote
- is dropped and the quote stays), and the page is still built, so do not
+ is dropped and the quote stays, and a customer quote that is really rep
+ speech is left out, with its side if nothing else is left), and the page is still built, so do not
  edit the data to silence them. It says "Not built" only when the file is
  not a built battle card (not JSON, the old shape, another kind, or no
  version yet): save the answer again as it came and rerun. If the same

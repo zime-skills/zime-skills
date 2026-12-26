@@ -1,4 +1,4 @@
-Battle card HTML template. The file is inside the code fence below. Write it out unchanged with the command in SKILL.md, section "Get the files": python3 -c "import re,sys;open(sys.argv\[2\],'w',encoding='utf-8').write(re.search(r'\\n\\x60{3}\\w+\\n(.\*)\\n\\x60{3}\\n',open(sys.argv\[1\],encoding='utf-8').read(),re.S).group(1))" assets/card-template.md assets/card-template.html
+Battle card HTML template. The file is inside the code fence below. Write it out unchanged with the command in SKILL.md, section "Get the files": python3 -c "import re,sys;open(sys.argv[2],'w',encoding='utf-8').write(re.search(r'\n\x60{3}\w+\n(.*)\n\x60{3}\n',open(sys.argv[1],encoding='utf-8').read(),re.S).group(1))" assets/card-template.md assets/card-template.html
 
 
 

@@ -80,7 +80,8 @@ def check_model(d, err, warn, strict=True):
 
     Server data is never refused for one bad item, because the person cannot fix what the server sent. Each
     such problem goes to warn and d is repaired in place: a bad deal, quote, learning line or link is left
-    out, a reply that is not after its quote is dropped and the quote stays, a bad date, sec or call link is
+    out, a reply that is not after its quote is dropped and the quote stays, a customer quote that is really
+    rep speech is left out (and its side, when no customer quote is left), a bad date, sec or call link is
     removed from its quote, more than 10 quotes are cut to 10, deals is set to the deals that are listed, and a
     rep.followed.byState that does not match its counts or its side's deals is removed (the counts stay).
     Only a file that is not a page at all stops: no sections, a wrong kind, no subject.
@@ -329,9 +330,11 @@ def check_model(d, err, warn, strict=True):
                         % (no_reply, _count(cust_sides, "side"), "has" if cust_sides == 1 else "have"))
 
 
-def check_build(d, err):
+def check_build(d, err, warn=None):
     """What stops every build: a row id used twice (Zime refuses it), a side with no customer quote, and rep speech
-    given as the customer's. Run after check_model, on the data that goes into the page."""
+    given as the customer's. Run after check_model, on the data that goes into the page. With warn, a customer quote
+    that is really rep speech is left out and told, and a side left with no customer quote is left out too (the
+    remedy the error names), so a draft with a wrongly tagged speaker still builds."""
     seen = set()
     for s in d.get("sections") or []:
         for r in s.get("rows") or []:
@@ -345,14 +348,24 @@ def check_build(d, err):
                     continue
                 at = "%s, %s side" % (where, side)
                 quotes = [q for q in x.get("quotes") or [] if isinstance(q, dict)]
-                if not any(q.get("role") == "customer" for q in quotes):
-                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
                 reps = [q for q in quotes if q.get("role") == "rep"] + [dict(q["reply"], dealId=q.get("dealId")) for q in quotes if q.get("reply")]
                 names = {(q.get("dealId"), _norm(q.get("speaker") or "")) for q in reps} - {(q.get("dealId"), "") for q in reps}
                 words = {_norm(q.get("text") or "") for q in reps} - {""}
-                for q in quotes:
-                    if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words):
-                        err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
+                said = [q for q in quotes if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words)]
+                if said and warn is not None:
+                    for q in said:
+                        warn.append("%s: rep speech was given as a customer quote (speaker %r): left out" % (at, q.get("speaker")))
+                    x["quotes"] = [q for q in x.get("quotes") or [] if not any(q is b for b in said)]
+                    quotes = [q for q in quotes if not any(q is b for b in said)]
+                    if not any(q.get("role") == "customer" for q in quotes):
+                        warn.append("%s: no customer quote is left, so the side is left out" % at)
+                        r.pop(side, None)
+                        continue
+                    said = []
+                if not any(q.get("role") == "customer" for q in quotes):
+                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
+                for q in said:
+                    err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
 
 
 def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
@@ -552,7 +565,7 @@ def main(argv):
         absolute(card)
         by_state(card)
         check_model(card, err, warn, strict=False)
-        check_build(card, err)
+        check_build(card, err, warn)
     page = ""
     if not err:
         company = str(card.get("company") or "").strip()
