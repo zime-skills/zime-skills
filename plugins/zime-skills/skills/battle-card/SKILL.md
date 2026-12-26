@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "32"
-  zime-marketplace-version: 0.1.119
+  zime-skill-version: "33"
+  zime-marketplace-version: 0.1.120
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `32` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `33` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
