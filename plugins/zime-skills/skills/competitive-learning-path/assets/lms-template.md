@@ -1,4 +1,4 @@
-Learning path HTML template. The file is inside the code fence below. Write it out unchanged with the command in SKILL.md, section "Get the files": python3 -c "import re,sys;open(sys.argv[2],'w',encoding='utf-8').write(re.search(r'\n\x60{3}\w+\n(.*)\n\x60{3}\n',open(sys.argv[1],encoding='utf-8').read(),re.S).group(1))" assets/lms-template.md assets/lms-template.html
+Learning path HTML template. The file is inside the code fence below. Write it out unchanged with the command in SKILL.md, section "Get the files": python3 -c "import re,sys;open(sys.argv\[2\],'w',encoding='utf-8').write(re.search(r'\\n\\x60{3}\\w+\\n(.\*)\\n\\x60{3}\\n',open(sys.argv\[1\],encoding='utf-8').read(),re.S).group(1))" assets/lms-template.md assets/lms-template.html
 
 
 
@@ -269,7 +269,6 @@ const Z = {}, ZP = {};
   const SIDE = { won: ['Won', 'Learning from wins'], lost: ['Lost', 'Learning from losses'], open: ['Open', 'Learning from open deals'] };
   /* A row from calls carries no source tag: the column heading says it. */
   const SRC = { doc: 'Your document', calls: '', web: 'Public web' };
-  const CHECK = { confirmed: ['Confirmed by calls', 'ok'], missing: ['Missing from document', 'warn'], contradicted: ['Calls disagree', 'bad'], unused: ['Not heard on calls', ''] };
   const STATE = { published: 'Published', draft: 'Draft', generating: 'Building', archived: 'Archived' };
   const MSG = {
     not_added: 'Zime is not connected in your Claude. Nothing was saved. 1. Open Claude Settings, Connectors and add Zime. 2. If Zime is not listed, open Zime, Agents, MCP. 3. Reload this page.',
@@ -286,7 +285,8 @@ const Z = {}, ZP = {};
   const ADMIN = 'Only a company admin can publish. Nothing was published. Ask your admin.';
   let O = {}, D = null, mcp = null, dl = null, deals = {}, built = {}, viewing = null, wait = false, needs = false, live = [], H = {};
   const safe = (u) => /^https:\/\//.test(u || '');
-  const plural = (n, w) => n + (w ? ' ' + w + (n === 1 ? '' : 's') : '');
+  /* Evidence has no plural: 1 evidence, 2 evidence. */
+  const plural = (n, w) => n + (w ? ' ' + w + (n === 1 || w === 'evidence' ? '' : 's') : '');
   const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
   /* A summary made from a quote: about n characters, cut at a word boundary. */
   const cut = (text, n) => {
@@ -697,7 +697,7 @@ const Z = {}, ZP = {};
   /* Row grid: column 1 spans the row, columns 2 to 4 get one cell per side, so every divider is one line.
      The Won, Lost or Open chip is drawn once per side, in column 2 with the deal count. Column 3 starts with its text
      and column 4 with its label. */
-  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : !hasDoc() ? 'Found in calls' : D.kind === 'playbook' ? 'Add to your ' + ZP.doc : D.mode === 'document' ? 'Not in your ' + ZP.doc : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
+  ZP.cols = (rows) => [rows.some((r) => r.source === 'doc') ? 'In your ' + ZP.doc : rows.length && rows.every((r) => r.source === 'web') ? 'From public sources' : 'Found in calls', 'What customers say', 'How reps respond', 'What Zime suggests'];
   ZP.row = (r, cols, tagged) => {
     const L = cols || ZP.cols([r]), present = sidesOf(r), e = el('div', 'z-grid z-row'); e.dataset.id = r.id;
     const cell = (col, i, side) => {
@@ -709,7 +709,8 @@ const Z = {}, ZP = {};
     const learn = (c, list) => (list || []).forEach((g) => c.append(ZP.review(g)));
     const c1 = cell(1, 0);
     /* One tag: the check tag says where the row comes from too. */
-    const src = r.source in SRC ? SRC[r.source] : r.source, tag = r.check && CHECK[r.check] && hasDoc() ? el('span', 'z-tag ' + CHECK[r.check][1], CHECK[r.check][0]) : !tagged && src ? el('span', 'z-tag', src) : null;
+    /* One tag. A line that is in the calls and not in the document is New. The heading says where the other lines come from, so they carry no check tag and no document tag. */
+    const src = r.source in SRC ? SRC[r.source] : r.source, tag = hasDoc() && (r.check === 'missing' || r.source === 'calls') ? el('span', 'z-tag warn', 'New') : !tagged && src && r.source !== 'doc' ? el('span', 'z-tag', src) : null;
     if (tag) c1.append(topRow(tag));
     c1.append(el('p', 'z-t', r.title || ''));
     if (r.text) c1.append(ZP.clamp(r.text));
@@ -755,7 +756,7 @@ const Z = {}, ZP = {};
     return e;
   };
   /* The source label every row shares, or ''. It then stands once, in the table heading. */
-  const oneSource = (rows) => (rows.length && rows.every((r) => r.source === rows[0].source) ? SRC[rows[0].source] || '' : '');
+  const oneSource = (rows) => (rows.length && rows.every((r) => r.source === rows[0].source) ? (rows[0].source === 'web' ? SRC.web : '') : '');
   ZP.oneSource = oneSource;
   /* A column that is N/A or empty in every row of the table is left out, heading and cells. */
   const WIDTH = ['1.1fr', '1fr', '1fr', '1.2fr'];
@@ -775,7 +776,7 @@ const Z = {}, ZP = {};
   ZP.rowGrid = (rows, cols) => {
     const L = cols || ZP.cols(rows), b = el('div', 'z-blk'), hd = el('div', 'z-grid z-hd');
     const one = oneSource(rows);
-    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); if (!i && hasDoc() && /^(Not in your |Found in calls$|Add to your )/.test(x)) h.append(el('span', 'z-tag warn', 'New')); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one)));
+    L.forEach((x, i) => { const h = el('span', '', x); if (!i && one) h.append(el('span', 'z-tag', one)); hd.append(h); }); b.append(hd); rows.forEach((r) => b.append(ZP.row(r, L, !!one)));
     if (D.kind !== 'battle_card') dropEmpty(b);
     return b;
   };
@@ -878,9 +879,9 @@ const Z = {}, ZP = {};
         if (cur !== 'all' && !split) out.append(el('p', 'z-note', 'Deals are not split by state for this row.'));
         out.append(el('span', 'z-lh', 'Deals'), items.length ? dealList(items) : el('p', 'z-note', whole ? 'No deals.' : 'No deals in this state.'));
         out.append(el('span', 'z-lh', 'Evidence'));
-        if (!qs.length) out.append(el('p', 'z-note', whole ? 'No quotes.' : !ids.length ? 'No quotes.' : ids.length === 1 ? 'No quote from this deal.' : 'No quotes from these deals.'));
+        if (!qs.length) out.append(el('p', 'z-note', whole ? 'No evidence.' : !ids.length ? 'No evidence.' : ids.length === 1 ? 'No evidence from this deal.' : 'No evidence from these deals.'));
         qs.forEach((q) => out.append(evidence(q)));
-        if (whole && x.quoteTotal > quotes.length && quotes.length) out.append(el('p', 'z-note', 'Showing ' + quotes.length + ' of ' + plural(x.quoteTotal, 'quote') + '.'));
+        if (whole && x.quoteTotal > quotes.length && quotes.length) out.append(el('p', 'z-note', 'Showing ' + quotes.length + ' of ' + x.quoteTotal + ' evidence.'));
         body.scrollTop = 0;
       };
       if (tabs.length > 1) body.append(seg);
@@ -1496,7 +1497,7 @@ const DRAW = {
     d.filter((x) => of(x).length).forEach((x) => {
       const c = el('div', 'deal'), top = el('div', 'z-mr'), cnt = el('div', 'z-mr'), qs = of(x);
       const meta = [x.close ? (x.outcome === 'open' ? 'Close date ' : 'Closed ') + ZP.fmtDate(x.close) : '', x.outcome === 'open' ? x.stage : '', x.amount, x.owner].filter(Boolean).join(', ');
-      top.append(ZP.chip(x.outcome)); cnt.append(ZP.num(qs.length, 'quote', () => qs.map(qItem))); c.append(top, el('h3', '', x.name));
+      top.append(ZP.chip(x.outcome)); cnt.append(ZP.num(qs.length, 'evidence', () => qs.map(qItem))); c.append(top, el('h3', '', x.name));
       if (meta) c.append(el('div', 'meta', meta));
       if (x.reason) c.append(el('p', '', 'Recorded reason: ' + x.reason));
       if (x.story) c.append(el('p', '', x.story));
@@ -1505,7 +1506,7 @@ const DRAW = {
       g.append(c);
     });
     if (g.children.length) v.append(g); else if (!bare.length) v.append(ZP.na());
-    if (bare.length) v.append(el('p', 'z-note', plural(bare.length, 'deal') + ' with no quote on ' + (bare.length === 1 ? 'its' : 'their') + ' calls:'), ZP.dealList(ZP.dealItems(bare.map((x) => x.id))));
+    if (bare.length) v.append(el('p', 'z-note', plural(bare.length, 'deal') + ' with no evidence on ' + (bare.length === 1 ? 'its' : 'their') + ' calls:'), ZP.dealList(ZP.dealItems(bare.map((x) => x.id))));
   },
   watch(v) {
     v.append(head('Watch'));
@@ -1566,7 +1567,7 @@ const DRAW = {
   },
   ask(v) {
     const n = names(), q = el('textarea', 'field'), ans = el('div', 'card'), lab = el('label', 'z-note', 'Your question'), p = el('p');
-    v.append(head('Ask about ' + n.name), el('p', '', 'Claude answers only from the quotes and deals in this path, and names the call it used. Check anything important before you use it on a call.'));
+    v.append(head('Ask about ' + n.name), el('p', '', 'Claude answers only from the evidence and deals in this path, and names the call it used. Check anything important before you use it on a call.'));
     if (!sample) { v.append(el('p', 'z-note', 'Asking works when this page is open in Claude and you are signed in.')); return; }
     q.id = 'q'; q.rows = 3; q.placeholder = EMB.askPlaceholder || ''; lab.htmlFor = 'q'; ans.hidden = true; ans.style.whiteSpace = 'pre-wrap';
     const go = btn('Ask Claude', 'pri lg', () => { const x = q.value.trim(); if (!x) return; go.disabled = true; ans.hidden = false; ans.textContent = 'Thinking';
@@ -1596,11 +1597,11 @@ const DRAW = {
   sources(v) {
     const cs = calls(), n = names(), tb = el('table'), hr = el('tr'), w = el('div', 'scroll'), pub = el('ul', 'rows'), seen = {};
     v.append(head('Sources'), el('p', '', (cs.length ? plural(cs.length, 'recorded call') + ' between ' + ZP.fmtDate(cs[0].date) + ' and ' + ZP.fmtDate(cs[cs.length - 1].date) + ', read from Zime for the ' + n.title + '. ' : 'No recorded call is quoted in this path. ')
-      + 'Built ' + ZP.fmtDate(EMB.builtAt) + '. ' + scope() + ' Quotes are verbatim from transcripts, including transcription errors. [...] marks text left out.'));
-    ['Date', 'Call', 'Deal', 'Outcome', 'Quotes', ''].forEach((h) => hr.append(el('th', '', h))); tb.append(hr);
+      + 'Built ' + ZP.fmtDate(EMB.builtAt) + '. ' + scope() + ' Evidence is verbatim from transcripts, including transcription errors. [...] marks text left out.'));
+    ['Date', 'Call', 'Deal', 'Outcome', 'Evidence', ''].forEach((h) => hr.append(el('th', '', h))); tb.append(hr);
     cs.forEach((c) => { const d = dealOf(c.dealId), tr = el('tr'), td = [el('td', 'nw', ZP.fmtDate(c.date)), el('td', '', c.title || 'Call'), el('td'), el('td'), el('td'), el('td')];
       td[2].append(d ? (safe(d.url) ? out(d.name, d.url) : d.name) : c.internal ? 'Internal' : ZP.na()); td[3].append(d ? ZP.chip(d.outcome) : c.internal ? 'Internal coaching' : ZP.na());
-      td[4].append(ZP.num(c.qs.length, 'quote', () => c.qs.map(qItem))); td[5].append(out('Open call', c.url)); td.forEach((x) => tr.append(x)); tb.append(tr); });
+      td[4].append(ZP.num(c.qs.length, 'evidence', () => c.qs.map(qItem))); td[5].append(out('Open call', c.url)); td.forEach((x) => tr.append(x)); tb.append(tr); });
     w.append(tb); dropEmpty(tb); if (cs.length) v.append(w);
     EMB.sections.forEach((s) => s.rows.forEach((r) => list(r.links).forEach((l) => { if (safe(l.url) && !seen[l.url]) { seen[l.url] = 1; const li = el('li'); li.append(out(l.label || l.url.split('/')[2], l.url), document.createTextNode(' used in "' + r.title + '"')); pub.append(li); } })));
     if (pub.children.length) v.append(head('Public pages'), pub);
