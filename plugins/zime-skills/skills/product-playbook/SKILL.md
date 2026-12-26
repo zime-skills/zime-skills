@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "37"
-  zime-marketplace-version: 0.1.118
+  zime-skill-version: "38"
+  zime-marketplace-version: 0.1.119
 ---
 
 # Product playbook
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `37` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `c2e59546-43e6-4a23-92f3-d12107ced07b`, skill_version `38` and skill_slug `product-playbook`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Answers "how do we sell this product, and does our playbook match what happens on calls". Zime's server builds the page, from calls or as a check of a document. In a check, the team's document is the base and real calls in Zime are the check. The result is one page built from a template file.
 
@@ -182,7 +182,7 @@ Document check:
 ```
 Checked <document> for <product>: [N] lines across [S] sections. [D] from your document, [C] from calls, [W] from public pages.
 Built from [deals] deals ([won] won, [lost] lost, [open] open), <from> to <to>. [The "Transcripts read" line of checks.]
-To add or change: [n missing], [n calls disagree], [n not heard on calls]. Top one: [one line].
+To add or change: [n missing from your document], [n where calls disagree], [n in your document but not found in calls]. Top one: [one line].
 Check first: [the one or two most important items from checks].
 The page has Refresh, Version history, Export and Publish.
 ```
