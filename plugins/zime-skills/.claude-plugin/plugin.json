@@ -1,8 +1,8 @@
 {
   "name": "zime-skills",
-  "description": "Open-source GTM skills for Claude: call prep, follow-ups, deal and account reviews, competitive intel, sales assets and CS handovers, grounded in your real calls and CRM through the Zime MCP connector. Requires a Zime account. When Zime's notetaker records a meeting, it joins as a visible participant named by your admin (default: Notetaker); on Zoom the host must grant recording permission.",
+  "description": "Sales enablement pages built from your recorded sales calls and CRM deals through the Zime MCP connector: competitor battle card, product sales playbook and learning path. Requires a Zime account. When Zime's notetaker records a meeting, it joins as a visible participant named by your admin (default: Notetaker); on Zoom the host must grant recording permission.",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.79",
+  "version": "0.2.0",
   "license": "MIT",
   "author": {
     "name": "Inner Fit Research Inc.",
