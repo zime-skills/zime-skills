@@ -21,6 +21,15 @@ import sys
 import uuid
 
 # SHARED:BEGIN v1 check
+# A playbook or learning path subject. The LENS_TYPES carry their type in the page title ("Discovery stage playbook").
+LENS_TYPES = ("objection", "pain", "stage", "industry", "region")
+SUBJECT_TYPES = ("competitor", "product", "topic") + LENS_TYPES
+
+
+def named(sub):
+    return "%s %s" % (sub["name"], sub["type"]) if sub.get("type") in LENS_TYPES else sub["name"]
+
+
 # Shared checks. Edit only in skill-shared/shared_check.py, then run sync.py.
 #   check_model(d, err, warn, strict=True)  checks 1 to 10 of the shared row model (see skill-shared/row-model.md)
 #   check_build(d, err)                     the three things that stop every build, server data included
@@ -80,7 +89,8 @@ def check_model(d, err, warn, strict=True):
 
     Server data is never refused for one bad item, because the person cannot fix what the server sent. Each
     such problem goes to warn and d is repaired in place: a bad deal, quote, learning line or link is left
-    out, a reply that is not after its quote is dropped and the quote stays, a bad date, sec or call link is
+    out, a reply that is not after its quote is dropped and the quote stays, a customer quote that is really
+    rep speech is left out (and its side, when no customer quote is left), a bad date, sec or call link is
     removed from its quote, more than 10 quotes are cut to 10, deals is set to the deals that are listed, and a
     rep.followed.byState that does not match its counts or its side's deals is removed (the counts stay).
     Only a file that is not a page at all stops: no sections, a wrong kind, no subject.
@@ -95,8 +105,8 @@ def check_model(d, err, warn, strict=True):
         return
     if d.get("kind") not in ("battle_card", "playbook", "learning_path"):
         err.append("kind must be battle_card, playbook or learning_path")
-    if (d.get("subject") or {}).get("type") not in ("competitor", "product", "topic") or not (d.get("subject") or {}).get("name"):
-        err.append("subject needs a name and a type: competitor, product or topic")
+    if (d.get("subject") or {}).get("type") not in SUBJECT_TYPES or not (d.get("subject") or {}).get("name"):
+        err.append("subject needs a name and a type: " + ", ".join(SUBJECT_TYPES))
     rng = d.get("range") or {}
     # 2 deals
     deals = {}
@@ -200,7 +210,7 @@ def check_model(d, err, warn, strict=True):
                     err.append("%s: deals must be a whole number of 1 or more" % at)
                 elif len(dids) != n:
                     err.append("%s: deals is %d but dealIds lists %d" % (at, n, len(dids)))
-                if not (str(x.get("say", "")).strip() or quotes):
+                if not (server or str(x.get("say", "")).strip() or quotes):
                     soft.append("%s: the side has no say and no quote, so the page does not draw it. Add the evidence or remove the side" % at)
                 for k, v in (("say", x.get("say")), ("rep.text", (x.get("rep") or {}).get("text"))):  # 7
                     if Z_NOTHING.fullmatch(str(v or "x")):
@@ -321,7 +331,7 @@ def check_model(d, err, warn, strict=True):
                         (err if strict or d.get("kind") != "battle_card" else soft).append(msg)
     if rows > 500 and not server:
         err.append("%d rows. Zime saves at most 500 rows in one page: merge rows that say the same thing" % rows)
-    if cust_sides and no_reply * 2 > cust_sides:  # 9
+    if not server and cust_sides and no_reply * 2 > cust_sides:  # 9
         checks = json.dumps(d.get("checks") or "").lower()
         if not (d.get("repRepliesChecked") is True and "rep repl" in checks):
             soft.append("%d of %s with customer quotes %s no rep reply: read the rep turn after each quote. "
@@ -329,9 +339,11 @@ def check_model(d, err, warn, strict=True):
                         % (no_reply, _count(cust_sides, "side"), "has" if cust_sides == 1 else "have"))
 
 
-def check_build(d, err):
+def check_build(d, err, warn=None):
     """What stops every build: a row id used twice (Zime refuses it), a side with no customer quote, and rep speech
-    given as the customer's. Run after check_model, on the data that goes into the page."""
+    given as the customer's. Run after check_model, on the data that goes into the page. With warn, a customer quote
+    that is really rep speech is left out and told, and a side left with no customer quote is left out too (the
+    remedy the error names), so a draft with a wrongly tagged speaker still builds."""
     seen = set()
     for s in d.get("sections") or []:
         for r in s.get("rows") or []:
@@ -345,14 +357,24 @@ def check_build(d, err):
                     continue
                 at = "%s, %s side" % (where, side)
                 quotes = [q for q in x.get("quotes") or [] if isinstance(q, dict)]
-                if not any(q.get("role") == "customer" for q in quotes):
-                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
                 reps = [q for q in quotes if q.get("role") == "rep"] + [dict(q["reply"], dealId=q.get("dealId")) for q in quotes if q.get("reply")]
                 names = {(q.get("dealId"), _norm(q.get("speaker") or "")) for q in reps} - {(q.get("dealId"), "") for q in reps}
                 words = {_norm(q.get("text") or "") for q in reps} - {""}
-                for q in quotes:
-                    if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words):
-                        err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
+                said = [q for q in quotes if q.get("role") == "customer" and ((q.get("dealId"), _norm(q.get("speaker") or "")) in names or _norm(q.get("text") or "") in words)]
+                if said and warn is not None:
+                    for q in said:
+                        warn.append("%s: rep speech was given as a customer quote (speaker %r): left out" % (at, q.get("speaker")))
+                    x["quotes"] = [q for q in x.get("quotes") or [] if not any(q is b for b in said)]
+                    quotes = [q for q in quotes if not any(q is b for b in said)]
+                    if not any(q.get("role") == "customer" for q in quotes):
+                        warn.append("%s: no customer quote is left, so the side is left out" % at)
+                        r.pop(side, None)
+                        continue
+                    said = []
+                if not any(q.get("role") == "customer" for q in quotes):
+                    err.append("%s: no customer quote. Add what the customer said, or remove the side" % at)
+                for q in said:
+                    err.append("%s: rep speech is given as a customer quote (speaker %r)" % (at, q.get("speaker")))
 
 
 def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
@@ -371,6 +393,9 @@ def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     for token in (title_token, data_token) + Z_MARKERS:  # 12
         if template.count(token) != 1:
             raise ValueError("The template is damaged: it must hold %s once, found %d" % (token, template.count(token)))
+    got = sum(len(s.get("rows") or []) for s in d.get("sections") or [])
+    if ROWS is not None and got != ROWS:  # the data file was written out by hand and lost or gained rows
+        raise ValueError("the data holds %d rows but Zime built %d: write the data file again from the artifact_get answer" % (got, ROWS))
     data = json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
     safe_title = title.replace("&", "&amp;").replace("<", "&lt;")
     # The data goes in last, so a token inside the data's own text is never replaced.
@@ -427,9 +452,18 @@ def read_json(path):
         return json.load(f)
 
 
+ROWS = None  # --rows N: the row count Zime reported for the build
+
+
 def cli(argv, usage):
     """(data file, out file, prev file or None) from: data.json out.html [--prev prev.json]. Prints usage and exits 2 otherwise."""
+    global ROWS
     args, prev = list(argv), None
+    if "--rows" in args:
+        i = args.index("--rows")
+        if i + 1 < len(args) and args[i + 1].isdigit():
+            ROWS = int(args[i + 1])
+            del args[i:i + 2]
     if "--prev" in args:
         i = args.index("--prev")
         prev = args[i + 1] if i + 1 < len(args) else ""
@@ -549,14 +583,10 @@ def check_depth(d, warn):
             for k in Z_SIDES:
                 x = r.get(k) or {}
                 quotes = x.get("quotes") or []
-                rep = x.get("rep") or {}
-                replied = any((q.get("reply") or {}).get("text") or q.get("role") == "rep" for q in quotes)
-                missing = [n for n, gap in (("say", quotes and not str(x.get("say", "")).strip()),
-                                            ("rep.text", replied and not str(rep.get("text", "")).strip()),
-                                            ("rep.followed", any((q.get("reply") or {}).get("text") for q in quotes) and not rep.get("followed"))) if gap]
-                if missing:
-                    warn.append("%s / %s, %s side: the calls give evidence but %s is empty. Write it from the quotes shown"
-                                % (s.get("key"), r.get("title"), k, ", ".join(missing)))
+                # say and rep.text may be empty: the page then shows the quote, or nothing.
+                if any((q.get("reply") or {}).get("text") for q in quotes) and not (x.get("rep") or {}).get("followed"):
+                    warn.append("%s / %s, %s side: the calls give evidence but rep.followed is empty. Write it from the quotes shown"
+                                % (s.get("key"), r.get("title"), k))
 
 
 def check_playbook(d, err, warn):
@@ -564,8 +594,8 @@ def check_playbook(d, err, warn):
     day = lambda v: bool(Z_DAY.fullmatch(str(v or "")))
     if not str(d.get("company", "")).strip():
         err.append("company is empty")
-    if (d.get("subject") or {}).get("type") != "product":
-        err.append("subject.type must be product: a playbook is for one of our own products")
+    if (d.get("subject") or {}).get("type") == "competitor":
+        err.append("subject.type cannot be competitor: a page about one competitor is a battle card or a learning path")
     if not day(d.get("builtAt")):
         err.append("builtAt must be YYYY-MM-DD")
     if d.get("mode") not in ("document", "default"):
@@ -700,7 +730,7 @@ def main(src, out, prev=None):
     check_playbook(d, err, warn)
     check_trace(d, err, warn)
     check_depth(d, warn)
-    check_build(d, err)
+    check_build(d, err, warn)
     if server:  # nobody can fix what the server sent, so a broken rule is told and does not stop the page
         if (d["sections"], d["deals"]) != (zime["sections"], zime["deals"]):
             warn.append("some of Zime's rows break the page rules (see the other notes). The page keeps them as Zime sent them")
@@ -708,7 +738,7 @@ def main(src, out, prev=None):
     if err:
         stop(err)
     lab = (d.get("stage") or {}).get("label")
-    title = "%s %splaybook" % (d["subject"]["name"], lab + " " if lab else "")
+    title = "%s %splaybook" % (named(d["subject"]), lab + " " if lab else "")
     d["change_summary"] = "First build"
     if prev:
         diff = diff_prev(d, from_zime(read_json(prev))[0])
