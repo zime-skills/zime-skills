@@ -49,9 +49,8 @@ Every situation ends with a next step. Say the line, then do the next step. Word
 | Situation | Say | Next step |
 |---|---|---|
 | Code cannot run here | "I cannot make the page here because code cannot run. The build is saved in Zime." | Give the `version_id` and `open_in_zime` link if any. Stop. |
-| Script says the data holds fewer rows than Zime built | "The data file was not complete, so I am writing it again." | Write the whole `data` object again from the `artifact_get` answer (call it again if needed) and run once more. If it repeats, give the `version_id` and `open_in_zime` link. |
-| Script says "Not built" | "The page was not built: <line the script printed>." | Call `artifact_get` again, save it exactly, run again once. If it repeats, give the line and the `version_id`. |
-| Restore of files fails | "The page files could not be written." | Run the two commands of `files.md` again in a writable folder. |
+| The download fails | "I could not download the page file." | Call `artifact_page` again and retry once. If network access is blocked, say that the workspace admin must allow the Zime MCP domain for code execution, and give the `open_in_zime` link. |
+| `artifact_page` says the page was not built | "The page was not built: <line from the answer>." | Call it once more. If it repeats, give the line and the `version_id`. |
 | Publish of the artifact fails | "The page is made but I could not publish it." | Retry once. Then give the file path. |
 | Capabilities cannot be declared | "The page is up, but review and refresh buttons stay off here." | Say that the dashboard in Zime can do the same. |
 | No tool to publish an artifact | "Here is the page file." | Give the path of `out.html`. |
