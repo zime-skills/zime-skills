@@ -21,6 +21,15 @@ import os
 import sys
 
 # SHARED:BEGIN v1 check
+# A playbook or learning path subject. The LENS_TYPES carry their type in the page title ("Discovery stage playbook").
+LENS_TYPES = ("objection", "pain", "stage", "industry", "region")
+SUBJECT_TYPES = ("competitor", "product", "topic") + LENS_TYPES
+
+
+def named(sub):
+    return "%s %s" % (sub["name"], sub["type"]) if sub.get("type") in LENS_TYPES else sub["name"]
+
+
 # Shared checks. Edit only in skill-shared/shared_check.py, then run sync.py.
 #   check_model(d, err, warn, strict=True)  checks 1 to 10 of the shared row model (see skill-shared/row-model.md)
 #   check_build(d, err)                     the three things that stop every build, server data included
@@ -96,8 +105,8 @@ def check_model(d, err, warn, strict=True):
         return
     if d.get("kind") not in ("battle_card", "playbook", "learning_path"):
         err.append("kind must be battle_card, playbook or learning_path")
-    if (d.get("subject") or {}).get("type") not in ("competitor", "product", "topic") or not (d.get("subject") or {}).get("name"):
-        err.append("subject needs a name and a type: competitor, product or topic")
+    if (d.get("subject") or {}).get("type") not in SUBJECT_TYPES or not (d.get("subject") or {}).get("name"):
+        err.append("subject needs a name and a type: " + ", ".join(SUBJECT_TYPES))
     rng = d.get("range") or {}
     # 2 deals
     deals = {}
@@ -201,7 +210,7 @@ def check_model(d, err, warn, strict=True):
                     err.append("%s: deals must be a whole number of 1 or more" % at)
                 elif len(dids) != n:
                     err.append("%s: deals is %d but dealIds lists %d" % (at, n, len(dids)))
-                if not (str(x.get("say", "")).strip() or quotes):
+                if not (server or str(x.get("say", "")).strip() or quotes):
                     soft.append("%s: the side has no say and no quote, so the page does not draw it. Add the evidence or remove the side" % at)
                 for k, v in (("say", x.get("say")), ("rep.text", (x.get("rep") or {}).get("text"))):  # 7
                     if Z_NOTHING.fullmatch(str(v or "x")):
@@ -322,7 +331,7 @@ def check_model(d, err, warn, strict=True):
                         (err if strict or d.get("kind") != "battle_card" else soft).append(msg)
     if rows > 500 and not server:
         err.append("%d rows. Zime saves at most 500 rows in one page: merge rows that say the same thing" % rows)
-    if cust_sides and no_reply * 2 > cust_sides:  # 9
+    if not server and cust_sides and no_reply * 2 > cust_sides:  # 9
         checks = json.dumps(d.get("checks") or "").lower()
         if not (d.get("repRepliesChecked") is True and "rep repl" in checks):
             soft.append("%d of %s with customer quotes %s no rep reply: read the rep turn after each quote. "
@@ -384,6 +393,9 @@ def inject(template, title, d, title_token="__TITLE__", data_token="__DATA__"):
     for token in (title_token, data_token) + Z_MARKERS:  # 12
         if template.count(token) != 1:
             raise ValueError("The template is damaged: it must hold %s once, found %d" % (token, template.count(token)))
+    got = sum(len(s.get("rows") or []) for s in d.get("sections") or [])
+    if ROWS is not None and got != ROWS:  # the data file was written out by hand and lost or gained rows
+        raise ValueError("the data holds %d rows but Zime built %d: write the data file again from the artifact_get answer" % (got, ROWS))
     data = json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
     safe_title = title.replace("&", "&amp;").replace("<", "&lt;")
     # The data goes in last, so a token inside the data's own text is never replaced.
@@ -440,9 +452,18 @@ def read_json(path):
         return json.load(f)
 
 
+ROWS = None  # --rows N: the row count Zime reported for the build
+
+
 def cli(argv, usage):
     """(data file, out file, prev file or None) from: data.json out.html [--prev prev.json]. Prints usage and exits 2 otherwise."""
+    global ROWS
     args, prev = list(argv), None
+    if "--rows" in args:
+        i = args.index("--rows")
+        if i + 1 < len(args) and args[i + 1].isdigit():
+            ROWS = int(args[i + 1])
+            del args[i:i + 2]
     if "--prev" in args:
         i = args.index("--prev")
         prev = args[i + 1] if i + 1 < len(args) else ""
