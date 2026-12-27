@@ -8,7 +8,7 @@ metadata:
   zime-roles: ae,bdr
   zime-visibility: global
   zime-skill-version: "1"
-  zime-marketplace-version: 0.1.124
+  zime-marketplace-version: 0.1.125
 ---
 
 # Follow-up
