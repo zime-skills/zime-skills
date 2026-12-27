@@ -7,13 +7,13 @@ metadata:
   zime-tag: intelligence
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "35"
-  zime-marketplace-version: 0.1.125
+  zime-skill-version: "36"
+  zime-marketplace-version: 0.1.126
 ---
 
 # Battle-card
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `35` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `d067cdfd-2866-4e5d-8578-1829ed5ceda5`, skill_version `36` and skill_slug `battle-card`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 Builds a competitor battle card from the workspace's deals and their call
 transcripts, or checks an existing card against them. Zime builds the card,
@@ -47,21 +47,21 @@ happen on the page. Do not do them in chat and do not ask about publishing.
 
 ## Before a build
 
-Ask these in this order, one at a time, with click choices where there is a list. Skip a question only when the request already answers it. Start nothing that costs credits before the yes in step 6.
+Ask these in this order, one at a time, with click choices where there is a list. Skip a question only when the request already answers it, except the mode: always ask that one. Start nothing that costs credits before the yes in step 6.
 
 1. **Connector check.** Call `artifact_subjects` with the `kind`. If it fails, tell the user what is wrong in one line, say that nothing was built and nothing was charged, give the numbered steps below, and stop. Do not offer an outline or any other substitute.
    - Zime is not added (no Zime tools, or "not connected"): 1. Open Claude Settings, Connectors ([https://claude.ai/settings/connectors](https://claude.ai/settings/connectors)) and add Zime. 2. If Zime is not listed, open Zime, Agents, MCP and follow the setup there. 3. Ask again.
    - Signed out (`UNAUTHORIZED`): 1. Open Claude Settings, Connectors. 2. Reconnect Zime. 3. Ask again.
    - No right (`FORBIDDEN`, `ADMIN_REQUIRED`): your Zime account cannot do this. Ask your company admin.
    - Zime does not answer (timeout, server error): try again in a minute.
-2. **Mode.** "Build from calls" (`mode: "build"`), "Check the one in Zime Documents" (`mode: "redline"`), or "Check one I attach" (`mode: "upload"`, with the document's full text as `card_text` and its file name as `card_file_name`). The last two are document mode: the page keeps the document's own sections and lines. All three run on Zime's server.
+2. **Mode.** Always ask, even when the request names a mode or attaches a file. For a battle card, say that a card already published in Zime can be checked too, with "Check the one in Zime Documents". The choices are "Build from calls" (`mode: "build"`), "Check the one in Zime Documents" (`mode: "redline"`), or "Check one I attach" (`mode: "upload"`, with the document's full text as `card_text` and its file name as `card_file_name`). The last two are document mode: the page keeps the document's own sections and lines. All three run on Zime's server.
 3. **Date range.** Last 3 months, Last 6 months, Last 12 months, or a custom range. Always ask unless the request states the dates. There is no default.
 4. **Subject.** Offer the `artifact_subjects` list with its counts. It lists competitors for a battle card, the company's products for a playbook, and both for a learning path. A product is listed with 0 won and 0 lost when no deal with it closed in the last 6 months: it can still be built on a wider date range. For a learning path also set the subject type: competitor, product or topic. A learning path topic is any free text the user types: it does not have to be on the list.
-5. **Deals to build from.** Call `artifact_build` without `confirm`. When the answer has `found: false`, say in plain words that the subject was not found in calls, give its `reason`, and stop: offer another subject or date range, never a build. For a playbook or a learning path, suggest Won and Lost as the default: with no `outcomes` sent, a build from calls takes won and lost and a document check takes all three. Offer outcome (Won, Lost, Open, any mix) and stage (Any stage, or one or more stages), each option with its deal count from that answer. Stage means the stage the deal was in when the call took place. The choice is the user's: do not narrow or widen it, and send it as `outcomes` (and `stages`) on every later `artifact_build` call, also when it is all three. Say this with the question: the date range is the close date of won and lost deals; an open deal is included when it has a call in the range, and only calls held in the range are read, for every outcome.
+5. **Deals to build from.** Call `artifact_build` without `confirm`. When the answer has `found: false`, say in plain words that the subject was not found in calls, give its `reason`, and stop: offer another subject or date range, never a build. For a playbook or a learning path, suggest Won and Lost as the default: with no `outcomes` sent, a build from calls takes won and lost and a document check takes all three. Offer outcome (Won, Lost, Open, any mix) and stage (Any stage, or one or more stages), each option with its deal count from that answer. Stage means the stage the deal was in when the call took place. The choice is the user's: do not narrow or widen it, and send it as `outcomes` (and `stages`) on every later `artifact_build` call, also when it is all three. Say this with the question: the date range is the close date of won and lost deals. For a battle card, all calls of those deals are read, so a quote can be older than the range, and open deals are counted whatever their call dates. For a playbook or a learning path, only calls held in the range are read, and an open deal is included when it has a call in the range.
 6. **Cost.** Before the cost, say every line of `warnings`. When the answer has `outcomes_with_calls`, the picked outcomes have no call: give the `reason`, offer those outcomes (open deals, for example), and call again without `confirm` with the pick. When `counts.won_calls` or `counts.lost_calls` is 0, say there are no won (or lost) calls, so that side of the page will be empty; when `counts.calls` is under 3, say the page will be thin. Then state the counts (deals by outcome, calls) and the cost as "up to N credits" (`cost.credits` is the most the build can use; it often uses fewer), with the credits the user has (`cost.credits_available`, when it is not null), say that the build takes up to 20 minutes, then wait for a clear yes. When `cost.credits_available` is lower than `cost.credits`, say both numbers and that the build cannot start, and do not ask for a yes: Zime refuses that build, and nothing is built or charged. When `cost.capped` is true, say the build needs more than `cost.credit_cap` credits and cannot start: offer a shorter date range or fewer deals.
 7. **Build.**
 
-While the build runs, call `artifact_status` again from time to time. Never run `sleep` or any other command to wait. If you cannot keep checking, say "The build is still running. Type: check my build &lt;version\_id&gt;" with the real id. When the user types it, call `artifact_status` with that id and go on from there.
+**While a build runs.** Right after the confirm call, call `artifact_status` with the `version_id` and `wait: true`, and call it again every time it returns, until `status` is no longer `queued` or `running`. Each call does the waiting on Zime, so never run `sleep` or any other command to wait. Say the step when it changes. Do not end your turn, and do not ask the user to check back, while the build runs. Only when your turn is cut off or `artifact_status` keeps returning an error, say "The build is still running. Type: check my build &lt;version\_id&gt;" with the real id. When the user types it, call `artifact_status` with that id and `wait: true` and go on from there.
 
 When a call fails later, do what its code says and never send the same call again unless the line says so:
 
@@ -73,19 +73,21 @@ When a call fails later, do what its code says and never send the same call agai
 
 After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and when there are suggestions but none is approved, it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
 
+**Publishing to a page that already exists** (first build, refresh or any other republish): read the `read` value of that artifact first. When it is `users`, `org` or `public`, send `shared_live` with exactly that value in the publish call, and for `public` its current title, in the title field the publish tool asks for. When it is `owner`, leave `shared_live` out. It changes who can see nothing; without it the publish of a shared page fails.
+
 
 
 ## How each step maps to the tools
 
 
-| Step    | Call                                                                               | What to use from the answer                                                                                                                                                      |
-| ------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 and 4 | `artifact_subjects`                                                                | The competitors, each with `closed_won` and `closed_lost` (last 6 months), `has_published`, `has_draft`, `has_document`, `low_data`. Pass the chosen `subject_id` from here on.  |
-| 2       | none                                                                               | Mode for `artifact_build`: "Build from calls" is `build`, "Check the one in Zime Documents" is `redline`, "Check one I attach" is `upload`. An attached document means `upload`. |
-| 3       | none                                                                               | `start_date` and `end_date` as YYYY-MM-DD. Both are required.                                                                                                                    |
-| 5       | `artifact_build` without `confirm` and without `outcomes`                          | `counts.won`, `counts.lost`, `counts.open` and `counts.by_stage` (deals per stage and outcome). Show each option with its count.                                                 |
-| 6       | `artifact_build` without `confirm`, with the picked `outcomes` and `stages`        | `selection.deals`, `cost.credits` (the most the build can use) and `cost.credits_available` (the credits the user has; null when the plan sets no limit).                        |
-| 7       | `artifact_build` with `confirm: true`, then `artifact_status`, then `artifact_get` | `version_id`, the build step, then the card.                                                                                                                                     |
+| Step    | Call                                                                               | What to use from the answer                                                                                                                                                                          |
+| ------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 and 4 | `artifact_subjects`                                                                | The competitors, each with `closed_won` and `closed_lost` (last 6 months), `has_published`, `has_draft`, `has_document`, `low_data`. Pass the chosen `subject_id` from here on.                      |
+| 2       | none                                                                               | Mode for `artifact_build`: "Build from calls" is `build`, "Check the one in Zime Documents" is `redline`, "Check one I attach" is `upload`. Always ask; with an attached document, suggest `upload`. |
+| 3       | none                                                                               | `start_date` and `end_date` as YYYY-MM-DD. Both are required.                                                                                                                                        |
+| 5       | `artifact_build` without `confirm` and without `outcomes`                          | `counts.won`, `counts.lost`, `counts.open` and `counts.by_stage` (deals per stage and outcome). Show each option with its count.                                                                     |
+| 6       | `artifact_build` without `confirm`, with the picked `outcomes` and `stages`        | `selection.deals`, `cost.credits` (the most the build can use) and `cost.credits_available` (the credits the user has; null when the plan sets no limit).                                            |
+| 7       | `artifact_build` with `confirm: true`, then `artifact_status`, then `artifact_get` | `version_id`, the build step, then the card.                                                                                                                                                         |
 
 
 The arguments each tool takes, always with `kind: "battle_card"`:
@@ -95,7 +97,7 @@ The arguments each tool takes, always with `kind: "battle_card"`:
 | ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `artifact_subjects` | `kind`                                                          | `query`                                                                                                                         |
 | `artifact_build`    | `kind`, `start_date`, `end_date`, and `subject_id` or `subject` | `outcomes`, `stages`, `mode` (`build`, `redline`, `upload`), `card_text`, `card_file_name`, `document_id`, `product`, `confirm` |
-| `artifact_status`   | `kind`, `version_id`                                            | none                                                                                                                            |
+| `artifact_status`   | `kind`, `version_id`                                            | `wait`                                                                                                                          |
 | `artifact_get`      | `kind`, and `subject_id` or `subject`                           | `version_id`, `product`, `quotes` (0 to 10)                                                                                     |
 
 
@@ -113,7 +115,8 @@ text as `card_text` and the file name as `card_file_name`. Keep headings,
 list items and table rows as plain text lines; do not summarise or reorder.
 The limit is 60,000 characters: if it is longer, ask which part is the
 battle card. `redline`: send no file. If the answer lists several card
-files, ask the user to pick one and send its `document_id`. If Zime has no
+files, which can include "&lt;Competitor&gt; battle card published in Zime",
+ask the user to pick one and send its `document_id`. If Zime has no
 card file, offer `upload` or `build`. In both, the first answer returns a
 `document_id`: send it on every later call and do not send `card_text`
 again. The card then keeps the sections and lines of that document. A usual
@@ -137,8 +140,8 @@ is true, say the build stops at `credit_cap` credits. Then ask "Yes, build
 it" or "No, stop".
 - **Wait.** After the confirm call keep the `version_id`. If `already_running`
 is true, say a build was already running and you are following that one.
-Call `artifact_status` about once a minute and tell the user the step when
-it changes. Stop when `status` is `completed`, `partial`, `failed` or
+Follow it with `artifact_status` and `wait: true`, as "While a build runs"
+says. Stop when `status` is `completed`, `partial`, `failed` or
 `cancelled`. On `failed` or `cancelled` give the `error` text and stop. On
 `partial` say some sections did not finish, then show the card.
 - **Read.** Call `artifact_get` with the `subject_id`, the `version_id` and
@@ -212,7 +215,7 @@ version number is shown there.
 - A section with no call evidence (analyst lines, public pages) is a plain
 list, not the four column table.
 - One table per block with four columns: the card line, What customers say,
-How reps respond, What Zime suggests. Each row has one line per outcome
+How rep responded, What Zime suggests. Each row has one line per outcome
 (Won, Lost, Open), each with its chip shown once, beside the deal count; a
 summary of what customers said and of how reps responded (the first quote,
 cut short, when Zime gave no summary); three bars for how far reps followed

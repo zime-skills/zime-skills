@@ -9,7 +9,7 @@ Battle card HTML template. The file is inside the code fence below. Write it out
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BATTLE_CARD_TITLE</title>
-<meta name="claude:search" content="A competitor battle card built from won, lost and open deals and call transcripts. Shows deal counts, what customers say, how reps respond and what Zime suggests, with learning from wins and learning from losses, call quotes, and approve, reject and edit buttons. Laid out as a four column table per section, like a sales battle card or competitive analysis sheet.">
+<meta name="claude:search" content="A competitor battle card built from won, lost and open deals and call transcripts. Shows deal counts, what customers say, how rep responded and what Zime suggests, with learning from wins and learning from losses, call quotes, and approve, reject and edit buttons. Laid out as a four column table per section, like a sales battle card or competitive analysis sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 /* The battle card's own content: document lines, the About block and public source blocks. The theme is in the shared block. */
@@ -246,7 +246,7 @@ const EMB = __CARD__;
      ZP.row(row, cols)                one four-column row with a line per side (won, lost, open). The side's chip is
                                       drawn once, in column 2 beside the deal count. Columns 2 and 3 show the side's
                                       summary; the quotes are in the evidence panel
-     ZP.chip(side)  ZP.na()           the Won, Lost, Open chip and the one N/A
+     ZP.chip(side)  ZP.na()           the Won, Lost, Open chip and the one empty cell
      ZP.panel(row, side, state)       the evidence panel, a drawer on the right: the row title, the side's chip, the deals
                                       (each a link to its Pipeline review page) and every quote with the rep reply under
                                       it. state: all | followed | partly | notFollowed. The three "followed" bars and the
@@ -491,7 +491,7 @@ const Z = {}, ZP = {};
   ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut; ZP.replyOf = replyOf;
   ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
   ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
-  ZP.na = () => el('span', 'z-na', 'N/A');
+  ZP.na = () => el('span', 'z-na');
   ZP.chip = (side) => el('span', 'z-chip ' + side, SIDE[side][0]);
   ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   ZP.ts = (sec) => Math.floor(sec / 60) + 'm ' + String(Math.floor(sec % 60)).padStart(2, '0') + 's';
@@ -680,8 +680,8 @@ const Z = {}, ZP = {};
   };
   /* What approving a line does, from its action. A learning path has no review, so its lines carry no label. */
   const ACT = { add: ['Add to your ', 1], change: ['Add to your ', 1], remove: ['Remove from your ', 1], ask: ['Ask reps to do this better', 0], do: ['Ask reps to do this', 0], dont: ['Ask reps to avoid this', 0] };
-  const actOf = (g) => ACT[String((g && g.action) || '').toLowerCase().replace(/[^a-z]/g, '')];
-  ZP.actionLabel = (g) => { const a = reviews() && actOf(g); return !a ? '' : !a[1] ? a[0] : hasDoc() ? a[0] + ZP.doc : ''; };
+  const actOf = (g) => ACT[String((g && g.action) || 'add').toLowerCase().replace(/[^a-z]/g, '')];
+  ZP.actionLabel = (g) => { const a = reviews() && actOf(g); return !a || (a === ACT.remove && !hasDoc()) ? '' : a[1] ? a[0] + ZP.doc : a[0]; };
   ZP.review = (g) => {
     const box = el('div'); box.dataset.id = g.id;
     const label = () => { const t = ZP.actionLabel(g); return t ? el('span', 'z-la', t) : ''; };
@@ -723,7 +723,7 @@ const Z = {}, ZP = {};
   /* Row grid: column 1 spans the row, columns 2 to 4 get one cell per side, so every divider is one line.
      The Won, Lost or Open chip is drawn once per side, in column 2 with the deal count. Column 3 starts with its text
      and column 4 with its label. */
-  ZP.cols = (rows) => [(rows.some((r) => r.source === 'doc') ? 'In your ' : 'Add to your ') + ZP.doc, 'What customers say', 'How reps respond', 'What Zime suggests'];
+  ZP.cols = (rows) => [(rows.some((r) => r.source === 'doc') ? 'In your ' : 'Add to your ') + ZP.doc, 'What customers say', 'How rep responded', 'What Zime suggests'];
   ZP.row = (r, cols, tagged) => {
     const L = cols || ZP.cols([r]), present = sidesOf(r), e = el('div', 'z-grid z-row'); e.dataset.id = r.id;
     const cell = (col, i, side) => {
@@ -750,8 +750,8 @@ const Z = {}, ZP = {};
     present.forEach((k, i) => {
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
-      /* The learning cell of a side with no lines is left out: no heading and no N/A, unless the side has quotes to show. */
-      const noLines = !(x.learning || []).length, c4 = !noLines || last || cust.length ? cell(4, i, k) : null;
+      /* The learning cell holds suggestions only, never a call quote. With none it is left out, heading and all. */
+      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = own || tail ? cell(4, i, k) : null;
       /* The deal count opens the side panel with every deal and call moment of the side. */
       const n = x.deals || 0;
       const count = n ? el('button', 'z-num', plural(n, 'deal')) : el('span', 'z-num', plural(n, 'deal'));
@@ -773,20 +773,18 @@ const Z = {}, ZP = {};
         c3.append(fb);
       }
       if (!c4) return;
-      c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1])));
-      learn(c4, x.learning);
-      if (noLines) cust.slice(0, 3).forEach((q) => c4.append(el('p', '', (q.speaker ? q.speaker + ': ' : '') + '\u201C' + cut(q.text, 200) + '\u201D')));
-      if (last) ZP.learning(c4, r.learning);
+      if (own) { c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1]))); learn(c4, x.learning); }
+      if (tail) ZP.learning(c4, r.learning);
     });
     return e;
   };
   /* The source label every row shares, or ''. It then stands once, in the table heading. */
   const oneSource = (rows) => (rows.length && rows.every((r) => r.source === rows[0].source) ? (rows[0].source === 'web' ? SRC.web : '') : '');
   ZP.oneSource = oneSource;
-  /* A column that is N/A or empty in every row of the table is left out, heading and cells. */
+  /* A column that is empty in every row of the table is left out, heading and cells. */
   const WIDTH = ['1.1fr', '1fr', '1fr', '1.2fr'];
   const dropEmpty = (b) => {
-    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => !/^(N\/A)?$/.test(c.textContent.trim())));
+    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => c.textContent.trim()));
     if (keep.length === 4) return;
     const cols = keep.map((n) => 'minmax(0,' + WIDTH[n - 1] + ')').join(' ');
     [...b.children].forEach((g) => {
@@ -1565,6 +1563,8 @@ function tabsOf() {
 }
 /* The card file in Zime: its own page when the data carries its address or id, else the Documents list. */
 function against(doc) {
+  /* The card published in Zime has no file in Documents, so there is nothing to link. */
+  if (doc.published) return 'Checked against ' + doc.name;
   const base = String((EMB.links && EMB.links.base) || '').replace(/\/+$/, ''), own = doc.url || (doc.id && base + '/documents/' + encodeURIComponent(doc.id));
   if (own && ZP.safe(own)) return { text: 'Checked against ', label: doc.name, url: own };
   return ZP.safe(base) ? { text: 'Checked against ' + doc.name + ', in ', label: 'Zime Documents', url: base + '/documents' } : 'Checked against ' + doc.name;
