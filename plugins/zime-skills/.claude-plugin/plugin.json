@@ -1,7 +1,7 @@
 {
   "name": "zime-skills",
   "description": "Sales enablement pages built from your recorded sales calls and CRM deals through the Zime MCP connector: competitor battle card, product sales playbook and learning path. Requires a Zime account. When Zime's notetaker records a meeting, it joins as a visible participant named by your admin (default: Notetaker); on Zoom the host must grant recording permission.",
-  "version": "0.3.0",
+  "version": "0.2.1",
   "license": "MIT",
   "author": {
     "name": "Inner Fit Research Inc.",

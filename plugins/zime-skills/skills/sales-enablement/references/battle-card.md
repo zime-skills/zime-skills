@@ -28,8 +28,8 @@ A battle card is never built for an objection, pain, stage, industry, region or 
 
 ## The page
 
-1. Make the page file as `files.md` says, with `subject_id` and `version_id`.
-2. Download it to `out.html`.
+1. Save the `artifact_get` answer to `card.json`, exactly as it came.
+2. Run `build_card.py` (see `files.md`) on `card.json`. Lines starting with `warning:` are about the server's data: the script repairs it or leaves the bad item out. Do not edit the data to silence them.
 3. Publish `out.html` as an artifact titled "<our company> vs <competitor> battle card". Update the page of this competitor if one already exists.
 4. Declare the capabilities after every publish (the declaration replaces the whole set):
    `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_get", "artifact_status", "artifact_build", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`

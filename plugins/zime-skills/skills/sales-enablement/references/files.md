@@ -1,14 +1,21 @@
-# Getting the page file
+# Writing the page files out
 
-Zime's server makes the page file. This skill holds no page template and no build program.
+The templates and build scripts are stored as `.md` files, each holding its content inside one code fence, and large ones are split into parts. `scripts/assemble.md` holds the program that puts them together.
 
-1. Call `artifact_page` with `kind` and `version_id`. For a battle card also send `subject_id`. The answer has `download_url`, `title`, `bytes`, `notes` and the counts of the page.
-2. Run one command, from your working folder:
+First copy the fenced code in `scripts/assemble.md`, unchanged, into `zime-page/assemble.py` in your working folder. Then run one command, with `SKILL` replaced by this skill's full folder path. It writes into `zime-page/`. Keep the data file and the page in that folder too, and write nothing anywhere else.
 
 ```
-curl -sSf -o out.html "DOWNLOAD_URL"
+python3 zime-page/assemble.py SKILL zime-page
 ```
 
-3. Publish `out.html` as it is, with the `title` of the answer. Never open it to retype, shorten or change it, and never write a page by hand.
+This writes `zime-page/assets/` (three HTML templates) and `zime-page/scripts/` (three build scripts). Save the data file with the file tool as `zime-page/<name>.json`, then run the line of the page:
 
-The link lives for a few minutes and needs no sign-in: do not show it to the user, put it in a page or keep it. When it has expired, call `artifact_page` again. Lines of `notes` are about Zime's data: there is nothing to fix.
+| Page | Command |
+|---|---|
+| Battle card | `python3 zime-page/scripts/build_card.py zime-page/card.json zime-page/out.html` |
+| Playbook | `python3 zime-page/scripts/build_playbook.py zime-page/playbook.json zime-page/out.html` |
+| Learning path | `python3 zime-page/scripts/build_path.py zime-page/data.json zime-page/out.html` |
+
+Every command is a single `python3` call: no `cd`, `mkdir`, `sleep`, shell variables or other helper scripts.
+
+Never retype or shorten a file, and never write the page by hand. The data file comes from the tool result: copy it with code when that result was saved to a file, else write it with the file tool. Do not search Claude's session logs or any folder of Claude's own for it. If code cannot run, see `messages.md`, "Making the page".

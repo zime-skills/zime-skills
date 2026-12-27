@@ -22,7 +22,7 @@ Zime logs the tool calls made through the connector, with their arguments. Build
 
 ## What runs on your machine
 
-Zime's server builds the page file. The skill asks Zime for a download link that expires after a few minutes, and Claude saves the file with one `curl` command in your working folder. The plugin holds no programs or page templates.
+The skill's page templates and build programs are stored as readable text. Claude copies them into a `zime-page/` folder in your working folder and runs them with `python3` to write the page.
 
 ## The page
 

@@ -19,13 +19,14 @@ Every call sends `kind: "learning_path"`. It is named by `subject` with `subject
 - A learning path has no approve or reject. A line can be edited on the page, and Publish (company admin) publishes the whole path.
 - **Fewer than 3 calls** on the subject: say the path will be thin and, on a yes, build it.
 - **No deal of an outcome** the user picked: say so and leave that side out.
-- Never write "Zime vs" unless Zime is the seller. The title comes from the server.
+- Never write "Zime vs" unless Zime is the seller. The title is made by the script.
+- The data file is `data.json`.
 
 ## The page
 
-1. Make the page file as `files.md` says.
-2. Download it to `out.html`.
-3. Publish `out.html` with the `title` of the `artifact_page` answer, icon `book`. Republish to the artifact with that title when one exists (pass its current read value as `shared_live` when it is shared).
+1. Save the `data` object of `artifact_get` to `data.json`, exactly as it came.
+2. Run `build_path.py` (see `files.md`) on `data.json`, with `--rows N` from the status line "Draft ready with N rows" (see `flow.md`).
+3. Publish `out.html` with the title the script printed, icon `book`. Republish to the artifact with that title when one exists (pass its current read value as `shared_live` when it is shared).
 4. Declare the capabilities after every publish:
    `{"db": {"rules": [{"path": "", "read": "view", "write": "admin"}, {"path": "progress", "read": "admin", "write": "admin"}, {"path": "progress/{self}", "read": "view", "write": "interact"}, {"path": "signoffs", "read": "view", "write": "admin"}]}, "user": {"scopes": ["profile"]}, "sample": {}, "downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data", "artifact_save"]}]}}`
 

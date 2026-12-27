@@ -1,6 +1,6 @@
 ---
 name: sales-enablement
-description: "Builds sales enablement pages from your Zime sales calls and deals: a competitor battle card, a product sales playbook, or a learning path (seller course). Can build from calls, check the document already in Zime Documents, or check a file you attach. Shows deal counts and the credit cost first and waits for a yes. Use for \"build a battle card for X\", \"playbook for our X product\", \"learning path for handling pricing objections\", or a refresh line copied from one of these pages."
+description: "Builds sales enablement pages from your Zime sales calls and deals: a competitor battle card, a product sales playbook, or a learning path (seller course). A playbook or learning path can be about a product, a competitor, an objection, a pain, a deal stage, an industry, a region or any topic. Can build from calls, check the document already in Zime Documents, or check a file you attach. Shows deal counts and the credit cost first and waits for a yes. Use for \"build a battle card for X\", \"playbook for our X product\", \"learning path for handling pricing objections\", \"playbook for EMEA\", \"check our X document against calls\", or a refresh line copied from one of these pages. For the stage checklists in Zime's Playbooks page, this is not the tool."
 ---
 
 # Sales enablement
@@ -19,7 +19,7 @@ One skill for three pages built from the workspace's recorded sales calls and CR
 2. Read `references/flow.md` (the questions, the build and the refresh) and the one kind file from the table.
 3. For a playbook or a learning path, read `references/subjects.md` (what each subject type means).
 4. Read `references/messages.md`. It holds the next step for every error, empty answer and odd reply.
-5. Before making the page, read `references/files.md` (how to get the page file).
+5. Before building the page, read `references/files.md` (how to write the page files out).
 
 ## Rules that always hold
 
