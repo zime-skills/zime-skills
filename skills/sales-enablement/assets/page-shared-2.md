@@ -3,6 +3,8 @@ A stored part of the sales enablement page files. Write it out with the steps in
 
 
 ```html
+    if (want.length && typeof D.product !== 'string' && (got.length !== want.length || want.some((n) => got.indexOf(n) < 0))) throw fail({ message: 'this card is limited to ' + want.join(', ') + ' and Zime no longer finds exactly these products. Refresh from your Claude chat' });
+    if (!a.confirm) planDoc = r.document_id;
     return { versionId: r.version_id, credits: r.cost ? r.cost.credits : null, available: r.cost && r.cost.credits_available != null ? r.cost.credits_available : null, deals: r.selection ? r.selection.deals : null, calls: r.selection ? r.selection.calls : null };
   };
   Z.status = (a) => Z.call('status', { version_id: a.versionId }).then((r) => ({ failed: r.status === 'failed' || r.status === 'cancelled', done: r.status === 'completed' || r.status === 'partial' }));
@@ -11,7 +13,9 @@ A stored part of the sales enablement page files. Write it out with the steps in
   ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut; ZP.replyOf = replyOf;
   ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
   ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
-  ZP.na = () => el('span', 'z-na');
+  ZP.na = () => el('span', 'z-na', 'N/A');
+  /* The cells of a table row read from the user's document. */
+  ZP.cells = (t) => String(t || '').split(' | ');
   ZP.chip = (side) => el('span', 'z-chip ' + side, SIDE[side][0]);
   ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   ZP.ts = (sec) => Math.floor(sec / 60) + 'm ' + String(Math.floor(sec % 60)).padStart(2, '0') + 's';
@@ -259,7 +263,7 @@ A stored part of the sales enablement page files. Write it out with the steps in
     const src = r.source in SRC ? SRC[r.source] : r.source, tag = hasDoc() && (r.check === 'missing' || r.source === 'calls') ? el('span', 'z-tag warn', 'New') : !tagged && src && r.source !== 'doc' ? el('span', 'z-tag', src) : null;
     if (tag) c1.append(topRow(tag));
     c1.append(el('p', 'z-t', r.title || ''));
-    if (r.text) c1.append(ZP.clamp(r.text));
+    if (r.text) c1.append(ZP.clamp(r.source === 'doc' ? ZP.cells(r.text).join('\n') : r.text));
     if ((r.links || []).some((l) => safe(l.url))) { const d = el('div', 'z-links'); r.links.filter((l) => safe(l.url)).forEach((l) => d.append(link(l.label || l.url.split('/')[2], l.url))); c1.append(d); }
     if (!present.length) {
       cell(2, 0).append(ZP.na()); cell(3, 0).append(ZP.na());
@@ -271,7 +275,7 @@ A stored part of the sales enablement page files. Write it out with the steps in
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
       /* The learning cell holds suggestions only, never a call quote. With none it is left out, heading and all. */
-      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = own || tail ? cell(4, i, k) : null;
+      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = cell(4, i, k);
       /* The deal count opens the side panel with every deal and call moment of the side. */
       const n = x.deals || 0;
       const count = n ? el('button', 'z-num', plural(n, 'deal')) : el('span', 'z-num', plural(n, 'deal'));
@@ -282,6 +286,8 @@ A stored part of the sales enablement page files. Write it out with the steps in
       /* Column 3 is the rep's answer in full, with the speaker's name; left empty when no rep reply was read. */
       const reply = (x.rep && x.rep.text) || (reps.length && reps[0].text ? (reps[0].speaker || REP) + ': \u201C' + reps[0].text + '\u201D' : '');
       if (reply) c3.append(ZP.clamp(reply));
+      else if (!f) c3.append(ZP.na());
+      if (!x.say && !cust.length) c2.append(ZP.na());
       /* Three bars, zeros included. Each opens the evidence panel on its state. */
       if (f) {
         const fb = el('div', 'z-fb');
@@ -292,7 +298,7 @@ A stored part of the sales enablement page files. Write it out with the steps in
         });
         c3.append(fb);
       }
-      if (!c4) return;
+      if (!own && !tail) c4.append(ZP.na());
       if (own) { c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1]))); learn(c4, x.learning); }
       if (tail) ZP.learning(c4, r.learning);
     });
@@ -304,7 +310,7 @@ A stored part of the sales enablement page files. Write it out with the steps in
   /* A column that is empty in every row of the table is left out, heading and cells. */
   const WIDTH = ['1.1fr', '1fr', '1fr', '1.2fr'];
   const dropEmpty = (b) => {
-    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => c.textContent.trim()));
+    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => !/^(N\/A)?$/.test(c.textContent.trim())));
     if (keep.length === 4) return;
     const cols = keep.map((n) => 'minmax(0,' + WIDTH[n - 1] + ')').join(' ');
     [...b.children].forEach((g) => {
@@ -676,12 +682,6 @@ A stored part of the sales enablement page files. Write it out with the steps in
   ZP.clean = (s) => String(s == null ? '' : s)
     .replace(/\[[^\]]*\b(verify|unverified|todo|tbd|internal note)\b[^\]]*\]/gi, (m) => (/paraphras/i.test(m) ? '(paraphrased)' : ''))
     .replace(/\s*\([^()]*\bgates? full quote text\b[^()]*\)/gi, '').replace(/\((verify|todo|tbd|internal note)\b[^()]*\)/gi, '')
-    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').replace(/\s+[-\u2013\u2014]\s*\)/g, ')').trim();
-  /* The approved suggestions of a row, as their words. */
-  ZP.approved = (r) => SIDES.flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => ZP.clean(g.text)).filter(Boolean);
-  ZP.coverBlocks = (title, sub, company, builtAt) => [{ k: 'cover', title, sub, by: [company, String(builtAt || '').slice(0, 4)].filter(Boolean).join(' | ') }, { k: 'toc' }];
-  /* A section is written only when it holds something. */
-  ZP.section = (B, title, body) => { if (body.length) B.push({ k: 'h2', t: title }, ...body); };
 
 ```
 

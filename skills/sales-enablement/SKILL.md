@@ -7,23 +7,21 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "3"
-  zime-marketplace-version: 0.1.129
+  zime-skill-version: "4"
+  zime-marketplace-version: 0.1.130
 ---
 
 # Sales enablement
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `ca703d88-36e2-40a6-b3a7-845a92749ef9`, skill_version `3` and skill_slug `sales-enablement`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `ca703d88-36e2-40a6-b3a7-845a92749ef9`, skill_version `4` and skill_slug `sales-enablement`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 One skill for three pages built from the workspace's recorded sales calls and CRM deals. Zime's server builds every page. This skill asks the questions, shows the cost, starts the build, and turns the answer into a page.
 
-
-| Page                          | Kind sent to Zime | Subject types                                                        | Details                       |
-| ----------------------------- | ----------------- | -------------------------------------------------------------------- | ----------------------------- |
-| Battle card                   | `battle_card`     | competitor only                                                      | `references/battle-card.md`   |
-| Product or sales playbook     | `playbook`        | product, objection, pain, stage, industry, region, topic             | `references/playbook.md`      |
-| Learning path (seller course) | `learning_path`   | competitor, product, objection, pain, stage, industry, region, topic | `references/learning-path.md` |
-
+| Page | Kind sent to Zime | Subject types | Details |
+|---|---|---|---|
+| Battle card | `battle_card` | competitor only | `references/battle-card.md` |
+| Product or sales playbook | `playbook` | product, objection, pain, stage, industry, region, topic | `references/playbook.md` |
+| Learning path (seller course) | `learning_path` | competitor, product, objection, pain, stage, industry, region, topic | `references/learning-path.md` |
 
 ## Read order
 

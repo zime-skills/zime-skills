@@ -29,7 +29,7 @@ ol.dq{margin:0 0 20px;padding-left:20px;color:var(--z-body)}ol.dq li{margin:6px 
 .task input[type=checkbox]{width:16px;height:16px;margin-top:3px;accent-color:#161714}.task label{display:block;font-weight:500}.task small{display:block;color:var(--z-muted);font-size:12.5px}
 .due{font-size:12px;color:var(--z-muted);white-space:nowrap}.task .sub{grid-column:2/4}.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ctl .z-note{margin:0}
 fieldset{min-width:0}legend{float:left;width:100%;padding:0;font-weight:600;color:var(--z-ink)}legend+*{clear:both}.opt{display:flex;gap:10px;align-items:flex-start;padding:4px 0;color:var(--z-body)}.opt input{margin-top:4px;accent-color:#161714}
-.scroll{overflow-x:auto;margin-bottom:20px}.scroll table{border-collapse:collapse;width:100%;font-size:13px}.scroll th,.scroll td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--z-line)}.scroll th{font-weight:600}.scroll td{color:var(--z-body)}td.nw{white-space:nowrap}.ok{color:var(--z-win);font-weight:600}
+.scroll{overflow-x:auto;margin-bottom:20px}.scroll table{border-collapse:collapse;width:100%;font-size:13px}.scroll th,.scroll td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--z-line)}.scroll th{font-weight:600;white-space:nowrap}.scroll td{color:var(--z-body)}td.nw{white-space:nowrap}.ok{color:var(--z-win);font-weight:600}
 @media (prefers-reduced-motion:reduce){.pbar i{transition:none}}
 @@css@@
 </style>
@@ -209,7 +209,7 @@ const DRAW = {
     v.append(head('Sources'), el('p', '', (cs.length ? plural(cs.length, 'recorded call') + ' between ' + ZP.fmtDate(cs[0].date) + ' and ' + ZP.fmtDate(cs[cs.length - 1].date) + ', read from Zime for the ' + n.title + '. ' : 'No recorded call is quoted in this path. ')
       + 'Built ' + ZP.fmtDate(EMB.builtAt) + '. ' + scope() + ' Evidence is word for word from transcripts, including transcription errors. [...] marks text left out.'));
     ['Date', 'Call', 'Deal', 'Outcome', 'Evidence', ''].forEach((h) => hr.append(el('th', '', h))); tb.append(hr);
-    cs.forEach((c) => { const d = dealOf(c.dealId), tr = el('tr'), td = [el('td', 'nw', ZP.fmtDate(c.date)), el('td', '', c.title || 'Call'), el('td'), el('td'), el('td'), el('td')];
+    cs.forEach((c) => { const d = dealOf(c.dealId), tr = el('tr'), td = [el('td', 'nw', ZP.fmtDate(c.date)), el('td', '', c.title || 'Call'), el('td'), el('td', 'nw'), el('td', 'nw'), el('td', 'nw')];
       td[2].append(d ? (safe(d.url) ? out(d.name, d.url) : d.name) : c.internal ? 'Internal' : ZP.na()); td[3].append(d ? ZP.chip(d.outcome) : c.internal ? 'Internal coaching' : ZP.na());
       td[4].append(ZP.evidenceButton({ title: c.title || 'Call', ids: d ? [d.id] : [], url: c.url, internal: c.internal })); td[5].append(out('Play call', c.url)); td.forEach((x) => tr.append(x)); tb.append(tr); });
     w.append(tb); dropEmpty(tb); if (cs.length) v.append(w);
@@ -260,7 +260,7 @@ function blocks() {
     /* What reps did on lost deals is a note about those deals: the lesson from them is in the learning lines.
        A line about a document line that no call touched is a note on the check, not course content. */
     const heard = [...new Set(sides.map((x) => ok(x[1].say)).filter(Boolean))];
-    const said = [text === head ? '' : text].concat(apart ? [] : heard, sides.filter((x) => x[0] !== 'lost').map((x) => ok((x[1].rep || {}).text)), ok(r.publicNote),
+    const said = (text === head ? [] : doc ? ZP.cells(text) : [text]).concat(apart ? [] : heard, sides.filter((x) => x[0] !== 'lost').map((x) => ok((x[1].rep || {}).text)), ok(r.publicNote),
       sides.flatMap((x) => x[1].learning || []).concat(r.check === 'unused' ? [] : r.learning || []).map((g) => ok(g.text)));
     return { head, heard, said: [...new Set(said.filter(Boolean))], adds: [], links: ZP.webLinks(r) };
   };

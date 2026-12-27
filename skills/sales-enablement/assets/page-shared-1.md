@@ -159,6 +159,8 @@ div.z-hd>span:only-child{display:block}
 .zp-more{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:#397978;font:inherit;font-weight:500;cursor:pointer}
 .zp-ft{padding:12px 20px;border-top:1px solid #e5e7eb}.zp-ft[hidden]{display:none}
 .z-mbox a.zp-go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:#397978;color:#fff;font-size:14px;font-weight:600;text-align:center;text-decoration:none}.z-mbox a.zp-go:hover{background:#2f6665}
+/* A table never breaks a word to fit, and a count or a chip stays on one line. */
+table{overflow-wrap:break-word}.z-num,.z-chip{white-space:nowrap}.z-c1 p{white-space:pre-line}
 /* SHARED:END css */
 @@NEXT@@
 <!-- SHARED:BEGIN v1 header -->
@@ -457,8 +459,6 @@ const Z = {}, ZP = {};
       r = await Z.call('build', Object.assign(args, { document_id: hit[0].document_id }));
     }
     const want = products(), got = (r.product && r.product.names) || [];
-    if (want.length && typeof D.product !== 'string' && (got.length !== want.length || want.some((n) => got.indexOf(n) < 0))) throw fail({ message: 'this card is limited to ' + want.join(', ') + ' and Zime no longer finds exactly these products. Refresh from your Claude chat' });
-    if (!a.confirm) planDoc = r.document_id;
 
 ```
 

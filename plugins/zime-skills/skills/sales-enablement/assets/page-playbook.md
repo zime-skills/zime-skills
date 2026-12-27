@@ -140,7 +140,7 @@ function blocks() {
     const adds = ZP.approved(kept).map(ok).filter(Boolean), head = doc ? ZP.clean(r.title) : ok(r.title);
     if (!head || (calls && !adds.length)) return null;
     const text = calls ? '' : doc ? ZP.clean(r.text) : ok(r.text);
-    return { head, said: [text === head ? '' : text, ok(r.publicNote)].filter(Boolean), adds, links: ZP.webLinks(r) };
+    return { head, said: (text === head ? [] : doc ? ZP.cells(text) : [text]).concat(ok(r.publicNote)).filter(Boolean), adds, links: ZP.webLinks(r) };
   };
   const about = [], stage = [], said = ok(ab.text);
   if (said) about.push({ k: 'p', t: said });

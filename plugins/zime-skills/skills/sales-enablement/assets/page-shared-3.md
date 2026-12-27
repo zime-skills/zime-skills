@@ -3,6 +3,12 @@ A stored part of the sales enablement page files. Write it out with the steps in
 
 
 ```html
+    .replace(/\s+/g, ' ').replace(/([a-z)]):(?=[A-Z])/g, '$1: ').replace(/\)(?=[A-Z])/g, ') ').replace(/ -(?=[A-Z])/g, ' - ').replace(/\s+[-\u2013\u2014]\s*\)/g, ')').trim();
+  /* The approved suggestions of a row, as their words. */
+  ZP.approved = (r) => SIDES.flatMap((k) => (r[k] && r[k].learning) || []).concat(r.learning || []).filter((g) => g.status === 'approved').map((g) => ZP.clean(g.text)).filter(Boolean);
+  ZP.coverBlocks = (title, sub, company, builtAt) => [{ k: 'cover', title, sub, by: [company, String(builtAt || '').slice(0, 4)].filter(Boolean).join(' | ') }, { k: 'toc' }];
+  /* A section is written only when it holds something. */
+  ZP.section = (B, title, body) => { if (body.length) B.push({ k: 'h2', t: title }, ...body); };
   /* Words Zime wrote go in only when they name no deal and repeat no call quote. The user's own document is never
      filtered: the templates do not pass its lines through here. */
   const flat = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -29,7 +35,7 @@ A stored part of the sales enablement page files. Write it out with the steps in
     const three = !!columns && columns.length === 3;
     if (tabled.length) B.push({ k: 'table', head: columns, w: three ? [24, 28, 48] : [32, 68], rows: tabled.map((i) => {
       const x = i.x, cell = x.said.map((t) => ({ t })).concat(x.adds.map((t) => ({ t, add: true })), x.links.map((l) => ({ t: l.label, url: l.url })));
-      const or = (c) => (c.length ? c : [{ t: '-' }]);
+      const or = (c) => (c.length ? c : [{ t: 'N/A' }]);
       return [[{ t: x.head, b: true }]].concat(three ? [or((x.heard || []).map((t) => ({ t })))] : [], [or(cell)]);
     }) });
     items.filter((i) => tabled.indexOf(i) < 0).forEach((i) => {

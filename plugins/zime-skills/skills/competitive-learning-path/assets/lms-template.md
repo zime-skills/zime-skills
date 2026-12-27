@@ -29,7 +29,7 @@ ol.dq{margin:0 0 20px;padding-left:20px;color:var(--z-body)}ol.dq li{margin:6px 
 .task input[type=checkbox]{width:16px;height:16px;margin-top:3px;accent-color:#161714}.task label{display:block;font-weight:500}.task small{display:block;color:var(--z-muted);font-size:12.5px}
 .due{font-size:12px;color:var(--z-muted);white-space:nowrap}.task .sub{grid-column:2/4}.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ctl .z-note{margin:0}
 fieldset{min-width:0}legend{float:left;width:100%;padding:0;font-weight:600;color:var(--z-ink)}legend+*{clear:both}.opt{display:flex;gap:10px;align-items:flex-start;padding:4px 0;color:var(--z-body)}.opt input{margin-top:4px;accent-color:#161714}
-.scroll{overflow-x:auto;margin-bottom:20px}.scroll table{border-collapse:collapse;width:100%;font-size:13px}.scroll th,.scroll td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--z-line)}.scroll th{font-weight:600}.scroll td{color:var(--z-body)}td.nw{white-space:nowrap}.ok{color:var(--z-win);font-weight:600}
+.scroll{overflow-x:auto;margin-bottom:20px}.scroll table{border-collapse:collapse;width:100%;font-size:13px}.scroll th,.scroll td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--z-line)}.scroll th{font-weight:600;white-space:nowrap}.scroll td{color:var(--z-body)}td.nw{white-space:nowrap}.ok{color:var(--z-win);font-weight:600}
 @media (prefers-reduced-motion:reduce){.pbar i{transition:none}}
 /* SHARED:BEGIN v1 css */
 /* Shared page parts: the one theme, header, hero, tab bar, deal tiles, section heading, review bar, row table and dialogs
@@ -187,6 +187,8 @@ div.z-hd>span:only-child{display:block}
 .zp-more{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:#397978;font:inherit;font-weight:500;cursor:pointer}
 .zp-ft{padding:12px 20px;border-top:1px solid #e5e7eb}.zp-ft[hidden]{display:none}
 .z-mbox a.zp-go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:#397978;color:#fff;font-size:14px;font-weight:600;text-align:center;text-decoration:none}.z-mbox a.zp-go:hover{background:#2f6665}
+/* A table never breaks a word to fit, and a count or a chip stays on one line. */
+table{overflow-wrap:break-word}.z-num,.z-chip{white-space:nowrap}.z-c1 p{white-space:pre-line}
 /* SHARED:END css */
 </style>
 </head>
@@ -499,7 +501,9 @@ const Z = {}, ZP = {};
   ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut; ZP.replyOf = replyOf;
   ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
   ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
-  ZP.na = () => el('span', 'z-na');
+  ZP.na = () => el('span', 'z-na', 'N/A');
+  /* The cells of a table row read from the user's document. */
+  ZP.cells = (t) => String(t || '').split(' | ');
   ZP.chip = (side) => el('span', 'z-chip ' + side, SIDE[side][0]);
   ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   ZP.ts = (sec) => Math.floor(sec / 60) + 'm ' + String(Math.floor(sec % 60)).padStart(2, '0') + 's';
@@ -747,7 +751,7 @@ const Z = {}, ZP = {};
     const src = r.source in SRC ? SRC[r.source] : r.source, tag = hasDoc() && (r.check === 'missing' || r.source === 'calls') ? el('span', 'z-tag warn', 'New') : !tagged && src && r.source !== 'doc' ? el('span', 'z-tag', src) : null;
     if (tag) c1.append(topRow(tag));
     c1.append(el('p', 'z-t', r.title || ''));
-    if (r.text) c1.append(ZP.clamp(r.text));
+    if (r.text) c1.append(ZP.clamp(r.source === 'doc' ? ZP.cells(r.text).join('\n') : r.text));
     if ((r.links || []).some((l) => safe(l.url))) { const d = el('div', 'z-links'); r.links.filter((l) => safe(l.url)).forEach((l) => d.append(link(l.label || l.url.split('/')[2], l.url))); c1.append(d); }
     if (!present.length) {
       cell(2, 0).append(ZP.na()); cell(3, 0).append(ZP.na());
@@ -759,7 +763,7 @@ const Z = {}, ZP = {};
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
       /* The learning cell holds suggestions only, never a call quote. With none it is left out, heading and all. */
-      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = own || tail ? cell(4, i, k) : null;
+      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = cell(4, i, k);
       /* The deal count opens the side panel with every deal and call moment of the side. */
       const n = x.deals || 0;
       const count = n ? el('button', 'z-num', plural(n, 'deal')) : el('span', 'z-num', plural(n, 'deal'));
@@ -770,6 +774,8 @@ const Z = {}, ZP = {};
       /* Column 3 is the rep's answer in full, with the speaker's name; left empty when no rep reply was read. */
       const reply = (x.rep && x.rep.text) || (reps.length && reps[0].text ? (reps[0].speaker || REP) + ': \u201C' + reps[0].text + '\u201D' : '');
       if (reply) c3.append(ZP.clamp(reply));
+      else if (!f) c3.append(ZP.na());
+      if (!x.say && !cust.length) c2.append(ZP.na());
       /* Three bars, zeros included. Each opens the evidence panel on its state. */
       if (f) {
         const fb = el('div', 'z-fb');
@@ -780,7 +786,7 @@ const Z = {}, ZP = {};
         });
         c3.append(fb);
       }
-      if (!c4) return;
+      if (!own && !tail) c4.append(ZP.na());
       if (own) { c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1]))); learn(c4, x.learning); }
       if (tail) ZP.learning(c4, r.learning);
     });
@@ -792,7 +798,7 @@ const Z = {}, ZP = {};
   /* A column that is empty in every row of the table is left out, heading and cells. */
   const WIDTH = ['1.1fr', '1fr', '1fr', '1.2fr'];
   const dropEmpty = (b) => {
-    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => c.textContent.trim()));
+    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => !/^(N\/A)?$/.test(c.textContent.trim())));
     if (keep.length === 4) return;
     const cols = keep.map((n) => 'minmax(0,' + WIDTH[n - 1] + ')').join(' ');
     [...b.children].forEach((g) => {
@@ -1196,7 +1202,7 @@ const Z = {}, ZP = {};
     const three = !!columns && columns.length === 3;
     if (tabled.length) B.push({ k: 'table', head: columns, w: three ? [24, 28, 48] : [32, 68], rows: tabled.map((i) => {
       const x = i.x, cell = x.said.map((t) => ({ t })).concat(x.adds.map((t) => ({ t, add: true })), x.links.map((l) => ({ t: l.label, url: l.url })));
-      const or = (c) => (c.length ? c : [{ t: '-' }]);
+      const or = (c) => (c.length ? c : [{ t: 'N/A' }]);
       return [[{ t: x.head, b: true }]].concat(three ? [or((x.heard || []).map((t) => ({ t })))] : [], [or(cell)]);
     }) });
     items.filter((i) => tabled.indexOf(i) < 0).forEach((i) => {
@@ -1721,7 +1727,7 @@ const DRAW = {
     v.append(head('Sources'), el('p', '', (cs.length ? plural(cs.length, 'recorded call') + ' between ' + ZP.fmtDate(cs[0].date) + ' and ' + ZP.fmtDate(cs[cs.length - 1].date) + ', read from Zime for the ' + n.title + '. ' : 'No recorded call is quoted in this path. ')
       + 'Built ' + ZP.fmtDate(EMB.builtAt) + '. ' + scope() + ' Evidence is word for word from transcripts, including transcription errors. [...] marks text left out.'));
     ['Date', 'Call', 'Deal', 'Outcome', 'Evidence', ''].forEach((h) => hr.append(el('th', '', h))); tb.append(hr);
-    cs.forEach((c) => { const d = dealOf(c.dealId), tr = el('tr'), td = [el('td', 'nw', ZP.fmtDate(c.date)), el('td', '', c.title || 'Call'), el('td'), el('td'), el('td'), el('td')];
+    cs.forEach((c) => { const d = dealOf(c.dealId), tr = el('tr'), td = [el('td', 'nw', ZP.fmtDate(c.date)), el('td', '', c.title || 'Call'), el('td'), el('td', 'nw'), el('td', 'nw'), el('td', 'nw')];
       td[2].append(d ? (safe(d.url) ? out(d.name, d.url) : d.name) : c.internal ? 'Internal' : ZP.na()); td[3].append(d ? ZP.chip(d.outcome) : c.internal ? 'Internal coaching' : ZP.na());
       td[4].append(ZP.evidenceButton({ title: c.title || 'Call', ids: d ? [d.id] : [], url: c.url, internal: c.internal })); td[5].append(out('Play call', c.url)); td.forEach((x) => tr.append(x)); tb.append(tr); });
     w.append(tb); dropEmpty(tb); if (cs.length) v.append(w);
@@ -1772,7 +1778,7 @@ function blocks() {
     /* What reps did on lost deals is a note about those deals: the lesson from them is in the learning lines.
        A line about a document line that no call touched is a note on the check, not course content. */
     const heard = [...new Set(sides.map((x) => ok(x[1].say)).filter(Boolean))];
-    const said = [text === head ? '' : text].concat(apart ? [] : heard, sides.filter((x) => x[0] !== 'lost').map((x) => ok((x[1].rep || {}).text)), ok(r.publicNote),
+    const said = (text === head ? [] : doc ? ZP.cells(text) : [text]).concat(apart ? [] : heard, sides.filter((x) => x[0] !== 'lost').map((x) => ok((x[1].rep || {}).text)), ok(r.publicNote),
       sides.flatMap((x) => x[1].learning || []).concat(r.check === 'unused' ? [] : r.learning || []).map((g) => ok(g.text)));
     return { head, heard, said: [...new Set(said.filter(Boolean))], adds: [], links: ZP.webLinks(r) };
   };

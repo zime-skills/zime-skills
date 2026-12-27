@@ -241,7 +241,7 @@ function labelled(B, rows, first, cols) {
       else rest.push({ t: clean(typeof p === 'string' ? p : p.li || p.t) });
     });
     cells[cols.length - 1].push(...rest, ...(r.text ? [{ t: clean(r.text) }] : []), ...linkParts(r), ...extra(r));
-    return [[{ t: clean(r.title), b: true }]].concat(cells.map((c) => (c.length ? c : [{ t: '-' }])));
+    return [[{ t: clean(r.title), b: true }]].concat(cells.map((c) => (c.length ? c : [{ t: 'N/A' }])));
   });
   const firstW = cols.length > 1 ? 22 : 30, shares = cols.map((c, i) => (cols.length > 1 && i === cols.length - 1 && !sideName(c) ? 1.6 : 1)), sum = shares.reduce((a, b) => a + b, 0);
   B.push({ k: 'table', head: [first].concat(cols), w: [firstW].concat(shares.map((x) => (100 - firstW) * x / sum)), rows: table });
@@ -277,13 +277,13 @@ function writeRows(B, rows, role) {
         let a = lines[0] || '', b = lines.slice(1).join(' ');
         if (lines.length > 1 && names(a, us) && !names(a, them) && names(b, them)) [a, b] = [b, a];
         if (lines.length < 2) { a = ''; b = x.body; }
-        return [[{ t: x.head, b: true }], part(a || '-'), part(b || '-', false, r.source === 'calls').concat(r.text ? part(clean(r.text)) : [], linkParts(r), extra(r))];
+        return [[{ t: x.head, b: true }], part(a || 'N/A'), part(b || 'N/A', false, r.source === 'calls').concat(r.text ? part(clean(r.text)) : [], linkParts(r), extra(r))];
       }) });
     }
   } else rest.filter(inFile).forEach((r) => B.push(bullet(r)));
   own.forEach((r) => tableRow(B, r));
   if (rated.length) {
-    const theirs = (v) => part((v || []).map(clean).join(', ') || '-');
+    const theirs = (v) => part((v || []).map(clean).join(', ') || 'N/A');
     B.push({ k: 'h3', t: 'Ratings on public review sites' });
     B.push({ k: 'table', head: ['Site', us, them], w: [24, 38, 38], rows: rated.map((r) => [[{ t: clean(r.title), b: true }].concat(linkParts(r)), theirs(r.ratings.ours), theirs(r.ratings.theirs).concat(extra(r))]) });
   }
