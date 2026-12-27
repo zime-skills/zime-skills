@@ -175,6 +175,8 @@ div.z-hd>span:only-child{display:block}
 .zp-more{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:#397978;font:inherit;font-weight:500;cursor:pointer}
 .zp-ft{padding:12px 20px;border-top:1px solid #e5e7eb}.zp-ft[hidden]{display:none}
 .z-mbox a.zp-go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:#397978;color:#fff;font-size:14px;font-weight:600;text-align:center;text-decoration:none}.z-mbox a.zp-go:hover{background:#2f6665}
+/* A table never breaks a word to fit, and a count or a chip stays on one line. */
+table{overflow-wrap:break-word}.z-num,.z-chip{white-space:nowrap}.z-c1 p{white-space:pre-line}
 /* SHARED:END css */
 </style>
 </head>
@@ -487,7 +489,9 @@ const Z = {}, ZP = {};
   ZP.el = el; ZP.link = link; ZP.btn = btn; ZP.plural = plural; ZP.safe = safe; ZP.cap = cap; ZP.SIDES = SIDES; ZP.SRC = SRC; ZP.list = list; ZP.cut = cut; ZP.replyOf = replyOf;
   ZP.sideLabel = (k) => (SIDE[k] ? SIDE[k][1] : '');
   ZP.why = () => (wait ? 'Connecting to Zime...' : !mcp ? 'Zime is not connected in your Claude.' : viewing ? 'Go back to the current version to review.' : '');
-  ZP.na = () => el('span', 'z-na');
+  ZP.na = () => el('span', 'z-na', 'N/A');
+  /* The cells of a table row read from the user's document. */
+  ZP.cells = (t) => String(t || '').split(' | ');
   ZP.chip = (side) => el('span', 'z-chip ' + side, SIDE[side][0]);
   ZP.fmtDate = (d) => { const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + 'T00:00:00Z' : d); return !d || isNaN(x) ? '' : x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   ZP.ts = (sec) => Math.floor(sec / 60) + 'm ' + String(Math.floor(sec % 60)).padStart(2, '0') + 's';
@@ -735,7 +739,7 @@ const Z = {}, ZP = {};
     const src = r.source in SRC ? SRC[r.source] : r.source, tag = hasDoc() && (r.check === 'missing' || r.source === 'calls') ? el('span', 'z-tag warn', 'New') : !tagged && src && r.source !== 'doc' ? el('span', 'z-tag', src) : null;
     if (tag) c1.append(topRow(tag));
     c1.append(el('p', 'z-t', r.title || ''));
-    if (r.text) c1.append(ZP.clamp(r.text));
+    if (r.text) c1.append(ZP.clamp(r.source === 'doc' ? ZP.cells(r.text).join('\n') : r.text));
     if ((r.links || []).some((l) => safe(l.url))) { const d = el('div', 'z-links'); r.links.filter((l) => safe(l.url)).forEach((l) => d.append(link(l.label || l.url.split('/')[2], l.url))); c1.append(d); }
     if (!present.length) {
       cell(2, 0).append(ZP.na()); cell(3, 0).append(ZP.na());
@@ -747,7 +751,7 @@ const Z = {}, ZP = {};
       const x = r[k], c2 = cell(2, i, k), c3 = cell(3, i, k), cust = custOf(x), reps = repsOf(x), f = x.rep && x.rep.followed;
       const last = i === present.length - 1 && (r.learning || []).length;
       /* The learning cell holds suggestions only, never a call quote. With none it is left out, heading and all. */
-      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = own || tail ? cell(4, i, k) : null;
+      const own = (x.learning || []).length, tail = last && (r.learning || []).length, c4 = cell(4, i, k);
       /* The deal count opens the side panel with every deal and call moment of the side. */
       const n = x.deals || 0;
       const count = n ? el('button', 'z-num', plural(n, 'deal')) : el('span', 'z-num', plural(n, 'deal'));
@@ -758,6 +762,8 @@ const Z = {}, ZP = {};
       /* Column 3 is the rep's answer in full, with the speaker's name; left empty when no rep reply was read. */
       const reply = (x.rep && x.rep.text) || (reps.length && reps[0].text ? (reps[0].speaker || REP) + ': \u201C' + reps[0].text + '\u201D' : '');
       if (reply) c3.append(ZP.clamp(reply));
+      else if (!f) c3.append(ZP.na());
+      if (!x.say && !cust.length) c2.append(ZP.na());
       /* Three bars, zeros included. Each opens the evidence panel on its state. */
       if (f) {
         const fb = el('div', 'z-fb');
@@ -768,7 +774,7 @@ const Z = {}, ZP = {};
         });
         c3.append(fb);
       }
-      if (!c4) return;
+      if (!own && !tail) c4.append(ZP.na());
       if (own) { c4.append(topRow(el('span', 'z-lh ' + k, SIDE[k][1]))); learn(c4, x.learning); }
       if (tail) ZP.learning(c4, r.learning);
     });
@@ -780,7 +786,7 @@ const Z = {}, ZP = {};
   /* A column that is empty in every row of the table is left out, heading and cells. */
   const WIDTH = ['1.1fr', '1fr', '1fr', '1.2fr'];
   const dropEmpty = (b) => {
-    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => c.textContent.trim()));
+    const keep = [1, 2, 3, 4].filter((n) => n === 1 || [...b.querySelectorAll('.z-row > .z-c' + n)].some((c) => !/^(N\/A)?$/.test(c.textContent.trim())));
     if (keep.length === 4) return;
     const cols = keep.map((n) => 'minmax(0,' + WIDTH[n - 1] + ')').join(' ');
     [...b.children].forEach((g) => {
@@ -1184,7 +1190,7 @@ const Z = {}, ZP = {};
     const three = !!columns && columns.length === 3;
     if (tabled.length) B.push({ k: 'table', head: columns, w: three ? [24, 28, 48] : [32, 68], rows: tabled.map((i) => {
       const x = i.x, cell = x.said.map((t) => ({ t })).concat(x.adds.map((t) => ({ t, add: true })), x.links.map((l) => ({ t: l.label, url: l.url })));
-      const or = (c) => (c.length ? c : [{ t: '-' }]);
+      const or = (c) => (c.length ? c : [{ t: 'N/A' }]);
       return [[{ t: x.head, b: true }]].concat(three ? [or((x.heard || []).map((t) => ({ t })))] : [], [or(cell)]);
     }) });
     items.filter((i) => tabled.indexOf(i) < 0).forEach((i) => {
@@ -1652,7 +1658,7 @@ function blocks() {
     const adds = ZP.approved(kept).map(ok).filter(Boolean), head = doc ? ZP.clean(r.title) : ok(r.title);
     if (!head || (calls && !adds.length)) return null;
     const text = calls ? '' : doc ? ZP.clean(r.text) : ok(r.text);
-    return { head, said: [text === head ? '' : text, ok(r.publicNote)].filter(Boolean), adds, links: ZP.webLinks(r) };
+    return { head, said: (text === head ? [] : doc ? ZP.cells(text) : [text]).concat(ok(r.publicNote)).filter(Boolean), adds, links: ZP.webLinks(r) };
   };
   const about = [], stage = [], said = ok(ab.text);
   if (said) about.push({ k: 'p', t: said });
