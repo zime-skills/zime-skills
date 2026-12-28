@@ -26,7 +26,7 @@ Every situation ends with a next step. Say the line, then do the next step. Word
 | `won_calls` or `lost_calls` is 0 | "There are no won (or lost) calls, so that side of the page will be empty." | Offer to go on, add open deals, or widen the range. |
 | Counts are all zero | "No deals match these choices." | Offer: add outcomes, any stage, or a longer range. |
 | `multiple_matches` or `no_match` | "Which one do you mean?" | Show the candidates as click choices. |
-| `cost.capped` true | "This needs more than the credit cap, so it cannot start." | Offer a shorter range or fewer deals. |
+| `capped` of `cost` true | "This needs more than the credit cap, so it cannot start." | Offer a shorter range or fewer deals. |
 | `credits_available` below `credits` | "This needs up to N credits and you have fewer, so the build cannot start." | Offer a smaller pick, or ask their admin for credits. Do not ask for a yes. |
 | `CREDIT_LIMIT` on confirm | The message Zime sent, with "Nothing was built or charged." | Same as above. |
 
@@ -65,7 +65,7 @@ Every situation ends with a next step. Say the line, then do the next step. Word
 | Asks for something else mid-way | Answer it, then offer to continue the page with the choices kept. |
 | Goes quiet, then returns with a new message | Continue from the last open question. Ask for the yes again if a cost was shown before today. |
 | Sends a refresh line copied from a page | Follow "Refresh" in `flow.md`. The line names the kind, the title and the version id. A battle card refreshes on the page itself. |
-| Asks for a local file or a download | Say the page has an Export button, and give the artifact link. |
+| Asks for a copy of the page | Say the page has an Export button, and give the artifact link. |
 | Attaches a file that is not a document of this kind | Say what you see in one line and ask whether to check it as the page, or build from calls. |
 | Attaches a file over 60,000 characters | Say the limit and ask which part to check. |
 | Asks for win rates or loss reasons that are not recorded | Say Zime does not record that, and show the counts it does have. |
