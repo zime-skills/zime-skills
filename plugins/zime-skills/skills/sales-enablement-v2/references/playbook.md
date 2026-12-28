@@ -23,14 +23,8 @@ Every call sends `kind: "playbook"`. A playbook is named by `subject`, never by 
 - **One stage of a product:** send that one name in `stages`. Do not send `stage`: the server names the page.
 - **Fewer than 3 deals or calls** in the choice: say the playbook will be thin and ask whether to go on.
 - **Credits.** Show `selection.deals`, `selection.calls` and "up to N credits". A build or a check takes up to 20 minutes: say so with the cost.
-- The data file is `playbook.json`.
+- **After the build.** Call `artifact_get` with `version_id` and `for_build: true`, and write the page as `page-spec-playbook.md` says.
 
-## The page
+## The reply
 
-1. Save the `data` object of `artifact_get` to `playbook.json`, exactly as it came. When the tool result was saved to a file, copy it with code.
-2. Run `build_playbook.py` (see `files.md`) on `playbook.json`, with `--rows N` from the status line "Draft ready with N rows" (see `flow.md`). Change nothing in the data.
-3. Publish `out.html` with title "<subject> playbook" (the script prints it), icon `book`. Republish to the artifact with that exact title when one exists.
-4. Declare the capabilities after every publish:
-   `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
-
-Reply in five lines at most: lines and sections built, deals by outcome and dates, the "Transcripts read" line of `checks`, credits used, empty sections, and that the page has Refresh, Version history, Export and Publish. For a document check add how many lines came from the document, from calls and from public pages, and the one or two items to check first. Do not paste the playbook into the chat.
+Five lines at most: lines and sections built, deals by outcome and dates, the "Transcripts read" line of `checks`, credits used, empty sections, the artifact link, and that the page has Refresh, Version history, Export and Publish. For a document check add how many lines came from the document, from calls and from public pages, and the one or two items to check first. Do not paste the playbook into the chat.

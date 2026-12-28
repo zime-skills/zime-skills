@@ -1,12 +1,12 @@
 # Zime Sales Enablement for Claude
 
-One skill, `sales-enablement`, that builds three pages from your recorded sales calls and CRM deals: a competitor battle card, a product sales playbook and a learning path (seller course).
+One skill, `sales-enablement-v2`, that builds three pages from your recorded sales calls and CRM deals: a competitor battle card, a product sales playbook and a learning path (seller course).
 
 Source and license: MIT.
 
 ## Who this is for
 
-People who already have a Zime account. The skill reads your calls and deals through the Zime MCP connector at `https://mcp.zime.ai/mcp`. Claude asks you to sign in to Zime the first time it runs.
+People who already have a Zime account. The skill reads your calls and deals through the Zime MCP connector. Claude asks you to sign in to Zime the first time it runs.
 
 ## Recordings and the other people on your calls
 
@@ -16,21 +16,20 @@ This skill does not record anything. It reads calls that Zime has already record
 
 - The subject, date range, deal filters and other choices you make.
 - The full text and file name of a document you attach for checking. Zime saves it.
-- Your approvals, rejections and edits made on a page.
 
-Zime logs the tool calls made through the connector, with their arguments. Builds use AI models run by Zime and spend Zime AI credits. A build starts only after you confirm the cost. Zime's retention and your rights are described in the privacy policy: https://zime.ai/privacy-policy
+Zime logs the tool calls made through the connector, with their arguments. Builds use AI models run by Zime and spend Zime AI credits. A build starts only after you confirm the cost. Zime's retention and your rights are described in the privacy policy linked from the listing page.
 
 ## What runs on your machine
 
-The skill's page templates and build programs are stored as readable text. Claude copies them into a `zime-page/` folder in your working folder and runs them with `python3` to write the page.
+Nothing is installed or run. Claude writes each page as one HTML artifact from Zime's data, and Zime's server builds and stores the data.
 
 ## The page
 
-Claude publishes the page as an artifact. Its buttons call the Zime connector (refresh, version history, review, publish). A learning path page also stores each reader's progress.
+Claude publishes the page as an artifact. Its buttons call the Zime connector: refresh, version history, review, export and publish. A learning path page also stores each reader's progress.
 
 ## Support
 
-Report a problem at https://zime.ai/support or support@zime.ai.
+Use the support link on the listing page.
 
 ## License
 

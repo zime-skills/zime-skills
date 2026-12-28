@@ -1,0 +1,39 @@
+---
+name: sales-enablement-v2
+description: "Builds sales enablement pages from your Zime sales calls and deals: a competitor battle card, a product sales playbook, or a learning path (seller course). A playbook or learning path can be about a product, a competitor, an objection, a pain, a deal stage, an industry, a region or any topic. Can build from calls, check the document already in Zime Documents, or check a file you attach. Shows deal counts and the credit cost first and waits for a yes. Use for \"build a battle card for X\", \"playbook for our X product\", \"learning path for handling pricing objections\", \"playbook for EMEA\", \"check our X document against calls\". For the stage checklists in Zime's Playbooks page, this is not the tool."
+---
+
+# Sales enablement
+
+One skill for three pages built from the workspace's recorded sales calls and CRM deals. Zime's server builds the data of every page and keeps it in Zime. This skill asks the questions, shows the cost, starts the build, follows it, and then writes the page as one HTML artifact from Zime's data, using the page spec of the kind.
+
+| Page | Kind sent to Zime | Subject types | Details |
+|---|---|---|---|
+| Battle card | `battle_card` | competitor only | `references/battle-card.md`, `references/page-spec-battle-card.md` |
+| Product or sales playbook | `playbook` | product, objection, pain, stage, industry, region, topic | `references/playbook.md`, `references/page-spec-playbook.md` |
+| Learning path (seller course) | `learning_path` | competitor, product, objection, pain, stage, industry, region, topic | `references/learning-path.md`, `references/page-spec-learning-path.md` |
+
+## Read order
+
+1. Pick the kind from the request. When the request does not say which page is wanted, ask with three click choices: Battle card, Playbook, Learning path.
+2. Read `references/flow.md` (the questions, the build and the refresh) and the one kind file from the table.
+3. For a playbook or a learning path, read `references/subjects.md` (what each subject type means).
+4. Read `references/messages.md`. It holds the next step for every error, empty answer and odd reply.
+5. Before writing the page, read the page spec of the kind (last column of the table).
+
+## Rules that always hold
+
+- Page content comes only from the `artifact_*` tools. Zime's numbers, rows and quotes go into the page as they came. Nothing is added from memory, from the web or from `ask_zime`. This also holds when Zime is not available and the user asks for an outline or a draft "from what you know": say this skill writes only from their Zime calls, write none, and give the connect steps.
+- The page is one self-contained HTML file written by you from the page spec of the kind and from the data of `artifact_get`. Follow the spec for structure, wording and buttons. Put every row, deal and quote of Zime's data in the page as it came: none left out, shortened or reworded. Never paste page lines into the chat.
+- Every `artifact_*` call sends `kind`. Zime silently drops an argument a tool does not list, so send only the arguments named in these files, spelled as listed.
+- A build spends Zime AI credits. It starts only after the user has seen the counts and the cost and then said to start ("yes", "build it"). Choosing, repeating or changing deals, dates or stages is not a yes, even when it matches the suggested pick: call `artifact_build` without `confirm` if the pick changed, state the cost and ask again. One yes covers one build.
+- Approve, reject, edit, refresh, version history, export and publish happen on the page. When the user asks for one of these in chat, even outright ("approve all and publish"), call no `artifact_review`, `artifact_publish` or `artifact_restore`: point to the button on the page, or to the same page in Zime. The one exception is a refresh line copied from a page.
+- Never state a win rate, and never say why a deal was lost unless Zime recorded the reason.
+- The conversation never stops without a next step. After any problem, say what happened in one line, whether anything was charged, and what the user can do now.
+- Ask one question at a time, with click choices where there is a list. Do not ask again for something the user already said.
+
+## Usage
+
+Ask in plain words: a battle card, playbook or learning path, then the subject, then an optional date range or an attached document.
+
+Examples: "battle card for Gong, last 6 months", "playbook for our ZTNA product", "learning path on pricing objections", "playbook for healthcare deals", "check my attached playbook for EMEA".
