@@ -22,7 +22,7 @@ Every call sends `kind: "playbook"`. A playbook is named by `subject`, never by 
 - **Several products** mean one playbook per product, with one yes for all, after showing the total cost.
 - **One stage of a product:** send that one name in `stages`. Do not send `stage`: the server names the page.
 - **Fewer than 3 deals or calls** in the choice: say the playbook will be thin and ask whether to go on.
-- **Credits.** Show `selection.deals`, `selection.calls` and "up to N credits". A build or a check takes up to 20 minutes: say so with the cost.
+- **Credits.** Show `deals` of `selection`, `calls` of `selection` and "up to N credits". A build or a check takes up to 20 minutes: say so with the cost.
 - **After the build.** Call `artifact_get` with `version_id` and `for_build: true`, and write the page as `page-spec-playbook.md` says.
 
 ## The reply
