@@ -6,8 +6,8 @@ Every situation ends with a next step. Say the line, then do the next step. Name
 
 | Situation | Say | Next step |
 |---|---|---|
-| No Zime tools, or not connected | "Zime is not connected yet, so nothing was built and nothing was charged." | Give: 1. Claude Settings, then Connectors, add Zime. 2. If Zime is not listed, open Zime, Agents, MCP. 3. Ask me again. Stop. |
-| `UNAUTHORIZED` | "Your Zime sign-in has ended. Nothing was charged." | Reconnect Zime in Claude Settings, then Connectors, then ask again. |
+| No Zime tools, or not connected | "Zime is not connected yet, so nothing was built and nothing was charged." | Say to add the Zime connector in Claude, or to ask their Zime admin for the setup steps, and then ask again. Stop. |
+| `UNAUTHORIZED` | "Your Zime sign-in has ended. Nothing was charged." | Reconnect the Zime connector in Claude, then ask again. |
 | `FORBIDDEN`, `ADMIN_REQUIRED` | "Your Zime account cannot do this. Ask your company admin." | Offer what the user can do: build or view another page. |
 | `TIMEOUT` or `INTERNAL_ERROR` on a read | "Zime did not answer. Nothing was charged." | Retry once after a minute. Then offer "Try again" or "Stop". |
 | Any tool missing (for example no `artifact_build`) | "This workspace does not offer page building yet. Nothing was charged." | Ask them to reconnect Zime, or ask their admin. Stop. |
@@ -65,7 +65,7 @@ Every situation ends with a next step. Say the line, then do the next step. Name
 | Asks for something else mid-way | Answer it, then offer to continue the page with the choices kept. |
 | Goes quiet, then returns with a new message | Continue from the last open question. Ask for the yes again if a cost was shown before today. |
 | Sends a refresh line copied from a page | Follow "Refresh" in `flow.md`. The line names the kind, the title and the version id. A battle card refreshes on the page itself. |
-| Asks for a copy of the page | Say the page has an Export button, and give the artifact link. |
+| Asks for a copy of the page | Say the page has an Export button, and give the artifact. |
 | Attaches a file that is not a document of this kind | Say what you see in one line and ask whether to check it as the page, or build from calls. |
 | Attaches a file over 60,000 characters | Say the limit and ask which part to check. |
 | Asks for win rates or loss reasons that are not recorded | Say Zime does not record that, and show the counts it does have. |
