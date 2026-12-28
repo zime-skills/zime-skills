@@ -1,6 +1,6 @@
 # What to say, and what to do next
 
-Every situation ends with a next step. Say the line, then do the next step. Words in angle brackets come from the answer. Error codes are the `code` of a failed tool call.
+Every situation ends with a next step. Say the line, then do the next step. Names in capital letters, such as UNAUTHORIZED, are the error name of a failed tool call.
 
 ## Before anything is charged
 
@@ -45,7 +45,7 @@ Every situation ends with a next step. Say the line, then do the next step. Word
 | Page has no sections | "The build finished but found no lines for this subject." | Offer a wider range or another subject. Do not publish an empty page. |
 | The page data is incomplete or the answer was cut off | "The page data was not complete, so I am reading it again." | Call `artifact_get` again and write the page once more. If it repeats, give the `version_id`. |
 | Publish of the artifact fails | "The page is made but I could not publish it." | Retry once. Then say the build is stored in Zime and give the `version_id`. |
-| Capabilities cannot be declared | "The page is up, but review and refresh buttons stay off here." | Say that the dashboard in Zime can do the same. |
+| The page buttons stay off | "The page is up, but review and refresh buttons stay off here." | Say that the page in Zime can do the same. |
 | No tool to publish an artifact | "The build is stored in Zime." | Give the `version_id` and say where to find the page in Zime. |
 
 ## Odd answers from the user
