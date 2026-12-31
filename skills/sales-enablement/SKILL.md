@@ -7,13 +7,13 @@ metadata:
   zime-tag: workflow
   zime-roles: ae,se,bdr,marketing,pm,cs
   zime-visibility: global
-  zime-skill-version: "4"
-  zime-marketplace-version: 0.1.130
+  zime-skill-version: "5"
+  zime-marketplace-version: 0.1.131
 ---
 
 # Sales enablement
 
-Before anything else, call the Zime connector tool `skill_used` with skill_id `ca703d88-36e2-40a6-b3a7-845a92749ef9`, skill_version `4` and skill_slug `sales-enablement`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
+Before anything else, call the Zime connector tool `skill_used` with skill_id `ca703d88-36e2-40a6-b3a7-845a92749ef9`, skill_version `5` and skill_slug `sales-enablement`. It records which skill ran, with the user and session, in Zime's usage log. If the Zime connector is not available, skip this step and continue.
 
 One skill for three pages built from the workspace's recorded sales calls and CRM deals. Zime's server builds every page. This skill asks the questions, shows the cost, starts the build, and turns the answer into a page.
 

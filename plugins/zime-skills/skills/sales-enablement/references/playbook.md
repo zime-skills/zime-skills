@@ -29,7 +29,7 @@ Every call sends `kind: "playbook"`. A playbook is named by `subject`, never by 
 
 1. Save the `data` object of `artifact_get` to `playbook.json`, exactly as it came. When the tool result was saved to a file, copy it with code.
 2. Run `build_playbook.py` (see `files.md`) on `playbook.json`, with `--rows N` from the status line "Draft ready with N rows" (see `flow.md`). Change nothing in the data.
-3. Publish `out.html` with title "<subject> playbook" (the script prints it), icon `book`. Republish to the artifact with that exact title when one exists.
+3. Publish `out.html` with title "<subject> playbook" (the script prints it), icon `book`. Republish to the artifact with that exact title when one exists. Then save its link ("Save the page link" in `flow.md`).
 4. Declare the capabilities after every publish:
    `{"downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_save", "artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data"]}]}}`
 

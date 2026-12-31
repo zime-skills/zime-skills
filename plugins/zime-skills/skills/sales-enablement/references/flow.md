@@ -6,13 +6,14 @@ The shared steps below apply to all three pages. Three points change them for th
 - Step 5 (deals): for the stage type, do not offer a stage filter. The subject already is the stage.
 - When a step fails or an answer is not what was asked, `messages.md` says what to do next.
 
-<!-- SHARED:BEGIN v1 flow -->
+
+
 ## Before a build
 
 Ask these in this order, one at a time, with click choices where there is a list. Skip a question only when the request already answers it, except the mode: always ask that one. Start nothing that costs credits before the yes in step 6.
 
 1. **Connector check.** Call `artifact_subjects` with the `kind`. If it fails, tell the user what is wrong in one line, say that nothing was built and nothing was charged, give the numbered steps below, and stop. Do not offer an outline or any other substitute.
-   - Zime is not added (no Zime tools, or "not connected"): 1. Open Claude Settings, Connectors (https://claude.ai/settings/connectors) and add Zime. 2. If Zime is not listed, open Zime, Agents, MCP and follow the setup there. 3. Ask again.
+   - Zime is not added (no Zime tools, or "not connected"): 1. Open Claude Settings, Connectors ([https://claude.ai/settings/connectors](https://claude.ai/settings/connectors)) and add Zime. 2. If Zime is not listed, open Zime, Agents, MCP and follow the setup there. 3. Ask again.
    - Signed out (`UNAUTHORIZED`): 1. Open Claude Settings, Connectors. 2. Reconnect Zime. 3. Ask again.
    - No right (`FORBIDDEN`, `ADMIN_REQUIRED`): your Zime account cannot do this. Ask your company admin.
    - Zime does not answer (timeout, server error): try again in a minute.
@@ -23,21 +24,26 @@ Ask these in this order, one at a time, with click choices where there is a list
 6. **Cost.** Before the cost, say every line of `warnings`. When the answer has `outcomes_with_calls`, the picked outcomes have no call: give the `reason`, offer those outcomes (open deals, for example), and call again without `confirm` with the pick. When `counts.won_calls` or `counts.lost_calls` is 0, say there are no won (or lost) calls, so that side of the page will be empty; when `counts.calls` is under 3, say the page will be thin. Then state the counts (deals by outcome, calls) and the cost as "up to N credits" (`cost.credits` is the most the build can use; it often uses fewer), with the credits the user has (`cost.credits_available`, when it is not null), say that the build takes up to 20 minutes, then wait for a clear yes. When `cost.credits_available` is lower than `cost.credits`, say both numbers and that the build cannot start, and do not ask for a yes: Zime refuses that build, and nothing is built or charged. When `cost.capped` is true, say the build needs more than `cost.credit_cap` credits and cannot start: offer a shorter date range or fewer deals.
 7. **Build.**
 
-**While a build runs.** Right after the confirm call, call `artifact_status` with the `version_id` and `wait: true`, and call it again every time it returns, until `status` is no longer `queued` or `running`. Each call does the waiting on Zime, so never run `sleep` or any other command to wait. Say the step when it changes. Do not end your turn, and do not ask the user to check back, while the build runs. Only when your turn is cut off or `artifact_status` keeps returning an error, say "The build is still running. Type: check my build <version_id>" with the real id. When the user types it, call `artifact_status` with that id and `wait: true` and go on from there.
+**While a build runs.** Right after the confirm call, call `artifact_status` with the `version_id` and `wait: true`, and call it again every time it returns, until `status` is no longer `queued` or `running`. Each call does the waiting on Zime, so never run `sleep` or any other command to wait. Say the step when it changes. Do not end your turn, and do not ask the user to check back, while the build runs. Only when your turn is cut off or `artifact_status` keeps returning an error, say "The build is still running. Type: check my build &lt;version\_id&gt;" with the real id. When the user types it, call `artifact_status` with that id and `wait: true` and go on from there.
 
 When a call fails later, do what its code says and never send the same call again unless the line says so:
-   - `FILE_NOT_UPLOADED`: the attached file was not saved, nothing was checked or charged. Try once more. If it fails again, offer to build from calls, or ask the user to add the file in Zime Documents and check it there (`mode: "redline"`).
-   - `DOCUMENT_CHECK_FAILED`: Zime could not read the document, often because a new file is still being processed. Nothing was charged. Do not send the file text again: after a few minutes call with `mode: "redline"` or the `document_id`. If it still fails, offer to build from calls.
-   - `BUILD_ALREADY_OPEN` (a draft or a build of this page is under way): call `artifact_versions`; follow a version that is `generating` with `artifact_status`, or read the draft with `artifact_get`. Start again only after a new yes.
-   - Any other failure of the cost step with an attached file: try once more, then offer to try later or build from calls. Say nothing was charged.
-   - Any other failure of the start call (`INTERNAL_ERROR`, `TIMEOUT`): check `artifact_versions` as for `BUILD_ALREADY_OPEN` before anything is started again.
+
+- `FILE_NOT_UPLOADED`: the attached file was not saved, nothing was checked or charged. Try once more. If it fails again, offer to build from calls, or ask the user to add the file in Zime Documents and check it there (`mode: "redline"`).
+- `DOCUMENT_CHECK_FAILED`: Zime could not read the document, often because a new file is still being processed. Nothing was charged. Do not send the file text again: after a few minutes call with `mode: "redline"` or the `document_id`. If it still fails, offer to build from calls.
+- `BUILD_ALREADY_OPEN` (a draft or a build of this page is under way): call `artifact_versions`; follow a version that is `generating` with `artifact_status`, or read the draft with `artifact_get`. Start again only after a new yes.
+- Any other failure of the cost step with an attached file: try once more, then offer to try later or build from calls. Say nothing was charged.
+- Any other failure of the start call (`INTERNAL_ERROR`, `TIMEOUT`): check `artifact_versions` as for `BUILD_ALREADY_OPEN` before anything is started again.
 
 After the build, give the page link and say in one line that the page has Refresh, Version history, Export and Publish. Do not ask whether to publish: publishing is done from the page, by a company admin. Anyone can build. On a battle card and a playbook anyone can approve and reject a suggestion; a learning path has no approvals. Publish puts in only the approved suggestions, and when there are suggestions but none is approved, it publishes nothing; a version with no suggestion at all has nothing to review and is published as it is. A decision or an edit made on the published version is saved, and the page then shows "Changes since publish. Press Publish to update what reps see." until it is published again.
 
 **Publishing to a page that already exists** (first build, refresh or any other republish): read the `read` value of that artifact first. When it is `users`, `org` or `public`, send `shared_live` with exactly that value in the publish call, and for `public` its current title, in the title field the publish tool asks for. When it is `owner`, leave `shared_live` out. It changes who can see nothing; without it the publish of a shared page fails.
-<!-- SHARED:END flow -->
 
-<!-- SHARED:BEGIN v1 evidence -->
+**Save the page link.** After every publish of a page (first build, refresh or republish), call `artifact_link` with `kind`, `version_id` (the version the page was made from) and `url` (the claude.ai link the publish returned). PMM Workbench in Zime opens the page with that link. Do not mention this to the user. When the tool is not there or the call fails twice, go on and give the page link as usual. When there was no publish (only a local file), do not call it.
+
+
+
+&nbsp;
+
 ## Build from calls and document checks
 
 Zime's server builds the page in all three modes. It reads the calls, writes the lines and stores the version. In a document check it also reads the document, keeps its sections and lines word for word and checks each line against the calls. Do not call `ask_zime` or `get_transcript`, search the web, read the document for Zime, or write, add or change any row, quote or line.
@@ -45,7 +51,7 @@ Zime's server builds the page in all three modes. It reads the calls, writes the
 ### The first call
 
 - **Build from calls:** `mode: "build"` and no `document_id`.
-- **The file in Zime Documents:** `mode: "redline"`. When the answer is `status: "multiple_matches"`, show the `candidates` (title, file name, date), which can include "<Competitor> battle card published in Zime", and send the chosen `document_id` on every later call. If Zime has no such document, say so and offer the other two modes. Do not fetch the document any other way.
+- **The file in Zime Documents:** `mode: "redline"`. When the answer is `status: "multiple_matches"`, show the `candidates` (title, file name, date), which can include "&lt;Competitor&gt; battle card published in Zime", and send the chosen `document_id` on every later call. If Zime has no such document, say so and offer the other two modes. Do not fetch the document any other way.
 - **A file the user attached:** `mode: "upload"`, `card_text` with the whole text of the file and `card_file_name` with its name. Zime saves it in Zime Documents. Send the returned `document_id` on every later call and do not send `card_text` again. Text over 60,000 characters is refused: say so and ask which part to check.
 
 In a document check the answer names the file in `document`. If `document.truncated` is true, say that only the first 60,000 characters are read.
@@ -71,4 +77,5 @@ The Refresh button on the page checks Zime for new data and gives the user a lin
 4. Send the `document.id` of step 2 on both `artifact_build` calls when `document` is set, with no `card_text`: the server checks that document again.
 5. Follow "After the yes". The server rebuilds the whole page and keeps the decisions on lines that did not change. Then compare the two versions for the user with what the script prints or with the page's Version history.
 6. Publish the page to the same artifact.
-<!-- SHARED:END evidence -->
+
+

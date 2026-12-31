@@ -26,7 +26,7 @@ Every call sends `kind: "learning_path"`. It is named by `subject` with `subject
 
 1. Save the `data` object of `artifact_get` to `data.json`, exactly as it came.
 2. Run `build_path.py` (see `files.md`) on `data.json`, with `--rows N` from the status line "Draft ready with N rows" (see `flow.md`).
-3. Publish `out.html` with the title the script printed, icon `book`. Republish to the artifact with that title when one exists (pass its current read value as `shared_live` when it is shared).
+3. Publish `out.html` with the title the script printed, icon `book`. Republish to the artifact with that title when one exists (pass its current read value as `shared_live` when it is shared). Then save its link ("Save the page link" in `flow.md`).
 4. Declare the capabilities after every publish:
    `{"db": {"rules": [{"path": "", "read": "view", "write": "admin"}, {"path": "progress", "read": "admin", "write": "admin"}, {"path": "progress/{self}", "read": "view", "write": "interact"}, {"path": "signoffs", "read": "view", "write": "admin"}]}, "user": {"scopes": ["profile"]}, "sample": {}, "downloads": true, "mcp": {"servers": [{"server": "Zime", "tools": ["artifact_get", "artifact_versions", "artifact_diff", "artifact_review", "artifact_restore", "artifact_publish", "artifact_new_data", "artifact_save"]}]}}`
 
